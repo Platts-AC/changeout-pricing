@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.24.00 · 2026-12-23 15:47 | Bell All-in-Order, Twin Explain, Daylight & Phone Fit -->
+<!-- Changeout Lookup v10.25.00 · 2026-12-23 17:09 | Issue Card Header, AHRI, Way Back & Settings -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.24.00</title>
+    <title>Changeout Lookup v10.25.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -326,6 +326,13 @@
         body.light-theme #sidebarContent .text-white {
             color: #334155 !important;
             /* Dark slate 700 text */
+        }
+        body.light-theme #sidebarContent #issue-card-add-field-btn,
+        body.light-theme #sidebarContent #btn-open-permissions-drawer,
+        body.light-theme #sidebarContent #btn-my-layouts-save-as,
+        body.light-theme #sidebarContent #design-profiles-open {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
         }
 
         body.light-theme #sidebarContent .border-slate-700,
@@ -819,9 +826,14 @@
         body.light-theme #issue-detail-panel { background-color: #ffffff !important; border-color: #d97706 !important; color: #0f172a !important; }
         body.light-theme #issue-detail-header { background-color: #f1f5f9 !important; border-bottom-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme #issue-detail-header [data-issue-card-title] { color: #78350f !important; }
-        body.light-theme #issue-detail-header .text-amber-200 { background-color: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important; }
-        body.light-theme #issue-detail-header .text-slate-200,
-        body.light-theme #issue-detail-header #issue-card-customize-btn { background-color: #e2e8f0 !important; border-color: #94a3b8 !important; color: #0f172a !important; }
+        body.light-theme #issue-detail-header [data-issue-card-title][data-no-open-issue="1"] { color: #334155 !important; }
+        body.light-theme #issue-detail-header [data-header-issue-id="1"],
+        body.light-theme #issue-detail-header [data-header-check] { background-color: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important; }
+        body.light-theme #issue-detail-header [data-header-desc-line="1"] { color: #0f172a !important; }
+        body.light-theme #issue-detail-header [data-header-desc-line="2"] { color: #334155 !important; }
+        body.light-theme #issue-detail-header [data-header-ahri="1"] { color: #0369a1 !important; }
+        body.light-theme #issue-detail-header [data-header-ahri="missing"] { color: #92400e !important; }
+        body.light-theme #issue-detail-header [data-header-pbid="1"] { color: #334155 !important; }
         body.light-theme #issue-detail-body { background-color: #ffffff !important; color: #0f172a !important; }
         body.light-theme #issue-detail-body [data-issue-cell="whatDifferent"] { background-color: #fffbeb !important; border-color: #f59e0b !important; color: #0f172a !important; }
         body.light-theme #issue-detail-body [data-issue-cell="whatDifferent"] .text-amber-300,
@@ -838,15 +850,18 @@
         body.light-theme #issue-detail-body .text-rose-300,
         body.light-theme #issue-detail-body .text-rose-400 { color: #be123c !important; }
         body.light-theme #issue-detail-body .text-emerald-300,
-        body.light-theme #issue-detail-body .text-emerald-400 { color: #047857 !important; }
+        body.light-theme #issue-detail-body .text-emerald-400 { color: #065f46 !important; }
         body.light-theme #issue-detail-body .text-sky-300,
         body.light-theme #issue-detail-body .text-sky-200 { color: #0369a1 !important; }
         body.light-theme #issue-detail-body .issue-open-q-btn { background-color: #e0f2fe !important; border-color: #0284c7 !important; color: #075985 !important; }
         body.light-theme #issue-detail-body .issue-cause-row:has([data-twin-toggle]) { background-color: #f0f9ff !important; border-color: #38bdf8 !important; }
         body.light-theme #issue-detail-body [data-twin-arrow="1"] { background-color: #e0f2fe !important; border-color: #0284c7 !important; color: #075985 !important; }
         body.light-theme #issue-detail-body [data-twin-panel="1"] { border-top-color: #bae6fd !important; color: #0f172a !important; }
-        body.light-theme #issue-detail-body [data-twin-panel="1"] > div > div > div,
+        body.light-theme #issue-detail-body [data-twin-panel="1"] [data-twin-row="current"],
         body.light-theme #issue-detail-body [data-twin-panel="1"] button[data-twin-jump] { background-color: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+        body.light-theme #issue-detail-body [data-twin-panel="1"] [data-twin-why-line="1"] { background-color: transparent !important; color: #0f172a !important; }
+        body.light-theme #issue-detail-body [data-twin-panel="1"] [data-twin-why-line="1"].text-emerald-300 { color: #065f46 !important; }
+        body.light-theme #issue-detail-body [data-twin-panel="1"] [data-twin-oceana-wrap="1"] { border-top-color: #bae6fd !important; }
         body.light-theme #issue-detail-body [data-twin-panel="1"] .text-amber-200 { color: #78350f !important; }
         body.light-theme #issue-detail-body #issue-multi-banner { background-color: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important; }
         body.light-theme #issue-detail-body #issue-link-catalog,
@@ -855,7 +870,8 @@
         body.light-theme #issue-detail-body #btn-use-rule-price { background-color: #047857 !important; color: #ffffff !important; }
         body.light-theme #issue-detail-footer { background-color: #f1f5f9 !important; border-top-color: #cbd5e1 !important; }
         body.light-theme #issue-detail-footer #issue-nav-counter { color: #78350f !important; }
-        body.light-theme #issue-detail-footer button:not([disabled]) { background-color: #ffffff !important; border-color: #94a3b8 !important; color: #0f172a !important; }
+        body.light-theme #issue-detail-footer button:not([disabled]):not([data-jump-back="1"]) { background-color: #ffffff !important; border-color: #94a3b8 !important; color: #0f172a !important; }
+        body.light-theme #issue-detail-footer button[data-jump-back="1"] { background-color: #0369a1 !important; border-color: #0284c7 !important; color: #ffffff !important; }
         body.light-theme #issue-detail-footer button[disabled] { background-color: #e2e8f0 !important; border-color: #cbd5e1 !important; color: #475569 !important; }
 
         /* Open Question, NEW PRICE, Permissions, Sign-in, Audit Settings, Site Setup, Voice Help modals in Daylight Mode */
@@ -962,7 +978,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.24.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.25.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -1894,6 +1910,22 @@
                     </div>
                 </div>
 
+                <!-- Issue card layout settings (Prompts no. 58 Part 4b, gated by map_columns === 'yes') -->
+                <div id="settings-issue-card-section" class="space-y-2.5 border-t border-slate-100 pt-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="layout-list" class="w-4 h-4 text-amber-600"></i>
+                            <h3 id="settingsIssueCardHeading" class="text-xs font-bold uppercase tracking-wider text-slate-700">Issue card</h3>
+                        </div>
+                        <button type="button" id="btn-reset-issue-card-layout" onclick="window.resetIssueCardLayout()"
+                            class="px-2 py-1 text-[10px] font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-md cursor-pointer transition-colors">
+                            Reset to standard
+                        </button>
+                    </div>
+                    <p id="settingsIssueCardHelp" class="text-[11px] text-slate-600 leading-snug">Choose what shows on an issue card, and in what order. Prices don't change.</p>
+                    <div id="settings-issue-card-body" class="space-y-2"></div>
+                </div>
+
                 <!-- Owner-only Permissions entry (Part 3, hidden for all non-Owner logins) -->
                 <div id="owner-permissions-entry" class="hidden space-y-2 border-t border-slate-100 pt-4">
                     <div class="flex items-center gap-1.5">
@@ -2011,7 +2043,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.24.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.25.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4631,6 +4663,15 @@
             const permEntry = document.getElementById('owner-permissions-entry');
             if (permEntry) permEntry.classList.toggle('hidden', !window.isOwnerUser());
 
+            // Issue card layout section inside gear settings (gated by map_columns === 'yes', Prompts no. 58 Part 4b)
+            const issueCardSec = document.getElementById('settings-issue-card-section');
+            if (issueCardSec) {
+                const showIssueCardSettings = canMap && canDispSettings;
+                issueCardSec.classList.toggle('hidden', !showIssueCardSettings);
+                issueCardSec.style.display = showIssueCardSettings ? '' : 'none';
+            }
+            if (typeof window.renderIssueCardSettingsUI === 'function') window.renderIssueCardSettingsUI();
+
             // Refresh compact Filter Bar so Issues only chip follows Permissions (badge_show / bell_issues)
             if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
         };
@@ -4708,7 +4749,35 @@
             return '';
         };
 
-        window.ISSUE_CARD_LAYOUT_DEFAULT = ['causes', 'system', 'sellingPrice', 'ahriRating', 'models', 'references'];
+        window.ISSUE_CARD_LAYOUT_OLD_DEFAULT = ['causes', 'system', 'sellingPrice', 'ahriRating', 'models', 'references'];
+        window.ISSUE_CARD_LAYOUT_DEFAULT = ['causes', 'sellingPrice', 'ahriRating', 'models', 'references'];
+        window.ISSUE_CARD_BUILTIN_KEYS = ['causes', 'system', 'sellingPrice', 'ahriRating', 'models', 'references'];
+        window.migrateIssueCardLayout = function (arr) {
+            if (!Array.isArray(arr) || !arr.length) return window.ISSUE_CARD_LAYOUT_DEFAULT.slice();
+            const old = window.ISSUE_CARD_LAYOUT_OLD_DEFAULT;
+            if (arr.length === old.length && arr.every((k, i) => k === old[i])) {
+                return window.ISSUE_CARD_LAYOUT_DEFAULT.slice();
+            }
+            return arr.slice();
+        };
+        window.getIssueCardCellLabel = function (cellKey) {
+            const k = String(cellKey || '').trim();
+            if (k === 'causes') return window.getAppWording('card_box_causes', 'What is different');
+            if (k === 'system') return window.getAppWording('card_box_system', 'System');
+            if (k === 'sellingPrice') return window.getAppWording('card_box_selling_price', 'Selling price');
+            if (k === 'ahriRating') return window.getAppWording('card_box_ahri_rating', 'AHRI & rating');
+            if (k === 'models') return window.getAppWording('card_box_models', 'Models');
+            if (k === 'references') return window.getAppWording('card_box_references', 'Links');
+            if (k.indexOf('field:') === 0) {
+                const fKey = k.slice(6);
+                const allowed = typeof window.getAllowedGridFields === 'function' ? window.getAllowedGridFields() : [];
+                const hit = allowed.find(f => f && f.key === fKey);
+                if (hit && hit.label) return hit.label;
+                if (typeof FIELD_DEFINITIONS !== 'undefined' && FIELD_DEFINITIONS && FIELD_DEFINITIONS[fKey]) return FIELD_DEFINITIONS[fKey];
+                return fKey.replace(/^extra_/, '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+            }
+            return k;
+        };
         window.issueCardLayout = window.ISSUE_CARD_LAYOUT_DEFAULT.slice();
         window.FILTER_BAR_DEFAULT_PINS = ['capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly'];
 
@@ -4785,6 +4854,7 @@
                 if (typeof refreshProfileDropdown === 'function') refreshProfileDropdown();
                 if (typeof refreshLayoutVaultStorageInfo === 'function') refreshLayoutVaultStorageInfo();
                 if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
+                if (typeof window.renderIssueCardSettingsUI === 'function') window.renderIssueCardSettingsUI();
                 if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
                 if (changed && typeof renderGrid === 'function') renderGrid();
             }
@@ -4820,8 +4890,13 @@
             }
             function loadIssueCardLayout() {
                 const em = getActiveEmail();
-                const arr = readJson(keyFor('issue_card', em), null);
-                if (Array.isArray(arr) && arr.length) return arr.slice();
+                const k = keyFor('issue_card', em);
+                const arr = readJson(k, null);
+                if (Array.isArray(arr) && arr.length) {
+                    const migrated = window.migrateIssueCardLayout(arr);
+                    if (migrated.length !== arr.length) writeJson(k, migrated);
+                    return migrated;
+                }
                 return window.ISSUE_CARD_LAYOUT_DEFAULT.slice();
             }
             function saveIssueCardLayout(arr) {
@@ -4830,6 +4905,7 @@
                 window.issueCardLayout = clean;
                 writeJson(keyFor('issue_card', em), clean);
                 if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
+                if (typeof window.renderIssueCardSettingsUI === 'function') window.renderIssueCardSettingsUI();
             }
             function loadFilterBarPrefs() {
                 const em = getActiveEmail();
@@ -4885,9 +4961,117 @@
         })();
         window.issueCardLayout = window.LayoutStore.loadIssueCardLayout();
 
+        function rerenderOpenIssueCardIfAny() {
+            if (document.getElementById('issue-detail-panel') && Array.isArray(window._ISSUE_CARD_LAST_ARGS)) {
+                const a = window._ISSUE_CARD_LAST_ARGS;
+                window.renderIssueDetailModal(a[0], a[1], a[2], { allowSynthetic: true });
+            }
+        }
+
         window.resetIssueCardLayout = function () {
             window.LayoutStore.saveIssueCardLayout(window.ISSUE_CARD_LAYOUT_DEFAULT.slice());
-            if (typeof showToast === 'function') showToast('Issue Card layout reset to standard.');
+            rerenderOpenIssueCardIfAny();
+            if (typeof showToast === 'function') showToast('Issue card layout reset to standard.');
+        };
+
+        window.toggleIssueCardBox = function (boxKey, enabled) {
+            const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
+            const idx = cur.indexOf(boxKey);
+            if (enabled) {
+                if (idx < 0) cur.push(boxKey);
+            } else {
+                if (idx >= 0 && cur.length > 1) cur.splice(idx, 1);
+            }
+            window.LayoutStore.saveIssueCardLayout(cur);
+            rerenderOpenIssueCardIfAny();
+        };
+
+        window.addIssueCardField = function (fieldKey) {
+            if (!fieldKey) return;
+            const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
+            const tok = 'field:' + fieldKey;
+            if (cur.indexOf(tok) < 0) cur.push(tok);
+            window.LayoutStore.saveIssueCardLayout(cur);
+            rerenderOpenIssueCardIfAny();
+        };
+
+        window.moveIssueCardCell = function (pos, delta) {
+            const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
+            const np = pos + delta;
+            if (np < 0 || np >= cur.length) return;
+            const tmp = cur[pos]; cur[pos] = cur[np]; cur[np] = tmp;
+            window.LayoutStore.saveIssueCardLayout(cur);
+            rerenderOpenIssueCardIfAny();
+        };
+
+        window.removeIssueCardCell = function (pos) {
+            const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
+            if (cur.length <= 1) return;
+            cur.splice(pos, 1);
+            window.LayoutStore.saveIssueCardLayout(cur);
+            rerenderOpenIssueCardIfAny();
+        };
+
+        // Prompts no. 58 Part 4b/4c: Gear settings 'Issue card' layout choices with plain names only (no code words!)
+        window.renderIssueCardSettingsUI = function () {
+            const sec = document.getElementById('settings-issue-card-section');
+            const host = document.getElementById('settings-issue-card-body');
+            if (!sec || !host) return;
+            const p = window.HVAC_PERMISSIONS;
+            const canMap = !p || p.map_columns === 'yes';
+            const canDisp = !p || p.settings_display === 'yes';
+            const show = canMap && canDisp;
+            sec.classList.toggle('hidden', !show);
+            sec.style.display = show ? '' : 'none';
+            if (!show) return;
+
+            const escH = s => String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const headingEl = document.getElementById('settingsIssueCardHeading');
+            if (headingEl) headingEl.textContent = window.getAppWording('settings_issue_card_title', 'Issue card');
+            const helpEl = document.getElementById('settingsIssueCardHelp');
+            if (helpEl) helpEl.textContent = window.getAppWording('settings_issue_card_help', "Choose what shows on an issue card, and in what order. Prices don't change.");
+
+            const activeLayout = (Array.isArray(window.issueCardLayout) && window.issueCardLayout.length)
+                ? window.issueCardLayout
+                : window.ISSUE_CARD_LAYOUT_DEFAULT;
+            const allowedFields = typeof window.getAllowedGridFields === 'function' ? window.getAllowedGridFields() : [];
+            const activeSet = new Set(activeLayout);
+            const hiddenBuiltIns = window.ISSUE_CARD_BUILTIN_KEYS.filter(k => !activeSet.has(k));
+
+            const activeRowsHtml = activeLayout.map((ck, ci) => {
+                const label = window.getIssueCardCellLabel(ck);
+                const isField = String(ck).indexOf('field:') === 0;
+                const isOnlyOne = activeLayout.length <= 1;
+                return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+                    <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+                        ${isField
+                            ? `<span class="inline-block w-3.5 text-center text-blue-600 font-bold">+</span>`
+                            : `<input type="checkbox" data-card-box-toggle="${escH(ck)}" checked ${isOnlyOne ? 'disabled' : ''} onchange="window.toggleIssueCardBox('${escH(ck)}', this.checked)" class="rounded border-slate-300 text-blue-600 cursor-pointer">`}
+                        <span class="font-semibold text-slate-700 truncate">${escH(label)}</span>
+                    </label>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="window.moveIssueCardCell(${ci}, -1)" ${ci === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 cursor-pointer text-[11px] font-bold" title="Move up">&uarr;</button>
+                        <button type="button" onclick="window.moveIssueCardCell(${ci}, 1)" ${ci === activeLayout.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-40 cursor-pointer text-[11px] font-bold" title="Move down">&darr;</button>
+                        ${isField ? `<button type="button" onclick="window.removeIssueCardCell(${ci})" class="px-1.5 py-0.5 rounded bg-white border border-red-200 text-red-600 hover:bg-red-50 cursor-pointer text-[11px] font-bold" title="Remove">&times;</button>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+
+            const hiddenRowsHtml = hiddenBuiltIns.map(ck => {
+                const label = window.getIssueCardCellLabel(ck);
+                return `<label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-dashed border-slate-300 text-xs cursor-pointer">
+                    <input type="checkbox" data-card-box-toggle="${escH(ck)}" onchange="window.toggleIssueCardBox('${escH(ck)}', this.checked)" class="rounded border-slate-300 text-blue-600 cursor-pointer">
+                    <span class="font-medium text-slate-500">${escH(label)}</span>
+                </label>`;
+            }).join('');
+
+            const addOpts = allowedFields.map(f => `<option value="${escH(f.key)}">${escH(f.label)}</option>`).join('');
+            host.innerHTML = `
+                <div class="space-y-1.5">${activeRowsHtml}${hiddenRowsHtml}</div>
+                ${allowedFields.length ? `<div class="flex gap-2 pt-1">
+                    <select id="issue-card-add-field-select" class="flex-1 text-xs px-2 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-800">${addOpts}</select>
+                    <button type="button" id="issue-card-add-field-btn" onclick="window.addIssueCardField(document.getElementById('issue-card-add-field-select').value)" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer shrink-0">+ Add field</button>
+                </div>` : ''}`;
         };
 
         // ---- Prompts no. 52 Part 4a: Open Question small shared window (Topic ONLY + link gated by issue_sheet_link) ----
@@ -5157,20 +5341,23 @@
                 : null);
             const sysIssue = sysItem && typeof window.getSystemIssue === 'function' ? window.getSystemIssue(sysItem) : '';
             const priceNum = sysItem ? Math.ceil(Number(String(sysItem.price || '0').replace(/[^0-9.-]+/g, ''))) : 0;
-            const waitMsg = sysIssue
-                ? window.getSyntheticWaitingMessage(sysIssue)
-                : window.getAppWording('card_price_stays_now', 'The price stays as it is for now.');
+            const noOpenIssue = !sysIssue;
+            const noIssueTitle = window.getAppWording('card_no_open_issue', 'No open issue');
+            const waitMsg = noOpenIssue
+                ? window.getAppWording('card_no_open_issue_body', 'No open pricing issue on this system. The price stays as it is for now.')
+                : window.getSyntheticWaitingMessage(sysIssue);
             return {
                 issueId: '',
                 pbId: id,
-                badge: sysIssue || 'System pricing info',
+                badge: noOpenIssue ? noIssueTitle : sysIssue,
                 priceNow: priceNum || null,
                 priceRule: null,
                 rulePriceNote: window.getAppWording('card_price_stays_now', 'The price stays as it is for now.'),
                 whatDifferent: waitMsg,
                 whatWrong: waitMsg,
-                causes: [{ label: waitMsg, share: null, groupBadge: sysIssue || 'Pricing info' }],
-                _synthetic: true
+                causes: [{ label: waitMsg, share: null, groupBadge: noOpenIssue ? '' : sysIssue }],
+                _synthetic: true,
+                _noOpenIssue: noOpenIssue
             };
         };
 
@@ -5285,6 +5472,12 @@
             return { regular, oceana };
         };
 
+        function formatCardBackTarget(pbId, item) {
+            const id = String(pbId || (item && item.sourceRow) || '').trim();
+            const sz = item && item.capacity ? formatTonShort(item.capacity) : '';
+            return [sz, id].filter(Boolean).join(' ') || id;
+        }
+
         window.buildTwinExplanationHtml = function (item) {
             const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             const curId = item ? String(item.sourceRow || '').trim() : '';
@@ -5296,7 +5489,14 @@
                 return `<div class="text-xs text-amber-200/90 leading-snug">${escH(notFoundMsg)}</div>`;
             }
 
-            const intro = window.getAppWording('twin_explain_intro', 'Same outdoor unit and air handler, so the price should be the same.');
+            const intro = window.getAppWording('twin_explain_intro', 'Same outdoor unit and air handler, sold as two sizes.');
+            const openLbl = window.getAppWording('twin_row_open', 'Open');
+            const thisCardLbl = window.getAppWording('twin_row_this_card', '(this card)');
+            const sharedAhri = item ? String(item.ahri || '').trim() : '';
+            const ahriProofHtml = sharedAhri
+                ? `<div data-twin-ahri-proof="1" class="font-mono text-xs font-extrabold text-sky-300">AHRI ${escH(sharedAhri)}</div>`
+                : '';
+
             const getPosted = it => {
                 const det = window.getSystemIssueDetailsList(String(it.sourceRow || '').trim())[0];
                 if (det && det.priceNow && Number(det.priceNow) > 0) return Math.ceil(Number(det.priceNow));
@@ -5307,14 +5507,14 @@
                 const sz = formatTonShort(entry.item.capacity);
                 const priceTxt = p > 0 ? fmtMoney(p) : 'Price pending';
                 if (isCurrent) {
-                    return `<div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/70 border border-amber-500/40 text-xs">
-                        <span class="font-semibold text-slate-100">${escH(sz)} &middot; <span class="font-mono text-amber-200">${escH(entry.pbId)}</span> <span class="text-[10px] text-slate-400">(this card)</span></span>
+                    return `<div data-twin-row="current" class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/70 border border-amber-500/40 text-xs">
+                        <span class="font-semibold text-slate-100">${escH(sz)} &middot; <span class="font-mono text-amber-200">${escH(entry.pbId)}</span> <span class="text-[10px] text-slate-400">${escH(thisCardLbl)}</span></span>
                         <span class="font-mono font-bold text-slate-100 shrink-0">${escH(priceTxt)}</span>
                     </div>`;
                 }
                 return `<button type="button" data-twin-jump="${escH(entry.pbId)}" onclick="window.jumpToTwinCard('${escH(entry.pbId)}', ${entry.absIdx})" class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700 hover:border-sky-400/60 text-xs cursor-pointer transition-colors">
-                    <span class="font-semibold text-sky-300 underline decoration-sky-400/50">${escH(sz)} &middot; <span class="font-mono">${escH(entry.pbId)}</span> &#8599;</span>
-                    <span class="font-mono font-bold text-slate-100 shrink-0">${escH(priceTxt)}</span>
+                    <span class="font-semibold text-slate-100 min-w-0">${escH(sz)} &middot; <span class="font-mono text-sky-300">${escH(entry.pbId)}</span> &middot; <span class="font-mono font-bold">${escH(priceTxt)}</span></span>
+                    <span class="font-extrabold text-sky-300 underline decoration-sky-400/60 shrink-0 whitespace-nowrap">&middot; ${escH(openLbl)}</span>
                 </button>`;
             };
 
@@ -5327,7 +5527,7 @@
             const pB = getPosted(bEnt.item);
             const gap = (pA > 0 && pB > 0) ? Math.abs(pB - pA) : 0;
             const apartHtml = gap > 0
-                ? `<div class="text-xs font-extrabold text-amber-300 pt-1">${escH(window.getAppWording('twin_apart_fmt', 'Apart by {amount}').replace('{amount}', fmtMoney(gap)))}</div>`
+                ? `<div data-twin-apart="1" class="text-xs font-extrabold text-amber-300 pt-1">${escH(window.getAppWording('twin_apart_fmt', 'Apart by {amount}').replace('{amount}', fmtMoney(gap)))}</div>`
                 : '';
 
             // Part 3d: Per-system dollar reasons (ONLY from loaded safe causes; omit any system without dollar shares; claim full gap ONLY when numbers add up!)
@@ -5359,25 +5559,28 @@
 
             const explainsFullGap = !!(sumA && sumB && gap > 0 && pA > 0 && pB > 0 && Math.abs((pA + sumA.net) - (pB + sumB.net)) <= 2);
             const whyHtml = whyLines.length
-                ? `<div class="space-y-1 pt-1 text-[11px] text-slate-200 leading-snug">
-                    ${whyLines.map(l => `<div>&bull; ${escH(l)}</div>`).join('')}
-                    ${explainsFullGap ? `<div class="text-emerald-300 font-semibold pt-0.5">${escH(window.getAppWording('twin_gap_explained', 'These reasons explain the full {amount} gap.').replace('{amount}', fmtMoney(gap)))}</div>` : ''}
+                ? `<div data-twin-why-wrap="1" class="space-y-1 pt-1 text-[11px] text-slate-200 leading-snug">
+                    ${whyLines.map(l => `<div data-twin-why-line="1">&bull; ${escH(l)}</div>`).join('')}
+                    ${explainsFullGap ? `<div data-twin-why-line="1" class="text-emerald-300 font-semibold pt-0.5">${escH(window.getAppWording('twin_gap_explained', 'These reasons explain the full {amount} gap.').replace('{amount}', fmtMoney(gap)))}</div>` : ''}
                   </div>`
                 : '';
 
-            // Part 3b: Oceana row under its own heading (never joins 'should be the same' comparison!)
+            // Part 3b: Oceana row under its own heading (never joins regular-size comparison!)
             let oceanaHtml = '';
             if (found.oceana.length) {
                 const ocSize = formatTonShort(found.oceana[0].item.capacity || bEnt.item.capacity);
                 const ocHdr = window.getAppWording('twin_oceana_hdr', 'Oceana, built from the {size}').replace('{size}', ocSize);
-                oceanaHtml = `<div class="pt-2 mt-1 border-t border-slate-700/80 space-y-1">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">${escH(ocHdr)}</div>
+                oceanaHtml = `<div data-twin-oceana-wrap="1" class="pt-2 mt-1 border-t border-slate-700/80 space-y-1">
+                    <div data-twin-oceana-hdr="1" class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">${escH(ocHdr)}</div>
                     ${found.oceana.map(e => renderTwinEntry(e, e.pbId === curId)).join('')}
                 </div>`;
             }
 
             return `<div class="space-y-1.5 text-xs">
-                <div class="text-slate-200 leading-snug">${escH(intro)}</div>
+                <div class="space-y-0.5">
+                    <div class="text-slate-200 leading-snug">${escH(intro)}</div>
+                    ${ahriProofHtml}
+                </div>
                 <div class="space-y-1">${regRowsHtml}</div>
                 ${apartHtml}
                 ${whyHtml}
@@ -5397,15 +5600,42 @@
         };
 
         window.jumpToTwinCard = function (targetPbId, targetAbsIdx) {
+            const targetId = String(targetPbId || '').trim();
             const ctx = window.ISSUE_CARD_CTX;
             if (ctx) {
                 if (!Array.isArray(ctx.jumpStack)) ctx.jumpStack = [];
+                // Part 3d: Jumping back to a card already in jumpStack counts as going back (never piles up!)
+                const hitIdx = ctx.jumpStack.findIndex(e => e && String(e.pbId) === targetId);
+                if (hitIdx >= 0) {
+                    const prev = ctx.jumpStack[hitIdx];
+                    ctx.jumpStack = ctx.jumpStack.slice(0, hitIdx);
+                    if (typeof prev.navIndex === 'number') ctx.navIndex = prev.navIndex;
+                    window.renderIssueDetailModal(prev.pbId, prev.absIdx, prev.subIdx || 0, {
+                        allowSynthetic: true,
+                        restoreScrollTop: prev.bodyScrollTop,
+                        restoreTwinOpen: !!prev.twinOpen
+                    });
+                    return;
+                }
                 const curArgs = Array.isArray(window._ISSUE_CARD_LAST_ARGS) ? window._ISSUE_CARD_LAST_ARGS : null;
-                if (curArgs) {
-                    ctx.jumpStack.push({ pbId: curArgs[0], absIdx: curArgs[1], subIdx: curArgs[2] || 0, navIndex: ctx.navIndex });
+                if (curArgs && String(curArgs[0]) !== targetId) {
+                    const curItem = (typeof curArgs[1] === 'number' && curArgs[1] >= 0 && HVAC_DATABASE[curArgs[1]])
+                        ? HVAC_DATABASE[curArgs[1]]
+                        : (Array.isArray(HVAC_DATABASE) ? HVAC_DATABASE.find(it => it && String(it.sourceRow) === String(curArgs[0])) : null);
+                    const bodyEl = document.getElementById('issue-detail-body');
+                    const twinOpen = !!(bodyEl && bodyEl.querySelector('[data-twin-toggle="1"][aria-expanded="true"]'));
+                    ctx.jumpStack.push({
+                        pbId: String(curArgs[0]),
+                        absIdx: curArgs[1],
+                        subIdx: curArgs[2] || 0,
+                        navIndex: ctx.navIndex,
+                        bodyScrollTop: bodyEl ? bodyEl.scrollTop : 0,
+                        twinOpen: twinOpen,
+                        backTargetLabel: formatCardBackTarget(curArgs[0], curItem)
+                    });
                 }
             }
-            window.renderIssueDetailModal(targetPbId, targetAbsIdx, 0, { allowSynthetic: true });
+            window.renderIssueDetailModal(targetId, targetAbsIdx, 0, { allowSynthetic: true, resetScrollTop: true });
         };
 
         // Issue Card navigation & return context (Part 3 + Part 4, Prompts no. 51 + no. 57)
@@ -5509,20 +5739,27 @@
         window.stepIssueDetailModal = function (delta) {
             const ctx = window.ISSUE_CARD_CTX;
             if (!ctx) return;
-            // Part 3b: Back returns to the card we jumped from via Twin Explanation before stepping the main list
-            if (delta < 0 && Array.isArray(ctx.jumpStack) && ctx.jumpStack.length > 0) {
+            const hasJump = Array.isArray(ctx.jumpStack) && ctx.jumpStack.length > 0;
+            // Part 3a/3c: Back returns to the exact card, scroll place, and open twin explanation we jumped from
+            if (delta < 0 && hasJump) {
                 const prev = ctx.jumpStack.pop();
                 if (typeof prev.navIndex === 'number') ctx.navIndex = prev.navIndex;
-                window.renderIssueDetailModal(prev.pbId, prev.absIdx, prev.subIdx || 0, { allowSynthetic: true });
+                window.renderIssueDetailModal(prev.pbId, prev.absIdx, prev.subIdx || 0, {
+                    allowSynthetic: true,
+                    restoreScrollTop: prev.bodyScrollTop,
+                    restoreTwinOpen: !!prev.twinOpen
+                });
                 return;
             }
+            // Part 3b: Next is disabled/hidden while on a jumped-to card
+            if (hasJump) return;
             if (!Array.isArray(ctx.navList) || !ctx.navList.length) return;
             const nextIdx = ctx.navIndex + delta;
             if (nextIdx < 0 || nextIdx >= ctx.navList.length) return; // Q3: stop at ends
             ctx.navIndex = nextIdx;
             ctx.jumpStack = [];
             const entry = ctx.navList[nextIdx];
-            window.renderIssueDetailModal(entry.pbId, entry.absIdx, entry.subIdx || 0, { allowSynthetic: true });
+            window.renderIssueDetailModal(entry.pbId, entry.absIdx, entry.subIdx || 0, { allowSynthetic: true, resetScrollTop: true });
         };
 
         window.selectIssueOnSameSystem = function (pbId, absIdx, subIdx) {
@@ -5544,6 +5781,19 @@
             if (role === 'tech' || role === 'no access') return false;
             return true;
         };
+
+        function formatPlainSpecCase(raw) {
+            const s = String(raw || '').trim().replace(/\s+/g, ' ');
+            if (!s || /^[-—]+$/.test(s)) return '';
+            if (s === s.toUpperCase() && /[A-Z]/.test(s)) {
+                const keepUpper = new Set(['AC', 'HP', 'SEER', 'SEER2', 'EER', 'EER2', 'HSPF', 'HSPF2', 'AHRI', 'BTU', 'VRF', 'DX', 'R-454B', 'R-410A']);
+                return s.split(' ').map(w => {
+                    if (keepUpper.has(w)) return w;
+                    return w.replace(/[A-Z]+/g, seg => seg.charAt(0) + seg.slice(1).toLowerCase());
+                }).join(' ');
+            }
+            return s;
+        }
 
         window.renderIssueDetailModal = function (pbId, absIdx, subIdx, renderOpts) {
             renderOpts = renderOpts || {};
@@ -5622,33 +5872,42 @@
                     <div class="text-[11px] text-amber-200/90 mt-1 leading-snug">${escH(ruleNote)}</div>`;
             }
 
-            // AHRI & SEER2 container
-            const itemAhri = item ? String(item.ahri || '').trim() : '';
-            const itemSeer = item ? String(item.seer2 || '').trim() : '';
+            // AHRI & SEER2 values (posted now + whether flagged wrong)
+            const cleanSpecVal = v => {
+                const s = String(v === null || v === undefined ? '' : v).trim();
+                return (!s || /^[-—]+$/.test(s) || /^n\/a$/i.test(s)) ? '' : s;
+            };
+            const itemAhri = cleanSpecVal(item && item.ahri);
+            const itemSeer = cleanSpecVal(item && item.seer2);
+            const postedAhri = cleanSpecVal(detail.ahriNow) || itemAhri;
+            const postedSeer = cleanSpecVal(detail.seerNow) || itemSeer;
+            const noAhriTxt = window.getAppWording('card_no_ahri', 'No AHRI number yet');
+            const headerCheckTxt = window.getAppWording('card_header_check', 'check');
+
             let ahriHtml = '';
-            if (detail.ahriNow && detail.ahriLikely && detail.ahriNow !== detail.ahriLikely) {
+            if (detail.ahriNow && detail.ahriLikely && String(detail.ahriNow).trim() !== String(detail.ahriLikely).trim()) {
                 const ad = changeoutHighlightDigitDiff(detail.ahriNow, detail.ahriLikely);
                 ahriHtml = `<div class="flex items-center justify-between text-xs gap-2"><span class="text-slate-400 shrink-0">AHRI</span><span class="font-mono text-right break-all">${ad.left} <span class="text-slate-500 mx-0.5">&rarr;</span> ${ad.right}</span></div>`;
             } else {
-                const showAhri = detail.ahriNow || itemAhri;
-                ahriHtml = `<div class="flex items-center justify-between text-xs gap-2"><span class="text-slate-400">AHRI</span><span class="font-mono text-slate-200">${escH(showAhri || '—')}</span></div>`;
+                ahriHtml = `<div class="flex items-center justify-between text-xs gap-2"><span class="text-slate-400">AHRI</span><span class="font-mono text-slate-200">${escH(postedAhri || noAhriTxt)}</span></div>`;
             }
             let seerHtml = '';
-            if (detail.seerNow && detail.seerLikely && detail.seerNow !== detail.seerLikely) {
+            if (detail.seerNow && detail.seerLikely && String(detail.seerNow).trim() !== String(detail.seerLikely).trim()) {
                 seerHtml = `<div class="flex items-center justify-between text-xs gap-2"><span class="text-slate-400">SEER2</span><span class="font-mono"><span class="text-rose-300 font-bold">${escH(detail.seerNow)}</span> <span class="text-slate-500">&rarr;</span> <span class="text-emerald-400 font-black">${escH(detail.seerLikely)}</span></span></div>`;
-            } else if (itemSeer || detail.seerNow) {
-                seerHtml = `<div class="flex items-center justify-between text-xs gap-2"><span class="text-slate-400">SEER2</span><span class="font-mono text-slate-200">${escH(detail.seerNow || itemSeer)}</span></div>`;
+            } else if (postedSeer) {
+                seerHtml = `<div class="flex items-center justify-between text-xs gap-2"><span class="text-slate-400">SEER2</span><span class="font-mono text-slate-200">${escH(postedSeer)}</span></div>`;
             }
 
-            // System identity lines
-            const brandStr = item ? String(item.brand || '').trim() : '';
-            const capStr = item ? String(item.capacity || '').trim() : '';
-            const typeStr = item ? String(item.systemType || '').trim() : '';
-            const stageStr = item ? String(item.mechanicalStage || '').trim() : '';
-            const styleStr = item ? String(item.applicationStyle || '').trim() : '';
-            const tierStr = item ? String(item.seriesTier || '').trim() : '';
-            const sysHeadline = [capStr, brandStr, typeStr].filter(Boolean).join(' · ') || id;
-            const sysSub = [tierStr, stageStr, styleStr].filter(Boolean).join(' · ');
+            // System identity lines (Part 1a: plain formatted full description, missing parts omitted cleanly)
+            const capFmt = formatPlainSpecCase(item && item.capacity);
+            const brandFmt = formatPlainSpecCase(item && item.brand);
+            const tierFmt = formatPlainSpecCase(item && item.seriesTier);
+            const brandLineFmt = (brandFmt && tierFmt && tierFmt.toLowerCase().indexOf(brandFmt.toLowerCase()) === 0)
+                ? tierFmt
+                : [brandFmt, tierFmt].filter(Boolean).join(' ');
+            const typeFmt = formatPlainSpecCase(item && item.systemType);
+            const stageFmt = formatPlainSpecCase(item && item.mechanicalStage);
+            const styleFmt = formatPlainSpecCase(item && item.applicationStyle);
 
             // 4a: Open Question clickable button(s) showing Topic ONLY + link in small shared window
             const openQs = Array.isArray(detail.openQuestions) && detail.openQuestions.length
@@ -5662,6 +5921,15 @@
             // Parts 2b, 3, 3e: Safe per-cause breakdown (sanitized against %/cost; twin line becomes interactive toggle!)
             const causesList = window.getSafeCausesForDetail(detail, sysIssue);
             const totalSystemLines = detList.length > 1 ? window.getSystemIssueLines(id, item).length : causesList.length;
+            const ahriFlaggedWrong = !!(
+                (detail.ahriNow && detail.ahriLikely && String(detail.ahriNow).trim() !== String(detail.ahriLikely).trim()) ||
+                (postedAhri && causesList.some(c => /ahri\s*(number\s*)?(does not match|mismatch|wrong|typo|not found|differs)/i.test(String(c.label || c.text || ''))))
+            );
+            const seerFlaggedWrong = !!(
+                (detail.seerNow && detail.seerLikely && String(detail.seerNow).trim() !== String(detail.seerLikely).trim()) ||
+                (postedSeer && causesList.some(c => /seer2?\s*(rating\s*)?(does not match|mismatch|wrong|differs)/i.test(String(c.label || c.text || ''))))
+            );
+
             const pricedCount = causesList.filter(c => typeof c.share === 'number' && Number.isFinite(c.share)).length;
             const totalShare = causesList.reduce((acc, c) => acc + (typeof c.share === 'number' && Number.isFinite(c.share) ? c.share : 0), 0);
             const causesHtml = `<div class="space-y-1.5" id="issue-causes-list">` + causesList.map(c => {
@@ -5738,11 +6006,16 @@
             const prevLabel = window.getAppWording('card_btn_prev', 'Back');
             const nextLabel = window.getAppWording('card_btn_next', 'Next');
 
-            // Navigation state (Issue X of Y, Q3: stop at ends; jumpStack enables Back after jumping to twin!)
+            // Navigation state (Part 3a/3b: when jumped, prominent 'Back to <target>', NO counter, NO Next!)
             const ctx = window.ISSUE_CARD_CTX;
             const navLen = (ctx && Array.isArray(ctx.navList)) ? ctx.navList.length : 1;
             const navPos = (ctx && typeof ctx.navIndex === 'number' && ctx.navIndex >= 0) ? ctx.navIndex : 0;
-            const hasJumpBack = !!(ctx && Array.isArray(ctx.jumpStack) && ctx.jumpStack.length > 0);
+            const jumpStack = (ctx && Array.isArray(ctx.jumpStack)) ? ctx.jumpStack : [];
+            const hasJumpBack = jumpStack.length > 0;
+            const jumpTop = hasJumpBack ? jumpStack[jumpStack.length - 1] : null;
+            const backToLabel = jumpTop
+                ? window.getAppWording('card_btn_back_to_fmt', 'Back to {target}').replace('{target}', jumpTop.backTargetLabel || jumpTop.pbId || '')
+                : prevLabel;
             const counterTxt = window.getAppWording('card_counter_fmt', 'Issue {i} of {n}')
                 .replace('{i}', String(navPos + 1))
                 .replace('{n}', String(Math.max(1, navLen)));
@@ -5765,9 +6038,14 @@
                 panel.id = 'issue-detail-panel';
                 panel.className = 'w-[94vw] max-w-2xl bg-slate-900 border border-amber-500/60 rounded-2xl shadow-2xl text-slate-100 flex flex-col overflow-hidden';
                 panel.innerHTML = `
-                    <div id="issue-detail-header" class="bg-slate-950 border-b border-amber-500/30 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
-                        <div id="issue-detail-title-wrap" class="min-w-0 flex-1"></div>
-                        <button type="button" onclick="window.closeIssueDetailModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2 py-0.5 rounded cursor-pointer shrink-0" title="${escH(closeLabel)}">&times;</button>
+                    <div id="issue-detail-header" class="bg-slate-950 border-b border-amber-500/30 px-3 sm:px-4 py-2 flex flex-col gap-1 shrink-0">
+                        <div id="issue-detail-top-bar" class="flex items-start justify-between gap-2 min-w-0">
+                            <div id="issue-detail-title-wrap" class="min-w-0 flex-1"></div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="window.closeIssueDetailModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2 py-0.5 rounded cursor-pointer shrink-0" title="${escH(closeLabel)}">&times;</button>
+                            </div>
+                        </div>
+                        <div id="issue-detail-desc-wrap" class="min-w-0 space-y-0.5"></div>
                     </div>
                     <div id="issue-detail-body" class="p-3 sm:p-4 flex-1 min-h-0 overflow-y-auto custom-scrollbar"></div>
                     <div id="issue-detail-footer" class="pl-3 sm:pl-4 pr-9 py-2.5 border-t border-slate-800 bg-slate-950/90 flex flex-wrap items-center justify-between gap-2 shrink-0"></div>
@@ -5776,81 +6054,76 @@
                 document.body.appendChild(modal);
             }
 
-            const canMapCard = !perms || perms.map_columns === 'yes';
-            window._ISSUE_CARD_CUSTOMIZING = !!window._ISSUE_CARD_CUSTOMIZING;
             window._ISSUE_CARD_LAST_ARGS = [id, idx, activeSub];
-            window.toggleIssueCardCustomize = function () {
-                window._ISSUE_CARD_CUSTOMIZING = !window._ISSUE_CARD_CUSTOMIZING;
-                const a = window._ISSUE_CARD_LAST_ARGS || [id, idx, activeSub];
-                window.renderIssueDetailModal(a[0], a[1], a[2], { allowSynthetic: true });
-            };
-            window.addIssueCardField = function (fieldKey) {
-                if (!fieldKey) return;
-                const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
-                const tok = 'field:' + fieldKey;
-                if (cur.indexOf(tok) < 0) cur.push(tok);
-                window.LayoutStore.saveIssueCardLayout(cur);
-                const a = window._ISSUE_CARD_LAST_ARGS || [id, idx, activeSub];
-                window.renderIssueDetailModal(a[0], a[1], a[2], { allowSynthetic: true });
-            };
-            window.moveIssueCardCell = function (pos, delta) {
-                const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
-                const np = pos + delta;
-                if (np < 0 || np >= cur.length) return;
-                const tmp = cur[pos]; cur[pos] = cur[np]; cur[np] = tmp;
-                window.LayoutStore.saveIssueCardLayout(cur);
-                const a = window._ISSUE_CARD_LAST_ARGS || [id, idx, activeSub];
-                window.renderIssueDetailModal(a[0], a[1], a[2], { allowSynthetic: true });
-            };
-            window.removeIssueCardCell = function (pos) {
-                const cur = (Array.isArray(window.issueCardLayout) ? window.issueCardLayout : window.ISSUE_CARD_LAYOUT_DEFAULT).slice();
-                if (cur.length <= 1) return;
-                cur.splice(pos, 1);
-                window.LayoutStore.saveIssueCardLayout(cur);
-                const a = window._ISSUE_CARD_LAST_ARGS || [id, idx, activeSub];
-                window.renderIssueDetailModal(a[0], a[1], a[2], { allowSynthetic: true });
-            };
 
-            // Part 4a: Card title = 'N issues' when >1 issue, single-issue label wraps cleanly (no truncate/ellipsis!)
-            const cardTitleText = totalSystemLines > 1
-                ? window.getAppWording('card_multi_title_fmt', '{n} issues').replace('{n}', String(totalSystemLines))
-                : (detail.badge || sysIssue || 'Pricing issue');
+            // Part 1a/1b/1c + Part 3f: Compact title + ISS row (smaller than description; plain 'No open issue' without warning sign)
+            const isNoOpenIssue = !!detail._noOpenIssue;
+            const cardTitleText = isNoOpenIssue
+                ? window.getAppWording('card_no_open_issue', 'No open issue')
+                : (totalSystemLines > 1
+                    ? window.getAppWording('card_multi_title_fmt', '{n} issues').replace('{n}', String(totalSystemLines))
+                    : (detail.badge || sysIssue || 'Pricing issue'));
+
             const titleWrap = document.getElementById('issue-detail-title-wrap');
             if (titleWrap) {
                 titleWrap.innerHTML = `
                     <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                        <span data-issue-card-title="1" class="text-sm sm:text-base font-black text-amber-300 tracking-wide whitespace-normal break-words leading-snug">&#9888; ${escH(cardTitleText)}</span>
-                        ${detail.issueId ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 font-mono text-[11px] font-bold text-amber-200 shrink-0">${escH(detail.issueId)}</span>` : ''}
-                        <span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[11px] font-bold text-slate-200 shrink-0">${escH(id)}</span>
-                        ${canMapCard ? `<button type="button" id="issue-card-customize-btn" onclick="window.toggleIssueCardCustomize()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-[10px] font-bold cursor-pointer shrink-0">${window._ISSUE_CARD_CUSTOMIZING ? 'Done' : 'Customize'}</button>` : ''}
+                        ${isNoOpenIssue
+                            ? `<span data-issue-card-title="1" data-no-open-issue="1" class="text-[11px] font-bold text-slate-300 tracking-wide whitespace-normal break-words leading-snug">${escH(cardTitleText)}</span>`
+                            : `<span data-issue-card-title="1" class="text-[11px] font-extrabold text-amber-300 tracking-wide whitespace-normal break-words leading-snug">&#9888; ${escH(cardTitleText)}</span>`}
+                        ${(!isNoOpenIssue && detail.issueId) ? `<span data-header-issue-id="1" class="px-1.5 py-0 rounded bg-amber-500/20 border border-amber-400/40 font-mono text-[10px] font-bold text-amber-200 shrink-0">${escH(detail.issueId)}</span>` : ''}
                     </div>`;
             }
 
-            // Build each modular container cell according to window.issueCardLayout (1b/1c)
+            // Part 1a/1b/1c/1e: Pinned 3-line full description in fixed header (AHRI most visible on line 3; Price Book ID ONCE)
+            const descLine1 = [capFmt, brandLineFmt, typeFmt].filter(Boolean).join(' \u00b7 ');
+            const seerPartHtml = postedSeer
+                ? `<span>${escH(/seer2?/i.test(postedSeer) ? postedSeer : (postedSeer + ' SEER2'))}</span>${seerFlaggedWrong ? ` <span data-header-check="seer2" class="inline-flex items-center px-1 py-0 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 text-[10px] font-extrabold uppercase tracking-wide">${escH(headerCheckTxt)}</span>` : ''}`
+                : '';
+            const descLine2Parts = [stageFmt ? escH(stageFmt) : '', styleFmt ? escH(styleFmt) : '', seerPartHtml].filter(Boolean);
+            const descLine2Html = descLine2Parts.join(' &middot; ');
+            const ahriLine3Html = postedAhri
+                ? `<span data-header-ahri="1" class="font-mono text-sm sm:text-[15px] font-black text-sky-300 tracking-wide">AHRI ${escH(postedAhri)}</span>${ahriFlaggedWrong ? `<span data-header-check="ahri" class="inline-flex items-center px-1.5 py-0 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 text-[10px] font-extrabold uppercase tracking-wide">${escH(headerCheckTxt)}</span>` : ''}`
+                : `<span data-header-ahri="missing" class="text-sm sm:text-[15px] font-bold text-amber-300 italic">${escH(noAhriTxt)}</span>`;
+
+            const descWrap = document.getElementById('issue-detail-desc-wrap');
+            if (descWrap) {
+                descWrap.innerHTML = `
+                    ${descLine1 ? `<div data-header-desc-line="1" class="text-sm sm:text-[15px] font-extrabold text-white leading-tight break-words">${escH(descLine1)}</div>` : ''}
+                    ${descLine2Html ? `<div data-header-desc-line="2" class="text-xs font-semibold text-slate-300 leading-tight break-words">${descLine2Html}</div>` : ''}
+                    <div data-header-desc-line="3" class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 leading-tight">
+                        ${ahriLine3Html}
+                        ${id ? `<span class="text-slate-500" aria-hidden="true">&middot;</span><span data-header-pbid="1" class="font-mono text-xs font-semibold text-slate-300 whitespace-nowrap">${escH(id)}</span>` : ''}
+                    </div>`;
+            }
+
+            // Build each modular container cell according to window.issueCardLayout (plain names only, Part 4c)
+            const sysBoxHeadline = descLine1 || id;
+            const sysBoxSub = [stageFmt, styleFmt, postedSeer ? (/seer2?/i.test(postedSeer) ? postedSeer : (postedSeer + ' SEER2')) : ''].filter(Boolean).join(' \u00b7 ');
             const builtInCells = {
                 causes: `<div data-issue-cell="whatDifferent" class="col-span-full bg-amber-950/40 border border-amber-500/45 rounded-xl p-3">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">What Is Different</div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">${escH(window.getIssueCardCellLabel('causes'))}</div>
                     ${causesHtml}
                     ${qBadgeHtml}
                 </div>`,
                 system: `<div data-issue-cell="system" class="bg-slate-950/75 border border-slate-700/70 rounded-xl p-3 flex flex-col gap-1">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">System</div>
-                    <div class="text-xs sm:text-sm font-bold text-white break-words">${escH(sysHeadline)}</div>
-                    ${sysSub ? `<div class="text-[11px] text-slate-300 break-words">${escH(sysSub)}</div>` : ''}
-                    <div class="text-[11px] font-mono text-slate-400">Price Book ID: <span class="text-slate-200 font-bold">${escH(id)}</span></div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${escH(window.getIssueCardCellLabel('system'))}</div>
+                    <div class="text-xs sm:text-sm font-bold text-white break-words">${escH(sysBoxHeadline)}</div>
+                    ${sysBoxSub ? `<div class="text-[11px] text-slate-300 break-words">${escH(sysBoxSub)}</div>` : ''}
+                    <div class="text-[11px] font-mono text-slate-300">${postedAhri ? ('AHRI ' + escH(postedAhri)) : escH(noAhriTxt)} &middot; <span class="text-slate-200 font-bold">${escH(id)}</span></div>
                 </div>`,
                 sellingPrice: `<div data-issue-cell="price" class="bg-slate-950/75 border border-slate-700/70 rounded-xl p-3 flex flex-col gap-1">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Selling Price</div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${escH(window.getIssueCardCellLabel('sellingPrice'))}</div>
                     ${priceCellHtml}
                     ${ruleNoteHtml}
                 </div>`,
                 ahriRating: `<div data-issue-cell="ahri" class="bg-slate-950/75 border border-slate-700/70 rounded-xl p-3 flex flex-col gap-1">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">AHRI &amp; Rating</div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${escH(window.getIssueCardCellLabel('ahriRating'))}</div>
                     ${ahriHtml}
                     ${seerHtml}
                 </div>`,
                 models: modelLines.length ? `<div data-issue-cell="models" class="bg-slate-950/75 border border-slate-700/70 rounded-xl p-3 flex flex-col gap-1">
-                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Models</div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${escH(window.getIssueCardCellLabel('models'))}</div>
                     ${modelLines.join('')}
                 </div>` : '',
                 references: `<div data-issue-cell="whereToCheck" class="col-span-full bg-slate-950/75 border border-slate-700/70 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -5865,21 +6138,17 @@
                 </div>`
             };
 
-            const allowedFields = window.getAllowedGridFields();
-            const fieldLabelMap = {};
-            allowedFields.forEach(f => { fieldLabelMap[f.key] = f.label; });
-
             const activeLayout = (Array.isArray(window.issueCardLayout) && window.issueCardLayout.length)
                 ? window.issueCardLayout
                 : window.ISSUE_CARD_LAYOUT_DEFAULT;
 
-            const cellsHtml = activeLayout.map((cellKey, cPos) => {
+            const cellsHtml = activeLayout.map(cellKey => {
                 if (builtInCells[cellKey] !== undefined) return builtInCells[cellKey];
                 if (String(cellKey).indexOf('field:') === 0) {
                     const fKey = String(cellKey).slice(6);
                     if (!window.isFieldKeyAllowedForUser(fKey)) return ''; // Disallowed field -> empty, no error (1b)
                     const val = window.getSystemFieldValue(item || { sourceRow: id }, fKey);
-                    const lbl = fieldLabelMap[fKey] || fKey;
+                    const lbl = window.getIssueCardCellLabel(cellKey);
                     return `<div data-issue-cell="${escH(cellKey)}" class="bg-slate-950/75 border border-slate-700/70 rounded-xl p-3 flex flex-col gap-1">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${escH(lbl)}</div>
                         <div class="text-xs font-mono text-slate-100 break-words">${escH(val !== '' && val !== null && val !== undefined ? val : '—')}</div>
@@ -5888,37 +6157,10 @@
                 return '';
             }).filter(Boolean).join('');
 
-            let customizeBarHtml = '';
-            if (canMapCard && window._ISSUE_CARD_CUSTOMIZING) {
-                const addOpts = allowedFields.map(f => `<option value="${escH(f.key)}">${escH(f.label)}</option>`).join('');
-                const chips = activeLayout.map((ck, ci) => {
-                    const nm = ck.indexOf('field:') === 0 ? (fieldLabelMap[ck.slice(6)] || ck.slice(6)) : ck;
-                    return `<div class="flex items-center gap-1 bg-slate-800 border border-slate-600 rounded-lg px-2 py-1 text-[11px]">
-                        <span class="font-semibold text-slate-200">${escH(nm)}</span>
-                        <button type="button" onclick="window.moveIssueCardCell(${ci}, -1)" class="text-slate-400 hover:text-white px-0.5 cursor-pointer" title="Move up">&uarr;</button>
-                        <button type="button" onclick="window.moveIssueCardCell(${ci}, 1)" class="text-slate-400 hover:text-white px-0.5 cursor-pointer" title="Move down">&darr;</button>
-                        ${ck.indexOf('field:') === 0 ? `<button type="button" onclick="window.removeIssueCardCell(${ci})" class="text-rose-400 hover:text-rose-300 px-0.5 cursor-pointer" title="Remove">&times;</button>` : ''}
-                    </div>`;
-                }).join('');
-                customizeBarHtml = `
-                    <div id="issue-card-customize-panel" class="mb-3 rounded-xl bg-slate-950 border border-sky-500/40 p-3 space-y-2 text-xs">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Customize Issue Card Fields</span>
-                            <button type="button" id="btn-reset-issue-card-layout" onclick="window.resetIssueCardLayout(); const a=window._ISSUE_CARD_LAST_ARGS; if(a) window.renderIssueDetailModal(a[0],a[1],a[2],{allowSynthetic:true});" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-[10px] font-bold cursor-pointer">Reset to standard</button>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">${chips}</div>
-                        <div class="flex gap-2">
-                            <select id="issue-card-add-field-select" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100">${addOpts}</select>
-                            <button type="button" id="issue-card-add-field-btn" onclick="window.addIssueCardField(document.getElementById('issue-card-add-field-select').value)" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">+ Add field</button>
-                        </div>
-                    </div>`;
-            }
-
-            // Populate Container/Grid Body
+            // Populate Container/Grid Body (Part 4a: no Customize bar on the card!)
             const bodyEl = document.getElementById('issue-detail-body');
             if (bodyEl) {
                 bodyEl.innerHTML = `
-                    ${customizeBarHtml}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         ${multiHtml}
                         ${cellsHtml}
@@ -5927,18 +6169,41 @@
                         ${canUseRule ? `<button type="button" id="btn-use-rule-price" onclick="window.applyIssueRulePriceToQuote('${escH(id)}', ${idx}, ${activeSub})" class="flex-1 min-w-[190px] py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold tracking-wide shadow cursor-pointer transition-colors">&#10003; ${escH(useRuleLabel)}</button>` : ''}
                         ${safeUrl ? `<a id="link-open-issue-row" href="${escH(safeUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[160px] text-center py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 text-xs font-bold transition-colors">${escH(openSheetLabel)} (${escH(detail.issueId || 'Sheet')}) &#8599;</a>` : ''}
                     </div>`;
+
+                // Part 3c: Restore open twin explanation & scroll place on Back / cycle-return
+                if (renderOpts.restoreTwinOpen) {
+                    const twBtn = bodyEl.querySelector('[data-twin-toggle="1"]');
+                    const twPanel = bodyEl.querySelector('[data-twin-panel="1"]');
+                    if (twBtn && twPanel) {
+                        twPanel.classList.remove('hidden');
+                        twBtn.setAttribute('aria-expanded', 'true');
+                        const arrow = twBtn.querySelector('[data-twin-arrow="1"]');
+                        if (arrow) arrow.textContent = '\u25be';
+                    }
+                }
+                if (typeof renderOpts.restoreScrollTop === 'number') {
+                    bodyEl.scrollTop = renderOpts.restoreScrollTop;
+                } else if (renderOpts.resetScrollTop) {
+                    bodyEl.scrollTop = 0;
+                }
             }
 
-            // Populate Sticky Footer (Back / Issue X of Y / Next / Close)
+            // Populate Sticky Footer (Part 3a/3b: prominent 'Back to <target>' with NO counter/Next when jumped; normal Back/Issue X of Y/Next otherwise)
             const footerEl = document.getElementById('issue-detail-footer');
             if (footerEl) {
-                footerEl.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <button type="button" id="issue-nav-prev" onclick="window.stepIssueDetailModal(-1)" ${atStart ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${atStart ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed opacity-50' : 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-100 cursor-pointer'}">&larr; ${escH(prevLabel)}</button>
-                        <span id="issue-nav-counter" class="text-xs font-mono font-bold text-amber-300 px-1.5">${escH(counterTxt)}</span>
-                        <button type="button" id="issue-nav-next" onclick="window.stepIssueDetailModal(1)" ${atEnd ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${atEnd ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed opacity-50' : 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-100 cursor-pointer'}">${escH(nextLabel)} &rarr;</button>
-                    </div>
-                    <button type="button" id="issue-btn-close" onclick="window.closeIssueDetailModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer">${escH(closeLabel)}</button>`;
+                if (hasJumpBack) {
+                    footerEl.innerHTML = `
+                        <button type="button" id="issue-nav-prev" data-jump-back="1" onclick="window.stepIssueDetailModal(-1)" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold border border-sky-400 bg-sky-600 hover:bg-sky-500 text-white shadow cursor-pointer transition-colors">&larr; ${escH(backToLabel)}</button>
+                        <button type="button" id="issue-btn-close" onclick="window.closeIssueDetailModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer">${escH(closeLabel)}</button>`;
+                } else {
+                    footerEl.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="issue-nav-prev" onclick="window.stepIssueDetailModal(-1)" ${atStart ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${atStart ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed opacity-50' : 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-100 cursor-pointer'}">&larr; ${escH(prevLabel)}</button>
+                            <span id="issue-nav-counter" class="text-xs font-mono font-bold text-amber-300 px-1.5">${escH(counterTxt)}</span>
+                            <button type="button" id="issue-nav-next" onclick="window.stepIssueDetailModal(1)" ${atEnd ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${atEnd ? 'bg-slate-900 border-slate-800 text-slate-600 cursor-not-allowed opacity-50' : 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-100 cursor-pointer'}">${escH(nextLabel)} &rarr;</button>
+                        </div>
+                        <button type="button" id="issue-btn-close" onclick="window.closeIssueDetailModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer">${escH(closeLabel)}</button>`;
+                }
             }
 
             if (isNew && typeof window.initAppWindow === 'function') {
@@ -9022,7 +9287,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.24.00',
+                appVersion: 'v10.25.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -9216,7 +9481,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.24.00_${stamp}.json`;
+                `platts_config_v10.25.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -16660,6 +16925,10 @@
                 );
             }
 
+            if (typeof window.renderIssueCardSettingsUI === "function") {
+                window.renderIssueCardSettingsUI();
+            }
+
             if (typeof lucide !== "undefined" && lucide.createIcons) {
                 lucide.createIcons();
             }
@@ -19218,7 +19487,7 @@
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
 
-            // 1) Fit price spans horizontally inside their box (e.g. $12,472 / $13,019 on Danny's 3-col iPhone layout)
+            // 1) Fit price spans horizontally inside their box (e.g. fake 5-digit prices on a 3-col iPhone layout)
             grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
                 const cell = priceEl.closest('.grid-subcell-body');
                 if (!cell) return;
@@ -20339,9 +20608,10 @@
         function _cleanIssueCardLayoutForProfile(arr) {
             const def = Array.isArray(window.ISSUE_CARD_LAYOUT_DEFAULT)
                 ? window.ISSUE_CARD_LAYOUT_DEFAULT
-                : ['causes', 'system', 'sellingPrice', 'ahriRating', 'models', 'references'];
+                : ['causes', 'sellingPrice', 'ahriRating', 'models', 'references'];
             if (!Array.isArray(arr) || !arr.length) return def.slice();
-            return arr.map(k => String(k || '').trim()).filter(Boolean);
+            const cleaned = arr.map(k => String(k || '').trim()).filter(Boolean);
+            return typeof window.migrateIssueCardLayout === 'function' ? window.migrateIssueCardLayout(cleaned) : cleaned;
         }
         function _captureCurrentLayoutBundle() {
             const curCard = Array.isArray(window.issueCardLayout) && window.issueCardLayout.length
@@ -20649,7 +20919,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.24.00',
+                appVersion: 'v10.25.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -20659,7 +20929,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.24.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.25.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -20683,7 +20953,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.24.00',
+                appVersion: 'v10.25.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -20692,7 +20962,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.24.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.25.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -31916,7 +32186,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.24.00';
+            const APP_VERSION = 'v10.25.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -32226,7 +32496,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.24.00';
+            const APP_VERSION = 'v10.25.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -34333,7 +34603,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.24.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.25.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -34999,7 +35269,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.24.00',
+                version: 'v10.25.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -35076,7 +35346,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.24.00';
+            const APP_VERSION = 'v10.25.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
