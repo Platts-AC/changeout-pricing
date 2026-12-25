@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.26.00 · 2026-12-24 19:13 | Old / New Price Book Switch & Preview -->
+<!-- Changeout Lookup v10.27.00 · 2026-12-24 20:00 | 4 System Columns, 3-Way Coastal Filter, Checklist Styles & Frozen Headers -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.26.00</title>
+    <title>Changeout Lookup v10.27.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -710,15 +710,27 @@
         #sorter-hdr-preview .srt-sel-s { outline: 2px solid #10b981; }
         #sorter-hdr-preview .srt-sel-p { outline: 2px solid #60a5fa; background: rgba(59, 130, 246, 0.18); }
 
-        /* ===== Compact Always-Visible Filter Bar (Prompts no. 54 Part 2 / Round B item 10) ===== */
-        #compact-filter-bar { max-width: 100%; overflow-x: clip; }
+        /* ===== Compact Always-Visible Filter Bar & Frozen Stack (Prompts no. 54 Part 2 / no. 60 Part 3) ===== */
+        #compact-filter-bar { position: sticky; top: var(--p1-header-h, 0px); z-index: 38; max-width: 100%; overflow-x: clip; background-color: #0f172a; isolation: isolate; }
         #compact-filter-bar[data-collapsed="1"] { padding-top: 3px; padding-bottom: 3px; min-height: 26px; }
+        #grid-sticky-headers { position: sticky; top: calc(var(--p1-header-h, 0px) + var(--p1-filter-h, 0px)); z-index: 35; background-color: #0f172a; isolation: isolate; }
+        #grid-sticky-headers > summary { background-color: #020617; position: relative; z-index: 2; }
+        #grid-sticky-headers .p1-sticky-header-row { position: relative; z-index: 1; background-color: #0f172a; }
+        #canvasGrid > div[data-source-row] { position: relative; z-index: 1; isolation: isolate; }
+        body.light-theme #grid-sticky-headers { background-color: #ffffff !important; border-bottom: 1px solid #cbd5e1; }
+        body.light-theme #grid-sticky-headers > summary { background-color: #e2e8f0 !important; border-bottom-color: #cbd5e1 !important; color: #334155 !important; }
+        body.light-theme #grid-sticky-headers > summary span { color: #334155 !important; }
+        body.light-theme #grid-sticky-headers .p1-sticky-header-row { background-color: #ffffff !important; border-bottom-color: #cbd5e1 !important; }
         .cfb-chips-track { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
         .cfb-chips-track::-webkit-scrollbar { display: none; }
         .cfb-chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 9999px; font-size: 11px; line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
         .cfb-chip:hover { background: #334155; color: #f8fafc; }
         .cfb-chip-active { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
         .cfb-chip-active:hover { background: #2563eb; color: #ffffff; }
+        .cfb-chip-coastal-only { background: #0369a1; border-color: #38bdf8; color: #ffffff; }
+        .cfb-chip-coastal-only:hover { background: #0284c7; color: #ffffff; }
+        .cfb-chip-coastal-not { background: #475569; border-color: #94a3b8; color: #ffffff; }
+        .cfb-chip-coastal-not:hover { background: #64748b; color: #ffffff; }
         .cfb-chip-issues { background: rgba(120, 53, 15, 0.55); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
         .cfb-chip-issues:hover { background: rgba(146, 64, 14, 0.75); color: #fef3c7; }
         .cfb-chip-issues-on { background: #f59e0b; border-color: #fbbf24; color: #0f172a; font-weight: 800; }
@@ -733,6 +745,8 @@
         body.light-theme .cfb-chip { background: #ffffff; border-color: #cbd5e1; color: #334155; }
         body.light-theme .cfb-chip:hover { background: #e2e8f0; color: #0f172a; }
         body.light-theme .cfb-chip-active { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+        body.light-theme .cfb-chip-coastal-only { background: #0284c7; border-color: #0369a1; color: #ffffff; }
+        body.light-theme .cfb-chip-coastal-not { background: #475569; border-color: #334155; color: #ffffff; }
         body.light-theme .cfb-chip-issues { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
         body.light-theme .cfb-chip-issues-on { background: #f59e0b; border-color: #d97706; color: #0f172a; }
         body.light-theme .cfb-btn { background: #ffffff; border-color: #cbd5e1; color: #334155; }
@@ -1045,7 +1059,7 @@
 </head>
 
 <body
-    class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden"
+    class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white overflow-x-clip"
     style="overscroll-behavior: none;">
 
     <!-- Toast Notifications Container -->
@@ -1072,7 +1086,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.26.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.27.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2091,18 +2105,19 @@
 
     <!-- === ZONE A: DATABASE VIEW === -->
     <div id="zone-a-database" class="w-full h-full flex flex-col">
-        <!-- Compact Always-Visible Filter Bar (Prompts no. 54 Part 2 / Round B item 10) -->
+        <!-- Compact Always-Visible Filter Bar (Prompts no. 54 Part 2 / no. 60 Part 3: frozen right under #page1-header) -->
         <div id="compact-filter-bar"
-            class="w-full bg-slate-900/95 border-b border-slate-800 px-2 md:px-4 py-1.5 z-30 select-none"
+            class="w-full bg-slate-900 border-b border-slate-800 px-2 md:px-4 py-1.5 z-35 select-none sticky"
+            style="top: var(--p1-header-h, 0px);"
             data-collapsed="0" role="region" aria-label="Quick Filters">
             <!-- Populated dynamically by renderCompactFilterBar() -->
         </div>
 
-        <main class="flex-grow w-full px-0 md:px-4 py-2 md:py-4">
+        <main class="flex-grow w-full px-0 md:px-4 pt-0 pb-2 md:pb-4">
 
             <!-- INTERACTIVE CANVAS (Full Width) -->
             <section
-                class="bg-white border-0 md:border border-slate-700 rounded-none md:rounded-2xl flex-grow flex flex-col shadow-xl relative overflow-hidden p-0 md:p-4">
+                class="bg-white border-0 md:border border-slate-700 rounded-none md:rounded-2xl flex-grow flex flex-col shadow-xl relative overflow-x-clip px-0 pb-0 pt-0 md:px-4 md:pb-4 md:pt-0">
 
                 <!-- Slim info bar: filter pills + click hint -->
                 <div class="hidden flex flex-wrap items-center justify-between gap-3 px-1 mb-3">
@@ -2111,8 +2126,8 @@
                 </div>
 
                 <!-- Interactive Canvas Grid Container -->
-                <div id="results-canvas" class="overflow-auto no-scrollbar w-full h-full">
-                    <div id="canvasGrid" class="flex flex-col h-full w-full pb-12">
+                <div id="results-canvas" class="w-full">
+                    <div id="canvasGrid" class="flex flex-col w-full pb-12">
                         <!-- Dynamic elements will be inserted here by Javascript -->
                     </div>
                 </div>
@@ -2155,7 +2170,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.26.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.27.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4788,14 +4803,41 @@
             if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
         };
 
-        // ---- Prompts no. 52 Part 1b / 1d: Dynamic Field Catalog & Per-Login LayoutStore ----
+        // ---- Prompts no. 52 Part 1b / 1d & no. 60 Stage 2: Dynamic Field Catalog, 4 System Fields & Per-Login LayoutStore ----
+        // Local derivation fallback so v10.27.00 works identically on Old Book and with v17.02.0 before Danny pastes v17.03.0
+        window.deriveFourSystemFields = function (item) {
+            const cat = String((item && (item.systemType || item.category)) || '').trim().toUpperCase();
+            const sty = String((item && (item.applicationStyle || item.style)) || '').trim().toUpperCase();
+            let pbType = '';
+            if (cat.indexOf('FURNACE') >= 0 || cat === 'GF' || cat.indexOf('GAS') >= 0) pbType = 'Gas Furnace';
+            else if (cat.indexOf('HEAT PUMP') >= 0 || cat.indexOf('HP') >= 0) pbType = 'Heat Pump';
+            else if (cat.indexOf('STRAIGHT COOL') >= 0 || cat.indexOf('AC') >= 0 || cat.indexOf('A/C') >= 0) pbType = 'Straight Cool';
+            let unitStyle = 'Split';
+            if (sty.indexOf('CROSSOVER') >= 0) unitStyle = 'Crossover';
+            else if (cat.indexOf('PACKAGE') >= 0 || sty.indexOf('PACKAGE') >= 0 || cat.indexOf('PKG') >= 0) unitStyle = 'Package';
+            let application = 'Standard';
+            if (sty.indexOf('APARTMENT') >= 0 || sty.indexOf('APT') >= 0) application = 'Apartment';
+            else if (sty.indexOf('MOBILE') >= 0) application = 'Mobile Home';
+            const coastal = sty.indexOf('COASTAL') >= 0 ? 'Yes' : 'No';
+            return { pbType: pbType, unitStyle: unitStyle, application: application, coastal: coastal };
+        };
+        const FOUR_SYSTEM_FIELDS = [
+            { key: 'pbType', label: 'Type', header: 'Type', core: true },
+            { key: 'unitStyle', label: 'Style', header: 'Unit Style', core: true },
+            { key: 'application', label: 'Application', header: 'Application', core: true },
+            { key: 'coastal', label: 'Coastal', header: 'Coastal', core: true }
+        ];
         window.CORE_FALLBACK_FIELDS = [
             { key: 'brand', label: 'Brand', core: true },
             { key: 'capacity', label: 'Capacity', core: true },
             { key: 'systemType', label: 'System Type', core: true },
+            { key: 'pbType', label: 'Type', core: true },
+            { key: 'unitStyle', label: 'Style', core: true },
+            { key: 'application', label: 'Application', core: true },
+            { key: 'coastal', label: 'Coastal', core: true },
             { key: 'seriesTier', label: 'Series / Tier', core: true },
             { key: 'mechanicalStage', label: 'Mechanical Stage', core: true },
-            { key: 'applicationStyle', label: 'Application / Style', core: true },
+            { key: 'applicationStyle', label: 'App / Style (legacy)', core: true },
             { key: 'seer2', label: 'SEER2', core: true },
             { key: 'eer2', label: 'EER2', core: true },
             { key: 'hspf2', label: 'HSPF2', core: true },
@@ -4803,7 +4845,6 @@
             { key: 'coolingBtu', label: 'Cooling BTU', core: true },
             { key: 'heatingBtu', label: 'Heating BTU', core: true },
             { key: 'price', label: 'Price', core: true },
-            { key: 'taxCreditable', label: 'Tax Creditable', core: true },
             { key: 'site', label: 'Site', core: true },
             { key: 'page', label: 'Page', core: true },
             { key: 'width', label: 'Width', core: true },
@@ -4813,7 +4854,10 @@
         const SERVER_TO_PAGE_FIELD_KEY = {
             series: 'seriesTier',
             stage: 'mechanicalStage',
-            style: 'applicationStyle'
+            style: 'applicationStyle',
+            type: 'pbType',
+            unitstyle: 'unitStyle',
+            unit_style: 'unitStyle'
         };
         window.normalizeCatalogFieldKey = function (k) {
             return SERVER_TO_PAGE_FIELD_KEY[k] || k;
@@ -4830,26 +4874,39 @@
                 if (!f || !f.key) return;
                 if (tier === 'none' && !f.core) return;
                 const key = window.normalizeCatalogFieldKey(String(f.key));
+                if (key === 'taxCreditable') return; // I-117: removed from field picker / filters / cards for every login
                 if (seen.has(key)) return;
                 seen.add(key);
-                out.push({ key: key, label: String(f.label || f.header || key), header: f.header || f.label || key, core: !!f.core });
+                let label = String(f.label || f.header || key);
+                if (key === 'unitStyle') label = 'Style';
+                else if (key === 'pbType') label = 'Type';
+                else if (key === 'application') label = 'Application';
+                else if (key === 'coastal') label = 'Coastal';
+                else if (key === 'applicationStyle') label = 'App / Style (legacy)';
+                out.push({ key: key, label: label, header: f.header || label, core: !!f.core });
+            });
+            // Ensure the 4 system fields are always available (also on v17.02.0 before Danny pastes v17.03.0)
+            FOUR_SYSTEM_FIELDS.forEach(ff => {
+                if (!seen.has(ff.key)) {
+                    seen.add(ff.key);
+                    out.push(Object.assign({}, ff));
+                }
             });
             return out;
         };
         window.isFieldKeyAllowedForUser = function (key) {
             if (!key || key === 'unmapped') return true;
+            const norm = window.normalizeCatalogFieldKey(key);
+            if (norm === 'taxCreditable') return false; // I-117
             const cat = Array.isArray(window.HVAC_FIELD_CATALOG) ? window.HVAC_FIELD_CATALOG : [];
             if (!cat.length) return true; // Legacy script without fieldCatalog
-            const norm = window.normalizeCatalogFieldKey(key);
             return window.getAllowedGridFields().some(f => f && f.key === norm);
         };
         window.getSystemFieldValue = function (item, key) {
             if (!item || !key || key === 'unmapped') return '';
             const norm = window.normalizeCatalogFieldKey(key);
+            if (norm === 'taxCreditable') return ''; // I-117
             if (!window.isFieldKeyAllowedForUser(norm)) return ''; // Disallowed field renders empty with no error (1b)
-            if (item[norm] !== undefined && item[norm] !== null && String(item[norm]).trim() !== '') {
-                return item[norm];
-            }
             const pbId = String(item.sourceRow || '').trim();
             if (norm === 'issue') {
                 return (window.HVAC_ISSUES && window.HVAC_ISSUES[pbId]) || '';
@@ -4857,6 +4914,13 @@
             const ex = (window.HVAC_EXTRA_FIELDS_BY_ID && pbId) ? window.HVAC_EXTRA_FIELDS_BY_ID[pbId] : null;
             if (ex && ex[norm] !== undefined && ex[norm] !== null && String(ex[norm]).trim() !== '') {
                 return ex[norm];
+            }
+            if (item[norm] !== undefined && item[norm] !== null && String(item[norm]).trim() !== '') {
+                return item[norm];
+            }
+            if (norm === 'pbType' || norm === 'unitStyle' || norm === 'application' || norm === 'coastal') {
+                const d4 = window.deriveFourSystemFields(item);
+                return d4[norm] || '';
             }
             return '';
         };
@@ -4891,7 +4955,7 @@
             return k;
         };
         window.issueCardLayout = window.ISSUE_CARD_LAYOUT_DEFAULT.slice();
-        window.FILTER_BAR_DEFAULT_PINS = ['capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly'];
+        window.FILTER_BAR_DEFAULT_PINS = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly'];
 
         // Single storage facade for per-login layouts, profiles & filter bar prefs (Part 1d / Stage 3 — migrate, never wipe; ready for future sheet sync!)
         window.LayoutStore = (function () {
@@ -5022,20 +5086,36 @@
             function loadFilterBarPrefs() {
                 const em = getActiveEmail();
                 if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
-                const saved = readJson(keyFor('filter_bar', em), null);
+                const k = keyFor('filter_bar', em);
+                const saved = readJson(k, null);
                 if (saved && typeof saved === 'object') {
-                    const pins = Array.isArray(saved.pins) ? saved.pins.filter(x => typeof x === 'string' && x.trim() !== '') : window.FILTER_BAR_DEFAULT_PINS.slice();
-                    return { pins: pins, collapsed: !!saved.collapsed };
+                    let pins = Array.isArray(saved.pins)
+                        ? saved.pins.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable')
+                        : window.FILTER_BAR_DEFAULT_PINS.slice();
+                    let changed = Array.isArray(saved.pins) && pins.length !== saved.pins.length;
+                    // Prompts no. 60 Part 1a: one-time migration so logins that already saved custom pins still get Coastal on the bar without opening + More
+                    if (!saved.coastalPinMigrated) {
+                        if (!pins.includes('coastal')) {
+                            pins.unshift('coastal');
+                        }
+                        changed = true;
+                    }
+                    const out = { pins: pins, collapsed: !!saved.collapsed, coastalPinMigrated: true };
+                    if (changed) writeJson(k, out);
+                    return out;
                 }
-                return { pins: window.FILTER_BAR_DEFAULT_PINS.slice(), collapsed: false };
+                return { pins: window.FILTER_BAR_DEFAULT_PINS.slice(), collapsed: false, coastalPinMigrated: true };
             }
             function saveFilterBarPrefs(prefs) {
                 const em = getActiveEmail();
                 if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
                 const p = prefs && typeof prefs === 'object' ? prefs : {};
                 const clean = {
-                    pins: Array.isArray(p.pins) ? p.pins.filter(x => typeof x === 'string' && x.trim() !== '') : window.FILTER_BAR_DEFAULT_PINS.slice(),
-                    collapsed: !!p.collapsed
+                    pins: Array.isArray(p.pins)
+                        ? p.pins.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable')
+                        : window.FILTER_BAR_DEFAULT_PINS.slice(),
+                    collapsed: !!p.collapsed,
+                    coastalPinMigrated: true
                 };
                 writeJson(keyFor('filter_bar', em), clean);
                 return clean;
@@ -6532,6 +6612,10 @@
                     banner.classList.add('hidden');
                 }
             }
+            if (typeof window.syncPage1StickyOffsets === 'function') {
+                window.syncPage1StickyOffsets();
+                requestAnimationFrame(() => window.syncPage1StickyOffsets());
+            }
         };
 
         window.showPriceBookConfirmModal = function (opts) {
@@ -6629,28 +6713,39 @@
             if (typeof window.updateLoadedProposalIndicator === 'function') window.updateLoadedProposalIndicator();
             window.HVAC_FIELD_CATALOG = Array.isArray(result.fieldCatalog) ? result.fieldCatalog : [];
             window.HVAC_EXTRA_FIELDS_BY_ID = (result.extraFieldsById && typeof result.extraFieldsById === 'object' && !Array.isArray(result.extraFieldsById)) ? result.extraFieldsById : {};
-            HVAC_DATABASE = (Array.isArray(result.data) ? result.data : []).map(row => ({
-                sourceRow: row[0],
-                site: row[1],
-                capacity: row[2],
-                systemType: row[3],
-                brand: row[4],
-                seriesTier: row[5],
-                mechanicalStage: row[6],
-                applicationStyle: row[7],
-                seer2: row[8],
-                eer2: row[9],
-                hspf2: row[10],
-                ahri: row[11],
-                coolingBtu: row[12],
-                heatingBtu: row[13],
-                page: row[14],
-                width: row[15],
-                height: row[16],
-                price: row[17],
-                taxCreditable: row[18],
-                flag: row[19]
-            }));
+            HVAC_DATABASE = (Array.isArray(result.data) ? result.data : []).map(row => {
+                const it = {
+                    sourceRow: row[0],
+                    site: row[1],
+                    capacity: row[2],
+                    systemType: row[3],
+                    brand: row[4],
+                    seriesTier: row[5],
+                    mechanicalStage: row[6],
+                    applicationStyle: row[7],
+                    seer2: row[8],
+                    eer2: row[9],
+                    hspf2: row[10],
+                    ahri: row[11],
+                    coolingBtu: row[12],
+                    heatingBtu: row[13],
+                    page: row[14],
+                    width: row[15],
+                    height: row[16],
+                    price: row[17],
+                    taxCreditable: row[18],
+                    flag: row[19]
+                };
+                const pbId = String(it.sourceRow || '').trim();
+                const ex = (pbId && window.HVAC_EXTRA_FIELDS_BY_ID && window.HVAC_EXTRA_FIELDS_BY_ID[pbId]) || null;
+                const d4 = window.deriveFourSystemFields(it);
+                it.pbType = (ex && ex.pbType) ? String(ex.pbType).trim() : d4.pbType;
+                it.unitStyle = (ex && ex.unitStyle) ? String(ex.unitStyle).trim() : d4.unitStyle;
+                it.application = (ex && ex.application) ? String(ex.application).trim() : d4.application;
+                it.coastal = (ex && ex.coastal) ? String(ex.coastal).trim() : d4.coastal;
+                return it;
+            });
+            if (typeof window.clearCoastalTwinCache === 'function') window.clearCoastalTwinCache();
             window.HVAC_ENHANCEMENTS = Array.isArray(result.enhancements) ? result.enhancements : [];
             FURNACE_LISTING_AHRIS = null;
             window.applyBookAddonPrices();
@@ -6672,6 +6767,7 @@
             if (typeof window.populateInspectorMappingOptions === 'function') window.populateInspectorMappingOptions();
             if (typeof window.applyPagePermissionsUI === 'function') window.applyPagePermissionsUI();
             renderGrid();
+            if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
             processAuditFlags();
             if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
 
@@ -6769,10 +6865,14 @@
             site: "Site / Location",
             capacity: "Capacity (Tons)",
             systemType: "System Type",
+            pbType: "Type",
+            unitStyle: "Style",
+            application: "Application",
+            coastal: "Coastal",
             brand: "Brand Name",
             seriesTier: "Series / Tier",
             mechanicalStage: "Mechanical Stage",
-            applicationStyle: "Application / Style",
+            applicationStyle: "App / Style (legacy)",
             seer2: "SEER2 Rating",
             eer2: "EER2 Rating",
             hspf2: "HSPF2 Rating",
@@ -6782,8 +6882,7 @@
             page: "Page Location",
             width: "Width (Inches)",
             height: "Height (Inches)",
-            price: "Price (USD)",
-            taxCreditable: "Tax Creditable"
+            price: "Price (USD)"
         };
 
         // App State Manager
@@ -9558,7 +9657,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.26.00',
+                appVersion: 'v10.27.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -9752,7 +9851,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.26.00_${stamp}.json`;
+                `platts_config_v10.27.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -9831,6 +9930,13 @@
             renderProposalChecklist();
         }
 
+        function _getChecklistDensitySpec() {
+            const d = (typeof propSettings !== 'undefined' && propSettings && propSettings.density) ? propSettings.density : 'standard';
+            if (d === 'compact') return { rowPad: 'px-2 py-1.5', listGap: 'gap-1' };
+            if (d === 'relaxed') return { rowPad: 'px-3.5 py-4', listGap: 'gap-3' };
+            return { rowPad: 'p-2.5', listGap: 'gap-2' };
+        }
+
         function renderProposalChecklist() {
             const container = document.getElementById('proposal-tab-content');
             if (!container) return;
@@ -9840,9 +9946,10 @@
                 return;
             }
 
+            const densSpec = _getChecklistDensitySpec();
             let items = JSON.parse(JSON.stringify(dummyEnhancements[activePropTab] || []));
 
-            let html = '';
+            let html = `<div class="checklist-items-list flex flex-col ${densSpec.listGap}" data-checklist-density="${propSettings.density || 'standard'}" data-checklist-align="${propSettings.align || 'left'}">`;
             if (activePropTab === 'outdoor') {
                 // Site Profile and Refrigerant have been safely removed from Page 2.
                 // They are strictly handled on the Page 1 Pricing Modal to prevent split-brain math.
@@ -9900,7 +10007,7 @@
                         if (craneState.source === 'profile-required') {
                             priceText = `(+$${craneState.fee} Necessary Fee)`;
                             priceColor = "text-amber-400";
-                            coastalNote = `<div class="text-[9px] text-amber-500 italic font-bold mt-0.5 tracking-wide">Required by Oceana Profile</div>`;
+                            coastalNote = `<div class="smart-scope-secondary text-amber-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Required by Oceana Profile</div>`;
                             isLocked = true;
                         } else {
                             priceText = `(Add $${craneState.fee})`;
@@ -9922,7 +10029,7 @@
                         } else if (condoSum.source === 'profile-required') {
                             priceText = `(+$${condoSum.charge})`;
                             priceColor = "text-amber-400";
-                            coastalNote = `<div class="text-[9px] text-amber-500 italic font-bold mt-0.5 tracking-wide">Required by Oceana Profile</div>`;
+                            coastalNote = `<div class="smart-scope-secondary text-amber-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Required by Oceana Profile</div>`;
                             isLocked = true;
                         } else if (condoSum.source === 'mixed') {
                             priceText = `(Mixed)`;
@@ -10070,8 +10177,8 @@
                 }
 
                 const rowOpenTag = isIncludedAllowance
-                    ? `<div class="smart-scope-row flex items-center bg-slate-800/50 p-2.5 rounded border ${rowBorderColor} hover:bg-slate-800 transition" style="${rowAlignStyle}">`
-                    : `<div class="smart-scope-row flex items-center bg-slate-800/50 p-2.5 rounded border border-slate-700/50 hover:bg-slate-800 transition" style="${rowAlignStyle}">`;
+                    ? `<div class="smart-scope-row flex items-center bg-slate-800/50 ${densSpec.rowPad} rounded border ${rowBorderColor} hover:bg-slate-800 transition" style="${rowAlignStyle}">`
+                    : `<div class="smart-scope-row flex items-center bg-slate-800/50 ${densSpec.rowPad} rounded border border-slate-700/50 hover:bg-slate-800 transition" style="${rowAlignStyle}">`;
 
                 const rowCloseTag = `</div>`;
 
@@ -10119,7 +10226,8 @@
                     ${iaSettingsLine ? `
                         <button
                             type="button"
-                            class="ia-settings-summary-line text-[10px] text-slate-400 hover:text-blue-300 text-left leading-tight mt-0.5 cursor-pointer"
+                            class="ia-settings-summary-line smart-scope-secondary text-slate-400 hover:text-blue-300 text-left leading-tight mt-0.5 cursor-pointer"
+                            style="font-size: ${dFont}px"
                             title="Open Scope Configuration"
                             data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openIncludedAllowanceScopeModal(this.dataset.label)"
                         >
@@ -10149,7 +10257,7 @@
                     <div class="flex flex-col min-w-0">
                         <button
                             type="button"
-                            class="smart-scope-label font-semibold ${labelColor} text-left hover:underline decoration-dotted underline-offset-2 cursor-pointer"
+                            class="smart-scope-label font-semibold ${labelColor} ${propSettings.align === 'center' ? 'text-center' : propSettings.align === 'right' ? 'text-right' : 'text-left'} hover:underline decoration-dotted underline-offset-2 cursor-pointer"
                             style="font-size: ${propSettings.brandFont || 12}px"
                             title="Configure pricing and proposal placement"
                             data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openSmartScopeItemConfig(this.dataset.label, ${item.price})"
@@ -10160,7 +10268,8 @@
                         ${configStatus ? `
                             <button
                                 type="button"
-                                class="text-[10px] text-slate-400 hover:text-blue-300 text-left leading-tight mt-0.5 cursor-pointer"
+                                class="smart-scope-secondary text-slate-400 hover:text-blue-300 ${propSettings.align === 'center' ? 'text-center' : propSettings.align === 'right' ? 'text-right' : 'text-left'} leading-tight mt-0.5 cursor-pointer"
+                                style="font-size: ${dFont}px"
                                 title="Open Smart Scope configuration"
                                 data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openSmartScopeItemConfig(this.dataset.label, ${item.price})"
                             >
@@ -10208,11 +10317,17 @@
                             'flex items-center',
                             'flex flex-col justify-center'
                         );
+                    const innerAlignCls = propSettings.align === 'center'
+                        ? 'justify-center'
+                        : (propSettings.align === 'right' ? 'justify-between flex-row-reverse' : 'justify-between');
+                    const priceAlignCls = propSettings.align === 'center'
+                        ? 'ml-3 text-center'
+                        : (propSettings.align === 'right' ? 'mr-auto text-left' : 'ml-auto text-right');
 
                     html += `
         ${modifiedRowOpenTag}
-            <div class="flex items-start justify-between gap-3 w-full">
-                <div class="flex items-start gap-2 ${propSettings.align === 'right' ? 'flex-row-reverse ml-auto' : ''}">
+            <div class="flex items-start ${innerAlignCls} gap-3 w-full">
+                <div class="flex items-start gap-2 ${propSettings.align === 'right' ? 'flex-row-reverse' : ''}">
                     <input type="checkbox" data-label="${window.escapePage2HeaderHtml(item.label)}" onchange="handleSmartScopeToggle(this, this.dataset.label, ${item.price})" ${isChecked ? 'checked' : ''} ${isLocked ? 'disabled' : ''} class="w-4 h-4 rounded border-slate-600 bg-slate-700 text-blue-500 focus:ring-blue-500 mt-0.5 ${disabledClass}">
                     <div class="flex flex-col ${propSettings.align === 'center' ? 'items-center' : propSettings.align === 'right' ? 'items-end' : 'items-start'}">
                         ${labelHtml}
@@ -10220,7 +10335,7 @@
                     </div>
                 </div>
                 <span
-                    class="smart-scope-price ${priceColor} font-bold whitespace-nowrap shrink-0 ml-auto text-right"
+                    class="smart-scope-price ${priceColor} font-bold whitespace-nowrap shrink-0 ${priceAlignCls}"
                     style="font-size: ${propSettings.priceFont || 16}px"
                 >
                     ${priceText}
@@ -10229,6 +10344,7 @@
         ${rowCloseTag}`;
                 }
             });
+            html += '</div>';
             container.innerHTML = html;
             if (typeof updateChecklistCounters === 'function') updateChecklistCounters();
             if (typeof window.updateJobNotesIndicator === 'function') {
@@ -10261,7 +10377,12 @@
         }
 
         function renderInstallationScopeTab(container) {
-            let html = '<div class="flex flex-col gap-2">';
+            const densSpec = _getChecklistDensitySpec();
+            const bFont = propSettings.brandFont || 12;
+            const dFont = propSettings.descFont || 14;
+            const pFont = propSettings.priceFont || 16;
+            const align = propSettings.align || 'left';
+            let html = `<div class="checklist-items-list flex flex-col ${densSpec.listGap}" data-checklist-density="${propSettings.density || 'standard'}" data-checklist-align="${align}">`;
 
             const scopeDefs = [
                 { key: 'ductwork', icon: 'wind', name: 'Ductwork', help: 'Proposal wording for duct connection', states: ['default', 'existing', 'new', 'modify', 'notIncluded'] },
@@ -10289,6 +10410,17 @@
                 'notIncluded': 'Not Included'
             };
 
+            const rowDirCls = align === 'center'
+                ? 'flex-col items-center text-center'
+                : (align === 'right' ? 'flex-row-reverse items-center justify-between text-right' : 'items-center justify-between text-left');
+            const leftGrpCls = align === 'center'
+                ? 'flex items-center justify-center gap-2.5 w-full min-w-0'
+                : (align === 'right' ? 'flex flex-row-reverse items-center gap-3 w-1/2 min-w-0' : 'flex items-center gap-3 w-1/2 min-w-0');
+            const textColCls = align === 'center'
+                ? 'flex flex-col items-center min-w-0'
+                : (align === 'right' ? 'flex flex-col items-end min-w-0 flex-1' : 'flex flex-col items-start min-w-0 flex-1');
+            const selectWrapCls = align === 'center' ? 'w-full max-w-[220px]' : 'flex-shrink-0 w-1/2 max-w-[180px]';
+
             scopeDefs.forEach(def => {
                 const currentState = typeof window.getInstallationScopeState === 'function' ? window.getInstallationScopeState(def.key) : 'default';
                 let optionsHtml = '';
@@ -10297,31 +10429,34 @@
                     optionsHtml += `<option value="${st}" ${sel}>${stateLabels[st] || st}</option>`;
                 });
 
-                let rowClasses = "flex items-center justify-between gap-3 bg-slate-900 border border-slate-700/50 hover:border-slate-600 transition-colors rounded-lg p-2.5";
-                let selectClasses = "w-full bg-slate-950 text-slate-300 border border-slate-700 rounded px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-blue-500 transition-colors cursor-pointer";
+                let rowTone = "bg-slate-900 border-slate-700/50 hover:border-slate-600";
+                let selectClasses = "smart-scope-price w-full bg-slate-950 text-slate-300 border border-slate-700 rounded px-2 py-1.5 font-semibold focus:outline-none focus:border-blue-500 transition-colors cursor-pointer";
 
                 if (currentState === 'notIncluded') {
-                    rowClasses = "flex items-center justify-between gap-3 bg-rose-950/30 border border-rose-500/60 transition-colors rounded-lg p-2.5";
-                    selectClasses = "w-full bg-rose-950 text-rose-100 border border-rose-500 rounded px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-rose-400 transition-colors cursor-pointer";
+                    rowTone = "bg-rose-950/30 border-rose-500/60";
+                    selectClasses = "smart-scope-price w-full bg-rose-950 text-rose-100 border border-rose-500 rounded px-2 py-1.5 font-semibold focus:outline-none focus:border-rose-400 transition-colors cursor-pointer";
                 } else if (currentState !== 'default') {
-                    rowClasses = "flex items-center justify-between gap-3 bg-blue-950/40 border border-blue-500/70 transition-colors rounded-lg p-2.5";
-                    selectClasses = "w-full bg-blue-950 text-blue-100 border border-blue-500 rounded px-2 py-1.5 text-xs font-semibold focus:outline-none focus:border-blue-400 transition-colors cursor-pointer";
+                    rowTone = "bg-blue-950/40 border-blue-500/70";
+                    selectClasses = "smart-scope-price w-full bg-blue-950 text-blue-100 border border-blue-500 rounded px-2 py-1.5 font-semibold focus:outline-none focus:border-blue-400 transition-colors cursor-pointer";
                 }
+
+                const rowClasses = `smart-scope-row install-scope-row flex ${rowDirCls} gap-3 border transition-colors rounded-lg ${densSpec.rowPad} ${rowTone}`;
 
                 html += `
                 <div class="${rowClasses}">
-                    <div class="flex items-center gap-3 w-1/2 min-w-0">
+                    <div class="${leftGrpCls}">
                         <div class="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center shrink-0 border border-slate-700">
                             <i data-lucide="${def.icon}" class="w-3.5 h-3.5 text-slate-400"></i>
                         </div>
-                        <div class="flex flex-col min-w-0 flex-1">
-                            <span class="text-xs font-bold text-slate-200 tracking-wide truncate" title="${def.name}">${def.name}</span>
-                            <span class="text-[9px] text-slate-500 uppercase tracking-widest truncate" title="${def.help}">${def.help}</span>
+                        <div class="${textColCls}">
+                            <span class="smart-scope-label font-bold text-slate-200 tracking-wide truncate max-w-full" style="font-size: ${bFont}px;" title="${def.name}">${def.name}</span>
+                            <span class="smart-scope-secondary text-slate-400 tracking-wide leading-tight truncate max-w-full" style="font-size: ${dFont}px;" title="${def.help}">${def.help}</span>
                         </div>
                     </div>
-                    <div class="flex-shrink-0 w-1/2 max-w-[180px]">
+                    <div class="${selectWrapCls}">
                         <select
                             class="${selectClasses}"
+                            style="font-size: ${pFont}px;"
                             onchange="handleInstallationTabMutation('${def.key}', this.value)"
                         >
                             ${optionsHtml}
@@ -11738,6 +11873,7 @@
             renderProposalChecklist();
             if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
             savePropSettings();
+            if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
         }
 
         function adjustPropFont(type, change) {
@@ -11747,17 +11883,21 @@
 
             if (type === 'brand') {
                 propSettings.brandFont = Math.max(8, Math.min(30, propSettings.brandFont + change));
-                document.getElementById('prop-brand-font-val').innerText = propSettings.brandFont + 'px';
+                const bf = document.getElementById('prop-brand-font-val');
+                if (bf) bf.innerText = propSettings.brandFont + 'px';
             } else if (type === 'desc') {
                 propSettings.descFont = Math.max(8, Math.min(30, propSettings.descFont + change));
-                document.getElementById('prop-desc-font-val').innerText = propSettings.descFont + 'px';
+                const df = document.getElementById('prop-desc-font-val');
+                if (df) df.innerText = propSettings.descFont + 'px';
             } else if (type === 'price') {
                 propSettings.priceFont = Math.max(8, Math.min(40, propSettings.priceFont + change));
-                document.getElementById('prop-price-font-val').innerText = propSettings.priceFont + 'px';
+                const pf = document.getElementById('prop-price-font-val');
+                if (pf) pf.innerText = propSettings.priceFont + 'px';
             }
             renderProposalChecklist();
             if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
             savePropSettings();
+            if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
         }
 
         function setPropAlign(val) {
@@ -11771,6 +11911,7 @@
             renderProposalChecklist();
             if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
             savePropSettings();
+            if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
         }
 
         // the Fixed width is kept between PAGE_WIDTH_MIN and PAGE_WIDTH_MAX (10 px per click, Shift+click 50 px).
@@ -16593,6 +16734,10 @@
             if (drawer) {
                 drawer.classList.toggle('hidden');
                 drawer.classList.toggle('flex');
+                if (typeof window.syncPage1StickyOffsets === 'function') {
+                    window.syncPage1StickyOffsets();
+                    requestAnimationFrame(() => window.syncPage1StickyOffsets());
+                }
             }
         }
 
@@ -16628,6 +16773,9 @@
                     refreshSiteDependentUI();
                 } else {
                     updateProposalCartUI();
+                    if (typeof window.syncPage1StickyOffsets === 'function') {
+                        requestAnimationFrame(() => window.syncPage1StickyOffsets());
+                    }
                 }
             }
         }
@@ -16671,7 +16819,7 @@
             siteTagFont: 10,
             siteTagPos: 'inline-right',
             versionBadgeStyle: 'oneline',
-            colCount: 4,
+            colCount: 3,
             rowCount: 6,
             universalWidth: 230,   // Base default
             universalHeight: 185,  // Total cell height
@@ -16816,27 +16964,6 @@
                 },
                 {
                     tag: "Col D",
-                    theme: "indigo",
-                    offset: 0,
-                    flexWeight: 1.0,
-                    pills: [
-                        {
-                            heightWeight: 1.0,
-                            subdivisions: [
-                                {
-                                    mapping: "taxCreditable",
-                                    label: "TAX ELIGIBLE",
-                                    flexWeight: 1.0,
-                                    fontSize: 12,
-                                    align: "center",
-                                    valign: "middle"
-                                }
-                            ]
-                        }
-                    ]
-                },
-                {
-                    tag: "Col E",
                     theme: "amber",
                     offset: 0,
                     flexWeight: 1.0,
@@ -16857,7 +16984,7 @@
                     ]
                 },
                 {
-                    tag: "Col F",
+                    tag: "Col E",
                     theme: "rose",
                     offset: 0,
                     flexWeight: 1.0,
@@ -16878,7 +17005,7 @@
                     ]
                 },
                 {
-                    tag: "Col G",
+                    tag: "Col F",
                     theme: "sky",
                     offset: 0,
                     flexWeight: 1.0,
@@ -16899,7 +17026,7 @@
                     ]
                 },
                 {
-                    tag: "Col H",
+                    tag: "Col G",
                     theme: "dark",
                     offset: 0,
                     flexWeight: 1.0,
@@ -16912,6 +17039,27 @@
                                     label: "SERIES / TIER",
                                     flexWeight: 1.0,
                                     fontSize: 13,
+                                    align: "center",
+                                    valign: "middle"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    tag: "Col H",
+                    theme: "indigo",
+                    offset: 0,
+                    flexWeight: 1.0,
+                    pills: [
+                        {
+                            heightWeight: 1.0,
+                            subdivisions: [
+                                {
+                                    mapping: "unmapped",
+                                    label: "CUSTOM",
+                                    flexWeight: 1.0,
+                                    fontSize: 12,
                                     align: "center",
                                     valign: "middle"
                                 }
@@ -16994,6 +17142,9 @@
         function sanitizeAppState(stateObj = appState) {
             if (stateObj && typeof stateObj === 'object') {
                 stateObj.versionBadgeStyle = (stateObj.versionBadgeStyle === 'stacked') ? 'stacked' : 'oneline';
+                if (stateObj.activeFilters && typeof stateObj.activeFilters === 'object' && stateObj.activeFilters.taxCreditable) {
+                    delete stateObj.activeFilters.taxCreditable;
+                }
             }
             if (!stateObj.columns) return;
             stateObj.columns.forEach(col => {
@@ -18898,6 +19049,9 @@
 
             uniqueValues.forEach(val => {
                 const valStr = String(val);
+                const displayLbl = (fieldName === 'coastal')
+                    ? (valStr.toUpperCase() === 'YES' ? 'Only coastal' : (valStr.toUpperCase() === 'NO' ? 'Not coastal' : valStr))
+                    : valStr;
                 const isSelected = activeValArray.includes(valStr);
                 const row = document.createElement("button");
                 row.className = `w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] transition-all flex items-center justify-between cursor-pointer mb-1 ${isSelected
@@ -18906,14 +19060,21 @@
                     }`;
 
                 row.innerHTML = `
-            <span class="truncate pr-2">${val}</span>
+            <span class="truncate pr-2">${displayLbl}</span>
             <div class="flex items-center gap-1">
               ${isSelected ? '<i data-lucide="check" class="w-3 h-3 text-blue-600"></i>' : '<span class="w-2 h-2 rounded-full bg-slate-200"></span>'}
             </div>
           `;
 
                 row.onclick = () => {
-                    toggleFilter(fieldName, valStr);
+                    if (fieldName === 'coastal') {
+                        if (isSelected) delete appState.activeFilters.coastal;
+                        else appState.activeFilters.coastal = [valStr];
+                        renderGrid();
+                        if (typeof saveAppState === 'function') saveAppState();
+                    } else {
+                        toggleFilter(fieldName, valStr);
+                    }
                     populateHeaderFilterList();
                 };
 
@@ -18950,6 +19111,17 @@
             activeFilterFieldName = null;
         }
 
+        // I-117 helpers: saved layouts containing taxCreditable still load cleanly with that spot omitted neatly (nothing in its place)
+        function _isTaxOnlySub(sub) {
+            return !!(sub && sub.mapping === 'taxCreditable');
+        }
+        function _isTaxOnlyPill(pill) {
+            return !!(pill && Array.isArray(pill.subdivisions) && pill.subdivisions.length > 0 && pill.subdivisions.every(_isTaxOnlySub));
+        }
+        function _isTaxOnlyCol(col) {
+            return !!(col && Array.isArray(col.pills) && col.pills.length > 0 && col.pills.every(_isTaxOnlyPill));
+        }
+
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
         function renderGrid() {
             const canvas = document.getElementById("canvasGrid");
@@ -18960,12 +19132,13 @@
             let itemsToShow = rawItems.filter(item => {
                 let passes = true;
                 for (const [fieldName, filterVals] of Object.entries(appState.activeFilters)) {
+                    if (fieldName === 'taxCreditable') continue; // I-117: retired filter ignored cleanly
                     const itemValue = (item[fieldName] !== undefined)
                         ? item[fieldName]
                         : (typeof window.getSystemFieldValue === 'function' ? window.getSystemFieldValue(item, fieldName) : undefined);
 
-                    // with 'Include Crossovers' ON, a Straight Cool filter also lets heat-pump CROSSOVER rows through
-                    if (fieldName === 'systemType' && window.crossoverCountsAsStraightCool(item, filterVals)) continue;
+                    // with 'Include Crossovers' ON, a Straight Cool filter (System Type or Type) also lets heat-pump CROSSOVER rows through
+                    if ((fieldName === 'systemType' || fieldName === 'pbType') && window.crossoverCountsAsStraightCool(item, filterVals)) continue;
 
                     // Math Interceptor Engine
                     let isMatch = false;
@@ -19010,10 +19183,16 @@
             if (appState.isHeaderExpanded === undefined) appState.isHeaderExpanded = false;
 
             const headerDetails = document.createElement("details");
-            headerDetails.className = "sticky top-0 z-30 w-full bg-slate-900 shadow-md group";
+            headerDetails.id = "grid-sticky-headers";
+            headerDetails.className = "p1-sticky-headers sticky z-30 w-full bg-slate-900 shadow-md group";
+            headerDetails.style.top = "calc(var(--p1-header-h, 0px) + var(--p1-filter-h, 0px))";
             headerDetails.open = appState.isHeaderExpanded;
             headerDetails.addEventListener('toggle', (e) => {
                 appState.isHeaderExpanded = e.target.open;
+                if (typeof window.syncPage1StickyOffsets === 'function') {
+                    window.syncPage1StickyOffsets();
+                    requestAnimationFrame(() => window.syncPage1StickyOffsets());
+                }
             });
 
             const qualifyingItems = itemsToShow;
@@ -19135,7 +19314,7 @@
 
             // Create the actual Header Row (Sticky handled by parent accordion)
             const headerRow = document.createElement("div");
-            headerRow.className = "flex items-stretch select-none bg-slate-900 pt-3 pb-2 w-full flex-grow border-b border-slate-700/50";
+            headerRow.className = "p1-sticky-header-row flex items-stretch select-none bg-slate-900 pt-3 pb-2 w-full flex-grow border-b border-slate-700/50";
             headerRow.style.gap = `${appState.colGap}px`;
 
             // Left row label column removed â€” full-width layout
@@ -19143,6 +19322,7 @@
             // Header cells
             for (let c = 0; c < appState.colCount; c++) {
                 const col = appState.columns[c];
+                if (_isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
 
                 const headerCell = document.createElement("div");
 
@@ -19162,17 +19342,23 @@
                 headerCell.style.height = `${appState.universalHeight}px`;
 
                 // Generate dynamic vertical stacked Pills
+                let visibleHeaderPillCount = 0;
                 col.pills.forEach((p, pIdx) => {
+                    if (_isTaxOnlyPill(p)) return; // I-117: omit retired Tax Eligible pill neatly
                     const pillContainer = document.createElement("div");
                     // TASK 1: flex-grow on pill wrappers
-                    pillContainer.className = `w-full flex-grow flex items-stretch min-h-0 overflow-hidden border-slate-200/10 ${pIdx > 0 ? 'border-t' : ''}`;
+                    pillContainer.className = `w-full flex-grow flex items-stretch min-h-0 overflow-hidden border-slate-200/10 ${visibleHeaderPillCount > 0 ? 'border-t' : ''}`;
                     pillContainer.style.flex = `${p.heightWeight} 1 0%`; // Vertical grow ratio
+                    visibleHeaderPillCount++;
 
                     // Subdivisions (Horizontal columns) inside this Pill
+                    let visibleHeaderSubCount = 0;
                     p.subdivisions.forEach((sub, sIdx) => {
+                        if (_isTaxOnlySub(sub)) return; // I-117: omit retired Tax Eligible subdivision neatly
                         const subCell = document.createElement("div");
-                        subCell.className = `relative flex flex-col justify-between min-h-0 min-w-0 overflow-hidden group/sub px-3 py-1.5 hover:bg-white/5 transition-colors cursor-pointer ${sIdx > 0 ? 'border-l border-slate-200/10' : ''
+                        subCell.className = `relative flex flex-col justify-between min-h-0 min-w-0 overflow-hidden group/sub px-3 py-1.5 hover:bg-white/5 transition-colors cursor-pointer ${visibleHeaderSubCount > 0 ? 'border-l border-slate-200/10' : ''
                             }`;
+                        visibleHeaderSubCount++;
                         subCell.style.flex = `${sub.flexWeight} 1 0%`; // Horizontal flex-grow inside pill
 
                         // Aligns inside subdivision (Header-specific)
@@ -19318,6 +19504,7 @@
                 // Render each column cell matching the Pills/Subdivisions matrix structure!
                 for (let c = 0; c < appState.colCount; c++) {
                     const col = appState.columns[c];
+                    if (_isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
                     const dataCell = document.createElement("div");
 
                     // Cell total basis calculation (min 80px)
@@ -19338,18 +19525,24 @@
                     dataCell.style.height = `${appState.universalHeight}px`;
 
                     // Stack Pills vertically
+                    let visibleDataPillCount = 0;
                     col.pills.forEach((p, pIdx) => {
+                        if (_isTaxOnlyPill(p)) return; // I-117: omit retired Tax Eligible pill neatly
                         const pillContainer = document.createElement("div");
                         // TASK 1: flex-grow on pill wrappers
-                        pillContainer.className = `w-full flex-grow flex items-stretch min-h-0 overflow-hidden border-slate-200/50 ${pIdx > 0 ? 'border-t' : ''}`;
+                        pillContainer.className = `w-full flex-grow flex items-stretch min-h-0 overflow-hidden border-slate-200/50 ${visibleDataPillCount > 0 ? 'border-t' : ''}`;
                         pillContainer.style.flex = `${p.heightWeight} 1 0%`;
+                        visibleDataPillCount++;
 
                         // Render horizontal Subdivisions
+                        let visibleDataSubCount = 0;
                         p.subdivisions.forEach((sub, sIdx) => {
+                            if (_isTaxOnlySub(sub)) return; // I-117: omit retired Tax Eligible subdivision neatly
                             const subCell = document.createElement("div");
                             const pendingCartCell = isPricePending && (sub.mapping === "brand" || sub.mapping === "price");
-                            subCell.className = `relative flex flex-col justify-between min-h-0 min-w-0 overflow-hidden px-3 py-1.5 hover:bg-slate-800/50 transition-colors group/data ${pendingCartCell ? 'cursor-not-allowed' : 'cursor-pointer'} ${sIdx > 0 ? 'border-l border-slate-700/50' : ''
+                            subCell.className = `relative flex flex-col justify-between min-h-0 min-w-0 overflow-hidden px-3 py-1.5 hover:bg-slate-800/50 transition-colors group/data ${pendingCartCell ? 'cursor-not-allowed' : 'cursor-pointer'} ${visibleDataSubCount > 0 ? 'border-l border-slate-700/50' : ''
                                 }`;
+                            visibleDataSubCount++;
                             subCell.style.flex = `${sub.flexWeight} 1 0%`;
 
                             // Alignments inside Subdivision (Data-specific)
@@ -19459,17 +19652,19 @@
                                         }
                                     }
 
-                                    // Coastal Pricing Differential
-                                    const isStandard = String(item.applicationStyle || item.style || '').trim().toUpperCase() === 'STANDARD';
+                                    // Coastal Pricing Differential (Prompts no. 60 Part 1c: BOTH ways + Apartment pairs)
                                     let coastalDiffHtml = '';
-
-                                    if (isStandard && (appState.showCoastalDiff === undefined || appState.showCoastalDiff)) {
-                                        const cEq = window.findCoastalEquivalentLight(item);
-                                        if (cEq && !(typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(cEq))) {
-                                            const stdBase = window.getSystemBasePriceResolution(item, null).databasePrice;
-                                            const cstlBase = window.getSystemBasePriceResolution(cEq, null).databasePrice;
-                                            const delta = cstlBase - stdBase;
-                                            let diffStr = delta > 0 ? `Coastal +$${delta.toLocaleString("en-US")}` : (delta < 0 ? `Coastal -$${Math.abs(delta).toLocaleString("en-US")}` : `Coastal Same Price`);
+                                    if (appState.showCoastalDiff === undefined || appState.showCoastalDiff) {
+                                        const twinInfo = typeof window.findCoastalTwin === 'function' ? window.findCoastalTwin(item) : null;
+                                        const twinItem = twinInfo ? twinInfo.twin : null;
+                                        if (twinItem && !(typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(twinItem))) {
+                                            const curBase = window.getSystemBasePriceResolution(item, null).databasePrice;
+                                            const twinBase = window.getSystemBasePriceResolution(twinItem, null).databasePrice;
+                                            const delta = twinBase - curBase;
+                                            const targetLabel = twinInfo.direction === 'toStandard' ? 'Standard' : 'Coastal';
+                                            let diffStr = delta > 0
+                                                ? `${targetLabel} +$${delta.toLocaleString("en-US")}`
+                                                : (delta < 0 ? `${targetLabel} -$${Math.abs(delta).toLocaleString("en-US")}` : `${targetLabel} Same Price`);
                                             let badgeScale = Number(appState.coastalDiffBadgeScale);
                                             if (!Number.isFinite(badgeScale)) {
                                                 badgeScale = 0.55;
@@ -19497,17 +19692,11 @@
               </div>
               `;
                                 }
-                            } else if (sub.mapping === "taxCreditable") {
-                                const isYes = String(displayValue || "").trim().toUpperCase() === "YES";
-                                if (isYes) {
-                                    formattedValue = `
-                      <span class="px-2 py-0.5 rounded border border-emerald-800 bg-emerald-950 text-emerald-400 font-extrabold tracking-wide uppercase preserve-color" style="font-size: 0.85em;">YES</span>
-                    `;
-                                } else {
-                                    formattedValue = `
-                      <span class="text-slate-600 font-semibold" style="font-size: 0.85em;">N/A</span>
-                    `;
-                                }
+                            } else if (sub.mapping === "coastal") {
+                                const isCstl = String(displayValue || "").trim().toUpperCase() === "YES";
+                                formattedValue = isCstl
+                                    ? `<span class="px-2 py-0.5 rounded border border-sky-700 bg-sky-950 text-sky-300 font-extrabold tracking-wide uppercase" style="font-size: 0.85em;">COASTAL</span>`
+                                    : `<span class="text-slate-400 font-semibold" style="font-size: 0.85em;">NO</span>`;
                             } else if (sub.mapping === "seer2") {
                                 const auditState = window.getCurrentAuditStateForItem ? window.getCurrentAuditStateForItem(item) : { found: false };
                                 let sColorClass = "text-slate-100 font-extrabold";
@@ -19532,7 +19721,7 @@
                   ` : `
                     <span class="text-slate-100 font-semibold tracking-tight">${displayValue}</span>
                   `;
-                            } else if (sub.mapping === "systemType" || sub.mapping === "type") {
+                            } else if (sub.mapping === "systemType" || sub.mapping === "type" || sub.mapping === "pbType") {
                                 let stColor = window.getSystemTypeColorClass ? window.getSystemTypeColorClass(displayValue) : '';
                                 formattedValue = `<span class="font-bold ${stColor}">${displayValue}</span>`;
                             } else if (sub.mapping === "seriesTier") {
@@ -19717,9 +19906,9 @@
                                 subCell.appendChild(filterTag);
                             }
 
-                            // Thick high-precision micro-indicator strip for smart modals at z-30
+                            // Thick high-precision micro-indicator strip for smart modals (z-10 inside isolated row so it never bleeds over sticky headers)
                             const indicatorStrip = document.createElement("div");
-                            indicatorStrip.className = "absolute bottom-0 left-0 right-0 bg-slate-200 hover:bg-blue-500 transition-all cursor-pointer micro-indicator z-30";
+                            indicatorStrip.className = "absolute bottom-0 left-0 right-0 bg-slate-200 hover:bg-blue-500 transition-all cursor-pointer micro-indicator z-10";
                             indicatorStrip.style.height = `${appState.indicatorStripHeight}px`;
                             indicatorStrip.title = `Configure segment`;
 
@@ -19896,8 +20085,11 @@
         window.isIncludeCrossoversOn = function () { return !!changeoutIncludeCrossovers; };
         window.crossoverCountsAsStraightCool = function (item, filterVals) {
             if (!changeoutIncludeCrossovers || !item) return false;
-            if (String(item.systemType || '').trim().toUpperCase() !== 'HEAT PUMP') return false;
-            if (String(item.applicationStyle || '').trim().toUpperCase() !== 'CROSSOVER') return false;
+            const st = String(item.pbType || item.systemType || '').trim().toUpperCase();
+            if (st !== 'HEAT PUMP') return false;
+            const isXover = String(item.unitStyle || '').trim().toUpperCase() === 'CROSSOVER'
+                || String(item.applicationStyle || '').trim().toUpperCase().includes('CROSSOVER');
+            if (!isXover) return false;
             return (filterVals || []).some(v => String(v).trim().toUpperCase() === 'STRAIGHT COOL');
         };
         window.syncIncludeCrossoversToggle = function () {
@@ -19916,6 +20108,22 @@
         window.syncIncludeCrossoversToggle();
         document.addEventListener('DOMContentLoaded', window.syncIncludeCrossoversToggle);
 
+        // Part 3e: Scroll a target card so its top lands cleanly BELOW the entire frozen stack (header + filter bar + column headers)
+        window.scrollElementBelowFrozenHeader = function (el) {
+            if (!el || typeof el.getBoundingClientRect !== 'function') return;
+            if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
+            const hdr = document.getElementById('page1-header');
+            const fbar = document.getElementById('compact-filter-bar');
+            const ghdr = document.getElementById('grid-sticky-headers');
+            const h1 = (hdr && !hdr.classList.contains('hidden')) ? hdr.getBoundingClientRect().height : 0;
+            const h2 = fbar ? fbar.getBoundingClientRect().height : 0;
+            const h3 = ghdr ? ghdr.getBoundingClientRect().height : 0;
+            const frozenBottom = h1 + h2 + h3;
+            const rect = el.getBoundingClientRect();
+            const targetY = Math.max(0, Math.round(rect.top + window.scrollY - frozenBottom - 12));
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+        };
+
         // === ISSUES ONLY FILTER (Prompts no. 33 Part C) ===
         var changeoutIssuesOnly = false;
         window.isIssuesOnlyOn = function () { return !!changeoutIssuesOnly; };
@@ -19930,8 +20138,8 @@
             if (on && opts && opts.scrollToFirst) {
                 setTimeout(() => {
                     const first = document.querySelector('#canvasGrid > div[data-issue]') || document.querySelector('[data-issue]');
-                    if (first && typeof first.scrollIntoView === 'function') {
-                        first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (first) {
+                        window.scrollElementBelowFrozenHeader(first);
                         first.classList.add('ring-2', 'ring-amber-400', 'rounded-xl');
                         setTimeout(() => first.classList.remove('ring-2', 'ring-amber-400', 'rounded-xl'), 2200);
                     }
@@ -19951,8 +20159,8 @@
             }
             setTimeout(() => {
                 const el = findEl();
-                if (el && typeof el.scrollIntoView === 'function') {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                if (el) {
+                    window.scrollElementBelowFrozenHeader(el);
                     el.classList.add('ring-2', 'ring-amber-400', 'rounded-xl');
                     setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400', 'rounded-xl'), 2400);
                 }
@@ -20341,14 +20549,18 @@
             lucide.createIcons();
         }
 
-        // === COMPACT ALWAYS-VISIBLE FILTER BAR (Prompts no. 54 Part 2 / Round B Plan Item 10) ===
+        // === COMPACT ALWAYS-VISIBLE FILTER BAR (Prompts no. 54 Part 2 / no. 60 Stage 2 + Part 3) ===
         window.FILTER_BAR_SHORT_LABELS = {
             capacity: 'Capacity',
             systemType: 'System type',
+            pbType: 'Type',
+            unitStyle: 'Style',
+            application: 'Application',
+            coastal: 'Coastal',
             brand: 'Brand',
             mechanicalStage: 'Stage',
             site: 'Site',
-            applicationStyle: 'Style',
+            applicationStyle: 'App / Style (legacy)',
             seriesTier: 'Series',
             seer2: 'SEER2',
             eer2: 'EER2',
@@ -20359,9 +20571,80 @@
             width: 'Width',
             height: 'Height',
             price: 'Price',
-            taxCreditable: 'Tax Credit',
             page: 'Page',
             sourceRow: 'Price Book ID'
+        };
+
+        window.getCoastalFilterMode = function () {
+            const vals = (appState && appState.activeFilters && Array.isArray(appState.activeFilters.coastal))
+                ? appState.activeFilters.coastal
+                : [];
+            if (vals.length === 1) {
+                const v = String(vals[0]).trim().toUpperCase();
+                if (v === 'YES') return 'only';
+                if (v === 'NO') return 'not';
+            }
+            return 'any';
+        };
+        window.formatCoastalModeLabel = function (mode) {
+            if (mode === 'only') return 'Only coastal';
+            if (mode === 'not') return 'Not coastal';
+            return (typeof window.getAppWording === 'function') ? window.getAppWording('filter_bar_any', 'Any') : 'Any';
+        };
+        window.closeCoastalFilterPopover = function () {
+            const pop = document.getElementById('coastal-filter-popover');
+            if (pop) pop.remove();
+        };
+        window.setCoastalFilterMode = function (mode) {
+            if (!appState.activeFilters) appState.activeFilters = {};
+            if (mode === 'only') appState.activeFilters.coastal = ['Yes'];
+            else if (mode === 'not') appState.activeFilters.coastal = ['No'];
+            else delete appState.activeFilters.coastal;
+            window.closeCoastalFilterPopover();
+            if (typeof saveAppState === 'function') saveAppState();
+            renderGrid();
+        };
+        window.openCoastalFilterPopover = function (event) {
+            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
+            const existing = document.getElementById('coastal-filter-popover');
+            if (existing) { existing.remove(); return; }
+            window.closeFilterBarMorePopover();
+            const curMode = window.getCoastalFilterMode();
+            const pop = document.createElement('div');
+            pop.id = 'coastal-filter-popover';
+            pop.setAttribute('role', 'menu');
+            pop.className = 'fixed z-[96] bg-white border border-slate-200 rounded-xl shadow-2xl w-[190px] overflow-hidden text-slate-800';
+            const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            let top = 110;
+            let left = 12;
+            if (event && event.currentTarget && typeof event.currentTarget.getBoundingClientRect === 'function') {
+                const rect = event.currentTarget.getBoundingClientRect();
+                top = Math.min(vh - 150, Math.max(48, rect.bottom + 6));
+                left = Math.max(8, Math.min(vw - 198, rect.left));
+            }
+            pop.style.top = top + 'px';
+            pop.style.left = left + 'px';
+            const opts = [
+                { mode: 'any', label: 'Any', sub: 'Coastal + standard' },
+                { mode: 'only', label: 'Only coastal', sub: 'Coastal systems only' },
+                { mode: 'not', label: 'Not coastal', sub: 'Non-coastal only' }
+            ];
+            opts.forEach(opt => {
+                const isSel = curMode === opt.mode;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'menuitemradio');
+                btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
+                btn.setAttribute('data-coastal-opt', opt.mode);
+                btn.className = 'w-full text-left px-3 py-2 flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer '
+                    + (isSel ? 'bg-blue-50 text-blue-700 font-extrabold' : 'bg-white hover:bg-slate-100 text-slate-800 font-semibold');
+                btn.innerHTML = `<span class="flex flex-col"><span>${opt.label}</span><span class="text-[10px] font-normal text-slate-500">${opt.sub}</span></span>`
+                    + (isSel ? '<span class="text-blue-600 font-black">\u2713</span>' : '');
+                btn.onclick = (ev) => { ev.stopPropagation(); window.setCoastalFilterMode(opt.mode); };
+                pop.appendChild(btn);
+            });
+            document.body.appendChild(pop);
         };
 
         window.canShowIssuesFilterChip = function () {
@@ -20385,10 +20668,14 @@
             const list = (typeof window.getAllowedGridFields === 'function')
                 ? window.getAllowedGridFields()
                 : Object.keys(FIELD_DEFINITIONS || {}).map(k => ({ key: k, label: FIELD_DEFINITIONS[k], core: true }));
+            const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
+            const hasActiveLegacyStyle = Array.isArray(activeMap.applicationStyle) && activeMap.applicationStyle.length > 0;
             const seen = new Set();
             const out = [];
             list.forEach(f => {
-                if (!f || !f.key || f.key === 'unmapped' || f.key === 'issue') return;
+                if (!f || !f.key || f.key === 'unmapped' || f.key === 'issue' || f.key === 'taxCreditable') return;
+                // Part 1b: never show a second 'Style' filter; hide legacy applicationStyle unless an old saved filter is actively using it
+                if (f.key === 'applicationStyle' && !hasActiveLegacyStyle) return;
                 if (seen.has(f.key)) return;
                 seen.add(f.key);
                 out.push({ key: f.key, label: window.getFilterFieldLabel(f.key) });
@@ -20403,7 +20690,7 @@
             if (window.LayoutStore && typeof window.LayoutStore.loadFilterBarPrefs === 'function') {
                 return window.LayoutStore.loadFilterBarPrefs();
             }
-            return { pins: (window.FILTER_BAR_DEFAULT_PINS || ['capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly']).slice(), collapsed: false };
+            return { pins: (window.FILTER_BAR_DEFAULT_PINS || ['capacity', 'systemType', 'brand', 'mechanicalStage', 'coastal', 'site', '__issuesOnly']).slice(), collapsed: false };
         };
 
         window.saveFilterBarPrefsUI = function (prefs) {
@@ -20430,7 +20717,7 @@
 
         window.resetFilterBarPins = function () {
             const prefs = window.getFilterBarPrefs();
-            prefs.pins = (window.FILTER_BAR_DEFAULT_PINS || ['capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly']).slice();
+            prefs.pins = (window.FILTER_BAR_DEFAULT_PINS || ['capacity', 'systemType', 'brand', 'mechanicalStage', 'coastal', 'site', '__issuesOnly']).slice();
             window.saveFilterBarPrefsUI(prefs);
         };
 
@@ -20563,14 +20850,25 @@
 
         document.addEventListener('click', (e) => {
             const pop = document.getElementById('filter-bar-more-popover');
-            if (!pop) return;
-            const moreBtn = document.getElementById('filter-bar-more-btn');
-            if (!pop.contains(e.target) && (!moreBtn || !moreBtn.contains(e.target))) {
-                window.closeFilterBarMorePopover();
+            if (pop) {
+                const moreBtn = document.getElementById('filter-bar-more-btn');
+                if (!pop.contains(e.target) && (!moreBtn || !moreBtn.contains(e.target))) {
+                    window.closeFilterBarMorePopover();
+                }
+            }
+            const cPop = document.getElementById('coastal-filter-popover');
+            if (cPop) {
+                const cChip = document.querySelector('[data-filter-chip="coastal"]');
+                if (!cPop.contains(e.target) && (!cChip || !cChip.contains(e.target))) {
+                    window.closeCoastalFilterPopover();
+                }
             }
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') window.closeFilterBarMorePopover();
+            if (e.key === 'Escape') {
+                window.closeFilterBarMorePopover();
+                window.closeCoastalFilterPopover();
+            }
         });
 
         let lastFilterBarMatchInfo = { qualifying: 0, total: 0 };
@@ -20584,7 +20882,7 @@
             const prefs = window.getFilterBarPrefs();
             const canSeeIssues = window.canShowIssuesFilterChip();
             const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
-            const activeKeys = Object.keys(activeMap).filter(k => Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k]);
+            const activeKeys = Object.keys(activeMap).filter(k => k !== 'taxCreditable' && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k]));
             const issuesOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
             const hasAnyActive = activeKeys.length > 0 || issuesOn || !!(appState && (appState.resultSort || appState.resultLimit));
             const approvedIssueCount = (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
@@ -20604,9 +20902,13 @@
                 summaryBtn.title = w('filter_bar_expand_title', 'Expand filter bar');
                 const parts = [];
                 activeKeys.forEach(k => {
-                    const vals = Array.isArray(activeMap[k]) ? activeMap[k] : [activeMap[k]];
-                    const valTxt = vals.length === 1 ? String(vals[0]) : (vals.length + ' chosen');
-                    parts.push(window.getFilterFieldLabel(k) + ': ' + valTxt);
+                    if (k === 'coastal') {
+                        parts.push('Coastal: ' + window.formatCoastalModeLabel(window.getCoastalFilterMode()));
+                    } else {
+                        const vals = Array.isArray(activeMap[k]) ? activeMap[k] : [activeMap[k]];
+                        const valTxt = vals.length === 1 ? String(vals[0]) : (vals.length + ' chosen');
+                        parts.push(window.getFilterFieldLabel(k) + ': ' + valTxt);
+                    }
                 });
                 if (issuesOn && canSeeIssues) parts.push('\u26a0 ' + w('chip_issues_only', 'Issues only'));
                 const countSuffix = lastFilterBarMatchInfo.total > 0
@@ -20643,6 +20945,7 @@
 
                 row.appendChild(right);
                 bar.appendChild(row);
+                if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
                 return;
             }
 
@@ -20657,6 +20960,7 @@
             // Ordered chips = user's pinned chips + any active unpinned filters (so active filters are never hidden!)
             const shownKeys = [];
             prefs.pins.forEach(k => {
+                if (k === 'taxCreditable') return; // I-117
                 if (k === '__issuesOnly' && !canSeeIssues) return;
                 if (k !== '__issuesOnly' && typeof window.isFieldKeyAllowedForUser === 'function' && !window.isFieldKeyAllowedForUser(k)) return;
                 if (!shownKeys.includes(k)) shownKeys.push(k);
@@ -20680,6 +20984,49 @@
                     const cnt = approvedIssueCount > 0 ? ` (${approvedIssueCount})` : '';
                     chip.textContent = `\u26a0 ${lbl}${cnt}`;
                     chip.onclick = (ev) => { ev.stopPropagation(); window.setIssuesOnly(!issuesOn); };
+                    track.appendChild(chip);
+                    return;
+                }
+
+                // Part 1a: Three-way Coastal filter chip (Any / Only coastal / Not coastal)
+                if (key === 'coastal') {
+                    const mode = window.getCoastalFilterMode();
+                    const isActive = mode !== 'any';
+                    const modeLabel = window.formatCoastalModeLabel(mode);
+                    const chip = document.createElement('div');
+                    chip.setAttribute('data-filter-chip', 'coastal');
+                    chip.setAttribute('data-coastal-mode', mode);
+                    chip.setAttribute('data-active', isActive ? '1' : '0');
+                    chip.setAttribute('role', 'button');
+                    chip.setAttribute('tabindex', '0');
+                    chip.className = 'cfb-chip' + (mode === 'only' ? ' cfb-chip-coastal-only' : (mode === 'not' ? ' cfb-chip-coastal-not' : ''));
+                    chip.title = 'Filter Coastal: Any / Only coastal / Not coastal';
+
+                    const txt = document.createElement('span');
+                    txt.textContent = `Coastal: ${modeLabel} \u25be`;
+                    chip.appendChild(txt);
+
+                    if (isActive) {
+                        const xBtn = document.createElement('button');
+                        xBtn.type = 'button';
+                        xBtn.className = 'cfb-chip-clear';
+                        xBtn.setAttribute('aria-label', 'Clear Coastal');
+                        xBtn.title = 'Reset Coastal to Any';
+                        xBtn.textContent = '\u00d7';
+                        xBtn.onclick = (ev) => { ev.stopPropagation(); window.setCoastalFilterMode('any'); };
+                        chip.appendChild(xBtn);
+                    }
+
+                    chip.onclick = (ev) => {
+                        ev.stopPropagation();
+                        window.openCoastalFilterPopover(ev);
+                    };
+                    chip.onkeydown = (ev) => {
+                        if (ev.key === 'Enter' || ev.key === ' ') {
+                            ev.preventDefault();
+                            window.openCoastalFilterPopover(ev);
+                        }
+                    };
                     track.appendChild(chip);
                     return;
                 }
@@ -20763,10 +21110,39 @@
 
             wrap.appendChild(ctrls);
             bar.appendChild(wrap);
+            if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
         };
+
+        // === PART 3: DYNAMIC FROZEN HEADER + FILTER BAR + COLUMN HEADERS MEASUREMENT ===
+        let _p1StickyObserver = null;
+        window.syncPage1StickyOffsets = function () {
+            const root = document.documentElement;
+            const hdr = document.getElementById('page1-header');
+            const fbar = document.getElementById('compact-filter-bar');
+            const ghdr = document.getElementById('grid-sticky-headers');
+            const h1 = (hdr && !hdr.classList.contains('hidden')) ? hdr.getBoundingClientRect().height : 0;
+            const h2 = fbar ? fbar.getBoundingClientRect().height : 0;
+            const h3 = ghdr ? ghdr.getBoundingClientRect().height : 0;
+            root.style.setProperty('--p1-header-h', h1.toFixed(2) + 'px');
+            root.style.setProperty('--p1-filter-h', h2.toFixed(2) + 'px');
+            root.style.setProperty('--p1-frozen-total-h', (h1 + h2 + h3).toFixed(2) + 'px');
+        };
+        function _initPage1StickyObservers() {
+            window.syncPage1StickyOffsets();
+            if (typeof ResizeObserver === 'function' && !_p1StickyObserver) {
+                _p1StickyObserver = new ResizeObserver(() => window.syncPage1StickyOffsets());
+                const hdr = document.getElementById('page1-header');
+                const fbar = document.getElementById('compact-filter-bar');
+                if (hdr) _p1StickyObserver.observe(hdr);
+                if (fbar) _p1StickyObserver.observe(fbar);
+            }
+            window.addEventListener('resize', window.syncPage1StickyOffsets, { passive: true });
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+            _initPage1StickyObservers();
+            requestAnimationFrame(window.syncPage1StickyOffsets);
         });
 
         // EXPORT & STATE BLUEPRINT BUILDER
@@ -20884,14 +21260,36 @@
             const cleaned = arr.map(k => String(k || '').trim()).filter(Boolean);
             return typeof window.migrateIssueCardLayout === 'function' ? window.migrateIssueCardLayout(cleaned) : cleaned;
         }
+        function _captureChecklistStyleForProfile() {
+            if (typeof propSettings === 'undefined' || !propSettings || typeof propSettings !== 'object') return null;
+            return {
+                brandFont: Number(propSettings.brandFont) || Number(propSettings.labelFont) || 12,
+                descFont: Number(propSettings.descFont) || Number(propSettings.dataFont) || 14,
+                priceFont: Number(propSettings.priceFont) || (Number(propSettings.dataFont) ? Number(propSettings.dataFont) + 2 : 16),
+                density: ['compact', 'standard', 'relaxed'].includes(propSettings.density) ? propSettings.density : 'standard',
+                align: ['left', 'center', 'right'].includes(propSettings.align) ? propSettings.align : 'left'
+            };
+        }
+        function _cleanChecklistStyleForProfile(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            const clampN = (v, lo, hi, fb) => { const n = Number(v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n))) : fb; };
+            return {
+                brandFont: clampN(raw.brandFont, 8, 30, 12),
+                descFont: clampN(raw.descFont, 8, 30, 14),
+                priceFont: clampN(raw.priceFont, 8, 40, 16),
+                density: ['compact', 'standard', 'relaxed'].includes(raw.density) ? raw.density : 'standard',
+                align: ['left', 'center', 'right'].includes(raw.align) ? raw.align : 'left'
+            };
+        }
         function _captureCurrentLayoutBundle() {
             const curCard = Array.isArray(window.issueCardLayout) && window.issueCardLayout.length
                 ? window.issueCardLayout
                 : (window.LayoutStore && typeof window.LayoutStore.loadIssueCardLayout === 'function' ? window.LayoutStore.loadIssueCardLayout() : null);
             return {
-                schemaVersion: 2,
+                schemaVersion: 3,
                 layoutState: _cleanGridStateForProfile(appState),
-                issueCardLayout: _cleanIssueCardLayoutForProfile(curCard)
+                issueCardLayout: _cleanIssueCardLayoutForProfile(curCard),
+                checklistStyle: _captureChecklistStyleForProfile()
             };
         }
         function _unpackProfileBundle(entry) {
@@ -20901,12 +21299,14 @@
                     layoutState: _cleanGridStateForProfile(entry.layoutState),
                     issueCardLayout: Array.isArray(entry.issueCardLayout) && entry.issueCardLayout.length
                         ? _cleanIssueCardLayoutForProfile(entry.issueCardLayout)
-                        : null
+                        : null,
+                    checklistStyle: _cleanChecklistStyleForProfile(entry.checklistStyle)
                 };
             }
             return {
                 layoutState: _cleanGridStateForProfile(entry),
-                issueCardLayout: null
+                issueCardLayout: null,
+                checklistStyle: null
             };
         }
         function _formatEasternFileStamp() {
@@ -21050,6 +21450,23 @@
                 if (bundle.issueCardLayout && window.LayoutStore && typeof window.LayoutStore.saveIssueCardLayout === 'function') {
                     window.LayoutStore.saveIssueCardLayout(bundle.issueCardLayout);
                 }
+                if (bundle.checklistStyle && typeof propSettings !== 'undefined' && propSettings) {
+                    propSettings.brandFont = bundle.checklistStyle.brandFont;
+                    propSettings.descFont = bundle.checklistStyle.descFont;
+                    propSettings.priceFont = bundle.checklistStyle.priceFont;
+                    propSettings.density = bundle.checklistStyle.density;
+                    propSettings.align = bundle.checklistStyle.align;
+                    const bfEl = document.getElementById('prop-brand-font-val');
+                    if (bfEl) bfEl.innerText = propSettings.brandFont + 'px';
+                    const dfEl = document.getElementById('prop-desc-font-val');
+                    if (dfEl) dfEl.innerText = propSettings.descFont + 'px';
+                    const pfEl = document.getElementById('prop-price-font-val');
+                    if (pfEl) pfEl.innerText = propSettings.priceFont + 'px';
+                    if (typeof setPropDensity === 'function') setPropDensity(propSettings.density);
+                    if (typeof setPropAlign === 'function') setPropAlign(propSettings.align);
+                    if (typeof renderProposalChecklist === 'function') renderProposalChecklist();
+                    if (typeof savePropSettings === 'function') savePropSettings();
+                }
                 const snap = JSON.stringify(_captureCurrentLayoutBundle());
                 if (window.LayoutStore && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
                     window.LayoutStore.setActiveProfileMeta({ name: name, snapshot: snap });
@@ -21190,7 +21607,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.26.00',
+                appVersion: 'v10.27.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -21200,7 +21617,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.26.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.27.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -21224,7 +21641,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.26.00',
+                appVersion: 'v10.27.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -21233,7 +21650,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.26.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.27.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -21372,8 +21789,24 @@
         };
 
         const _coastalEqCache = new Map();
-        window.findCoastalEquivalentLight = function (currentItem) {
-            if (_coastalEqCache.has(currentItem)) return _coastalEqCache.get(currentItem);
+        const _coastalTwinCache = new Map();
+        window.clearCoastalTwinCache = function () {
+            _coastalEqCache.clear();
+            _coastalTwinCache.clear();
+        };
+        function _getCoastalMeta(it) {
+            if (!it) return { isCoastal: false, app: 'STANDARD', unitStyle: 'SPLIT' };
+            const d4 = (typeof window.deriveFourSystemFields === 'function') ? window.deriveFourSystemFields(it) : null;
+            const cVal = String((it.coastal !== undefined && it.coastal !== '') ? it.coastal : (d4 ? d4.coastal : '')).trim().toUpperCase();
+            const isCoastal = cVal === 'YES' || String(it.applicationStyle || it.style || '').toUpperCase().includes('COASTAL');
+            const app = String((it.application !== undefined && it.application !== '') ? it.application : (d4 ? d4.application : 'Standard')).trim().toUpperCase();
+            const unitStyle = String((it.unitStyle !== undefined && it.unitStyle !== '') ? it.unitStyle : (d4 ? d4.unitStyle : 'Split')).trim().toUpperCase();
+            return { isCoastal: isCoastal, app: app, unitStyle: unitStyle };
+        }
+        window.findCoastalTwin = function (currentItem) {
+            if (!currentItem) return null;
+            if (_coastalTwinCache.has(currentItem)) return _coastalTwinCache.get(currentItem);
+            const curMeta = _getCoastalMeta(currentItem);
             const currentAhri = String(currentItem.ahri || '').trim().toUpperCase();
             const currentSite = String(currentItem.site || 'Standard').trim().toUpperCase();
             const currentCapacity = String(currentItem.capacity || currentItem[1] || '').trim().toUpperCase();
@@ -21381,12 +21814,6 @@
             const currentMechStage = String(currentItem.mechanicalStage || currentItem.stage || '').trim().toUpperCase();
             const currentBrand = String(currentItem.brand || '').trim().toUpperCase();
             const currentSeriesTier = String(currentItem.seriesTier || '').trim().toUpperCase();
-
-            // Safety check to avoid pointless comparison when the item itself is coastal
-            if (String(currentItem.applicationStyle || currentItem.style || '').toUpperCase().includes('COASTAL')) {
-                _coastalEqCache.set(currentItem, null);
-                return null;
-            }
 
             const matches = HVAC_DATABASE.filter(item => {
                 if (item === currentItem) return false;
@@ -21397,14 +21824,18 @@
                 if (String(item.mechanicalStage || item.stage || '').trim().toUpperCase() !== currentMechStage) return false;
                 if (String(item.brand || '').trim().toUpperCase() !== currentBrand) return false;
                 if (String(item.seriesTier || '').trim().toUpperCase() !== currentSeriesTier) return false;
-                if (!String(item.applicationStyle || item.style || '').toUpperCase().includes('COASTAL')) return false;
+                const candMeta = _getCoastalMeta(item);
+                // Pair Standard<->Coastal and Apartment<->Apartment Coastal (never cross Standard with Apartment)
+                if (candMeta.app !== curMeta.app) return false;
+                if (candMeta.unitStyle !== curMeta.unitStyle) return false;
+                if (candMeta.isCoastal === curMeta.isCoastal) return false;
                 const p = String(item.price || '0').replace(/[^0-9.-]+/g, '');
                 if (!p || Number(p) <= 0) return false;
                 return true;
             });
-            let res = null;
+            let twin = null;
             if (matches.length === 1) {
-                res = matches[0];
+                twin = matches[0];
             } else if (matches.length > 1) {
                 const basePrice = window.getSystemBasePriceResolution(matches[0], null).databasePrice;
                 let isDuplicateEquivalent = true;
@@ -21415,8 +21846,22 @@
                         break;
                     }
                 }
-                if (isDuplicateEquivalent) res = matches[0];
+                if (isDuplicateEquivalent) twin = matches[0];
             }
+            const res = twin ? { twin: twin, direction: curMeta.isCoastal ? 'toStandard' : 'toCoastal', app: curMeta.app } : null;
+            _coastalTwinCache.set(currentItem, res);
+            return res;
+        };
+        window.findCoastalEquivalentLight = function (currentItem) {
+            if (!currentItem) return null;
+            if (_coastalEqCache.has(currentItem)) return _coastalEqCache.get(currentItem);
+            const curMeta = _getCoastalMeta(currentItem);
+            if (curMeta.isCoastal) {
+                _coastalEqCache.set(currentItem, null);
+                return null;
+            }
+            const found = window.findCoastalTwin(currentItem);
+            const res = (found && found.direction === 'toCoastal') ? found.twin : null;
             _coastalEqCache.set(currentItem, res);
             return res;
         };
@@ -32507,7 +32952,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.26.00';
+            const APP_VERSION = 'v10.27.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -32817,7 +33262,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.26.00';
+            const APP_VERSION = 'v10.27.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -34949,7 +35394,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.26.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.27.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -35615,7 +36060,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.26.00',
+                version: 'v10.27.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -35692,7 +36137,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.26.00';
+            const APP_VERSION = 'v10.27.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
@@ -35703,7 +36148,7 @@
                 { store: 'changeout_user_settings_v1', path: 'proposalBar.editor', cls: 'design', unit: 'proposalBuilder.editorAppearance' },
                 { store: 'changeout_prop_settings_v1', path: 'width, fixedWidth', cls: 'design', unit: 'page2.pageWidth' },
                 { store: 'changeout_prop_settings_v1', path: 'page2Header', cls: 'design', unit: 'page2.header' },
-                { store: 'changeout_prop_settings_v1', path: 'density, labelFont, dataFont, brandFont, descFont, priceFont, align, siteTagFont, siteTagPos', cls: 'design', unit: null, note: 'reserved: page2.checklistLook' },
+                { store: 'changeout_prop_settings_v1', path: 'density, brandFont, descFont, priceFont, align', cls: 'design', unit: 'page2.checklistLook' },
                 { store: 'changeout_prop_settings_v1', path: 'dispatchPanel.headerLayout, dispatchPanel.settingsAppearance', cls: 'design', unit: null, note: 'reserved: dispatchHeader' },
                 { store: 'changeout_state_v1', path: 'columns, colCount, rowCount, universalWidth, universalHeight, gaps, uiDensity, layoutArrangement', cls: 'design', unit: null, note: 'Page 1 results grid: covered by the older Layout Vault' },
                 { store: 'changeout_state_v1', path: 'savedSelectedSystems, scratchpads, projectDetails, activeFilters, resultSort, resultLimit', cls: 'working', unit: null },
@@ -35991,6 +36436,46 @@
                         if (window.proposalBar && typeof window.proposalBar.applyLegacyHeader === 'function' && !applyCtx.hdrIn[tgt]) window.proposalBar.applyLegacyHeader(tgt, v);
                     } catch (e) { console.error('Design profile: the legacy header could not be converted.', e); }
                     try { if (window.activePage2SettingsScope === 'page2' && typeof window.renderPage2HeaderSettingsContent === 'function') window.renderPage2HeaderSettingsContent(); } catch (e) { /* the settings dialog is closed */ }
+                }
+            });
+            register({
+                id: 'page2.checklistLook', title: 'Checklist fonts, spacing & alignment', surface: 'page2', targets: TARGETS.slice(),
+                capture: function () {
+                    if (typeof propSettings === 'undefined' || !propSettings) return undefined;
+                    return {
+                        brandFont: isNum(Number(propSettings.brandFont)) ? clamp(Math.round(Number(propSettings.brandFont)), 8, 30) : 12,
+                        descFont: isNum(Number(propSettings.descFont)) ? clamp(Math.round(Number(propSettings.descFont)), 8, 30) : 14,
+                        priceFont: isNum(Number(propSettings.priceFont)) ? clamp(Math.round(Number(propSettings.priceFont)), 8, 40) : 16,
+                        density: ['compact', 'standard', 'relaxed'].indexOf(propSettings.density) >= 0 ? propSettings.density : 'standard',
+                        align: ['left', 'center', 'right'].indexOf(propSettings.align) >= 0 ? propSettings.align : 'left'
+                    };
+                },
+                validate: function (raw) {
+                    if (!isObj(raw)) return bad('checklist style must be an object');
+                    const d = ['compact', 'standard', 'relaxed'].indexOf(raw.density) >= 0 ? raw.density : 'standard';
+                    const a = ['left', 'center', 'right'].indexOf(raw.align) >= 0 ? raw.align : 'left';
+                    return ok({
+                        brandFont: isNum(raw.brandFont) ? clamp(Math.round(raw.brandFont), 8, 30) : 12,
+                        descFont: isNum(raw.descFont) ? clamp(Math.round(raw.descFont), 8, 30) : 14,
+                        priceFont: isNum(raw.priceFont) ? clamp(Math.round(raw.priceFont), 8, 40) : 16,
+                        density: d,
+                        align: a
+                    });
+                },
+                apply: function (v) {
+                    if (typeof propSettings === 'undefined' || !propSettings || !isObj(v)) return;
+                    propSettings.brandFont = v.brandFont;
+                    propSettings.descFont = v.descFont;
+                    propSettings.priceFont = v.priceFont;
+                    propSettings.density = v.density;
+                    propSettings.align = v.align;
+                    const bf = document.getElementById('prop-brand-font-val'); if (bf) bf.innerText = propSettings.brandFont + 'px';
+                    const df = document.getElementById('prop-desc-font-val'); if (df) df.innerText = propSettings.descFont + 'px';
+                    const pf = document.getElementById('prop-price-font-val'); if (pf) pf.innerText = propSettings.priceFont + 'px';
+                    if (typeof setPropDensity === 'function') setPropDensity(propSettings.density);
+                    if (typeof setPropAlign === 'function') setPropAlign(propSettings.align);
+                    if (typeof renderProposalChecklist === 'function') renderProposalChecklist();
+                    if (typeof savePropSettings === 'function') savePropSettings();
                 }
             });
 
