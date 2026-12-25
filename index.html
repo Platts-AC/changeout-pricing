@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.25.00 · 2026-12-23 17:09 | Issue Card Header, AHRI, Way Back & Settings -->
+<!-- Changeout Lookup v10.26.00 · 2026-12-24 19:13 | Old / New Price Book Switch & Preview -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.25.00</title>
+    <title>Changeout Lookup v10.26.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -748,8 +748,8 @@
         body.light-theme #page1-header #master-match-counter { background-color: #d1fae5 !important; color: #065f46 !important; border-color: #10b981 !important; }
         body.light-theme #page1-header #navbarVerBadge { background-color: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #60a5fa !important; }
         body.light-theme #page1-header #navbarVerBadge.text-amber-300 { background-color: #fef3c7 !important; color: #78350f !important; border-color: #d97706 !important; }
-        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill) { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
-        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):hover { background-color: #e2e8f0 !important; color: #0f172a !important; }
+        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn) { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
+        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):hover { background-color: #e2e8f0 !important; color: #0f172a !important; }
         body.light-theme #page1-header #btnNewQuote { color: #be123c !important; }
         body.light-theme #top-ribbon-drawer { background-color: #f8fafc !important; border-top-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme #top-ribbon-drawer .text-amber-300 { color: #92400e !important; }
@@ -947,6 +947,100 @@
         body.light-theme #zone-b-proposal .text-blue-400 { color: #1d4ed8 !important; }
         body.light-theme #zone-b-proposal .text-amber-300,
         body.light-theme #zone-b-proposal .text-amber-400 { color: #92400e !important; }
+
+        /* Stage 1 (Prompts no. 60): Owner-only Old/New Price Book switch, PREVIEW header banner & confirm modal */
+        #price-book-switch {
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            padding: 1px;
+        }
+        #price-book-switch .pb-switch-btn {
+            color: #cbd5e1;
+            background: transparent;
+            border: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        #price-book-switch .pb-switch-btn:hover {
+            color: #ffffff;
+            background-color: rgba(148, 163, 184, 0.16);
+        }
+        #price-book-switch .pb-switch-btn.pb-active-live {
+            background-color: #1d4ed8;
+            color: #ffffff;
+        }
+        #price-book-switch .pb-switch-btn.pb-active-preview {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+        #price-book-preview-banner {
+            background-color: #451a03;
+            border-top: 1px solid #f59e0b;
+            color: #fef3c7;
+        }
+        #price-book-preview-banner #price-book-exit-preview-btn {
+            background-color: #f59e0b;
+            color: #1c1917;
+            border: 1px solid #fde68a;
+        }
+        #price-book-preview-banner #price-book-exit-preview-btn:hover {
+            background-color: #fbbf24;
+        }
+
+        body.light-theme #price-book-switch {
+            background-color: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
+        }
+        body.light-theme #price-book-switch .pb-switch-btn {
+            color: #334155 !important;
+        }
+        body.light-theme #price-book-switch .pb-switch-btn:hover {
+            color: #0f172a !important;
+            background-color: #e2e8f0 !important;
+        }
+        body.light-theme #price-book-switch .pb-switch-btn.pb-active-live {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #price-book-switch .pb-switch-btn.pb-active-preview {
+            background-color: #b45309 !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #price-book-preview-banner {
+            background-color: #fef3c7 !important;
+            border-top: 1px solid #d97706 !important;
+            color: #78350f !important;
+        }
+        body.light-theme #price-book-preview-banner #price-book-exit-preview-btn {
+            background-color: #92400e !important;
+            color: #ffffff !important;
+            border-color: #78350f !important;
+        }
+        body.light-theme #price-book-confirm-panel {
+            background-color: #ffffff !important;
+            border-color: #d97706 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #price-book-confirm-panel #pb-confirm-header {
+            background-color: #fef3c7 !important;
+            border-bottom-color: #f59e0b !important;
+            color: #78350f !important;
+        }
+        body.light-theme #price-book-confirm-panel #pb-confirm-title {
+            color: #78350f !important;
+        }
+        body.light-theme #price-book-confirm-panel #pb-confirm-body {
+            color: #1e293b !important;
+        }
+        body.light-theme #price-book-confirm-panel #pb-confirm-cancel {
+            background-color: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme [data-pr-book-mismatch="1"] {
+            background-color: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #78350f !important;
+        }
 </style>
 </head>
 
@@ -978,12 +1072,22 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.25.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.26.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
                         class="hidden items-center gap-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-600 cursor-pointer transition-colors"
                         title="Signed-in account (tap to switch account or sign out)"></button>
+                    <div id="price-book-switch" onclick="event.stopPropagation();"
+                        class="hidden items-center rounded-full text-[10px] font-extrabold shrink-0"
+                        role="group" aria-label="Price Book selector">
+                        <button id="price-book-btn-old" type="button" data-book="old"
+                            onclick="event.stopPropagation(); if (typeof window.switchPriceBook === 'function') window.switchPriceBook('old');"
+                            class="pb-switch-btn px-2 py-0.5 rounded-full cursor-pointer whitespace-nowrap">Old Book</button>
+                        <button id="price-book-btn-new" type="button" data-book="new"
+                            onclick="event.stopPropagation(); if (typeof window.switchPriceBook === 'function') window.switchPriceBook('new');"
+                            class="pb-switch-btn px-2 py-0.5 rounded-full cursor-pointer whitespace-nowrap">New Book</button>
+                    </div>
                 </div>
             </div>
 
@@ -1048,6 +1152,14 @@
                 </button>
             </div>
 
+        </div>
+        <!-- PREVIEW BANNER (Owner-only when viewing non-live price book; header only) -->
+        <div id="price-book-preview-banner" role="status" aria-live="polite"
+            class="hidden w-full px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+            <span id="price-book-preview-text" class="leading-snug">PREVIEW: Viewing New Book — not live yet.</span>
+            <button id="price-book-exit-preview-btn" type="button"
+                onclick="if (typeof window.switchPriceBook === 'function') window.switchPriceBook((window.CHANGEOUT_BOOK_STATE && window.CHANGEOUT_BOOK_STATE.liveBook) || 'old');"
+                class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold cursor-pointer whitespace-nowrap shrink-0">Back to live book</button>
         </div>
         <!-- DRAWER (Hidden by default, triggered by Logo) -->
         <div id="top-ribbon-drawer" class="hidden flex-col gap-3 pt-3 border-t border-slate-800/80 mt-1">
@@ -2043,7 +2155,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.25.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.26.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -6349,6 +6461,152 @@
             });
         };
 
+        // Prompts no. 60 Stage 1: Owner-only Old/New Price Book switch (per browser tab), PREVIEW banner & clear-cart confirm
+        const CHANGEOUT_BOOK_TAB_KEY = 'changeout_price_book_tab_v1';
+        window.CHANGEOUT_BOOK_STATE = { activeBook: 'old', liveBook: 'old', isPreview: false, canSwitchBook: false };
+
+        window.readTabPriceBookChoice = function () {
+            try {
+                const v = String(sessionStorage.getItem(CHANGEOUT_BOOK_TAB_KEY) || '').trim().toLowerCase();
+                return (v === 'old' || v === 'new') ? v : '';
+            } catch (e) { return ''; }
+        };
+        window.saveTabPriceBookChoice = function (bookKey) {
+            try {
+                const v = String(bookKey || '').trim().toLowerCase();
+                if (v === 'old' || v === 'new') sessionStorage.setItem(CHANGEOUT_BOOK_TAB_KEY, v);
+                else sessionStorage.removeItem(CHANGEOUT_BOOK_TAB_KEY);
+            } catch (e) {}
+        };
+        window.bookDisplayLabel = function (bookKey) {
+            const isNew = String(bookKey || '').trim().toLowerCase() === 'new';
+            if (typeof window.getAppWording === 'function') {
+                return isNew
+                    ? window.getAppWording('book_label_new', 'New Book')
+                    : window.getAppWording('book_label_old', 'Old Book');
+            }
+            return isNew ? 'New Book' : 'Old Book';
+        };
+
+        window.renderPriceBookSwitchUI = function () {
+            const st = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', liveBook: 'old', isPreview: false, canSwitchBook: false };
+            const sw = document.getElementById('price-book-switch');
+            const btnOld = document.getElementById('price-book-btn-old');
+            const btnNew = document.getElementById('price-book-btn-new');
+            const oldLbl = window.bookDisplayLabel('old');
+            const newLbl = window.bookDisplayLabel('new');
+            if (btnOld) btnOld.textContent = oldLbl;
+            if (btnNew) btnNew.textContent = newLbl;
+            if (sw) {
+                if (st.canSwitchBook === true) {
+                    sw.classList.remove('hidden');
+                    sw.classList.add('inline-flex');
+                    [btnOld, btnNew].forEach(btn => {
+                        if (!btn) return;
+                        const k = btn.getAttribute('data-book');
+                        btn.classList.remove('pb-active-live', 'pb-active-preview');
+                        btn.setAttribute('aria-pressed', k === st.activeBook ? 'true' : 'false');
+                        if (k === st.activeBook) {
+                            btn.classList.add(st.isPreview ? 'pb-active-preview' : 'pb-active-live');
+                        }
+                    });
+                } else {
+                    sw.classList.add('hidden');
+                    sw.classList.remove('inline-flex');
+                }
+            }
+            const banner = document.getElementById('price-book-preview-banner');
+            const bannerTxt = document.getElementById('price-book-preview-text');
+            const exitBtn = document.getElementById('price-book-exit-preview-btn');
+            if (banner) {
+                if (st.isPreview === true) {
+                    const tpl = typeof window.getAppWording === 'function'
+                        ? window.getAppWording('book_preview_banner', 'PREVIEW: Viewing {book} — not live yet. Other users still see {liveBook}.')
+                        : 'PREVIEW: Viewing {book} — not live yet. Other users still see {liveBook}.';
+                    const activeLbl = window.bookDisplayLabel(st.activeBook);
+                    const liveLbl = window.bookDisplayLabel(st.liveBook);
+                    if (bannerTxt) bannerTxt.textContent = tpl.replace(/\{book\}/g, activeLbl).replace(/\{liveBook\}/g, liveLbl);
+                    if (exitBtn) exitBtn.textContent = 'Switch back to ' + liveLbl;
+                    banner.classList.remove('hidden');
+                } else {
+                    banner.classList.add('hidden');
+                }
+            }
+        };
+
+        window.showPriceBookConfirmModal = function (opts) {
+            return new Promise(resolve => {
+                const existing = document.getElementById('price-book-confirm-modal');
+                if (existing) existing.remove();
+                const o = opts || {};
+                const escH = s => String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                const modal = document.createElement('div');
+                modal.id = 'price-book-confirm-modal';
+                modal.setAttribute('role', 'dialog');
+                modal.setAttribute('aria-modal', 'true');
+                modal.className = 'fixed inset-0 z-[9998] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3';
+                const done = val => {
+                    modal.remove();
+                    resolve(!!val);
+                };
+                modal.onclick = e => { if (e.target === modal) done(false); };
+                modal.innerHTML = `
+                    <div id="price-book-confirm-panel" class="w-[92vw] max-w-md bg-slate-900 border border-amber-400/70 rounded-2xl shadow-2xl text-slate-100 flex flex-col overflow-hidden">
+                        <div id="pb-confirm-header" class="bg-amber-950/60 border-b border-amber-500/40 px-4 py-3 flex items-center justify-between gap-2">
+                            <span id="pb-confirm-title" class="text-xs font-extrabold uppercase tracking-wider text-amber-200">${escH(o.title || 'Confirm')}</span>
+                            <button type="button" id="pb-confirm-x" class="text-slate-300 hover:text-white text-lg font-bold px-1.5 leading-none cursor-pointer" aria-label="Close">&times;</button>
+                        </div>
+                        <div id="pb-confirm-body" class="p-4 text-xs leading-relaxed text-slate-200">${escH(o.body || '')}</div>
+                        <div class="px-4 py-3 bg-slate-950/70 border-t border-slate-800 flex items-center justify-end gap-2">
+                            <button type="button" id="pb-confirm-cancel" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-bold cursor-pointer">${escH(o.cancelLabel || 'Cancel')}</button>
+                            <button type="button" id="pb-confirm-ok" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 border border-amber-400 text-white text-xs font-extrabold cursor-pointer">${escH(o.confirmLabel || 'Continue')}</button>
+                        </div>
+                    </div>`;
+                document.body.appendChild(modal);
+                const xBtn = document.getElementById('pb-confirm-x');
+                const cBtn = document.getElementById('pb-confirm-cancel');
+                const okBtn = document.getElementById('pb-confirm-ok');
+                if (xBtn) xBtn.onclick = () => done(false);
+                if (cBtn) cBtn.onclick = () => done(false);
+                if (okBtn) okBtn.onclick = () => done(true);
+            });
+        };
+
+        window.switchPriceBook = async function (nextBook) {
+            const target = String(nextBook || '').trim().toLowerCase();
+            if (target !== 'old' && target !== 'new') return;
+            const st = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', liveBook: 'old', isPreview: false, canSwitchBook: false };
+            if (!st.canSwitchBook || target === st.activeBook) return;
+
+            const hasCart = (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows) && selectedProposalRows.length > 0) || !!window.retestLoadedProposal;
+            if (hasCart) {
+                const msg = typeof window.getAppWording === 'function'
+                    ? window.getAppWording('book_switch_clear_cart', 'Switching price books will clear the current cart. Clear cart and switch?')
+                    : 'Switching price books will clear the current cart. Clear cart and switch?';
+                const ok = await window.showPriceBookConfirmModal({
+                    title: 'Switch to ' + window.bookDisplayLabel(target),
+                    body: msg,
+                    confirmLabel: 'Clear cart & switch',
+                    cancelLabel: 'Cancel'
+                });
+                if (!ok) return;
+                // Clear cart cleanly (no separate per-book carts)
+                if (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) selectedProposalRows.length = 0;
+                if (window.systemScratchpads && typeof window.systemScratchpads === 'object') {
+                    Object.keys(window.systemScratchpads).forEach(k => delete window.systemScratchpads[k]);
+                }
+                window.retestLoadedProposal = null;
+                const badge = document.getElementById('cartCounterBadge');
+                if (badge) badge.textContent = '0';
+                if (typeof window.updateLoadedProposalIndicator === 'function') window.updateLoadedProposalIndicator();
+                if (typeof updateProposalCartUI === 'function') { try { updateProposalCartUI(); } catch (e) {} }
+            }
+
+            window.saveTabPriceBookChoice(target);
+            if (typeof showToast === 'function') showToast('Loading ' + window.bookDisplayLabel(target) + '…');
+            await window.loadChangeoutCatalog();
+        };
+
         window.applyCatalogPayload = function (result) {
             const sv = String(result.scriptVersion || '').trim();
             window.CHANGEOUT_SCRIPT_VERSION = /^v?\d+(?:\.\d+){1,3}(?:-[A-Za-z0-9.+-]{1,16})?$/i.test(sv) ? sv : null;
@@ -6359,6 +6617,16 @@
             }
             window.HVAC_PERMISSIONS = (result.permissions && typeof result.permissions === 'object' && !Array.isArray(result.permissions)) ? result.permissions : null;
             window.HVAC_WORDING = (result.wording && typeof result.wording === 'object' && !Array.isArray(result.wording)) ? result.wording : {};
+            const liveB = (result.liveBook === 'new' || result.liveBook === 'old') ? result.liveBook : 'old';
+            const actB = (result.activeBook === 'new' || result.activeBook === 'old') ? result.activeBook : liveB;
+            window.CHANGEOUT_BOOK_STATE = {
+                activeBook: actB,
+                liveBook: liveB,
+                isPreview: result.isPreview === true,
+                canSwitchBook: result.canSwitchBook === true
+            };
+            window.renderPriceBookSwitchUI();
+            if (typeof window.updateLoadedProposalIndicator === 'function') window.updateLoadedProposalIndicator();
             window.HVAC_FIELD_CATALOG = Array.isArray(result.fieldCatalog) ? result.fieldCatalog : [];
             window.HVAC_EXTRA_FIELDS_BY_ID = (result.extraFieldsById && typeof result.extraFieldsById === 'object' && !Array.isArray(result.extraFieldsById)) ? result.extraFieldsById : {};
             HVAC_DATABASE = (Array.isArray(result.data) ? result.data : []).map(row => ({
@@ -6426,10 +6694,13 @@
             const ses = window.getChangeoutSession();
             if (ses) {
                 try {
+                    const reqBody = { action: 'getCatalog', session: ses };
+                    const tabBook = window.readTabPriceBookChoice();
+                    if (tabBook) reqBody.requestedBook = tabBook;
                     const response = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'getCatalog', session: ses })
+                        body: JSON.stringify(reqBody)
                     });
                     const result = await response.json();
                     if (result && result.scriptVersion) {
@@ -9287,7 +9558,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.25.00',
+                appVersion: 'v10.26.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -9481,7 +9752,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.25.00_${stamp}.json`;
+                `platts_config_v10.26.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -20919,7 +21190,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.25.00',
+                appVersion: 'v10.26.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -20929,7 +21200,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.25.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.26.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -20953,7 +21224,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.25.00',
+                appVersion: 'v10.26.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -20962,7 +21233,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.25.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.26.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -31024,6 +31295,33 @@
                 return;
             }
 
+            const bookSt = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', liveBook: 'old', isPreview: false };
+            let finalFileName = pFileName;
+            let finalProposalText = pText;
+            if (bookSt.isPreview) {
+                const bookLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(bookSt.activeBook) : 'New Book';
+                const previewTag = typeof window.getAppWording === 'function' ? window.getAppWording('book_preview_proposal_tag', 'PREVIEW') : 'PREVIEW';
+                const warnTpl = typeof window.getAppWording === 'function'
+                    ? window.getAppWording('book_preview_proposal_confirm', 'You are viewing the preview price book ({book}), which is not live yet. Any proposal created here will be tagged PREVIEW. Continue?')
+                    : 'You are viewing the preview price book ({book}), which is not live yet. Any proposal created here will be tagged PREVIEW. Continue?';
+                const warnText = warnTpl.replace(/\{book\}/g, bookLbl);
+                const okPreview = typeof window.showPriceBookConfirmModal === 'function'
+                    ? await window.showPriceBookConfirmModal({
+                        title: previewTag + ' Price Book Warning',
+                        body: warnText,
+                        confirmLabel: 'Create ' + previewTag + ' Proposal',
+                        cancelLabel: 'Cancel',
+                        tone: 'amber'
+                    })
+                    : window.confirm(warnText);
+                if (!okPreview) return;
+                const tagRe = new RegExp('(?:^|\\s|-)' + previewTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i');
+                if (!tagRe.test(finalFileName)) finalFileName = finalFileName + ' - ' + previewTag;
+                if (finalProposalText.indexOf('[' + previewTag) !== 0) {
+                    finalProposalText = '[' + previewTag + ' — Not live pricing (' + bookLbl + ')]\n\n' + finalProposalText;
+                }
+            }
+
             btnEl.disabled = true;
             btnEl.innerHTML = "Creating...";
             btnEl.classList.remove("bg-emerald-700", "hover:bg-emerald-600");
@@ -31051,10 +31349,10 @@
                     action: 'createProposalExport',
                     destinationFolderId: destId,
                     proposalDate: pDate,
-                    customerName: pFileName,
+                    customerName: finalFileName,
                     address: pAddr,
                     zip: pZip,
-                    proposalText: pText,
+                    proposalText: finalProposalText,
                     builderState: builderState
                 };
 
@@ -31279,7 +31577,19 @@
                     box.classList.add('hidden');
                     return;
                 }
-                title.textContent = `Loaded: ${lp.baseName} · Rev ${lp.currentRevision}`;
+                let text = `Loaded: ${lp.baseName} · Rev ${lp.currentRevision}`;
+                const snap = lp.loadedBuilderState && lp.loadedBuilderState.pricingSnapshot;
+                if (snap && snap.priceBook) {
+                    const curBook = (window.CHANGEOUT_BOOK_STATE && window.CHANGEOUT_BOOK_STATE.activeBook) || 'old';
+                    const savedLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(snap.priceBook) : (snap.priceBook === 'new' ? 'New Book' : 'Old Book');
+                    if (snap.priceBook !== curBook) {
+                        text += ` · Quoted on ${savedLbl} (prices pinned)`;
+                    } else if (snap.priceBookWasLive === false) {
+                        const tag = typeof window.getAppWording === 'function' ? window.getAppWording('book_preview_proposal_tag', 'PREVIEW') : 'PREVIEW';
+                        text += ` · ${tag}`;
+                    }
+                }
+                title.textContent = text;
                 box.classList.remove('hidden');
             };
 
@@ -32054,13 +32364,24 @@
                 setStatus('', false);
                 // the proposal type changed since this proposal was loaded / last saved: say so and ask for an explicit "Continue Update"
                 const typeChange = typeof window.managedProposalTypeChange === 'function' ? window.managedProposalTypeChange() : null;
+                const bookSt = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', isPreview: false };
+                const isPrev = !!bookSt.isPreview;
                 const typeWarning = byId('mpu-type-warning');
                 if (typeWarning) {
-                    typeWarning.textContent = typeChange ? window.managedProposalTypeChangeText(typeChange) : '';
-                    typeWarning.classList.toggle('hidden', !typeChange);
+                    const msgs = [];
+                    if (typeChange) msgs.push(window.managedProposalTypeChangeText(typeChange));
+                    if (isPrev) {
+                        const bLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(bookSt.activeBook) : 'New Book';
+                        const tpl = typeof window.getAppWording === 'function'
+                            ? window.getAppWording('book_preview_proposal_confirm', 'You are viewing the preview price book ({book}), which is not live yet. Any proposal created here will be tagged PREVIEW. Continue?')
+                            : 'You are viewing the preview price book ({book}), which is not live yet. Any proposal created here will be tagged PREVIEW. Continue?';
+                        msgs.push(tpl.replace(/\{book\}/g, bLbl));
+                    }
+                    typeWarning.textContent = msgs.join(' ');
+                    typeWarning.classList.toggle('hidden', !msgs.length);
                 }
-                confirmButton.textContent = typeChange ? 'Continue Update' : 'Save New Revision';
-                modal.setAttribute('data-type-change', typeChange ? '1' : '0');
+                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : (typeChange ? 'Continue Update' : 'Save New Revision');
+                modal.setAttribute('data-type-change', (typeChange || isPrev) ? '1' : '0');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
             };
@@ -32186,7 +32507,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.25.00';
+            const APP_VERSION = 'v10.26.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -32496,7 +32817,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.25.00';
+            const APP_VERSION = 'v10.26.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -32731,7 +33052,15 @@
                     if (typeof updateProposalCartUI === 'function') updateProposalCartUI();       // the printed text must reflect the state being saved
                     const printed = printedInvestments();
                     const app = builderState.proposalAppState || {};
-                    const snap = { schemaVersion: SNAPSHOT_VERSION, capturedAt: new Date().toISOString(), appVersion: APP_VERSION, options: {} };
+                    const bst = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', liveBook: 'old', isPreview: false };
+                    const snap = {
+                        schemaVersion: SNAPSHOT_VERSION,
+                        capturedAt: new Date().toISOString(),
+                        appVersion: APP_VERSION,
+                        priceBook: bst.activeBook === 'new' ? 'new' : 'old',
+                        priceBookWasLive: !bst.isPreview,
+                        options: {}
+                    };
                     builderState.selectedProposalRows.forEach((rowId, i) => {
                         const key = String(rowId);
                         const live = window.systemScratchpads[rowId] || window.systemScratchpads[key];
@@ -32945,6 +33274,23 @@
                     wrap.appendChild(el('div', 'text-amber-100 leading-relaxed', 'Loading shows the SAVED quote. These are today\'s prices for comparison only and are not applied.'));
                 }
                 if (ev && !ev.blocked.length) {
+                    const savedBook = ev.snapshot && ev.snapshot.priceBook ? String(ev.snapshot.priceBook).toLowerCase() : '';
+                    const curBook = (window.CHANGEOUT_BOOK_STATE && window.CHANGEOUT_BOOK_STATE.activeBook) || 'old';
+                    if (savedBook && (savedBook !== curBook || ev.snapshot.priceBookWasLive === false)) {
+                        const savedLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(savedBook) : (savedBook === 'new' ? 'New Book' : 'Old Book');
+                        const tpl = typeof window.getAppWording === 'function'
+                            ? window.getAppWording('book_saved_mismatch_note', 'This saved proposal was quoted on the {savedBook}. Its quoted prices stay pinned and were not changed.')
+                            : 'This saved proposal was quoted on the {savedBook}. Its quoted prices stay pinned and were not changed.';
+                        let noteTxt = tpl.replace(/\{savedBook\}/g, savedLbl);
+                        if (ev.snapshot.priceBookWasLive === false) {
+                            const tag = typeof window.getAppWording === 'function' ? window.getAppWording('book_preview_proposal_tag', 'PREVIEW') : 'PREVIEW';
+                            noteTxt += ' (Saved while viewing ' + tag + ' pricing.)';
+                        }
+                        const bm = el('div', 'rounded border border-amber-500/60 bg-amber-950/40 p-2 text-amber-100 text-[11px] font-semibold leading-relaxed', noteTxt);
+                        bm.setAttribute('data-pr-book-mismatch', '1');
+                        wrap.appendChild(bm);
+                        res.warnings.push(noteTxt);
+                    }
                     ev.options.forEach(opt => {
                         if (!opt.identity) return;
                         const box = el('div', 'rounded border border-slate-700/60 bg-slate-950/40 p-2 space-y-1');
@@ -34603,7 +34949,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.25.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.26.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -35269,7 +35615,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.25.00',
+                version: 'v10.26.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -35346,7 +35692,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.25.00';
+            const APP_VERSION = 'v10.26.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
