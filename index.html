@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.29.01 · 2026-12-25 07:00 | Restore Application / Style Box, Zero-Shift Corner Filter Icons, Header-Centered Inline Values & Issue Link Wording -->
+<!-- Changeout Lookup v10.30.00 · 2026-12-25 08:15 | Card Box Nudge Pad, Smart Modal Dark Mode, Platt's Logo Connection Glow & Live Version Badge -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.29.01</title>
+    <title>Changeout Lookup v10.30.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -936,6 +936,185 @@
             gap: 0.5rem;
         }
 
+        /* ===== Prompts no. 64 Stage 1 Part A7: Smart Modal Dark Mode (all 3 tabs + Nudge Pad) & Daylight ===== */
+        body:not(.light-theme) #smartModal {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #e2e8f0 !important;
+        }
+        body:not(.light-theme) #smartModalHeader {
+            background-color: #020617 !important;
+            border-bottom: 1px solid #1e293b;
+        }
+        body:not(.light-theme) #smartModal .bg-slate-100 {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        body:not(.light-theme) #smartModal .bg-slate-50 {
+            background-color: #172033 !important;
+            border-color: #334155 !important;
+        }
+        body:not(.light-theme) #smartModal .bg-white {
+            background-color: #1e293b !important;
+            border-color: #475569 !important;
+            color: #f1f5f9 !important;
+        }
+        body:not(.light-theme) #smartModal .border-slate-100,
+        body:not(.light-theme) #smartModal .border-slate-200,
+        body:not(.light-theme) #smartModal .border-slate-200\/70,
+        body:not(.light-theme) #smartModal .border-slate-200\/50 {
+            border-color: #334155 !important;
+        }
+        body:not(.light-theme) #smartModal .text-slate-800,
+        body:not(.light-theme) #smartModal .text-slate-700,
+        body:not(.light-theme) #smartModal .text-slate-600 {
+            color: #e2e8f0 !important;
+        }
+        body:not(.light-theme) #smartModal .text-slate-500,
+        body:not(.light-theme) #smartModal .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        body:not(.light-theme) #smartModal .text-blue-600,
+        body:not(.light-theme) #smartModal .text-blue-700 {
+            color: #60a5fa !important;
+        }
+        body:not(.light-theme) #smartModal .bg-blue-50 {
+            background-color: rgba(37, 99, 235, 0.22) !important;
+            border-color: #3b82f6 !important;
+            color: #93c5fd !important;
+        }
+        body:not(.light-theme) #smartModal button:hover.hover\:bg-slate-100,
+        body:not(.light-theme) #smartModal button:hover.hover\:bg-white {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+        }
+        body:not(.light-theme) #smartModal input,
+        body:not(.light-theme) #smartModal select {
+            background-color: #0b1220 !important;
+            border-color: #475569 !important;
+            color: #f8fafc !important;
+        }
+        body:not(.light-theme) #smartModal #smartModalNudgeDeviceTag {
+            background-color: #1e293b !important;
+            color: #cbd5e1 !important;
+        }
+        body.light-theme #smartModal #smartModalNudgePadHost .pbe-label { color: #475569 !important; }
+        body.light-theme #smartModal #smartModalNudgePadHost .pbe-readout { color: #0f172a !important; }
+        body.light-theme #smartModal #smartModalNudgePadHost .pbe-btn {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-theme #smartModal #smartModalNudgePadHost .pbe-btn:hover {
+            background-color: #cbd5e1 !important;
+        }
+        body.light-theme #smartModal #smartModalNudgePadHost span.pbe-btn {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
+
+        /* ===== Prompts no. 64 Stage 1 Part B: Platt's Logo Connection Glow (Page 1 header ONLY) ===== */
+        @keyframes plattsLogoPulseDark {
+            0%, 100% { filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.4)); }
+            50% { filter: drop-shadow(0 0 3px #fde047) drop-shadow(0 0 8px rgba(250, 204, 21, 0.95)); }
+        }
+        @keyframes plattsLogoPulseLight {
+            0%, 100% { filter: drop-shadow(0 0 3px rgba(234, 179, 8, 0.4)); }
+            50% { filter: drop-shadow(0 0 3px #eab308) drop-shadow(0 0 8px rgba(234, 179, 8, 0.95)); }
+        }
+        #page1-platts-logo {
+            transition: filter 0.35s ease, transform 0.15s ease;
+        }
+        #page1-platts-logo[data-conn-state="none"] {
+            filter: none;
+            animation: none;
+        }
+        #page1-platts-logo[data-conn-state="connected"] {
+            filter: drop-shadow(0 0 3px #fde047) drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+            animation: none;
+        }
+        #page1-platts-logo[data-conn-state="dim"] {
+            filter: drop-shadow(0 0 3px rgba(250, 204, 21, 0.4));
+            animation: none;
+        }
+        #page1-platts-logo[data-conn-state="busy"] {
+            filter: drop-shadow(0 0 3px #fde047) drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+            animation: plattsLogoPulseDark 1.8s ease-in-out infinite;
+        }
+        body.light-theme #page1-platts-logo[data-conn-state="connected"] {
+            filter: drop-shadow(0 0 3px #eab308) drop-shadow(0 0 8px rgba(234, 179, 8, 0.95));
+        }
+        body.light-theme #page1-platts-logo[data-conn-state="dim"] {
+            filter: drop-shadow(0 0 3px rgba(234, 179, 8, 0.4));
+        }
+        body.light-theme #page1-platts-logo[data-conn-state="busy"] {
+            filter: drop-shadow(0 0 3px #eab308) drop-shadow(0 0 8px rgba(234, 179, 8, 0.95));
+            animation: plattsLogoPulseLight 1.8s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #page1-platts-logo[data-conn-state="busy"],
+            body.light-theme #page1-platts-logo[data-conn-state="busy"] {
+                animation: none !important;
+            }
+        }
+        @media print {
+            #page1-platts-logo {
+                filter: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* ===== Prompts no. 64 Stage 1 Part C: Version Badge V-part status (green = current, amber glow = update) ===== */
+        #navbarVerBadge .ver-badge-v[data-page-ver-state="current"] {
+            color: #4ade80;
+        }
+        #navbarVerBadge .ver-badge-v[data-page-ver-state="update"] {
+            color: #fcd34d;
+            text-shadow: 0 0 6px rgba(251, 191, 36, 0.85);
+        }
+        #navbarVerBadge[data-page-ver-state="current"] {
+            border: 1px solid rgba(74, 222, 128, 0.45);
+        }
+        #navbarVerBadge[data-page-ver-state="update"] {
+            background-color: rgba(217, 119, 6, 0.28) !important;
+            border: 1px solid rgba(251, 191, 36, 0.75) !important;
+            box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+        }
+        #navbarVerBadge .ver-badge-s.ver-script-unknown {
+            color: #fcd34d;
+        }
+        body.light-theme #page1-header #navbarVerBadge[data-page-ver-state="current"] {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534 !important;
+        }
+        body.light-theme #page1-header #navbarVerBadge .ver-badge-v[data-page-ver-state="current"] {
+            color: #15803d !important;
+        }
+        body.light-theme #page1-header #navbarVerBadge[data-page-ver-state="update"] {
+            background-color: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #78350f !important;
+            box-shadow: 0 0 8px rgba(217, 119, 6, 0.42);
+        }
+        body.light-theme #page1-header #navbarVerBadge .ver-badge-v[data-page-ver-state="update"] {
+            color: #b45309 !important;
+            text-shadow: 0 0 5px rgba(245, 158, 11, 0.55);
+        }
+        body.light-theme #page1-header #navbarVerBadge .ver-badge-s.ver-script-unknown {
+            color: #b45309 !important;
+        }
+        #version-reload-confirm-modal .vrc-card {
+            background: #0f172a; border: 1px solid #334155; color: #f1f5f9;
+        }
+        body.light-theme #version-reload-confirm-modal .vrc-card {
+            background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;
+        }
+        body.light-theme #version-reload-confirm-modal .vrc-sub { color: #475569 !important; }
+        body.light-theme #version-reload-confirm-modal .vrc-cancel {
+            background: #f1f5f9 !important; color: #1e293b !important; border-color: #cbd5e1 !important;
+        }
+
         body.light-theme #compact-filter-bar { background: #f1f5f9 !important; border-bottom-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme .cfb-chip { background: #ffffff; border-color: #cbd5e1; color: #334155; }
         body.light-theme .cfb-chip:hover { background: #e2e8f0; color: #0f172a; }
@@ -1337,7 +1516,7 @@
             <!-- Zone 1: Left Branding Stack -->
             <div class="flex flex-col justify-center select-none min-w-0 shrink cursor-pointer group" onclick="toggleDrawer()"
                 title="Menu">
-                <img src="./platts.png" alt="Platt's Air and Heat"
+                <img id="page1-platts-logo" data-conn-state="none" src="./platts.png" alt="Platt's Air and Heat"
                     class="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
                     onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
                 <div class="hidden text-xs md:text-sm font-black tracking-wider text-white">
@@ -1349,7 +1528,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.29.01</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.30.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2348,7 +2527,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.29.01</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.30.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4246,6 +4425,23 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Prompts no. 64 Part A: Nudge Pad (reuses window.renderNudgePad) -->
+                    <div id="smartModalNudgeSection" class="space-y-2 pt-2 border-t border-slate-200/70">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="text-slate-500 font-bold text-[10px] tracking-wider uppercase">Nudge Position</div>
+                            <span id="smartModalNudgeDeviceTag" class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600">Computer</span>
+                        </div>
+                        <div class="flex bg-slate-100 p-0.5 rounded border border-slate-200/50" role="group" aria-label="Nudge target">
+                            <button type="button" onclick="selectSmartModalNudgeTarget('value')" id="modalNudgeTarget-value"
+                                class="flex-1 py-1 text-center font-bold text-[10px] rounded cursor-pointer transition-all text-slate-500 hover:bg-white hover:text-slate-800">Value</button>
+                            <button type="button" onclick="selectSmartModalNudgeTarget('label')" id="modalNudgeTarget-label"
+                                class="flex-1 py-1 text-center font-bold text-[10px] rounded cursor-pointer transition-all text-slate-500 hover:bg-white hover:text-slate-800">Label</button>
+                            <button type="button" onclick="selectSmartModalNudgeTarget('header')" id="modalNudgeTarget-header"
+                                class="flex-1 py-1 text-center font-bold text-[10px] rounded cursor-pointer transition-all text-slate-500 hover:bg-white hover:text-slate-800">Header</button>
+                        </div>
+                        <div id="smartModalNudgePadHost" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5"></div>
+                    </div>
                 </div>
 
                 <!-- Smart Modal Label Font Size -->
@@ -4780,6 +4976,9 @@
         window.changeoutSignOut = function () {
             window.saveChangeoutAuth(null);
             window.CHANGEOUT_USER = null;
+            if (window.ChangeoutConnection && typeof window.ChangeoutConnection.markSignedOut === 'function') {
+                window.ChangeoutConnection.markSignedOut();
+            }
             window.HVAC_ISSUE_DETAILS = {};
             window.HVAC_ISSUES = {};
             HVAC_DATABASE = [];
@@ -6836,6 +7035,9 @@
 
         window.showVersionBadgeInfo = function (ev) {
             if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+            if (window.ChangeoutVersionCheck && typeof window.ChangeoutVersionCheck.handleBadgeTap === 'function') {
+                if (window.ChangeoutVersionCheck.handleBadgeTap(ev)) return;
+            }
             if (!window._CHANGEOUT_BADGE_EXPLAIN) window.renderVersionBadges();
             const msg = window._CHANGEOUT_BADGE_EXPLAIN || 'Version info unavailable';
             if (typeof showToast === 'function') showToast(msg);
@@ -6845,38 +7047,426 @@
             const sv = window.CHANGEOUT_SCRIPT_VERSION;
             const isTest = window.isChangeoutTestBuild();
             const stacked = (typeof appState === 'object' && appState && appState.versionBadgeStyle === 'stacked');
+            const vInfo = (window.ChangeoutVersionCheck && typeof window.ChangeoutVersionCheck.getState === 'function')
+                ? window.ChangeoutVersionCheck.getState()
+                : { pageState: 'unknown', remoteVersion: '' };
             ['navbarVerBadge', 'page2-version-badge'].forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
                 if (!el.dataset.pageVersion) el.dataset.pageVersion = el.textContent.trim();
                 const parts = window.formatVersionBadgeParts(el.dataset.pageVersion, sv, isTest);
-                window._CHANGEOUT_BADGE_EXPLAIN = parts.explain;
-                el.classList.toggle('text-amber-300', parts.isUnknown);
+                const isPage1 = (id === 'navbarVerBadge');
+                const pState = isPage1 ? (vInfo.pageState || 'unknown') : 'unknown';
+                const updateNote = (isPage1 && pState === 'update' && vInfo.remoteVersion)
+                    ? ` \u00b7 Newer version ${vInfo.remoteVersion} online (tap to reload)`
+                    : (isPage1 && pState === 'current' ? ' \u00b7 Up to date' : '');
+                window._CHANGEOUT_BADGE_EXPLAIN = parts.explain + updateNote;
+                el.classList.toggle('text-amber-300', !isPage1 && parts.isUnknown);
                 el.classList.toggle('ver-badge-stacked', stacked);
-                if (id === 'page2-version-badge') {
+                if (isPage1) {
+                    el.setAttribute('data-page-ver-state', pState);
+                    el.title = parts.explain + updateNote;
+                } else {
                     el.title = parts.explain + ' \u00b7 Double-click: Diff Mode \u00b7 Shift+Double-click: Export Configuration';
-                } else {
-                    el.title = parts.explain;
                 }
-                if (stacked) {
-                    el.textContent = '';
-                    const lineV = document.createElement('span');
-                    lineV.className = 'ver-badge-line ver-badge-v';
-                    lineV.textContent = parts.vPart;
-                    const sep = document.createElement('span');
-                    sep.className = 'ver-badge-sep';
-                    sep.textContent = ' \u00b7 ';
-                    const lineS = document.createElement('span');
-                    lineS.className = 'ver-badge-line ver-badge-s';
-                    lineS.textContent = parts.sPart;
-                    el.appendChild(lineV);
-                    el.appendChild(sep);
-                    el.appendChild(lineS);
-                } else {
-                    el.textContent = parts.vPart + ' \u00b7 ' + parts.sPart;
-                }
+                el.textContent = '';
+                const lineV = document.createElement('span');
+                lineV.className = (stacked ? 'ver-badge-line ' : '') + 'ver-badge-v';
+                if (isPage1) lineV.setAttribute('data-page-ver-state', pState);
+                lineV.textContent = parts.vPart;
+                const sep = document.createElement('span');
+                sep.className = 'ver-badge-sep';
+                sep.textContent = ' \u00b7 ';
+                const lineS = document.createElement('span');
+                lineS.className = (stacked ? 'ver-badge-line ' : '') + 'ver-badge-s' + (parts.isUnknown ? ' ver-script-unknown' : '');
+                lineS.textContent = parts.sPart;
+                el.appendChild(lineV);
+                el.appendChild(sep);
+                el.appendChild(lineS);
             });
         };
+
+        // ===== Prompts no. 64 Stage 1 Part B: Platt's Logo Connection Glow & 5-min Session Check-in =====
+        window.ChangeoutConnection = (function () {
+            const FRESH_MS = 5 * 60 * 1000;
+            let inFlight = 0;
+            let lastOkAt = 0;
+            let lastFailed = false;
+            let checkInRunning = false;
+            let checkInInterval = null;
+            let staleInterval = null;
+
+            function isSignedIn() {
+                if (window.CHANGEOUT_USER && window.CHANGEOUT_USER.email) return true;
+                const saved = (typeof window.readChangeoutAuth === 'function') ? window.readChangeoutAuth() : null;
+                return !!(saved && saved.session);
+            }
+            function computeState() {
+                if (inFlight > 0) return 'busy';
+                if (!isSignedIn()) return 'none';
+                if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'dim';
+                if (lastOkAt > 0 && !lastFailed && (Date.now() - lastOkAt) < FRESH_MS) return 'connected';
+                return 'dim';
+            }
+            function applyLogoState() {
+                const st = computeState();
+                const logo = document.getElementById('page1-platts-logo');
+                if (logo) logo.setAttribute('data-conn-state', st);
+                return st;
+            }
+            function beginCall() {
+                inFlight++;
+                applyLogoState();
+            }
+            function endCall(ok, hadSignedInResult) {
+                inFlight = Math.max(0, inFlight - 1);
+                if (ok && (hadSignedInResult || isSignedIn())) {
+                    lastOkAt = Date.now();
+                    lastFailed = false;
+                } else if (!ok) {
+                    lastFailed = true;
+                    lastOkAt = 0;
+                }
+                applyLogoState();
+            }
+            function markConnected(ts) {
+                lastOkAt = typeof ts === 'number' ? ts : Date.now();
+                lastFailed = false;
+                applyLogoState();
+            }
+            function markUnconfirmed() {
+                lastFailed = true;
+                lastOkAt = 0;
+                applyLogoState();
+            }
+            function markSignedOut() {
+                inFlight = 0;
+                lastOkAt = 0;
+                lastFailed = false;
+                applyLogoState();
+            }
+            async function runCheckIn(opts) {
+                const o = opts || {};
+                if (checkInRunning) return false;
+                if (!o.force && document.visibilityState === 'hidden') return false;
+                const saved = (typeof window.readChangeoutAuth === 'function') ? window.readChangeoutAuth() : null;
+                if (!saved || !saved.session) {
+                    applyLogoState();
+                    return false;
+                }
+                if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                    markUnconfirmed();
+                    return false;
+                }
+                if (!o.force && inFlight > 0) return false;
+                if (!o.force && lastOkAt > 0 && (Date.now() - lastOkAt) < 10000) {
+                    applyLogoState();
+                    return true;
+                }
+                checkInRunning = true;
+                try {
+                    const resp = await window.fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'session', session: saved.session })
+                    });
+                    if (!resp || !resp.ok) {
+                        markUnconfirmed();
+                        return false;
+                    }
+                    const json = await resp.json();
+                    if (json && json.scriptVersion) {
+                        const sv = String(json.scriptVersion).trim();
+                        if (/^v?\d+(?:\.\d+){1,3}(?:-[A-Za-z0-9.+-]{1,16})?$/i.test(sv)) {
+                            window.CHANGEOUT_SCRIPT_VERSION = sv;
+                            if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
+                        }
+                    }
+                    if (json && json.status === 'success' && !json.needSignIn) {
+                        markConnected();
+                        return true;
+                    }
+                    // Failed check-in ONLY dims the glow: no sign-in modal, no sign-out, no toast, prices stay on screen
+                    markUnconfirmed();
+                    return false;
+                } catch (e) {
+                    markUnconfirmed();
+                    return false;
+                } finally {
+                    checkInRunning = false;
+                }
+            }
+
+            // Wrap window.fetch once so EVERY script call (catalog, sign-in, permissions, proposals, check-in) pulses the logo cleanly
+            if (typeof window.fetch === 'function' && !window._changeoutFetchWrapped) {
+                const origFetch = window.fetch.bind(window);
+                window._changeoutFetchWrapped = true;
+                window.fetch = function (input, init) {
+                    const urlStr = typeof input === 'string' ? input : (input && input.url ? String(input.url) : '');
+                    const isScriptCall = !!(urlStr && (urlStr === API_URL || urlStr.indexOf(API_URL) === 0 || urlStr.indexOf('script.google.com') >= 0));
+                    if (!isScriptCall) return origFetch(input, init);
+                    beginCall();
+                    return origFetch(input, init).then(resp => {
+                        let settled = false;
+                        try {
+                            const cloned = resp.clone();
+                            cloned.json().then(json => {
+                                settled = true;
+                                const good = !!(resp.ok && json && !json.needSignIn && json.status !== 'auth_required'
+                                    && (json.status === 'success' || json.success === true || json.ok === true));
+                                endCall(good, !!(json && (json.session || json.user || json.email)));
+                            }).catch(() => {
+                                if (!settled) endCall(!!resp.ok, false);
+                            });
+                        } catch (e) {
+                            endCall(!!resp.ok, false);
+                        }
+                        return resp;
+                    }, err => {
+                        endCall(false, false);
+                        throw err;
+                    });
+                };
+            }
+
+            function startLoops() {
+                if (checkInInterval) return;
+                applyLogoState();
+                checkInInterval = setInterval(() => {
+                    if (document.visibilityState === 'visible') runCheckIn();
+                }, FRESH_MS);
+                staleInterval = setInterval(() => {
+                    applyLogoState();
+                }, 15000);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') {
+                        applyLogoState();
+                        runCheckIn();
+                    }
+                });
+                window.addEventListener('online', () => { runCheckIn(); });
+                window.addEventListener('offline', () => { markUnconfirmed(); });
+            }
+
+            return {
+                beginCall, endCall, markConnected, markUnconfirmed, markSignedOut,
+                runCheckIn, startLoops,
+                getState: computeState,
+                refreshState: applyLogoState,
+                isBusy: () => inFlight > 0,
+                _setLastOkAtForTest: (ts) => { lastOkAt = ts; lastFailed = false; applyLogoState(); }
+            };
+        })();
+
+        // ===== Prompts no. 64 Stage 1 Part C: version.json Check, Green/Amber Badge & Safe Idle Auto-Reload =====
+        window.ChangeoutVersionCheck = (function () {
+            const POLL_MS = 2 * 60 * 1000;
+            const AUTO_RELOAD_KEY = 'changeout_auto_reloaded_ver_v1';
+            let idleThresholdMs = 60 * 1000;
+            let pageState = 'unknown'; // 'unknown' | 'current' | 'update'
+            let remoteVersion = '';
+            let remoteBuiltAt = '';
+            let checking = false;
+            let lastActivityAt = Date.now();
+            let pollTimer = null;
+            let idleTimer = null;
+            let customReloadNav = null;
+
+            function parseVer(v) {
+                const m = /^v?(\d+)\.(\d+)\.(\d+)$/i.exec(String(v || '').trim());
+                if (!m) return null;
+                return [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)];
+            }
+            function cmpVer(a, b) {
+                for (let i = 0; i < 3; i++) {
+                    if (a[i] !== b[i]) return a[i] > b[i] ? 1 : -1;
+                }
+                return 0;
+            }
+            function getLocalVersion() {
+                const badge = document.getElementById('navbarVerBadge');
+                if (badge && badge.dataset && badge.dataset.pageVersion) return badge.dataset.pageVersion;
+                const m = /v\d{2}\.\d{2}\.\d{2}/i.exec(document.title || '');
+                return m ? m[0] : '';
+            }
+            function buildReloadUrl(ver) {
+                try {
+                    const u = new URL(window.location.href);
+                    u.searchParams.set('v', ver);
+                    return u.toString();
+                } catch (e) {
+                    return '?v=' + encodeURIComponent(ver);
+                }
+            }
+            function performReload(ver) {
+                const url = buildReloadUrl(ver || remoteVersion || String(Date.now()));
+                if (typeof customReloadNav === 'function') {
+                    customReloadNav(url, ver);
+                    return;
+                }
+                window.location.assign(url);
+            }
+            function hasCartOrProposalWork() {
+                if (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows) && selectedProposalRows.length > 0) return true;
+                const zoneB = document.getElementById('zone-b-proposal');
+                if (zoneB && !zoneB.classList.contains('hidden')) return true;
+                if (window.proposalWorkingDraft && typeof window.proposalWorkingDraft.isBlank === 'function' && typeof window.proposalWorkingDraft.capture === 'function') {
+                    try { if (!window.proposalWorkingDraft.isBlank(window.proposalWorkingDraft.capture())) return true; } catch (e) {}
+                }
+                return false;
+            }
+            function isVisibleBox(el) {
+                if (!el) return false;
+                if (el.classList && el.classList.contains('hidden')) return false;
+                const cs = getComputedStyle(el);
+                if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+                const r = el.getBoundingClientRect();
+                return r.width > 10 && r.height > 10;
+            }
+            function isAnyWindowOrLayoutOpen() {
+                const modalIds = [
+                    'smartModal', 'settingsDrawer', 'headerFilterModal', 'systemDetailsModal',
+                    'issue-detail-modal', 'audit-modal', 'changeout-signin-overlay',
+                    'proposal-bar-settings-panel', 'proposalLoadModal',
+                    'version-reload-confirm-modal', 'siteSetupModal', 'quickQuoteModal'
+                ];
+                for (let i = 0; i < modalIds.length; i++) {
+                    if (isVisibleBox(document.getElementById(modalIds[i]))) return true;
+                }
+                const pops = document.querySelectorAll('#cfb-more-popover, #coastal-filter-popover, .cfb-inline-menu, [role="dialog"]');
+                for (let i = 0; i < pops.length; i++) {
+                    if (isVisibleBox(pops[i])) return true;
+                }
+                return false;
+            }
+            function isTypingActive() {
+                const ae = document.activeElement;
+                if (!ae) return false;
+                const tag = String(ae.tagName || '').toUpperCase();
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ae.isContentEditable) return true;
+                return false;
+            }
+            function canAutoReloadNow() {
+                if (pageState !== 'update' || !remoteVersion) return false;
+                if (document.visibilityState !== 'visible') return false;
+                try {
+                    if (sessionStorage.getItem(AUTO_RELOAD_KEY) === remoteVersion) return false;
+                } catch (e) { return false; }
+                if (hasCartOrProposalWork()) return false;
+                if (isAnyWindowOrLayoutOpen()) return false;
+                if (isTypingActive()) return false;
+                if (window.ChangeoutConnection && typeof window.ChangeoutConnection.isBusy === 'function' && window.ChangeoutConnection.isBusy()) return false;
+                if ((Date.now() - lastActivityAt) < idleThresholdMs) return false;
+                return true;
+            }
+            function maybeAutoReload() {
+                if (!canAutoReloadNow()) return false;
+                try { sessionStorage.setItem(AUTO_RELOAD_KEY, remoteVersion); } catch (e) { return false; }
+                performReload(remoteVersion);
+                return true;
+            }
+            function closeReloadConfirmModal() {
+                const el = document.getElementById('version-reload-confirm-modal');
+                if (el) el.remove();
+            }
+            function openReloadConfirmModal() {
+                closeReloadConfirmModal();
+                // Save draft the usual way first before asking!
+                if (window.proposalWorkingDraft && typeof window.proposalWorkingDraft.saveNow === 'function') {
+                    try { window.proposalWorkingDraft.saveNow(); } catch (e) {}
+                }
+                const wrap = document.createElement('div');
+                wrap.id = 'version-reload-confirm-modal';
+                wrap.setAttribute('role', 'dialog');
+                wrap.setAttribute('aria-modal', 'true');
+                wrap.className = 'fixed inset-0 z-[9999] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4';
+                wrap.innerHTML = `
+                    <div class="vrc-card w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Update Ready</div>
+                            <h3 class="text-base font-black">Reload to ${remoteVersion}?</h3>
+                            <p class="vrc-sub text-xs text-slate-400 leading-relaxed">Your current draft has been saved. Reload now to load the newest version, or keep working and reload later.</p>
+                        </div>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" id="vrc-not-now-btn" class="vrc-cancel px-3 py-1.5 rounded-lg border border-slate-600 bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer">Not now</button>
+                            <button type="button" id="vrc-reload-btn" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer">Reload</button>
+                        </div>
+                    </div>
+                `;
+                wrap.addEventListener('click', ev => { if (ev.target === wrap) closeReloadConfirmModal(); });
+                document.body.appendChild(wrap);
+                const btnCancel = document.getElementById('vrc-not-now-btn');
+                const btnReload = document.getElementById('vrc-reload-btn');
+                if (btnCancel) btnCancel.onclick = () => closeReloadConfirmModal();
+                if (btnReload) btnReload.onclick = () => {
+                    closeReloadConfirmModal();
+                    performReload(remoteVersion);
+                };
+            }
+            function handleBadgeTap(ev) {
+                const tgt = ev && ev.currentTarget ? ev.currentTarget : (ev && ev.target ? ev.target.closest('#navbarVerBadge') : null);
+                if (tgt && tgt.id && tgt.id !== 'navbarVerBadge') return false;
+                if (pageState !== 'update' || !remoteVersion) return false;
+                if (hasCartOrProposalWork()) {
+                    openReloadConfirmModal();
+                } else {
+                    performReload(remoteVersion);
+                }
+                return true;
+            }
+            async function checkNow(opts) {
+                const o = opts || {};
+                if (checking) return pageState;
+                if (!o.force && document.visibilityState === 'hidden') return pageState;
+                checking = true;
+                try {
+                    const resp = await window.fetch('./version.json?_=' + Date.now(), { cache: 'no-store' });
+                    if (!resp || !resp.ok) return pageState;
+                    const json = await resp.json();
+                    const rVer = json && typeof json.version === 'string' ? json.version.trim() : '';
+                    const parsedRemote = parseVer(rVer);
+                    const parsedLocal = parseVer(getLocalVersion());
+                    if (!parsedRemote || !parsedLocal) return pageState;
+                    remoteVersion = rVer;
+                    remoteBuiltAt = json && typeof json.builtAt === 'string' ? json.builtAt : '';
+                    pageState = cmpVer(parsedRemote, parsedLocal) > 0 ? 'update' : 'current';
+                    if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
+                    if (pageState === 'update') maybeAutoReload();
+                    return pageState;
+                } catch (e) {
+                    // No connection or broken version.json = no change, no message
+                    return pageState;
+                } finally {
+                    checking = false;
+                }
+            }
+            function touchActivity() { lastActivityAt = Date.now(); }
+            function startLoops() {
+                if (pollTimer) return;
+                ['pointerdown', 'keydown', 'touchstart', 'input', 'scroll'].forEach(evt => {
+                    window.addEventListener(evt, touchActivity, { passive: true, capture: true });
+                });
+                checkNow();
+                pollTimer = setInterval(() => {
+                    if (document.visibilityState === 'visible') checkNow();
+                }, POLL_MS);
+                idleTimer = setInterval(() => {
+                    if (pageState === 'update') maybeAutoReload();
+                }, 10000);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'visible') checkNow();
+                });
+                window.addEventListener('online', () => { checkNow(); });
+            }
+
+            return {
+                checkNow, startLoops, handleBadgeTap, maybeAutoReload, canAutoReloadNow,
+                getState: () => ({ pageState, remoteVersion, remoteBuiltAt }),
+                _setIdleMsForTest: (ms) => { idleThresholdMs = ms; },
+                _setLastActivityAtForTest: (ts) => { lastActivityAt = ts; },
+                _setReloadNavForTest: (fn) => { customReloadNav = fn; }
+            };
+        })();
 
         // Prompts no. 60 Stage 1: Owner-only Old/New Price Book switch (per browser tab), PREVIEW banner & clear-cart confirm
         const CHANGEOUT_BOOK_TAB_KEY = 'changeout_price_book_tab_v1';
@@ -7191,6 +7781,12 @@
             if (saved && saved.role) {
                 window.CHANGEOUT_USER = { email: saved.email, name: saved.name, role: saved.role };
                 window.renderAuthUserPill();
+            }
+            if (window.ChangeoutConnection && typeof window.ChangeoutConnection.startLoops === 'function') {
+                window.ChangeoutConnection.startLoops();
+            }
+            if (window.ChangeoutVersionCheck && typeof window.ChangeoutVersionCheck.startLoops === 'function') {
+                window.ChangeoutVersionCheck.startLoops();
             }
             window.loadChangeoutCatalog();
         });
@@ -9999,7 +10595,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.29.01',
+                appVersion: 'v10.30.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10193,7 +10789,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.29.01_${stamp}.json`;
+                `platts_config_v10.30.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18481,6 +19077,8 @@
             });
             if (tab === "mapping") {
                 renderModalMappingGrid();
+            } else if (tab === "style" && typeof window.renderSmartModalNudgePad === 'function') {
+                window.renderSmartModalNudgePad();
             }
         }
 
@@ -18906,7 +19504,185 @@
             if (activeSmartModalTab === "mapping") {
                 renderModalMappingGrid();
             }
+            if (typeof window.renderSmartModalNudgePad === 'function') {
+                window.renderSmartModalNudgePad();
+            }
         }
+
+        // ===== Prompts no. 64 Stage 1 Part A: Card Box Nudge Pad (reuses window.renderNudgePad from src/34) =====
+        let smartModalNudgeTarget = 'value'; // 'value' | 'label' | 'header'
+        let _smartNudgeHoldTimeout = null;
+        let _smartNudgeHoldInterval = null;
+
+        window.getCardNudgeDeviceKind = function () {
+            if (typeof window.getFilterBarDeviceKind === 'function') return window.getFilterBarDeviceKind();
+            const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+            return vw < 768 ? 'phone' : 'desktop';
+        };
+
+        window.getSubNudge = function (sub, target, deviceKind) {
+            const dev = deviceKind || window.getCardNudgeDeviceKind();
+            const t = (target === 'label' || target === 'header') ? target : 'value';
+            const n = sub && sub.nudge && sub.nudge[dev] && sub.nudge[dev][t];
+            if (!n || typeof n !== 'object') return { x: 0, y: 0 };
+            const x = Number.isFinite(Number(n.x)) ? Math.round(Number(n.x)) : 0;
+            const y = Number.isFinite(Number(n.y)) ? Math.round(Number(n.y)) : 0;
+            return { x, y };
+        };
+
+        window.setSubNudge = function (sub, target, x, y, deviceKind) {
+            if (!sub || typeof sub !== 'object') return;
+            const dev = deviceKind || window.getCardNudgeDeviceKind();
+            const t = (target === 'label' || target === 'header') ? target : 'value';
+            const nx = Math.max(-240, Math.min(240, Math.round(Number(x) || 0)));
+            const ny = Math.max(-240, Math.min(240, Math.round(Number(y) || 0)));
+            if (nx === 0 && ny === 0) {
+                if (sub.nudge && sub.nudge[dev]) {
+                    delete sub.nudge[dev][t];
+                    if (Object.keys(sub.nudge[dev]).length === 0) delete sub.nudge[dev];
+                }
+                if (sub.nudge && Object.keys(sub.nudge).length === 0) delete sub.nudge;
+                return;
+            }
+            if (!sub.nudge || typeof sub.nudge !== 'object') sub.nudge = {};
+            if (!sub.nudge[dev] || typeof sub.nudge[dev] !== 'object') sub.nudge[dev] = {};
+            sub.nudge[dev][t] = { x: nx, y: ny };
+        };
+
+        window.formatNudgePlain = function (x, y) {
+            const nx = Math.round(Number(x) || 0);
+            const ny = Math.round(Number(y) || 0);
+            if (nx === 0 && ny === 0) return 'Centered (0)';
+            const parts = [];
+            if (nx > 0) parts.push('Right ' + nx);
+            else if (nx < 0) parts.push('Left ' + Math.abs(nx));
+            if (ny < 0) parts.push('up ' + Math.abs(ny));
+            else if (ny > 0) parts.push('down ' + ny);
+            const s = parts.join(', ');
+            return s.charAt(0).toUpperCase() + s.slice(1);
+        };
+
+        function _stopSmartNudgeHold() {
+            if (_smartNudgeHoldTimeout) { clearTimeout(_smartNudgeHoldTimeout); _smartNudgeHoldTimeout = null; }
+            if (_smartNudgeHoldInterval) { clearInterval(_smartNudgeHoldInterval); _smartNudgeHoldInterval = null; }
+        }
+
+        window.selectSmartModalNudgeTarget = function (target) {
+            smartModalNudgeTarget = (target === 'label' || target === 'header') ? target : 'value';
+            window.renderSmartModalNudgePad();
+        };
+
+        window.renderSmartModalNudgePad = function () {
+            const host = document.getElementById('smartModalNudgePadHost');
+            if (!host) return;
+            const dev = window.getCardNudgeDeviceKind();
+            const devTag = document.getElementById('smartModalNudgeDeviceTag');
+            if (devTag) devTag.textContent = dev === 'phone' ? 'Phone' : 'Computer';
+
+            ['value', 'label', 'header'].forEach(t => {
+                const btn = document.getElementById('modalNudgeTarget-' + t);
+                if (!btn) return;
+                if (smartModalNudgeTarget === t) {
+                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
+                    btn.setAttribute('aria-pressed', 'true');
+                } else {
+                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
+                    btn.setAttribute('aria-pressed', 'false');
+                }
+            });
+
+            if (dragContext.currentColIndex === null) {
+                host.innerHTML = '';
+                return;
+            }
+            const col = appState.columns[dragContext.currentColIndex];
+            const pill = col && col.pills[dragContext.currentPillIndex];
+            const sub = pill && pill.subdivisions[dragContext.currentSubIndex];
+            if (!sub) return;
+
+            const cur = window.getSubNudge(sub, smartModalNudgeTarget, dev);
+            const targetLabel = smartModalNudgeTarget === 'label' ? 'Label' : (smartModalNudgeTarget === 'header' ? 'Header' : 'Value');
+            const plainTxt = window.formatNudgePlain(cur.x, cur.y);
+
+            if (typeof window.renderNudgePad === 'function') {
+                host.innerHTML = window.renderNudgePad({
+                    label: targetLabel + ' nudge',
+                    x: cur.x,
+                    y: cur.y,
+                    unit: 'px',
+                    coarse: 5,
+                    readoutHtml: '<span data-smart-nudge-readout="1">' + plainTxt + '</span>',
+                    attrs: dir => 'data-smart-nudge-dir="' + dir + '"'
+                });
+            }
+
+            host.querySelectorAll('button[data-smart-nudge-dir]').forEach(btn => {
+                const dir = btn.getAttribute('data-smart-nudge-dir');
+                let didHold = false;
+                btn.addEventListener('pointerdown', ev => {
+                    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+                    didHold = false;
+                    _stopSmartNudgeHold();
+                    if (dir === 'center') return;
+                    const shiftHeld = !!ev.shiftKey;
+                    _smartNudgeHoldTimeout = setTimeout(() => {
+                        didHold = true;
+                        window.handleSmartModalNudge(dir, { shiftKey: shiftHeld });
+                        _smartNudgeHoldInterval = setInterval(() => {
+                            window.handleSmartModalNudge(dir, { shiftKey: shiftHeld });
+                        }, 70);
+                    }, 350);
+                });
+                const clearHold = () => _stopSmartNudgeHold();
+                btn.addEventListener('pointerup', clearHold);
+                btn.addEventListener('pointerleave', clearHold);
+                btn.addEventListener('pointercancel', clearHold);
+                btn.addEventListener('click', ev => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    _stopSmartNudgeHold();
+                    if (didHold) { didHold = false; return; }
+                    window.handleSmartModalNudge(dir, ev);
+                });
+            });
+        };
+
+        window.handleSmartModalNudge = function (dir, ev) {
+            if (dragContext.currentColIndex === null) return;
+            const c = dragContext.currentColIndex;
+            const p = dragContext.currentPillIndex;
+            const s = dragContext.currentSubIndex;
+            const col = appState.columns[c];
+            const pill = col && col.pills[p];
+            const sub = pill && pill.subdivisions[s];
+            if (!sub) return;
+
+            const dev = window.getCardNudgeDeviceKind();
+            const cur = window.getSubNudge(sub, smartModalNudgeTarget, dev);
+            const step = (ev && ev.shiftKey) ? 5 : 1;
+            let nextX = cur.x;
+            let nextY = cur.y;
+            if (dir === 'center') { nextX = 0; nextY = 0; }
+            else if (dir === 'left') nextX -= step;
+            else if (dir === 'right') nextX += step;
+            else if (dir === 'up') nextY -= step;
+            else if (dir === 'down') nextY += step;
+            else return;
+
+            // Stop at the box edge interactively so readout doesn't drift past what fits in the current box
+            if (dir !== 'center' && typeof window.measureNudgeBoundsForCell === 'function') {
+                const bounds = window.measureNudgeBoundsForCell(c, p, s, smartModalNudgeTarget);
+                if (bounds) {
+                    nextX = Math.max(bounds.minX, Math.min(bounds.maxX, nextX));
+                    nextY = Math.max(bounds.minY, Math.min(bounds.maxY, nextY));
+                }
+            }
+
+            window.setSubNudge(sub, smartModalNudgeTarget, nextX, nextY, dev);
+            saveAppState();
+            renderGrid();
+            window.renderSmartModalNudgePad();
+        };
 
         function handleModalFlex(val) {
             if (dragContext.currentColIndex === null) return;
@@ -19020,6 +19796,7 @@
         }
 
         function closeSmartModal() {
+            if (typeof _stopSmartNudgeHold === 'function') _stopSmartNudgeHold();
             document.getElementById("smartModal").classList.add("hidden");
             dragContext.currentColIndex = null;
             dragContext.currentPillIndex = null;
@@ -19812,6 +20589,9 @@
             summaryBar.className = "flex justify-center items-center py-2 px-4 cursor-pointer select-none list-none text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-blue-300 transition-colors bg-slate-950 border-b border-slate-800 [&::-webkit-details-marker]:hidden shadow-inner";
             summaryBar.innerHTML = `<span class="text-slate-500 text-xs font-bold tracking-widest uppercase">(Tap to Expand / Collapse Headers)</span>`;
             headerDetails.appendChild(summaryBar);
+            headerDetails.addEventListener('toggle', () => {
+                if (typeof window.applyCardNudges === 'function') window.applyCardNudges();
+            });
 
             const matchCounter = document.getElementById('master-match-counter');
             if (matchCounter) {
@@ -19887,9 +20667,16 @@
                         subBody.className = `flex flex-col w-full h-full min-h-0 overflow-hidden ${valignClass} ${alignClass} py-1`;
 
                         const labelEl = document.createElement("div");
-                        labelEl.className = "font-display font-extrabold tracking-tight uppercase leading-snug break-words";
+                        labelEl.className = "header-label-text font-display font-extrabold tracking-tight uppercase leading-snug break-words";
                         labelEl.style.fontSize = `${sub.labelFontSize || 11}px`;
                         labelEl.textContent = sub.label || "MAPPED FIELD";
+                        labelEl.setAttribute("data-nudge-cell", `${c}:${pIdx}:${sIdx}`);
+                        labelEl.setAttribute("data-nudge-target", "header");
+                        const hdrNudge = (typeof window.getSubNudge === 'function') ? window.getSubNudge(sub, 'header') : { x: 0, y: 0 };
+                        if (hdrNudge.x !== 0 || hdrNudge.y !== 0) {
+                            labelEl.setAttribute("data-nudge-x", String(hdrNudge.x));
+                            labelEl.setAttribute("data-nudge-y", String(hdrNudge.y));
+                        }
 
                         subBody.appendChild(labelEl);
                         subCell.appendChild(subBody);
@@ -20382,6 +21169,26 @@
                             }
 
                             subBody.innerHTML = bodyHtml;
+                            const valSlotEl = subBody.querySelector('.grid-data-slot');
+                            if (valSlotEl) {
+                                valSlotEl.setAttribute('data-nudge-cell', `${c}:${pIdx}:${sIdx}`);
+                                valSlotEl.setAttribute('data-nudge-target', 'value');
+                                const vn = (typeof window.getSubNudge === 'function') ? window.getSubNudge(sub, 'value') : { x: 0, y: 0 };
+                                if (vn.x !== 0 || vn.y !== 0) {
+                                    valSlotEl.setAttribute('data-nudge-x', String(vn.x));
+                                    valSlotEl.setAttribute('data-nudge-y', String(vn.y));
+                                }
+                            }
+                            const lblSlotEl = subBody.querySelector('.grid-label-slot');
+                            if (lblSlotEl) {
+                                lblSlotEl.setAttribute('data-nudge-cell', `${c}:${pIdx}:${sIdx}`);
+                                lblSlotEl.setAttribute('data-nudge-target', 'label');
+                                const ln = (typeof window.getSubNudge === 'function') ? window.getSubNudge(sub, 'label') : { x: 0, y: 0 };
+                                if (ln.x !== 0 || ln.y !== 0) {
+                                    lblSlotEl.setAttribute('data-nudge-x', String(ln.x));
+                                    lblSlotEl.setAttribute('data-nudge-y', String(ln.y));
+                                }
+                            }
                             subCell.appendChild(subBody);
 
                             // TASK 4: Wire brand cell click to proposal row toggle (filter icon button stops propagation & filters Brand!)
@@ -20720,8 +21527,72 @@
             // 3) Point 3 final pass: refine push-right padding using final fitted font sizes
             applyInlineCenterPush();
 
-            // 4) Place each card filter icon in a free corner AFTER text layout so it never touches text
+            // 4) Prompts no. 64 Part A: Apply edge-clamped card & header nudges (zero nudge = untouched; narrow screens clamp without mutating saved numbers)
+            if (typeof window.applyCardNudges === 'function') {
+                window.applyCardNudges();
+            }
+
+            // 5) Place each card filter icon in a free corner AFTER text layout & nudges so it never touches text
             window.positionCardFilterButtons();
+        };
+
+        function _measureElementNudgeLimits(el) {
+            if (!el) return null;
+            const cell = el.closest('.group\\/data, .group\\/sub') || el.parentElement;
+            if (!cell) return null;
+            const cellRect = cell.getBoundingClientRect();
+            if (cellRect.width <= 8 || cellRect.height <= 8) return null;
+            const prevTransform = el.style.transform;
+            el.style.transform = '';
+            const rects = _collectRenderedGlyphRects(el);
+            el.style.transform = prevTransform;
+            if (!rects.length) return null;
+            const gLeft = Math.min(...rects.map(r => r.left));
+            const gRight = Math.max(...rects.map(r => r.right));
+            const gTop = Math.min(...rects.map(r => r.top));
+            const gBottom = Math.max(...rects.map(r => r.bottom));
+            const stripH = (typeof appState === 'object' && appState && Number(appState.indicatorStripHeight)) ? Number(appState.indicatorStripHeight) : 6;
+            const pad = 2;
+            const rawMinX = Math.ceil((cellRect.left + pad) - gLeft);
+            const rawMaxX = Math.floor((cellRect.right - pad) - gRight);
+            const rawMinY = Math.ceil((cellRect.top + pad) - gTop);
+            const rawMaxY = Math.floor((cellRect.bottom - stripH - pad) - gBottom);
+            return {
+                minX: Math.min(0, rawMinX),
+                maxX: Math.max(0, rawMaxX),
+                minY: Math.min(0, rawMinY),
+                maxY: Math.max(0, rawMaxY)
+            };
+        }
+
+        window.measureNudgeBoundsForCell = function (c, p, s, target) {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return null;
+            const t = (target === 'label' || target === 'header') ? target : 'value';
+            const el = grid.querySelector(`[data-nudge-cell="${c}:${p}:${s}"][data-nudge-target="${t}"]`);
+            if (!el) return null;
+            return _measureElementNudgeLimits(el);
+        };
+
+        window.applyCardNudges = function () {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return;
+            grid.querySelectorAll('[data-nudge-x], [data-nudge-y]').forEach(el => {
+                const sx = Number(el.getAttribute('data-nudge-x')) || 0;
+                const sy = Number(el.getAttribute('data-nudge-y')) || 0;
+                if (sx === 0 && sy === 0) {
+                    el.style.transform = '';
+                    return;
+                }
+                const lim = _measureElementNudgeLimits(el);
+                if (!lim) {
+                    el.style.transform = `translate(${sx}px, ${sy}px)`;
+                    return;
+                }
+                const effX = Math.max(lim.minX, Math.min(lim.maxX, sx));
+                const effY = Math.max(lim.minY, Math.min(lim.maxY, sy));
+                el.style.transform = (effX === 0 && effY === 0) ? '' : `translate(${effX}px, ${effY}px)`;
+            });
         };
 
         if (!window._gridFitResizeBound) {
@@ -20731,6 +21602,22 @@
                 clearTimeout(_fitTimer);
                 _fitTimer = setTimeout(() => {
                     if (typeof window.fitGridCellsToBoxes === 'function') window.fitGridCellsToBoxes();
+                    const sm = document.getElementById('smartModal');
+                    if (sm && !sm.classList.contains('hidden')) {
+                        const r = sm.getBoundingClientRect();
+                        const vw = window.innerWidth;
+                        const vh = window.innerHeight;
+                        if (r.right > vw - 8 || r.left < 8) {
+                            sm.style.left = Math.max(8, Math.round((vw - r.width) / 2)) + 'px';
+                            sm.style.transform = 'none';
+                        }
+                        if (r.bottom > vh - 8 && r.top > 20) {
+                            sm.style.top = Math.max(12, Math.round(vh - r.height - 12)) + 'px';
+                        }
+                        if (typeof window.renderSmartModalNudgePad === 'function') {
+                            window.renderSmartModalNudgePad();
+                        }
+                    }
                 }, 120);
             });
         }
@@ -22667,7 +23554,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.29.01',
+                appVersion: 'v10.30.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -22677,7 +23564,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.29.01.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.30.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -22701,7 +23588,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.29.01',
+                appVersion: 'v10.30.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -22710,7 +23597,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.29.01.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.30.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -34026,7 +34913,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.29.01';
+            const APP_VERSION = 'v10.30.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -34336,7 +35223,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.29.01';
+            const APP_VERSION = 'v10.30.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -36468,7 +37355,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.29.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.30.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -36516,9 +37403,12 @@
                 const key = (dir, glyph, name) => '<button type="button" ' + cfg.attrs(dir) + ' title="' + name + (dir === 'center' ? '' : ' (Shift+click: ' + big + ' ' + u + ')') + '" aria-label="' + name +
                     '" class="pbe-btn w-8 h-8 bg-slate-700 hover:bg-slate-600 rounded text-white font-bold cursor-pointer">' + glyph + '</button>';
                 const gap = '<span class="pbe-btn inline-block w-8 h-8"></span>';
-                return '<div data-nudge-pad="1" class="flex items-center justify-between gap-3 py-1"><div class="space-y-0.5"><div class="pbe-label text-xs text-slate-300">' + (cfg.label || 'Nudge') +
-                    '</div><div class="pbe-readout text-xs font-bold text-slate-100 leading-snug" data-nudge-readout="1">X ' + signed(x) + ' ' + u + '<br>Y ' + signed(y) + ' ' + u + '</div></div>' +
-                    '<div class="grid grid-cols-3 gap-1">' + gap + key('up', '↑', 'Up') + gap + key('left', '←', 'Left') + key('center', '•', 'Reset X and Y to 0') + key('right', '→', 'Right') + gap + key('down', '↓', 'Down') + gap + '</div></div>';
+                const readout = (cfg.readoutHtml !== undefined && cfg.readoutHtml !== null)
+                    ? cfg.readoutHtml
+                    : ('X ' + signed(x) + ' ' + u + '<br>Y ' + signed(y) + ' ' + u);
+                return '<div data-nudge-pad="1" class="flex items-center justify-between gap-3 py-1"><div class="space-y-0.5 min-w-0"><div class="pbe-label text-xs text-slate-300">' + (cfg.label || 'Nudge') +
+                    '</div><div class="pbe-readout text-xs font-bold text-slate-100 leading-snug" data-nudge-readout="1">' + readout + '</div></div>' +
+                    '<div class="grid grid-cols-3 gap-1 shrink-0">' + gap + key('up', '↑', 'Up') + gap + key('left', '←', 'Left') + key('center', '•', 'Reset X and Y to 0') + key('right', '→', 'Right') + gap + key('down', '↓', 'Down') + gap + '</div></div>';
             }
             window.renderNudgePad = nudgePadHtml;
             function styleAct(layout, p, act, arg, coarse) {
@@ -37134,7 +38024,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.29.01',
+                version: 'v10.30.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -37211,7 +38101,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.29.01';
+            const APP_VERSION = 'v10.30.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
