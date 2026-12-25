@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.31.00 · 2026-12-25 08:55 | New System Words (System Type, Style, Equipment, Coastal / Standard), Price Badge Colors & Column-Order Independence -->
+<!-- Changeout Lookup v10.32.00 · 2026-12-25 14:35 | Floating Card Edit Window (Step 1 of 2), Desktop Exact Font Sizes, Day-1 A4 Calibration, Daylight Settings & Phone STYLE/COASTAL Fix -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.31.00</title>
+    <title>Changeout Lookup v10.32.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1201,8 +1201,8 @@
         body.light-theme #page1-header #master-match-counter { background-color: #d1fae5 !important; color: #065f46 !important; border-color: #10b981 !important; }
         body.light-theme #page1-header #navbarVerBadge { background-color: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #60a5fa !important; }
         body.light-theme #page1-header #navbarVerBadge.text-amber-300 { background-color: #fef3c7 !important; color: #78350f !important; border-color: #d97706 !important; }
-        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):not(.cfb-chip):not(.cfb-btn):not(.cfb-seg-btn):not(.cfb-step-btn):not(.cfb-toggle-pill):not(.cfb-chip-clear):not(.cfb-warn-close) { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
-        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):not(.cfb-chip):not(.cfb-btn):not(.cfb-seg-btn):not(.cfb-step-btn):not(.cfb-toggle-pill):not(.cfb-chip-clear):not(.cfb-warn-close):hover { background-color: #e2e8f0 !important; color: #0f172a !important; }
+        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):not(.is-edit-active):not(.cfb-chip):not(.cfb-btn):not(.cfb-seg-btn):not(.cfb-step-btn):not(.cfb-toggle-pill):not(.cfb-chip-clear):not(.cfb-warn-close) { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
+        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):not(.is-edit-active):not(.cfb-chip):not(.cfb-btn):not(.cfb-seg-btn):not(.cfb-step-btn):not(.cfb-toggle-pill):not(.cfb-chip-clear):not(.cfb-warn-close):hover { background-color: #e2e8f0 !important; color: #0f172a !important; }
         body.light-theme #page1-header #btnNewQuote { color: #be123c !important; }
         body.light-theme #top-ribbon-drawer { background-color: #f8fafc !important; border-top-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme #top-ribbon-drawer .text-amber-300 { color: #92400e !important; }
@@ -1498,6 +1498,309 @@
             border-color: #d97706 !important;
             color: #78350f !important;
         }
+
+        /* Prompts no. 66 Part E2: Daylight readability for Page 1 Settings header, Dims/Inspect/Prefs tabs, Toggle App Fullscreen & Close Panel */
+        body.light-theme #settingsDrawer #page1-settings-header {
+            background-color: #f1f5f9 !important;
+            border-bottom-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #settingsDrawer #page1-settings-header span,
+        body.light-theme #settingsDrawer #page1-settings-header button {
+            color: #0f172a !important;
+        }
+        body.light-theme #settingsDrawer #tabsHeader {
+            background-color: #e2e8f0 !important;
+            border-bottom-color: #cbd5e1 !important;
+        }
+        body.light-theme #settingsDrawer #tabsHeader button {
+            color: #334155 !important;
+            background-color: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        body.light-theme #settingsDrawer #tabsHeader button:hover {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #settingsDrawer #tabsHeader button.bg-blue-600\/20 {
+            background-color: #dbeafe !important;
+            border-color: #3b82f6 !important;
+            color: #1e40af !important;
+        }
+        body.light-theme #settingsDrawer #btnToggleAppFullscreen {
+            background-color: #1e293b !important;
+            border-color: #0f172a !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #settingsDrawer #btnToggleAppFullscreen span,
+        body.light-theme #settingsDrawer #btnToggleAppFullscreen i {
+            color: #ffffff !important;
+        }
+        body.light-theme #settingsDrawer #btnToggleAppFullscreen:hover {
+            background-color: #0f172a !important;
+        }
+        body.light-theme #settingsDrawer #settingsDrawerFooter {
+            background-color: #f1f5f9 !important;
+            border-top-color: #cbd5e1 !important;
+        }
+        body.light-theme #settingsDrawer #btnCloseSettingsDrawer {
+            background-color: #e2e8f0 !important;
+            border: 1px solid #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #settingsDrawer #btnCloseSettingsDrawer:hover {
+            background-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+
+        /* Prompts no. 66 Parts B, C, D: Card Edit Mode, Selection Frames & Floating Edit Window */
+        #editLayoutBtn.is-edit-active {
+            background-color: #0891b2 !important;
+            border-color: #22d3ee !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35), 0 0 12px rgba(6, 182, 212, 0.5) !important;
+        }
+        body.light-theme #page1-header #editLayoutBtn.is-edit-active {
+            background-color: #0284c7 !important;
+            border-color: #0369a1 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.3) !important;
+        }
+        body.card-edit-mode .card-filter-btn {
+            display: none !important;
+        }
+        body.card-edit-mode .micro-indicator {
+            pointer-events: none !important;
+            opacity: 0.15 !important;
+        }
+        body.card-edit-mode [data-edit-cell],
+        body.card-edit-mode [data-edit-header-cell] {
+            cursor: pointer !important;
+        }
+        .edit-pick-primary {
+            outline: 2.5px solid #22d3ee !important;
+            outline-offset: -2px !important;
+            box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 12px rgba(34, 211, 238, 0.35) !important;
+            z-index: 15 !important;
+        }
+        .edit-pick-mirror {
+            outline: 1.5px dashed rgba(34, 211, 238, 0.55) !important;
+            outline-offset: -1.5px !important;
+        }
+        body.light-theme .edit-pick-primary {
+            outline-color: #0284c7 !important;
+            box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.5), 0 0 10px rgba(2, 132, 199, 0.3) !important;
+        }
+        body.light-theme .edit-pick-mirror {
+            outline-color: rgba(2, 132, 199, 0.5) !important;
+        }
+
+        /* Floating Card Edit Window */
+        #card-edit-window {
+            position: fixed;
+            z-index: 86;
+            background: rgba(15, 23, 42, 0.97);
+            border: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-radius: 14px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+            color: #f1f5f9;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 240px;
+            max-width: calc(100vw - 12px);
+            max-height: calc(100dvh - 16px);
+        }
+        #card-edit-window.cew-open { display: flex; }
+        #card-edit-window.cew-mini {
+            min-width: 210px;
+            height: auto !important;
+        }
+        #card-edit-window .cew-header {
+            background: #020617;
+            border-bottom: 1px solid #334155;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            flex-shrink: 0;
+        }
+        #card-edit-window .cew-header:active { cursor: grabbing; }
+        #card-edit-window .cew-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #card-edit-window .cew-seg {
+            display: flex;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 2px;
+            gap: 2px;
+        }
+        #card-edit-window .cew-seg-btn {
+            flex: 1 1 0;
+            padding: 5px 4px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #card-edit-window .cew-seg-btn.is-active {
+            background: #0891b2;
+            color: #ffffff;
+        }
+        #card-edit-window .cew-step-btn {
+            min-width: 30px;
+            height: 30px;
+            padding: 0 7px;
+            border-radius: 7px;
+            border: 1px solid #475569;
+            background: #1e293b;
+            color: #f8fafc;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        #card-edit-window .cew-step-btn:hover { background: #334155; }
+        #card-edit-window .cew-num-input {
+            width: 58px;
+            height: 30px;
+            text-align: center;
+            border-radius: 7px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        #card-edit-window .cew-card-sec {
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        #card-edit-window .cew-sec-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+        #card-edit-window .cew-resize {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 18px;
+            height: 18px;
+            cursor: nwse-resize;
+            touch-action: none;
+            background: linear-gradient(135deg, transparent 50%, rgba(148, 163, 184, 0.55) 50%);
+            border-bottom-right-radius: 12px;
+        }
+        #card-edit-window.cew-mini .cew-resize { display: none; }
+
+        /* Daylight Mode for Floating Card Edit Window */
+        body.light-theme #card-edit-window {
+            background: rgba(255, 255, 255, 0.98) !important;
+            border-color: #0284c7 !important;
+            color: #0f172a !important;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22) !important;
+        }
+        body.light-theme #card-edit-window .cew-header {
+            background: #f1f5f9 !important;
+            border-bottom-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .cew-header button {
+            background-color: #ffffff !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .cew-header button:hover:not(:disabled) {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .cew-header #cew-close-btn:hover {
+            background-color: #e11d48 !important;
+            border-color: #be123c !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #page1-header button#editLayoutBtn.is-edit-active {
+            background-color: #0284c7 !important;
+            border-color: #0369a1 !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.35) !important;
+        }
+        body.light-theme #page1-header button#editLayoutBtn.is-edit-active svg,
+        body.light-theme #page1-header button#editLayoutBtn.is-edit-active i {
+            color: #ffffff !important;
+            stroke: #ffffff !important;
+        }
+        body.light-theme #card-edit-window .cew-seg {
+            background: #e2e8f0 !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-theme #card-edit-window .cew-seg-btn {
+            color: #334155 !important;
+        }
+        body.light-theme #card-edit-window .cew-seg-btn.is-active {
+            background: #0284c7 !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #card-edit-window .cew-card-sec {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+        }
+        body.light-theme #card-edit-window .cew-sec-lbl {
+            color: #475569 !important;
+        }
+        body.light-theme #card-edit-window .cew-step-btn {
+            background: #ffffff !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .cew-step-btn:hover {
+            background: #e2e8f0 !important;
+        }
+        body.light-theme #card-edit-window .cew-num-input,
+        body.light-theme #card-edit-window select,
+        body.light-theme #card-edit-window input[type="text"] {
+            background: #ffffff !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .pbe-label { color: #475569 !important; }
+        body.light-theme #card-edit-window .pbe-readout { color: #0f172a !important; }
+        body.light-theme #card-edit-window .pbe-btn {
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1;
+        }
+        body.light-theme #card-edit-window .pbe-btn:hover { background-color: #cbd5e1 !important; }
+        body.light-theme #card-edit-window span.pbe-btn {
+            background-color: transparent !important;
+            border-color: transparent !important;
+        }
 </style>
 </head>
 
@@ -1529,7 +1832,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.31.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.32.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -1575,6 +1878,12 @@
                     class="flex items-center justify-center w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors cursor-pointer text-rose-400 hover:text-rose-300 shadow-sm"
                     title="New Quote">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+                <!-- Edit Card Layout Pencil Button (Prompts no. 66 Part B1) -->
+                <button id="editLayoutBtn" type="button" onclick="event.preventDefault(); if (typeof window.toggleCardEditMode === 'function') window.toggleCardEditMode();"
+                    class="flex items-center justify-center w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors cursor-pointer text-slate-300 hover:text-white shadow-sm"
+                    title="Edit card layout" aria-pressed="false">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
                 </button>
                 <!-- Settings Gear Button -->
                 <button id="gearBtn" onclick="event.preventDefault(); toggleSettingsDrawer()"
@@ -2440,20 +2749,20 @@
                 </div>
 
                 <!-- Fullscreen App Mode -->
-                <button onclick="toggleFullScreen()"
-                    class="w-full mt-4 bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 rounded py-2 px-4 flex justify-between items-center transition-colors text-xs font-bold tracking-wide">
+                <button id="btnToggleAppFullscreen" type="button" onclick="toggleFullScreen()"
+                    class="w-full mt-4 bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 rounded py-2 px-4 flex justify-between items-center transition-colors text-xs font-bold tracking-wide cursor-pointer">
                     <span class="flex items-center gap-1.5"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Toggle
                         App Fullscreen</span>
-                    <span class="text-[10px] text-slate-400 font-normal">Hides address bar</span>
+                    <span class="text-[10px] text-slate-300 font-normal">Hides address bar</span>
                 </button>
             </section>
 
         </div>
 
         <!-- Drawer Close Button at bottom -->
-        <div class="sticky bottom-0 bg-slate-800 border-t border-slate-700 p-3">
-            <button onclick="closeSettingsDrawer()"
-                class="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-slate-400 hover:text-white bg-slate-700/50 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer">
+        <div id="settingsDrawerFooter" class="sticky bottom-0 bg-slate-800 border-t border-slate-700 p-3">
+            <button id="btnCloseSettingsDrawer" type="button" onclick="closeSettingsDrawer()"
+                class="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-slate-200 hover:text-white bg-slate-700/70 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer">
                 <i data-lucide="x" class="w-3.5 h-3.5"></i>
                 Close Panel
             </button>
@@ -2528,7 +2837,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.31.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.32.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5151,6 +5460,12 @@
             const bellBtn = document.getElementById('audit-bell-btn');
             if (bellBtn) bellBtn.classList.toggle('hidden', !canBellAny);
 
+            const editBtn = document.getElementById('editLayoutBtn');
+            if (editBtn) editBtn.classList.toggle('hidden', !canDispSettings);
+            if (!canDispSettings && window.CARD_EDIT_MODE && typeof window.setCardEditMode === 'function') {
+                window.setCardEditMode(false);
+            }
+
             // Settings drawer display / mapping sections
             const selMap = document.getElementById('selectDbMapping');
             if (selMap && selMap.closest('div')) selMap.closest('div').style.display = canMap ? '' : 'none';
@@ -5778,13 +6093,26 @@
                 const em = getActiveEmail();
                 writeJson(keyFor('active_profile', em), meta || { name: '', snapshot: '' });
             }
+            function loadEditWindowGeom(deviceKind) {
+                const em = getActiveEmail();
+                if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
+                const dev = deviceKind === 'phone' ? 'phone' : 'desktop';
+                return readJson(keyFor('edit_win_' + dev, em), null);
+            }
+            function saveEditWindowGeom(deviceKind, geom) {
+                const em = getActiveEmail();
+                if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
+                const dev = deviceKind === 'phone' ? 'phone' : 'desktop';
+                writeJson(keyFor('edit_win_' + dev, em), geom || {});
+            }
             return {
                 getActiveEmail, activateForUser, loadGridState, saveGridState,
                 loadProfiles, saveProfiles, loadIssueCardLayout, saveIssueCardLayout,
                 loadFilterBarLayout, saveFilterBarLayout, resetFilterBarLayout,
                 loadFilterBarPrefs, saveFilterBarPrefs,
                 loadBellPrefs, saveBellPrefs,
-                getActiveProfileMeta, setActiveProfileMeta
+                getActiveProfileMeta, setActiveProfileMeta,
+                loadEditWindowGeom, saveEditWindowGeom
             };
         })();
         window.issueCardLayout = window.LayoutStore.loadIssueCardLayout();
@@ -7431,7 +7759,9 @@
                 return r.width > 10 && r.height > 10;
             }
             function isAnyWindowOrLayoutOpen() {
+                if (window.CARD_EDIT_MODE) return true;
                 const modalIds = [
+                    'card-edit-window',
                     'smartModal', 'settingsDrawer', 'headerFilterModal', 'systemDetailsModal',
                     'issue-detail-modal', 'audit-modal', 'changeout-signin-overlay',
                     'proposal-bar-settings-panel', 'proposalLoadModal',
@@ -7453,18 +7783,21 @@
                 if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || ae.isContentEditable) return true;
                 return false;
             }
-            function canAutoReloadNow() {
-                if (pageState !== 'update' || !remoteVersion) return false;
-                if (document.visibilityState !== 'visible') return false;
+            function getAutoReloadBlockReason() {
+                if (pageState !== 'update' || !remoteVersion) return 'not_update';
+                if (document.visibilityState !== 'visible') return 'hidden_tab';
                 try {
-                    if (sessionStorage.getItem(AUTO_RELOAD_KEY) === remoteVersion) return false;
-                } catch (e) { return false; }
-                if (hasCartOrProposalWork()) return false;
-                if (isAnyWindowOrLayoutOpen()) return false;
-                if (isTypingActive()) return false;
-                if (window.ChangeoutConnection && typeof window.ChangeoutConnection.isBusy === 'function' && window.ChangeoutConnection.isBusy()) return false;
-                if ((Date.now() - lastActivityAt) < idleThresholdMs) return false;
-                return true;
+                    if (sessionStorage.getItem(AUTO_RELOAD_KEY) === remoteVersion) return 'already_reloaded';
+                } catch (e) { return 'session_storage_err'; }
+                if (hasCartOrProposalWork()) return 'cart_or_draft';
+                if (isAnyWindowOrLayoutOpen()) return 'window_or_edit_open';
+                if (isTypingActive()) return 'typing';
+                if (window.ChangeoutConnection && typeof window.ChangeoutConnection.isBusy === 'function' && window.ChangeoutConnection.isBusy()) return 'script_busy';
+                if ((Date.now() - lastActivityAt) < idleThresholdMs) return 'recent_activity';
+                return '';
+            }
+            function canAutoReloadNow() {
+                return getAutoReloadBlockReason() === '';
             }
             function maybeAutoReload() {
                 if (!canAutoReloadNow()) return false;
@@ -7567,7 +7900,7 @@
             }
 
             return {
-                checkNow, startLoops, handleBadgeTap, maybeAutoReload, canAutoReloadNow,
+                checkNow, startLoops, handleBadgeTap, maybeAutoReload, canAutoReloadNow, getAutoReloadBlockReason,
                 getState: () => ({ pageState, remoteVersion, remoteBuiltAt }),
                 _setIdleMsForTest: (ms) => { idleThresholdMs = ms; },
                 _setLastActivityAtForTest: (ts) => { lastActivityAt = ts; },
@@ -7836,6 +8169,9 @@
             if (typeof window.populateInspectorMappingOptions === 'function') window.populateInspectorMappingOptions();
             if (typeof window.applyPagePermissionsUI === 'function') window.applyPagePermissionsUI();
             renderGrid();
+            if (typeof window.runDesktopFontCalibrationIfNeeded === 'function') {
+                window.runDesktopFontCalibrationIfNeeded(appState);
+            }
             if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
             processAuditFlags();
             if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
@@ -10733,7 +11069,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.31.00',
+                appVersion: 'v10.32.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10927,7 +11263,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.31.00_${stamp}.json`;
+                `platts_config_v10.32.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18291,6 +18627,15 @@
                                 if (!sub.labelFontSize) sub.labelFontSize = 11;
                                 if (!sub.dataFontSize) sub.dataFontSize = 12;
                                 if (!sub.inlineLabelFontSize) sub.inlineLabelFontSize = 9;
+                                if (sub.phoneFontSizes && typeof sub.phoneFontSizes === 'object' && !Array.isArray(sub.phoneFontSizes)) {
+                                    const pf = sub.phoneFontSizes;
+                                    const normPf = (v, fb) => { const n = Number(v); return (Number.isFinite(n) && n >= 4 && n <= 72) ? n : fb; };
+                                    sub.phoneFontSizes = {
+                                        value: normPf(pf.value, Number(sub.dataFontSize) || 12),
+                                        label: normPf(pf.label, Number(sub.inlineLabelFontSize) || 9),
+                                        header: normPf(pf.header, Number(sub.labelFontSize) || 11)
+                                    };
+                                }
 
                                 // Decouple Alignment Engine
                                 if (sub.align !== undefined) {
@@ -18669,15 +19014,19 @@
 
             document.getElementById("valFlexWeight").textContent = sub.flexWeight.toFixed(1);
 
-            document.getElementById("valLabelFontSize").textContent = `${sub.labelFontSize || 11}px`;
-            document.getElementById("labelFontSizeDisplay").textContent = `${sub.labelFontSize || 11}px`;
-            document.getElementById("valDataFontSize").textContent = `${sub.dataFontSize || 12}px`;
-            document.getElementById("dataFontSizeDisplay").textContent = `${sub.dataFontSize || 12}px`;
+            const _valFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'value') : (sub.dataFontSize || 12);
+            const _lblFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'label') : (sub.inlineLabelFontSize || 9);
+            const _hdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header') : (sub.labelFontSize || 11);
+
+            document.getElementById("valLabelFontSize").textContent = `${_hdrFs}px`;
+            document.getElementById("labelFontSizeDisplay").textContent = `${_hdrFs}px`;
+            document.getElementById("valDataFontSize").textContent = `${_valFs}px`;
+            document.getElementById("dataFontSizeDisplay").textContent = `${_valFs}px`;
 
             const valInlineLabelFontSize = document.getElementById("valInlineLabelFontSize");
-            if (valInlineLabelFontSize) valInlineLabelFontSize.textContent = `${sub.inlineLabelFontSize || 9}px`;
+            if (valInlineLabelFontSize) valInlineLabelFontSize.textContent = `${_lblFs}px`;
             const inlineLabelFontSizeDisplay = document.getElementById("inlineLabelFontSizeDisplay");
-            if (inlineLabelFontSizeDisplay) inlineLabelFontSizeDisplay.textContent = `${sub.inlineLabelFontSize || 9}px`;
+            if (inlineLabelFontSizeDisplay) inlineLabelFontSizeDisplay.textContent = `${_lblFs}px`;
 
             // Alignment presets buttons (Decoupled Header)
             ["left", "center", "right"].forEach(align => {
@@ -18936,7 +19285,11 @@
             if (appState.selectedColIndex === null || appState.activePillIndex === null || appState.activeSubIndex === null) return;
             const sub = appState.columns[appState.selectedColIndex].pills[appState.activePillIndex].subdivisions[appState.activeSubIndex];
 
-            if (type === 'label') {
+            const target = type === 'label' ? 'header' : (type === 'inlineLabel' ? 'label' : 'value');
+            if (typeof window.getSubFontSize === 'function' && typeof window.setSubFontSize === 'function') {
+                const cur = window.getSubFontSize(sub, target);
+                window.setSubFontSize(sub, target, Math.round(cur + step));
+            } else if (type === 'label') {
                 sub.labelFontSize = Math.max(4, Math.min(72, (sub.labelFontSize || 11) + step));
             } else if (type === 'inlineLabel') {
                 sub.inlineLabelFontSize = Math.max(4, Math.min(72, (sub.inlineLabelFontSize || 9) + step));
@@ -18953,6 +19306,7 @@
                 dragContext.currentSubIndex === appState.activeSubIndex) {
                 updateSmartModalFields();
             }
+            if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
         }
 
         function setSubAlign(target, align) {
@@ -19337,7 +19691,11 @@
             const pill = col.pills[dragContext.currentPillIndex];
             const sub = pill.subdivisions[dragContext.currentSubIndex];
 
-            if (type === 'label') {
+            const target = type === 'label' ? 'header' : (type === 'inlineLabel' ? 'label' : 'value');
+            if (typeof window.getSubFontSize === 'function' && typeof window.setSubFontSize === 'function') {
+                const cur = window.getSubFontSize(sub, target);
+                window.setSubFontSize(sub, target, Math.round(cur + step));
+            } else if (type === 'label') {
                 sub.labelFontSize = Math.max(4, Math.min(72, (sub.labelFontSize || 11) + step));
             } else if (type === 'inlineLabel') {
                 sub.inlineLabelFontSize = Math.max(4, Math.min(72, (sub.inlineLabelFontSize || 9) + step));
@@ -19354,6 +19712,7 @@
             saveAppState();
             renderGrid();
             updateSmartModalFields();
+            if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
         }
 
         function adjustColPillCountFromModal(step) {
@@ -19587,16 +19946,19 @@
             document.getElementById("modalPillSubVal").textContent = pill.subdivisions.length;
             document.getElementById("modalSubdivisionCountLabel").textContent = `${pill.subdivisions.length} Split${pill.subdivisions.length === 1 ? '' : 's'}`;
 
-            // Buttons
-            document.getElementById("modalLabelFontVal").textContent = `${sub.labelFontSize || 11}px`;
-            document.getElementById("modalLabelFontSizeDisplay").textContent = `${sub.labelFontSize || 11}px`;
-            document.getElementById("modalDataFontVal").textContent = `${sub.dataFontSize || 12}px`;
-            document.getElementById("modalDataFontSizeDisplay").textContent = `${sub.dataFontSize || 12}px`;
+            // Buttons (per-device font sizes synced with Edit Window & Page 1 Settings)
+            const _mValFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'value') : (sub.dataFontSize || 12);
+            const _mLblFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'label') : (sub.inlineLabelFontSize || 9);
+            const _mHdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header') : (sub.labelFontSize || 11);
+            document.getElementById("modalLabelFontVal").textContent = `${_mHdrFs}px`;
+            document.getElementById("modalLabelFontSizeDisplay").textContent = `${_mHdrFs}px`;
+            document.getElementById("modalDataFontVal").textContent = `${_mValFs}px`;
+            document.getElementById("modalDataFontSizeDisplay").textContent = `${_mValFs}px`;
 
             const modalInlineLabelFontVal = document.getElementById("modalInlineLabelFontVal");
-            if (modalInlineLabelFontVal) modalInlineLabelFontVal.textContent = `${sub.inlineLabelFontSize || 9}px`;
+            if (modalInlineLabelFontVal) modalInlineLabelFontVal.textContent = `${_mLblFs}px`;
             const modalInlineLabelFontSizeDisplay = document.getElementById("modalInlineLabelFontSizeDisplay");
-            if (modalInlineLabelFontSizeDisplay) modalInlineLabelFontSizeDisplay.textContent = `${sub.inlineLabelFontSize || 9}px`;
+            if (modalInlineLabelFontSizeDisplay) modalInlineLabelFontSizeDisplay.textContent = `${_mLblFs}px`;
 
             document.getElementById("modalOffsetVal").textContent = `${col.offset >= 0 ? '+' : ''}${col.offset}px`;
 
@@ -19691,6 +20053,54 @@
             if (typeof window.getFilterBarDeviceKind === 'function') return window.getFilterBarDeviceKind();
             const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
             return vw < 768 ? 'phone' : 'desktop';
+        };
+
+        // Prompts no. 66 Part A5 / D7: Keep phone font sizes apart from computer font sizes so A4 desktop calibration never alters phone!
+        window.getSubFontSize = function (sub, target, deviceKind) {
+            const dev = deviceKind || window.getCardNudgeDeviceKind();
+            const t = (target === 'label' || target === 'header') ? target : 'value';
+            const fb = t === 'label' ? 9 : (t === 'header' ? 11 : 12);
+            if (!sub || typeof sub !== 'object') return fb;
+            if (dev === 'phone' && sub.phoneFontSizes && typeof sub.phoneFontSizes === 'object') {
+                const pv = Number(sub.phoneFontSizes[t]);
+                if (Number.isFinite(pv) && pv > 0) return pv;
+            }
+            const raw = t === 'label' ? sub.inlineLabelFontSize : (t === 'header' ? sub.labelFontSize : sub.dataFontSize);
+            const n = Number(raw);
+            return (Number.isFinite(n) && n > 0) ? n : fb;
+        };
+
+        window.setSubFontSize = function (sub, target, px, deviceKind, opts) {
+            if (!sub || typeof sub !== 'object') return 12;
+            const dev = deviceKind || window.getCardNudgeDeviceKind();
+            const t = (target === 'label' || target === 'header') ? target : 'value';
+            const allowHalf = !!(opts && opts.allowHalf);
+            const num = Number(px);
+            const rounded = allowHalf ? (Math.round(num * 2) / 2) : Math.round(num);
+            const clamped = Math.max(4, Math.min(72, Number.isFinite(rounded) ? rounded : (t === 'label' ? 9 : (t === 'header' ? 11 : 12))));
+            if (dev === 'phone') {
+                if (!sub.phoneFontSizes || typeof sub.phoneFontSizes !== 'object') {
+                    sub.phoneFontSizes = {
+                        value: Number(sub.dataFontSize) || 12,
+                        label: Number(sub.inlineLabelFontSize) || 9,
+                        header: Number(sub.labelFontSize) || 11
+                    };
+                }
+                sub.phoneFontSizes[t] = clamped;
+                return clamped;
+            }
+            // Desktop: preserve phone's pre-edit font sizes if not already split apart
+            if (!sub.phoneFontSizes || typeof sub.phoneFontSizes !== 'object') {
+                sub.phoneFontSizes = {
+                    value: Number(sub.dataFontSize) || 12,
+                    label: Number(sub.inlineLabelFontSize) || 9,
+                    header: Number(sub.labelFontSize) || 11
+                };
+            }
+            if (t === 'label') sub.inlineLabelFontSize = clamped;
+            else if (t === 'header') sub.labelFontSize = clamped;
+            else sub.dataFontSize = clamped;
+            return clamped;
         };
 
         window.getSubNudge = function (sub, target, deviceKind) {
@@ -20581,7 +20991,7 @@
         }
 
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
-        function renderGrid() {
+        function renderGrid(renderOpts) {
             const canvas = document.getElementById("canvasGrid");
             canvas.innerHTML = "";
 
@@ -20815,6 +21225,7 @@
                 headerCell.className = `relative rounded-xl overflow-hidden flex flex-col justify-between border ${bgClass} group shadow-xs transition-all duration-200 hover:shadow-md min-w-0`;
                 headerCell.style.flex = `${col.flexWeight} 1 ${flexBasisPx}px`;
                 headerCell.style.height = `${appState.universalHeight}px`;
+                headerCell.setAttribute('data-edit-col-box', String(c));
 
                 // Generate dynamic vertical stacked Pills
                 let visibleHeaderPillCount = 0;
@@ -20824,6 +21235,7 @@
                     // TASK 1: flex-grow on pill wrappers
                     pillContainer.className = `w-full flex-grow flex items-stretch min-h-0 overflow-hidden border-slate-200/10 ${visibleHeaderPillCount > 0 ? 'border-t' : ''}`;
                     pillContainer.style.flex = `${p.heightWeight} 1 0%`; // Vertical grow ratio
+                    pillContainer.setAttribute('data-edit-line', `${c}:${pIdx}`);
                     visibleHeaderPillCount++;
 
                     // Subdivisions (Horizontal columns) inside this Pill
@@ -20835,6 +21247,7 @@
                             }`;
                         visibleHeaderSubCount++;
                         subCell.style.flex = `${sub.flexWeight} 1 0%`; // Horizontal flex-grow inside pill
+                        subCell.setAttribute('data-edit-header-cell', `${c}:${pIdx}:${sIdx}`);
 
                         // Aligns inside subdivision (Header-specific)
                         let alignClass = "items-center text-center";
@@ -20851,7 +21264,8 @@
 
                         const labelEl = document.createElement("div");
                         labelEl.className = "header-label-text font-display font-extrabold tracking-tight uppercase leading-snug break-words";
-                        labelEl.style.fontSize = `${sub.labelFontSize || 11}px`;
+                        const hdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header') : (sub.labelFontSize || 11);
+                        labelEl.style.fontSize = `${hdrFs}px`;
                         labelEl.textContent = sub.label || "MAPPED FIELD";
                         labelEl.setAttribute("data-nudge-cell", `${c}:${pIdx}:${sIdx}`);
                         labelEl.setAttribute("data-nudge-target", "header");
@@ -20864,8 +21278,16 @@
                         subBody.appendChild(labelEl);
                         subCell.appendChild(subBody);
 
-                        // Main area click toggles filter modal on header
+                        // Main area click: in Edit mode ONLY picks; otherwise toggles filter modal on header
                         subCell.onclick = (e) => {
+                            if (window.CARD_EDIT_MODE) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (typeof window.handleCardEditPick === 'function') {
+                                    window.handleCardEditPick(c, pIdx, sIdx, -1, true, e);
+                                }
+                                return;
+                            }
                             if (e.target.closest('.sub-control-btn')) return;
                             if (e.target.closest('.micro-indicator')) return; // TASK 1: Stop indicator leak into filter
                             launchHeaderFilterModal(c, pIdx, sIdx, e);
@@ -20888,6 +21310,14 @@
 
                         // Clicking the shaded area opens the modal specifically for this subdivision segment!
                         indicatorStrip.onclick = (e) => {
+                            if (window.CARD_EDIT_MODE) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (typeof window.handleCardEditPick === 'function') {
+                                    window.handleCardEditPick(c, pIdx, sIdx, -1, true, e);
+                                }
+                                return;
+                            }
                             launchSmartModal(c, pIdx, sIdx, e);
                         };
 
@@ -20907,8 +21337,8 @@
                 const colWidthControls = document.createElement("div");
                 colWidthControls.className = "absolute top-4 left-0 right-0 flex justify-between px-1 opacity-0 group-hover:opacity-100 transition-opacity";
                 colWidthControls.innerHTML = `
-             <button class="bg-black/20 text-white rounded p-1 hover:bg-black/40" onclick="adjustColWidth(${c}, -10)"><i data-lucide="minus" class="w-3 h-3"></i></button>
-             <button class="bg-black/20 text-white rounded p-1 hover:bg-black/40" onclick="adjustColWidth(${c}, 10)"><i data-lucide="plus" class="w-3 h-3"></i></button>
+             <button class="bg-black/20 text-white rounded p-1 hover:bg-black/40" onclick="if (window.CARD_EDIT_MODE) { event.preventDefault(); event.stopPropagation(); return; } adjustColWidth(${c}, -10)"><i data-lucide="minus" class="w-3 h-3"></i></button>
+             <button class="bg-black/20 text-white rounded p-1 hover:bg-black/40" onclick="if (window.CARD_EDIT_MODE) { event.preventDefault(); event.stopPropagation(); return; } adjustColWidth(${c}, 10)"><i data-lucide="plus" class="w-3 h-3"></i></button>
           `;
                 headerCell.appendChild(colWidthControls);
 
@@ -20991,6 +21421,7 @@
                 rowEl.className = `flex items-stretch transition-all duration-200 w-full flex-grow ${rowDimClass} ${isRowSelected ? 'ring-2 ring-blue-500 rounded-xl shadow-lg' : ''}`;
                 if (isRowSelected) rowEl.style.background = 'rgba(59,130,246,0.07)';
                 rowEl.style.gap = `${appState.colGap}px`;
+                rowEl.setAttribute('data-edit-card-row', String(rIndex));
 
                 // Left row badge col removed â€” full-width layout
 
@@ -21016,6 +21447,8 @@
                     dataCell.className = `relative rounded-xl border ${borderClasses} ${cellBgClass} transition-all duration-150 flex flex-col justify-between overflow-hidden shadow-2xs min-w-0`;
                     dataCell.style.flex = `${col.flexWeight} 1 ${flexBasisPx}px`;
                     dataCell.style.height = `${appState.universalHeight}px`;
+                    dataCell.setAttribute('data-edit-col-box', String(c));
+                    dataCell.setAttribute('data-edit-row', String(rIndex));
 
                     // Stack Pills vertically
                     let visibleDataPillCount = 0;
@@ -21025,6 +21458,8 @@
                         // TASK 1: flex-grow on pill wrappers
                         pillContainer.className = `w-full flex-grow flex items-stretch min-h-0 overflow-hidden border-slate-200/50 ${visibleDataPillCount > 0 ? 'border-t' : ''}`;
                         pillContainer.style.flex = `${p.heightWeight} 1 0%`;
+                        pillContainer.setAttribute('data-edit-line', `${c}:${pIdx}`);
+                        pillContainer.setAttribute('data-edit-row', String(rIndex));
                         visibleDataPillCount++;
 
                         // Render horizontal Subdivisions
@@ -21037,6 +21472,8 @@
                                 }`;
                             visibleDataSubCount++;
                             subCell.style.flex = `${sub.flexWeight} 1 0%`;
+                            subCell.setAttribute('data-edit-cell', `${c}:${pIdx}:${sIdx}`);
+                            subCell.setAttribute('data-edit-row', String(rIndex));
 
                             // Alignments inside Subdivision (Data-specific)
                             let alignClass = "items-center text-center";
@@ -21177,7 +21614,7 @@
                                         const pbIdRaw = String((item && item.sourceRow) || '').trim();
                                         const safePbId = /^[A-Za-z0-9_-]{1,24}$/.test(pbIdRaw) ? pbIdRaw : '';
                                         const canTapBadge = typeof window.hasPermission !== 'function' || !window.HVAC_PERMISSIONS || window.HVAC_PERMISSIONS.badge_tap !== 'no';
-                                        issueBadgeHtml = `<div class="mt-0.5 flex items-center justify-center w-full px-1 min-w-0"><button type="button" class="issue-badge inline-flex items-center justify-center gap-0.5 px-1.5 py-[1px] rounded-md border border-amber-500/60 bg-amber-950/75 ${canTapBadge ? 'hover:bg-amber-900/90 cursor-pointer' : 'cursor-default'} text-amber-300 font-bold leading-tight whitespace-normal break-words text-center max-w-full transition-colors" style="font-size: clamp(9px, 0.44em, 11px);" title="${escIss}" data-issue-pbid="${safePbId}" onclick="event.preventDefault(); event.stopPropagation(); if (typeof window.openIssueBadgePopup === 'function') window.openIssueBadgePopup(this.dataset.issuePbid, ${absoluteIndex}, { source: 'grid' });">&#9888; ${escIss}</button></div>`;
+                                        issueBadgeHtml = `<div class="mt-0.5 flex items-center justify-center w-full px-1 min-w-0"><button type="button" class="issue-badge inline-flex items-center justify-center gap-0.5 px-1.5 py-[1px] rounded-md border border-amber-500/60 bg-amber-950/75 ${canTapBadge ? 'hover:bg-amber-900/90 cursor-pointer' : 'cursor-default'} text-amber-300 font-bold leading-tight whitespace-normal break-words text-center max-w-full transition-colors" style="font-size: clamp(9px, 0.44em, 11px);" title="${escIss}" data-issue-pbid="${safePbId}" onclick="event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(${c}, ${pIdx}, ${sIdx}, ${rIndex}, false, event); return; } if (typeof window.openIssueBadgePopup === 'function') window.openIssueBadgePopup(this.dataset.issuePbid, ${absoluteIndex}, { source: 'grid' });">&#9888; ${escIss}</button></div>`;
                                     }
 
                                     formattedValue = `
@@ -21214,7 +21651,7 @@
                                 const listingNote = typeof window.furnaceListingNote === 'function' ? window.furnaceListingNote(item) : '';
                                 // the size and the note stack in a column: the cell box is a flex ROW, so a sibling note would push the size out
                                 formattedValue = listingNote ? `
-                    <div class="furnace-listing-cell flex flex-col items-center min-w-0 max-w-full"><span class="text-slate-100 font-semibold tracking-tight whitespace-nowrap">${displayValue}</span><div class="furnace-listing-note text-amber-300 font-semibold leading-tight text-center whitespace-nowrap cursor-pointer" style="font-size: 0.6em;" title="${listingNote}" onclick="event.preventDefault(); event.stopPropagation(); if (typeof showToast === 'function') showToast(this.title);">Uses 4-ton unit</div></div>
+                    <div class="furnace-listing-cell flex flex-col items-center min-w-0 max-w-full"><span class="text-slate-100 font-semibold tracking-tight whitespace-nowrap">${displayValue}</span><div class="furnace-listing-note text-amber-300 font-semibold leading-tight text-center whitespace-nowrap cursor-pointer" style="font-size: 0.6em;" title="${listingNote}" onclick="event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(${c}, ${pIdx}, ${sIdx}, ${rIndex}, false, event); return; } if (typeof showToast === 'function') showToast(this.title);">Uses 4-ton unit</div></div>
                   ` : `
                     <span class="text-slate-100 font-semibold tracking-tight">${displayValue}</span>
                   `;
@@ -21310,12 +21747,14 @@
                             else if (sub.dataAlign === "right") cellJustifyH = "justify-end";
 
                             const subBody = document.createElement("div");
+                            const dataFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'value') : (sub.dataFontSize || 12);
+                            const inlineLblFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'label') : (sub.inlineLabelFontSize || 9);
 
                             let bodyHtml = "";
                             if (resolvedPos === "hidden") {
                                 subBody.className = `grid-subcell-body flex flex-col w-full h-full min-h-0 overflow-hidden ${cellJustifyV}`;
                                 bodyHtml = `
-                    <div class="grid-data-slot flex w-full min-w-0 ${dataH}" style="font-size: ${sub.dataFontSize || 12}px;">${formattedValue}</div>
+                    <div class="grid-data-slot flex w-full min-w-0 ${dataH}" style="font-size: ${dataFs}px;">${formattedValue}</div>
                   `;
                             } else if (resolvedPos === "stacked-top") {
                                 // TASK 3: Smart Horizontal self-align class for stacked layout (no w-full wrapper)
@@ -21325,10 +21764,10 @@
 
                                 subBody.className = `grid-subcell-body flex flex-col w-full h-full min-h-0 overflow-hidden ${cellJustifyV} gap-0.5`;
                                 bodyHtml = `
-                    <div class="grid-label-slot flex max-w-full ${inlineLabelSelfH} ${inlineLabelH}" style="font-size: ${sub.inlineLabelFontSize || 9}px;">
+                    <div class="grid-label-slot flex max-w-full ${inlineLabelSelfH} ${inlineLabelH}" style="font-size: ${inlineLblFs}px;">
                       <span class="text-slate-400 select-none font-semibold uppercase tracking-wider whitespace-normal break-words leading-tight">${labelText}</span>
                     </div>
-                    <div class="grid-data-slot flex w-full min-w-0 ${dataH}" style="font-size: ${sub.dataFontSize || 12}px;">${formattedValue}</div>
+                    <div class="grid-data-slot flex w-full min-w-0 ${dataH}" style="font-size: ${dataFs}px;">${formattedValue}</div>
                   `;
                             } else if (resolvedPos === "inline-left") {
                                 const isCenteredInline = (!sub.dataAlign || sub.dataAlign === "center");
@@ -21338,20 +21777,20 @@
                                     subBody.setAttribute('data-valign', sub.dataValign || 'center');
                                 }
                                 bodyHtml = `
-                    <div class="grid-label-slot flex-shrink-0 flex ${inlineLabelV_self} justify-start text-left" style="font-size: ${sub.inlineLabelFontSize || 9}px;">
+                    <div class="grid-label-slot flex-shrink-0 flex ${inlineLabelV_self} justify-start text-left" style="font-size: ${inlineLblFs}px;">
                         <span class="text-slate-400 select-none font-semibold uppercase tracking-wider whitespace-normal leading-tight">${labelText}</span>
                     </div>
-                    <div class="grid-data-slot flex-grow flex ${dataV_self} ${dataH} min-w-0" style="font-size: ${sub.dataFontSize || 12}px;">
+                    <div class="grid-data-slot flex-grow flex ${dataV_self} ${dataH} min-w-0" style="font-size: ${dataFs}px;">
                         ${formattedValue}
                     </div>
                     `;
                             } else if (resolvedPos === "inline-right") {
                                 subBody.className = `grid-subcell-body flex flex-row-reverse w-full h-full min-h-0 overflow-hidden ${cellJustifyH} items-stretch gap-2 px-1`;
                                 bodyHtml = `
-                    <div class="grid-label-slot flex ${inlineLabelV_self} ${inlineLabelH}" style="font-size: ${sub.inlineLabelFontSize || 9}px;">
+                    <div class="grid-label-slot flex ${inlineLabelV_self} ${inlineLabelH}" style="font-size: ${inlineLblFs}px;">
                       <span class="text-slate-400 select-none font-semibold uppercase tracking-wider whitespace-normal break-words leading-tight">${labelText}</span>
                     </div>
-                    <div class="grid-data-slot flex min-w-0 ${dataV_self} ${dataH}" style="font-size: ${sub.dataFontSize || 12}px;">${formattedValue}</div>
+                    <div class="grid-data-slot flex min-w-0 ${dataV_self} ${dataH}" style="font-size: ${dataFs}px;">${formattedValue}</div>
                   `;
                             }
 
@@ -21378,22 +21817,40 @@
                             }
                             subCell.appendChild(subBody);
 
-                            // TASK 4: Wire brand cell click to proposal row toggle (filter icon button stops propagation & filters Brand!)
+                            // Prompts no. 66 Part B2 & B3: Edit ON only picks; Edit OFF normal boxes only filter (no Inspect side-effect)
                             if (sub.mapping === "brand") {
                                 subCell.onclick = (e) => {
+                                    if (window.CARD_EDIT_MODE) {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(c, pIdx, sIdx, rIndex, false, e);
+                                        return;
+                                    }
                                     if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
                                     toggleProposalRow(absoluteIndex);
                                 };
                             } else if (sub.mapping === "price") {
-                                // Price pill routes directly to Proposal Cart
+                                // Price pill routes directly to Proposal Cart when Edit OFF
                                 subCell.onclick = (e) => {
+                                    if (window.CARD_EDIT_MODE) {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(c, pIdx, sIdx, rIndex, false, e);
+                                        return;
+                                    }
                                     if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
                                     e.stopPropagation();
                                     toggleProposalRow(absoluteIndex);
                                 };
                             } else if (sub.mapping === "ahri") {
-                                // AHRI Click Interceptor: Open System Details instead of filtering
+                                // AHRI Click Interceptor: Open System Details when Edit OFF
                                 subCell.onclick = (e) => {
+                                    if (window.CARD_EDIT_MODE) {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(c, pIdx, sIdx, rIndex, false, e);
+                                        return;
+                                    }
                                     if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
                                     e.stopPropagation();
                                     if (typeof openSystemDetails === 'function') {
@@ -21402,16 +21859,15 @@
                                     }
                                 };
                             } else {
-                                // Clicking the cell: select for Inspector overrides, then filter
+                                // Part B3: Edit OFF normal box tap ONLY filters (no longer picks for Inspect tab)
                                 subCell.onclick = (e) => {
+                                    if (window.CARD_EDIT_MODE) {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(c, pIdx, sIdx, rIndex, false, e);
+                                        return;
+                                    }
                                     if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
-
-                                    // Select this body cell in the Inspector (enables local overrides)
-                                    appState.selectedColIndex = c;
-                                    appState.activePillIndex = pIdx;
-                                    appState.activeSubIndex = sIdx;
-                                    updateInspectorPanelUI();
-                                    renderSidebarSelectors();
 
                                     if (isItemFiltered) return;
                                     if (sub.mapping !== "unmapped" && rawValue !== undefined) {
@@ -21447,6 +21903,10 @@
                                 filterBtn.onclick = (e) => {
                                     e.preventDefault();
                                     e.stopPropagation();
+                                    if (window.CARD_EDIT_MODE) {
+                                        if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(c, pIdx, sIdx, rIndex, false, e);
+                                        return;
+                                    }
                                     window.toggleCardQuickFilter(sub.mapping, rawStr, item);
                                 };
                                 subCell.appendChild(filterBtn);
@@ -21460,6 +21920,12 @@
 
                             // Launches specific Smart Modal for this subdivision!
                             indicatorStrip.onclick = (e) => {
+                                if (window.CARD_EDIT_MODE) {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(c, pIdx, sIdx, rIndex, false, e);
+                                    return;
+                                }
                                 launchSmartModal(c, pIdx, sIdx, e);
                             };
 
@@ -21482,8 +21948,11 @@
             if (typeof window.renderCompactFilterBar === 'function') {
                 window.renderCompactFilterBar({ qualifying: qualifyingCount, total: totalCount });
             }
-            if (typeof window.fitGridCellsToBoxes === 'function') {
+            if (!(renderOpts && renderOpts.skipFit) && typeof window.fitGridCellsToBoxes === 'function') {
                 window.fitGridCellsToBoxes();
+            }
+            if (typeof window.syncCardEditSelectionHighlights === 'function') {
+                window.syncCardEditSelectionHighlights();
             }
         }
 
@@ -21581,30 +22050,66 @@
             });
         };
 
-        // Prompts no. 57 Part 6 + Prompts no. 63 Points 2 & 3:
+        // Prompts no. 57 Part 6 + Prompts no. 63 Points 2 & 3 + Prompts no. 66 Part A1-A5 & F1:
         //  - Centers inline-left values directly under header words; shifts right JUST enough if touching left label.
-        //  - Shrinks ONLY rendered DOM text/prices/badges when they overflow their box on narrow phones.
-        //  - Places each card filter icon in a free corner without touching or shrinking text.
-        // Never mutates appState or any saved layout font size, column width, or height!
-        window.fitGridCellsToBoxes = function () {
+        //  - Part F1: caps wide left labels (e.g. STYLE / COASTAL) on narrow phones so the value never gets pushed off-screen.
+        //  - Part A1/A2: On desktop, value, label and price ALWAYS render at their exact saved font size (never shrunk, never altering line height).
+        //                Only un-sized badges (issue badge, Coastal +$, NEW PRICE) may shrink to fit on desktop.
+        //  - Part A3/D5: On phone, automatic shrinking stays (never mutating saved numbers) and records data-rendered-fs for 'Set X, shows Y'.
+        window.fitGridCellsToBoxes = function (fitOpts) {
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
+            const forceLegacyFit = !!(fitOpts && fitOpts.forceLegacyFit);
+            const dev = (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            const isDesktopExact = (dev === 'desktop') && !forceLegacyFit;
 
             const applyInlineCenterPush = () => {
+                // Part F1: also protect non-centered inline-left flex-row cells on narrow viewports so long labels wrap cleanly
+                grid.querySelectorAll('.grid-subcell-body.flex-row:not([data-inline-center="1"])').forEach(body => {
+                    const labelSlot = body.querySelector('.grid-label-slot');
+                    const dataSlot = body.querySelector('.grid-data-slot');
+                    if (!labelSlot || !dataSlot) return;
+                    labelSlot.style.maxWidth = '';
+                    const bodyRect = body.getBoundingClientRect();
+                    if (bodyRect.width > 40) {
+                        const maxLblW = Math.max(28, Math.floor(bodyRect.width * 0.44));
+                        const rawLblRects = _collectRenderedGlyphRects(labelSlot);
+                        if (rawLblRects.length) {
+                            const rawLblW = Math.max(...rawLblRects.map(r => r.right)) - Math.min(...rawLblRects.map(r => r.left));
+                            if (rawLblW > maxLblW) labelSlot.style.maxWidth = maxLblW + 'px';
+                        }
+                    }
+                });
+
                 grid.querySelectorAll('.grid-subcell-body[data-inline-center="1"]').forEach(body => {
                     body.classList.remove('is-inline-pushed');
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
                     if (!labelSlot || !dataSlot) return;
+                    labelSlot.style.maxWidth = '';
                     dataSlot.style.paddingLeft = '';
                     dataSlot.style.paddingRight = '';
+                    const bodyRect = body.getBoundingClientRect();
+                    // Part F1: on narrow cells (e.g. 390px phone with computer layout), cap overflowing long labels
+                    // like "STYLE / COASTAL" (> 52% of box width) so they wrap inside <= 44% and NEVER push the value off-screen,
+                    // while leaving normal short labels (e.g. SERIES, SEER2) pixel-identical to v10.31.00.
+                    let wrappedLongLbl = false;
+                    if (bodyRect.width > 40) {
+                        const rawLblRects = _collectRenderedGlyphRects(labelSlot);
+                        if (rawLblRects.length) {
+                            const rawLblW = Math.max(...rawLblRects.map(r => r.right)) - Math.min(...rawLblRects.map(r => r.left));
+                            if (rawLblW > bodyRect.width * 0.52) {
+                                labelSlot.style.maxWidth = Math.max(28, Math.floor(bodyRect.width * 0.44)) + 'px';
+                                wrappedLongLbl = true;
+                            }
+                        }
+                    }
                     const lblRects = _collectRenderedGlyphRects(labelSlot);
                     const valRects = _collectRenderedGlyphRects(dataSlot);
                     if (!lblRects.length || !valRects.length) return;
                     const lblRight = Math.max(...lblRects.map(r => r.right));
                     const valLeft = Math.min(...valRects.map(r => r.left));
                     if (valLeft < lblRight + 6) {
-                        const bodyRect = body.getBoundingClientRect();
                         const padL = Math.max(10, Math.ceil(lblRight - bodyRect.left + 6));
                         body.classList.add('is-inline-pushed');
                         dataSlot.style.paddingLeft = padL + 'px';
@@ -21616,103 +22121,171 @@
             // 0) Point 3 initial pass: apply push-right on narrow inline-left cells BEFORE vertical fit so wrapping is measured accurately
             applyInlineCenterPush();
 
-            // 1) Fit price spans horizontally inside their box (e.g. fake 5-digit prices on a 3-col iPhone layout)
-            grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
-                const cell = priceEl.closest('.grid-subcell-body');
-                if (!cell) return;
-                const availW = cell.clientWidth - 6;
-                if (availW <= 20) return;
-                if (!priceEl.dataset.baseFs) {
-                    priceEl.dataset.baseFs = String(parseFloat(getComputedStyle(priceEl).fontSize) || 16);
-                }
-                const baseFs = parseFloat(priceEl.dataset.baseFs) || 16;
-                priceEl.style.fontSize = baseFs + 'px';
-                const sw = priceEl.scrollWidth;
-                if (sw > availW) {
-                    const fitted = Math.max(11, Math.floor((baseFs * (availW / sw)) * 0.96 * 10) / 10);
-                    priceEl.style.fontSize = fitted + 'px';
-                    let guard = 0;
-                    while (priceEl.scrollWidth > availW && parseFloat(priceEl.style.fontSize) > 10 && guard < 6) {
-                        priceEl.style.fontSize = (parseFloat(priceEl.style.fontSize) - 1) + 'px';
-                        guard++;
+            if (isDesktopExact) {
+                // Part A1 & A2: Desktop NEVER shrinks value, label, or price and NEVER alters line-height or spacing.
+                // Only un-sized badges (issue badge, Coastal +$, NEW PRICE) may shrink to fit their box.
+                grid.querySelectorAll('.grid-subcell-body').forEach(body => {
+                    const ch = body.clientHeight;
+                    const cw = body.clientWidth;
+                    const dataSlot = body.querySelector('.grid-data-slot');
+                    const labelSlot = body.querySelector('.grid-label-slot');
+                    if (dataSlot) dataSlot.removeAttribute('data-rendered-fs');
+                    if (labelSlot) labelSlot.removeAttribute('data-rendered-fs');
+                    if (ch <= 10 || cw <= 10) return;
+                    const badgeBtn = body.querySelector('button.issue-badge');
+                    const coastalEl = body.querySelector('.coastal-diff-badge');
+                    const newPriceEl = body.querySelector('.new-price-tag');
+                    if (!badgeBtn && !coastalEl && !newPriceEl) return;
+
+                    if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
+                        let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
+                        while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
+                            bfs = Math.round((bfs - 0.5) * 10) / 10;
+                            badgeBtn.style.fontSize = bfs + 'px';
+                            badgeBtn.style.paddingLeft = '3px';
+                            badgeBtn.style.paddingRight = '3px';
+                        }
                     }
-                }
-            });
 
-            // 2) Fit stacked text cells & price+badge cells vertically (and badges horizontally) so nothing clips!
-            grid.querySelectorAll('.grid-subcell-body').forEach(body => {
-                const ch = body.clientHeight;
-                const cw = body.clientWidth;
-                if (ch <= 10 || cw <= 10) return;
-                const labelSlot = body.querySelector('.grid-label-slot');
-                const dataSlot = body.querySelector('.grid-data-slot');
-                const badgeBtn = body.querySelector('button.issue-badge');
-                const priceEl = body.querySelector('.grid-price-value');
-                const coastalEl = body.querySelector('.coastal-diff-badge');
-                const newPriceEl = body.querySelector('.new-price-tag');
-                const isInlineCenter = body.getAttribute('data-inline-center') === '1';
-                const measureScrollH = () => (isInlineCenter && dataSlot)
-                    ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
-                    : body.scrollHeight;
+                    if (body.scrollHeight <= ch + 1) return;
 
-                if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
-                    let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
-                    while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
-                        bfs = Math.round((bfs - 0.5) * 10) / 10;
-                        badgeBtn.style.fontSize = bfs + 'px';
-                        badgeBtn.style.paddingLeft = '3px';
-                        badgeBtn.style.paddingRight = '3px';
+                    if (badgeBtn) {
+                        badgeBtn.style.lineHeight = '1.05';
+                        badgeBtn.style.paddingTop = '1px';
+                        badgeBtn.style.paddingBottom = '1px';
                     }
-                }
-
-                if (measureScrollH() <= ch + 1) return;
-
-                // Tighten spacing & line height first
-                body.style.gap = '0px';
-                body.style.lineHeight = '1.02';
-                body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
-                    el.style.marginTop = '1px';
-                    el.style.paddingTop = '0px';
+                    if (coastalEl) {
+                        coastalEl.style.lineHeight = '1.05';
+                        coastalEl.style.paddingTop = '0px';
+                        coastalEl.style.paddingBottom = '0px';
+                    }
+                    let scale = 0.90;
+                    const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
+                    const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
+                    const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
+                    for (let step = 0; step < 9 && body.scrollHeight > ch + 1; step++) {
+                        if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
+                        if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
+                        if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
+                        scale *= 0.88;
+                    }
                 });
-                if (labelSlot) {
-                    labelSlot.style.lineHeight = '1.0';
-                    const lSpan = labelSlot.querySelector('span');
-                    if (lSpan) lSpan.style.lineHeight = '1.0';
-                }
-                if (dataSlot) dataSlot.style.lineHeight = '1.02';
-                if (badgeBtn) {
-                    badgeBtn.style.lineHeight = '1.05';
-                    badgeBtn.style.paddingTop = '1px';
-                    badgeBtn.style.paddingBottom = '1px';
-                }
-                if (coastalEl) {
-                    coastalEl.style.lineHeight = '1.05';
-                    coastalEl.style.paddingTop = '0px';
-                    coastalEl.style.paddingBottom = '0px';
-                }
+            } else {
+                // Part A3 (Phone) or A4 legacy measurement pass: automatic shrinking stays, never mutating saved numbers!
+                // 1) Fit price spans horizontally inside their box (e.g. fake 5-digit prices on a 3-col iPhone layout)
+                grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
+                    const cell = priceEl.closest('.grid-subcell-body');
+                    if (!cell) return;
+                    const availW = cell.clientWidth - 6;
+                    if (availW <= 20) return;
+                    if (!priceEl.dataset.baseFs) {
+                        priceEl.dataset.baseFs = String(parseFloat(getComputedStyle(priceEl).fontSize) || 16);
+                    }
+                    const baseFs = parseFloat(priceEl.dataset.baseFs) || 16;
+                    priceEl.style.fontSize = baseFs + 'px';
+                    const sw = priceEl.scrollWidth;
+                    if (sw > availW) {
+                        const fitted = Math.max(11, Math.floor((baseFs * (availW / sw)) * 0.96 * 10) / 10);
+                        priceEl.style.fontSize = fitted + 'px';
+                        let guard = 0;
+                        while (priceEl.scrollWidth > availW && parseFloat(priceEl.style.fontSize) > 10 && guard < 6) {
+                            priceEl.style.fontSize = (parseFloat(priceEl.style.fontSize) - 1) + 'px';
+                            guard++;
+                        }
+                    }
+                });
 
-                // Proportionally scale down rendered font sizes inside this cell only until scrollHeight <= ch
-                let scale = 0.90;
-                const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
-                const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
-                const basePrc = priceEl ? (parseFloat(getComputedStyle(priceEl).fontSize) || 16) : 0;
-                const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
-                const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
-                const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
+                // 2) Fit stacked text cells & price+badge cells vertically (and badges horizontally) so nothing clips!
+                grid.querySelectorAll('.grid-subcell-body').forEach(body => {
+                    const ch = body.clientHeight;
+                    const cw = body.clientWidth;
+                    if (ch <= 10 || cw <= 10) return;
+                    const labelSlot = body.querySelector('.grid-label-slot');
+                    const dataSlot = body.querySelector('.grid-data-slot');
+                    const badgeBtn = body.querySelector('button.issue-badge');
+                    const priceEl = body.querySelector('.grid-price-value');
+                    const coastalEl = body.querySelector('.coastal-diff-badge');
+                    const newPriceEl = body.querySelector('.new-price-tag');
+                    const isInlineCenter = body.getAttribute('data-inline-center') === '1';
+                    const measureScrollH = () => (isInlineCenter && dataSlot)
+                        ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
+                        : body.scrollHeight;
 
-                for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
-                    if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
-                    if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
-                    if (priceEl) priceEl.style.fontSize = Math.max(10, Math.round(basePrc * scale * 10) / 10) + 'px';
-                    if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
-                    if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
-                    if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
-                    scale *= 0.88;
-                }
-            });
+                    if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
+                        let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
+                        while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
+                            bfs = Math.round((bfs - 0.5) * 10) / 10;
+                            badgeBtn.style.fontSize = bfs + 'px';
+                            badgeBtn.style.paddingLeft = '3px';
+                            badgeBtn.style.paddingRight = '3px';
+                        }
+                    }
 
-            // 3) Point 3 final pass: refine push-right padding using final fitted font sizes
-            applyInlineCenterPush();
+                    if (measureScrollH() > ch + 1) {
+                        // Tighten spacing & line height first
+                        body.style.gap = '0px';
+                        body.style.lineHeight = '1.02';
+                        body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                            el.style.marginTop = '1px';
+                            el.style.paddingTop = '0px';
+                        });
+                        if (labelSlot) {
+                            labelSlot.style.lineHeight = '1.0';
+                            const lSpan = labelSlot.querySelector('span');
+                            if (lSpan) lSpan.style.lineHeight = '1.0';
+                        }
+                        if (dataSlot) dataSlot.style.lineHeight = '1.02';
+                        if (badgeBtn) {
+                            badgeBtn.style.lineHeight = '1.05';
+                            badgeBtn.style.paddingTop = '1px';
+                            badgeBtn.style.paddingBottom = '1px';
+                        }
+                        if (coastalEl) {
+                            coastalEl.style.lineHeight = '1.05';
+                            coastalEl.style.paddingTop = '0px';
+                            coastalEl.style.paddingBottom = '0px';
+                        }
+
+                        // Proportionally scale down rendered font sizes inside this cell only until scrollHeight <= ch
+                        let scale = 0.90;
+                        const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
+                        const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
+                        const basePrc = priceEl ? (parseFloat(getComputedStyle(priceEl).fontSize) || 16) : 0;
+                        const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
+                        const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
+                        const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
+
+                        for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
+                            if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
+                            if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
+                            if (priceEl) priceEl.style.fontSize = Math.max(10, Math.round(basePrc * scale * 10) / 10) + 'px';
+                            if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
+                            if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
+                            if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
+                            scale *= 0.88;
+                        }
+                    }
+
+                    // Part D5: Stamp rendered size on phone so Edit Window shows 'Set X, shows Y' when shrunk
+                    if (!forceLegacyFit) {
+                        if (dataSlot) {
+                            let shownDat = parseFloat(getComputedStyle(dataSlot).fontSize) || 12;
+                            if (priceEl) {
+                                const prcFs = parseFloat(getComputedStyle(priceEl).fontSize) || 16;
+                                shownDat = Math.min(shownDat, prcFs / 1.15);
+                            }
+                            dataSlot.setAttribute('data-rendered-fs', String(Math.round(shownDat * 10) / 10));
+                        }
+                        if (labelSlot) {
+                            const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
+                            labelSlot.setAttribute('data-rendered-fs', String(Math.round(shownLbl * 10) / 10));
+                        }
+                    }
+                });
+
+                // 3) Point 3 final pass: refine push-right padding using final fitted font sizes
+                applyInlineCenterPush();
+            }
 
             // 4) Prompts no. 64 Part A: Apply edge-clamped card & header nudges (zero nudge = untouched; narrow screens clamp without mutating saved numbers)
             if (typeof window.applyCardNudges === 'function') {
@@ -21721,6 +22294,228 @@
 
             // 5) Place each card filter icon in a free corner AFTER text layout & nudges so it never touches text
             window.positionCardFilterButtons();
+        };
+
+        // Prompts no. 66 Part A4 & A5: One-time Day-1 desktop font calibration.
+        // Measures what v10.31.00 really showed for each value & label on desktop (taking the mode across cards,
+        // and finding the biggest whole/half size >= 7 that fits where v10.31.00 gave up), saves old numbers in
+        // _legacyFontSizesV1031 + sub.phoneFontSizes so phone looks identical to v10.31.00 and rollback is lossless.
+        window._lastDesktopFontCalibrationReport = null;
+        window._a4RetryTimer = null;
+        window.runDesktopFontCalibrationIfNeeded = function (stateObj, opts) {
+            const st = stateObj || appState;
+            if (!st || typeof st !== 'object' || !Array.isArray(st.columns)) return false;
+            if (st.desktopFontCalibratedV1) return false;
+            const dev = (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            if (dev !== 'desktop') return false;
+            if (!Array.isArray(HVAC_DATABASE) || HVAC_DATABASE.length === 0) return false;
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return false;
+            const initialRows = grid.querySelectorAll('#canvasGrid > div[data-source-row]');
+            if (!initialRows.length) return false;
+
+            // Ensure Tailwind CDN utility classes (flex, py-1.5, h-full) have injected before measuring!
+            const firstRow = initialRows[0];
+            const firstBody = firstRow && firstRow.querySelector('.grid-subcell-body');
+            const cssReady = firstRow && firstBody
+                && getComputedStyle(firstRow).display === 'flex'
+                && firstBody.clientHeight > 0
+                && firstBody.clientHeight <= (Number(st.universalHeight) || 250) + 4;
+            const attempt = (opts && Number(opts._attempt)) || 0;
+            if (!cssReady && attempt < 40) {
+                clearTimeout(window._a4RetryTimer);
+                window._a4RetryTimer = setTimeout(() => {
+                    window.runDesktopFontCalibrationIfNeeded(st, Object.assign({}, opts || {}, { _attempt: attempt + 1 }));
+                }, 60);
+                return false;
+            }
+
+            const roundHalf = (n) => Math.max(7, Math.round(Number(n) * 2) / 2);
+            const pickMode = (arr) => {
+                if (!arr || !arr.length) return null;
+                const counts = new Map();
+                arr.forEach(v => counts.set(v, (counts.get(v) || 0) + 1));
+                let bestVal = arr[0];
+                let bestCount = -1;
+                counts.forEach((cnt, val) => {
+                    if (cnt > bestCount || (cnt === bestCount && val < bestVal)) {
+                        bestCount = cnt;
+                        bestVal = val;
+                    }
+                });
+                return bestVal;
+            };
+
+            // 1) Preserve pre-A4 numbers in _legacyFontSizesV1031 AND sub.phoneFontSizes (Part A5)
+            const legacySnap = {};
+            st.columns.forEach((col, c) => {
+                if (!col || !Array.isArray(col.pills)) return;
+                col.pills.forEach((p, pIdx) => {
+                    if (!p || !Array.isArray(p.subdivisions)) return;
+                    p.subdivisions.forEach((sub, sIdx) => {
+                        if (!sub) return;
+                        const k = `${c}:${pIdx}:${sIdx}`;
+                        const origVal = Number(sub.dataFontSize) || 12;
+                        const origLbl = Number(sub.inlineLabelFontSize) || 9;
+                        const origHdr = Number(sub.labelFontSize) || 11;
+                        legacySnap[k] = { dataFontSize: origVal, inlineLabelFontSize: origLbl, labelFontSize: origHdr };
+                        if (!sub.phoneFontSizes || typeof sub.phoneFontSizes !== 'object') {
+                            sub.phoneFontSizes = { value: origVal, label: origLbl, header: origHdr };
+                        }
+                    });
+                });
+            });
+            st._legacyFontSizesV1031 = legacySnap;
+
+            // 2) Render cleanly at pre-A4 numbers and run exact v10.31.00 legacy fit pass
+            renderGrid({ skipFit: true });
+            window.fitGridCellsToBoxes({ forceLegacyFit: true });
+
+            // 3) Measure every (c:p:s) across all rendered cards
+            const valSamples = {};
+            const lblSamples = {};
+            const rows = grid.querySelectorAll('#canvasGrid > div[data-source-row]');
+            rows.forEach(rowEl => {
+                rowEl.querySelectorAll('[data-edit-cell]').forEach(subCell => {
+                    const key = subCell.getAttribute('data-edit-cell');
+                    if (!key) return;
+                    const [c, pIdx, sIdx] = key.split(':').map(Number);
+                    const sub = st.columns[c] && st.columns[c].pills[pIdx] && st.columns[c].pills[pIdx].subdivisions[sIdx];
+                    if (!sub) return;
+                    const body = subCell.querySelector('.grid-subcell-body');
+                    if (!body) return;
+                    const dataSlot = body.querySelector('.grid-data-slot');
+                    const labelSlot = body.querySelector('.grid-label-slot');
+                    const priceEl = body.querySelector('.grid-price-value');
+                    const ch = body.clientHeight;
+                    const isInlineCenter = body.getAttribute('data-inline-center') === '1';
+                    const measureH = () => (isInlineCenter && dataSlot)
+                        ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
+                        : body.scrollHeight;
+
+                    const origVal = legacySnap[key] ? legacySnap[key].dataFontSize : (Number(sub.dataFontSize) || 12);
+                    const origLbl = legacySnap[key] ? legacySnap[key].inlineLabelFontSize : (Number(sub.inlineLabelFontSize) || 9);
+
+                    let measuredVal = origVal;
+                    if (sub.mapping === 'price' && priceEl) {
+                        const prcFs = parseFloat(getComputedStyle(priceEl).fontSize);
+                        if (Number.isFinite(prcFs) && prcFs > 0) measuredVal = prcFs / 1.15;
+                    } else if (dataSlot) {
+                        const dFs = parseFloat(getComputedStyle(dataSlot).fontSize);
+                        if (Number.isFinite(dFs) && dFs > 0) measuredVal = dFs;
+                    }
+
+                    let measuredLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || origLbl) : null;
+                    const gaveUp = (ch <= 10) || (measureH() > ch + 1);
+                    const wasShrunk = (measuredVal < origVal - 0.15) || (measuredLbl !== null && measuredLbl < origLbl - 0.15);
+
+                    let chosenVal = origVal;
+                    let chosenLbl = measuredLbl !== null ? origLbl : null;
+
+                    if (gaveUp || wasShrunk) {
+                        // Reset temporary legacy line-height overrides so our calibrated size fits cleanly in v10.32.00 desktop!
+                        body.style.gap = '';
+                        body.style.lineHeight = '';
+                        if (dataSlot) dataSlot.style.lineHeight = '';
+                        if (labelSlot) {
+                            labelSlot.style.lineHeight = '';
+                            const lSpan = labelSlot.querySelector('span');
+                            if (lSpan) lSpan.style.lineHeight = '';
+                        }
+                        if (priceEl) priceEl.style.fontSize = '1.15em';
+
+                        let candidateVal = gaveUp ? Math.min(origVal, roundHalf(measuredVal)) : roundHalf(measuredVal);
+                        let candidateLbl = measuredLbl !== null ? Math.min(origLbl, roundHalf(measuredLbl)) : null;
+
+                        if (dataSlot) dataSlot.style.fontSize = candidateVal + 'px';
+                        if (labelSlot && candidateLbl !== null) labelSlot.style.fontSize = candidateLbl + 'px';
+
+                        // Step down in 0.5px increments (at least 7) only while overflowing at normal desktop styling
+                        let guard = 0;
+                        while (ch > 0 && measureH() > ch + 1 && candidateVal > 7 && guard < 120) {
+                            candidateVal = Math.max(7, Math.round((candidateVal - 0.5) * 2) / 2);
+                            if (dataSlot) dataSlot.style.fontSize = candidateVal + 'px';
+                            if (labelSlot && candidateLbl !== null && candidateLbl > 7 && candidateLbl > candidateVal * 0.75) {
+                                candidateLbl = Math.max(7, Math.round((candidateLbl - 0.5) * 2) / 2);
+                                labelSlot.style.fontSize = candidateLbl + 'px';
+                            }
+                            guard++;
+                        }
+                        // If label alone still overflows (e.g. stacked-top tight line), step label down to >= 7
+                        let lGuard = 0;
+                        while (ch > 0 && labelSlot && candidateLbl !== null && measureH() > ch + 1 && candidateLbl > 7 && lGuard < 40) {
+                            candidateLbl = Math.max(7, Math.round((candidateLbl - 0.5) * 2) / 2);
+                            labelSlot.style.fontSize = candidateLbl + 'px';
+                            lGuard++;
+                        }
+                        chosenVal = candidateVal;
+                        chosenLbl = candidateLbl;
+                    }
+
+                    if (!valSamples[key]) valSamples[key] = [];
+                    valSamples[key].push(chosenVal);
+                    if (chosenLbl !== null) {
+                        if (!lblSamples[key]) lblSamples[key] = [];
+                        lblSamples[key].push(chosenLbl);
+                    }
+                });
+            });
+
+            // 4) Apply mode per box, mark calibrated once, save & re-render in exact desktop mode
+            const reportBefore = {};
+            const reportAfter = {};
+            let changedCount = 0;
+            st.columns.forEach((col, c) => {
+                if (!col || !Array.isArray(col.pills)) return;
+                col.pills.forEach((p, pIdx) => {
+                    if (!p || !Array.isArray(p.subdivisions)) return;
+                    p.subdivisions.forEach((sub, sIdx) => {
+                        if (!sub) return;
+                        const k = `${c}:${pIdx}:${sIdx}`;
+                        const orig = legacySnap[k];
+                        const mVal = pickMode(valSamples[k]);
+                        const mLbl = pickMode(lblSamples[k]);
+                        const nextVal = (mVal !== null) ? mVal : orig.dataFontSize;
+                        const nextLbl = (mLbl !== null) ? mLbl : orig.inlineLabelFontSize;
+                        reportBefore[k] = { field: sub.mapping, label: sub.label, value: orig.dataFontSize, inlineLabel: orig.inlineLabelFontSize };
+                        reportAfter[k] = { field: sub.mapping, label: sub.label, value: nextVal, inlineLabel: nextLbl };
+                        if (nextVal !== orig.dataFontSize || nextLbl !== orig.inlineLabelFontSize) changedCount++;
+                        sub.dataFontSize = nextVal;
+                        sub.inlineLabelFontSize = nextLbl;
+                    });
+                });
+            });
+
+            st.desktopFontCalibratedV1 = true;
+            window._lastDesktopFontCalibrationReport = {
+                cardHeight: st.universalHeight,
+                changedCount,
+                before: reportBefore,
+                after: reportAfter
+            };
+
+            if (typeof saveAppState === 'function') saveAppState();
+
+            // If triggered from applying a My Layouts profile, persist the one-time calibration into that profile too so reloading it never calibrates twice
+            if (opts && opts.profileName && window.LayoutStore && typeof window.LayoutStore.loadProfiles === 'function') {
+                try {
+                    const profs = window.LayoutStore.loadProfiles();
+                    if (profs && profs[opts.profileName] && typeof _captureCurrentLayoutBundle === 'function') {
+                        const updatedBundle = _captureCurrentLayoutBundle();
+                        profs[opts.profileName] = updatedBundle;
+                        window.LayoutStore.saveProfiles(profs);
+                        if (typeof window.LayoutStore.setActiveProfileMeta === 'function') {
+                            window.LayoutStore.setActiveProfileMeta({ name: opts.profileName, snapshot: JSON.stringify(updatedBundle) });
+                        }
+                    }
+                } catch (e) { }
+            }
+
+            renderGrid();
+            if (typeof updateInspectorPanelUI === 'function') updateInspectorPanelUI();
+            if (typeof updateSmartModalFields === 'function') updateSmartModalFields();
+            if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
+            return true;
         };
 
         function _measureElementNudgeLimits(el) {
@@ -23348,6 +24143,1361 @@
             exportCodeBtn.addEventListener("click", () => toggleCodeModal(true));
         }
 
+        // ===== Prompts no. 66 Parts B, C, D: Floating Card Edit Window (Step 1 of 2; structured cleanly for Step 2) =====
+        window.CARD_EDIT_MODE = false;
+
+        (function () {
+            const UNDO_LIMIT = 60;
+            const cewState = {
+                scope: 'box',        // 'box' | 'line' | 'column' | 'card'
+                multi: false,
+                picked: [],          // Array of { c, p, s, row }
+                half: 'contents',    // 'box' | 'contents'
+                target: 'value',     // 'value' | 'label' | 'header'
+                mini: false,
+                activeMiniKey: 'fontSize', // 'fontSize' | 'boxWidth' | 'colWidth' | 'lineHeight' | 'cardHeight' | 'colGap' | 'rowGap'
+                lastRow: 0,
+                undoStack: [],
+                scrollTop: 0,
+                holdTimer: null,
+                holdInterval: null,
+                holdUndoSaved: false,
+                textUndoTimer: null,
+                textUndoPending: false,
+                geomLoadedDev: null
+            };
+            window._cardEditState = cewState;
+
+            function _esc(s) {
+                return String(s == null ? '' : s)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function _canUseEditMode() {
+                const p = window.HVAC_PERMISSIONS;
+                return !p || p.settings_display === 'yes';
+            }
+
+            function _devKind() {
+                return (typeof window.getCardNudgeDeviceKind === 'function')
+                    ? window.getCardNudgeDeviceKind()
+                    : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            }
+
+            function _getSub(c, p, s) {
+                const col = appState && appState.columns && appState.columns[c];
+                const pill = col && col.pills && col.pills[p];
+                return (pill && pill.subdivisions && pill.subdivisions[s]) || null;
+            }
+
+            function _ensureValidPicked() {
+                const valid = [];
+                const seen = new Set();
+                (cewState.picked || []).forEach(pk => {
+                    if (!pk) return;
+                    const c = Math.max(0, Math.min((appState.colCount || 1) - 1, Number(pk.c) || 0));
+                    const col = appState.columns && appState.columns[c];
+                    if (!col || !col.pills || !col.pills.length) return;
+                    const p = Math.max(0, Math.min(col.pills.length - 1, Number(pk.p) || 0));
+                    const pill = col.pills[p];
+                    if (!pill || !pill.subdivisions || !pill.subdivisions.length) return;
+                    const s = Math.max(0, Math.min(pill.subdivisions.length - 1, Number(pk.s) || 0));
+                    const k = cewState.scope === 'column' ? `${c}` : (cewState.scope === 'line' ? `${c}:${p}` : `${c}:${p}:${s}`);
+                    if (!seen.has(k)) {
+                        seen.add(k);
+                        valid.push({ c, p, s, row: Number.isFinite(Number(pk.row)) ? Number(pk.row) : 0 });
+                    }
+                });
+                if (!valid.length && appState && appState.columns && appState.columns[0] && appState.columns[0].pills && appState.columns[0].pills[0] && appState.columns[0].pills[0].subdivisions && appState.columns[0].pills[0].subdivisions[0]) {
+                    valid.push({ c: 0, p: 0, s: 0, row: 0 });
+                }
+                cewState.picked = valid;
+                return valid;
+            }
+
+            function _getTargetSubs() {
+                const picks = _ensureValidPicked();
+                const subs = [];
+                const seen = new Set();
+                const pushSub = (c, p, s) => {
+                    const sub = _getSub(c, p, s);
+                    const k = `${c}:${p}:${s}`;
+                    if (sub && !seen.has(k)) {
+                        seen.add(k);
+                        subs.push({ c, p, s, col: appState.columns[c], pill: appState.columns[c].pills[p], sub });
+                    }
+                };
+                if (cewState.scope === 'card') {
+                    for (let c = 0; c < (appState.colCount || appState.columns.length); c++) {
+                        const col = appState.columns[c];
+                        if (!col || !col.pills) continue;
+                        col.pills.forEach((pill, p) => {
+                            if (!pill || !pill.subdivisions) return;
+                            pill.subdivisions.forEach((_, s) => pushSub(c, p, s));
+                        });
+                    }
+                } else if (cewState.scope === 'column') {
+                    picks.forEach(pk => {
+                        const col = appState.columns[pk.c];
+                        if (!col || !col.pills) return;
+                        col.pills.forEach((pill, p) => {
+                            if (!pill || !pill.subdivisions) return;
+                            pill.subdivisions.forEach((_, s) => pushSub(pk.c, p, s));
+                        });
+                    });
+                } else if (cewState.scope === 'line') {
+                    picks.forEach(pk => {
+                        const col = appState.columns[pk.c];
+                        const pill = col && col.pills && col.pills[pk.p];
+                        if (!pill || !pill.subdivisions) return;
+                        pill.subdivisions.forEach((_, s) => pushSub(pk.c, pk.p, s));
+                    });
+                } else {
+                    picks.forEach(pk => pushSub(pk.c, pk.p, pk.s));
+                }
+                return subs;
+            }
+
+            function _getTargetLines() {
+                const picks = _ensureValidPicked();
+                const lines = [];
+                const seen = new Set();
+                const pushLine = (c, p) => {
+                    const col = appState.columns[c];
+                    const pill = col && col.pills && col.pills[p];
+                    const k = `${c}:${p}`;
+                    if (pill && !seen.has(k)) {
+                        seen.add(k);
+                        lines.push({ c, p, col, pill });
+                    }
+                };
+                if (cewState.scope === 'card') {
+                    for (let c = 0; c < (appState.colCount || appState.columns.length); c++) {
+                        const col = appState.columns[c];
+                        if (col && col.pills) col.pills.forEach((_, p) => pushLine(c, p));
+                    }
+                } else if (cewState.scope === 'column') {
+                    picks.forEach(pk => {
+                        const col = appState.columns[pk.c];
+                        if (col && col.pills) col.pills.forEach((_, p) => pushLine(pk.c, p));
+                    });
+                } else {
+                    picks.forEach(pk => pushLine(pk.c, pk.p));
+                }
+                return lines;
+            }
+
+            function _getTargetCols() {
+                const picks = _ensureValidPicked();
+                const cols = [];
+                const seen = new Set();
+                const pushCol = (c) => {
+                    const col = appState.columns[c];
+                    if (col && !seen.has(c)) {
+                        seen.add(c);
+                        cols.push({ c, col });
+                    }
+                };
+                if (cewState.scope === 'card') {
+                    for (let c = 0; c < (appState.colCount || appState.columns.length); c++) pushCol(c);
+                } else {
+                    picks.forEach(pk => pushCol(pk.c));
+                }
+                return cols;
+            }
+
+            function _snapshotLayoutForUndo() {
+                return JSON.stringify({
+                    columns: appState.columns,
+                    universalWidth: appState.universalWidth,
+                    universalHeight: appState.universalHeight,
+                    colGap: appState.colGap,
+                    rowGap: appState.rowGap
+                });
+            }
+
+            function _pushUndoSnapshot() {
+                const snap = _snapshotLayoutForUndo();
+                if (cewState.undoStack.length > 0 && cewState.undoStack[cewState.undoStack.length - 1] === snap) {
+                    return;
+                }
+                cewState.undoStack.push(snap);
+                if (cewState.undoStack.length > UNDO_LIMIT) {
+                    cewState.undoStack.shift();
+                }
+            }
+
+            function _commitLayoutChange(skipRenderWindow) {
+                const prevY = window.scrollY;
+                const prevX = window.scrollX;
+                if (typeof saveAppState === 'function') saveAppState();
+                if (typeof renderGrid === 'function') renderGrid();
+                if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
+                    window.scrollTo(prevX, prevY);
+                }
+                if (typeof updateInspectorPanelUI === 'function') updateInspectorPanelUI();
+                if (typeof updateSmartModalFields === 'function') updateSmartModalFields();
+                // Sync Dims tab displays too
+                const hEl = document.getElementById('valCellHeight');
+                if (hEl) hEl.textContent = `${appState.universalHeight}px`;
+                const cgEl = document.getElementById('valColGap');
+                if (cgEl) cgEl.textContent = `${appState.colGap}px`;
+                const igEl = document.getElementById('colGapValueInline');
+                if (igEl) igEl.textContent = `${appState.colGap}px`;
+                const rgEl = document.getElementById('valRowGap');
+                if (rgEl) rgEl.textContent = `${appState.rowGap}px`;
+                if (!skipRenderWindow) window.refreshCardEditWindowUI();
+            }
+
+            function _stopHold() {
+                if (cewState.holdTimer) { clearTimeout(cewState.holdTimer); cewState.holdTimer = null; }
+                if (cewState.holdInterval) { clearInterval(cewState.holdInterval); cewState.holdInterval = null; }
+                cewState.holdUndoSaved = false;
+            }
+
+            function _bindRepeatableButton(btn, actionFn) {
+                if (!btn) return;
+                let didHold = false;
+                btn.addEventListener('pointerdown', (ev) => {
+                    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+                    didHold = false;
+                    _stopHold();
+                    const shiftHeld = !!ev.shiftKey;
+                    cewState.holdTimer = setTimeout(() => {
+                        didHold = true;
+                        if (!cewState.holdUndoSaved) {
+                            _pushUndoSnapshot();
+                            cewState.holdUndoSaved = true;
+                        }
+                        actionFn({ shiftKey: shiftHeld, skipUndo: true });
+                        cewState.holdInterval = setInterval(() => {
+                            actionFn({ shiftKey: shiftHeld, skipUndo: true });
+                        }, 70);
+                    }, 340);
+                });
+                const clearH = () => _stopHold();
+                btn.addEventListener('pointerup', clearH);
+                btn.addEventListener('pointerleave', clearH);
+                btn.addEventListener('pointercancel', clearH);
+                btn.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    _stopHold();
+                    if (didHold) { didHold = false; return; }
+                    _pushUndoSnapshot();
+                    actionFn({ shiftKey: !!ev.shiftKey, skipUndo: true });
+                });
+            }
+
+            function _getSelectionTitle() {
+                const picks = _ensureValidPicked();
+                if (cewState.scope === 'card') return 'Whole card';
+                if (cewState.scope === 'column') {
+                    if (picks.length > 1) return `${picks.length} columns`;
+                    return `Column ${picks[0].c + 1}`;
+                }
+                if (cewState.scope === 'line') {
+                    if (picks.length > 1) return `${picks.length} lines`;
+                    return `Column ${picks[0].c + 1} \u00b7 Line ${picks[0].p + 1}`;
+                }
+                if (picks.length > 1) return `${picks.length} boxes`;
+                const p0 = picks[0];
+                const sub = p0 && _getSub(p0.c, p0.p, p0.s);
+                if (!sub) return 'Box';
+                const rawLbl = String(sub.label || '').trim();
+                if (rawLbl) return rawLbl;
+                if (typeof window.getAllowedGridFields === 'function') {
+                    const hit = window.getAllowedGridFields().find(f => f && f.key === sub.mapping);
+                    if (hit && hit.label) return hit.label;
+                }
+                return (typeof FIELD_DEFINITIONS === 'object' && FIELD_DEFINITIONS[sub.mapping]) || 'Box';
+            }
+
+            function _uniformOrMixed(vals) {
+                if (!vals.length) return { mixed: false, value: null };
+                const first = vals[0];
+                const same = vals.every(v => v === first);
+                return same ? { mixed: false, value: first } : { mixed: true, value: null };
+            }
+
+            function _getPhoneShrinkNote() {
+                if (_devKind() !== 'phone') return '';
+                if (cewState.target === 'header') return '';
+                const subs = _getTargetSubs();
+                if (subs.length !== 1) return '';
+                const { c, p, s, sub } = subs[0];
+                const setPx = Math.round(window.getSubFontSize(sub, cewState.target, 'phone'));
+                const grid = document.getElementById('canvasGrid');
+                if (!grid) return '';
+                const rowIdx = cewState.lastRow >= 0 ? cewState.lastRow : 0;
+                const cell = grid.querySelector(`[data-edit-cell="${c}:${p}:${s}"][data-edit-row="${rowIdx}"]`)
+                    || grid.querySelector(`[data-edit-cell="${c}:${p}:${s}"]`);
+                if (!cell) return '';
+                const slot = cell.querySelector(cewState.target === 'label' ? '.grid-label-slot' : '.grid-data-slot');
+                if (!slot) return '';
+                const attr = slot.getAttribute('data-rendered-fs');
+                const rendered = attr ? parseFloat(attr) : parseFloat(getComputedStyle(slot).fontSize);
+                if (!Number.isFinite(rendered)) return '';
+                const shownPx = Math.round(rendered);
+                if (shownPx < setPx) {
+                    return `Set ${setPx}, shows ${shownPx}`;
+                }
+                return '';
+            }
+
+            function _clampEditWindowToViewport(win) {
+                if (!win) return;
+                const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+                const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+                const isPhone = vw < 768;
+                const margin = 6;
+                const maxW = Math.max(210, vw - margin * 2);
+                const maxH = Math.max(120, vh - margin * 2);
+
+                let w = parseFloat(win.style.width) || (isPhone ? Math.min(340, maxW) : 326);
+                if (cewState.mini) {
+                    w = isPhone ? Math.min(300, maxW) : Math.min(280, maxW);
+                } else {
+                    w = Math.max(240, Math.min(maxW, w));
+                }
+                win.style.width = Math.round(w) + 'px';
+
+                if (!cewState.mini) {
+                    let h = parseFloat(win.style.height) || (isPhone ? Math.min(380, Math.round(vh * 0.56)) : Math.min(540, maxH));
+                    h = Math.max(220, Math.min(maxH, h));
+                    win.style.height = Math.round(h) + 'px';
+                } else {
+                    win.style.height = 'auto';
+                }
+
+                const rect = win.getBoundingClientRect();
+                const effW = rect.width || w;
+                const effH = rect.height || 120;
+
+                let left = parseFloat(win.style.left);
+                let top = parseFloat(win.style.top);
+                if (!Number.isFinite(left)) {
+                    left = isPhone ? Math.round((vw - effW) / 2) : Math.max(margin, vw - effW - 18);
+                }
+                if (!Number.isFinite(top)) {
+                    top = isPhone ? Math.max(margin, vh - effH - 12) : 78;
+                }
+                left = Math.max(margin, Math.min(vw - effW - margin, left));
+                top = Math.max(margin, Math.min(vh - Math.min(effH, 52) - margin, top));
+                if (top + effH > vh - margin) {
+                    top = Math.max(margin, vh - effH - margin);
+                }
+                win.style.left = Math.round(left) + 'px';
+                win.style.top = Math.round(top) + 'px';
+            }
+
+            function _saveGeom(win) {
+                if (!win || !window.LayoutStore || typeof window.LayoutStore.saveEditWindowGeom !== 'function') return;
+                const dev = _devKind();
+                const prev = window.LayoutStore.loadEditWindowGeom(dev) || {};
+                const geom = {
+                    left: Math.round(parseFloat(win.style.left) || prev.left || 16),
+                    top: Math.round(parseFloat(win.style.top) || prev.top || 78),
+                    width: cewState.mini ? (prev.width || (dev === 'phone' ? 340 : 326)) : Math.round(parseFloat(win.style.width) || 326),
+                    height: cewState.mini ? (prev.height || (dev === 'phone' ? 360 : 520)) : Math.round(parseFloat(win.style.height) || 520),
+                    mini: !!cewState.mini
+                };
+                window.LayoutStore.saveEditWindowGeom(dev, geom);
+            }
+
+            function _applySavedGeom(win) {
+                const dev = _devKind();
+                cewState.geomLoadedDev = dev;
+                const saved = (window.LayoutStore && typeof window.LayoutStore.loadEditWindowGeom === 'function')
+                    ? window.LayoutStore.loadEditWindowGeom(dev)
+                    : null;
+                if (saved && typeof saved === 'object') {
+                    if (Number.isFinite(Number(saved.left))) win.style.left = Number(saved.left) + 'px';
+                    if (Number.isFinite(Number(saved.top))) win.style.top = Number(saved.top) + 'px';
+                    if (Number.isFinite(Number(saved.width))) win.style.width = Number(saved.width) + 'px';
+                    if (Number.isFinite(Number(saved.height))) win.style.height = Number(saved.height) + 'px';
+                    cewState.mini = !!saved.mini;
+                } else {
+                    win.style.left = '';
+                    win.style.top = '';
+                    win.style.width = dev === 'phone' ? Math.min(350, window.innerWidth - 12) + 'px' : '326px';
+                    win.style.height = dev === 'phone' ? Math.min(360, Math.round(window.innerHeight * 0.54)) + 'px' : '520px';
+                    cewState.mini = false;
+                }
+                win.classList.toggle('cew-mini', cewState.mini);
+                _clampEditWindowToViewport(win);
+            }
+
+            function _ensureEditWindowEl() {
+                let win = document.getElementById('card-edit-window');
+                if (win) return win;
+                win = document.createElement('div');
+                win.id = 'card-edit-window';
+                win.setAttribute('role', 'dialog');
+                win.setAttribute('aria-label', 'Card Edit Window');
+                win.innerHTML = `
+                    <div class="cew-header" id="cew-header">
+                        <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                            <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                            <span id="cew-picked-title" class="text-xs font-extrabold tracking-wide truncate">Box</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" id="cew-undo-btn" class="px-1.5 py-0.5 rounded text-[11px] font-bold border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 disabled:opacity-35 cursor-pointer" title="Undo">&#8630; Undo</button>
+                            <button type="button" id="cew-mini-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-extrabold cursor-pointer" title="Small / Big">&minus;</button>
+                            <button type="button" id="cew-close-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-rose-600 text-slate-200 hover:text-white text-sm font-extrabold cursor-pointer" title="Close Edit">&times;</button>
+                        </div>
+                    </div>
+                    <div class="cew-body" id="cew-body"></div>
+                    <div class="cew-resize" id="cew-resize-handle" title="Drag corner to resize"></div>
+                `;
+                document.body.appendChild(win);
+
+                // Drag by header (Pointer Events -> works on mouse, touch, DeX, phone)
+                const header = win.querySelector('#cew-header');
+                let dragging = false, dStartX = 0, dStartY = 0, origL = 0, origT = 0;
+                header.addEventListener('pointerdown', (ev) => {
+                    if (ev.target.closest('button')) return;
+                    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+                    dragging = true;
+                    const r = win.getBoundingClientRect();
+                    dStartX = ev.clientX;
+                    dStartY = ev.clientY;
+                    origL = r.left;
+                    origT = r.top;
+                    try { header.setPointerCapture(ev.pointerId); } catch (e) { }
+                    ev.preventDefault();
+                });
+                header.addEventListener('pointermove', (ev) => {
+                    if (!dragging) return;
+                    win.style.left = (origL + (ev.clientX - dStartX)) + 'px';
+                    win.style.top = (origT + (ev.clientY - dStartY)) + 'px';
+                    _clampEditWindowToViewport(win);
+                });
+                const endDrag = (ev) => {
+                    if (!dragging) return;
+                    dragging = false;
+                    try { header.releasePointerCapture(ev.pointerId); } catch (e) { }
+                    _clampEditWindowToViewport(win);
+                    _saveGeom(win);
+                };
+                header.addEventListener('pointerup', endDrag);
+                header.addEventListener('pointercancel', endDrag);
+
+                // Resize by bottom-right corner
+                const resizer = win.querySelector('#cew-resize-handle');
+                let resizing = false, rStartX = 0, rStartY = 0, origW = 0, origH = 0;
+                resizer.addEventListener('pointerdown', (ev) => {
+                    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+                    resizing = true;
+                    const r = win.getBoundingClientRect();
+                    rStartX = ev.clientX;
+                    rStartY = ev.clientY;
+                    origW = r.width;
+                    origH = r.height;
+                    try { resizer.setPointerCapture(ev.pointerId); } catch (e) { }
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                });
+                resizer.addEventListener('pointermove', (ev) => {
+                    if (!resizing) return;
+                    win.style.width = Math.max(240, origW + (ev.clientX - rStartX)) + 'px';
+                    win.style.height = Math.max(220, origH + (ev.clientY - rStartY)) + 'px';
+                    _clampEditWindowToViewport(win);
+                });
+                const endResize = (ev) => {
+                    if (!resizing) return;
+                    resizing = false;
+                    try { resizer.releasePointerCapture(ev.pointerId); } catch (e) { }
+                    _clampEditWindowToViewport(win);
+                    _saveGeom(win);
+                };
+                resizer.addEventListener('pointerup', endResize);
+                resizer.addEventListener('pointercancel', endResize);
+
+                win.querySelector('#cew-undo-btn').addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    window.undoCardEditChange();
+                });
+                win.querySelector('#cew-mini-btn').addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    const prevW = parseFloat(win.style.width);
+                    const prevH = parseFloat(win.style.height);
+                    if (!cewState.mini && Number.isFinite(prevW) && Number.isFinite(prevH)) {
+                        win.dataset.bigW = String(Math.round(prevW));
+                        win.dataset.bigH = String(Math.round(prevH));
+                    }
+                    cewState.mini = !cewState.mini;
+                    win.classList.toggle('cew-mini', cewState.mini);
+                    if (!cewState.mini && win.dataset.bigW) {
+                        win.style.width = win.dataset.bigW + 'px';
+                        if (win.dataset.bigH) win.style.height = win.dataset.bigH + 'px';
+                    }
+                    window.refreshCardEditWindowUI();
+                    _clampEditWindowToViewport(win);
+                    _saveGeom(win);
+                });
+                win.querySelector('#cew-close-btn').addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    window.setCardEditMode(false);
+                });
+
+                const bodyEl = win.querySelector('#cew-body');
+                bodyEl.addEventListener('scroll', () => {
+                    cewState.scrollTop = bodyEl.scrollTop;
+                });
+
+                return win;
+            }
+
+            // ---- Edit mutations (all preserve scrollY and support multi-pick relative changes!) ----
+            function _applyFontSizeDelta(delta) {
+                cewState.activeMiniKey = 'fontSize';
+                const dev = _devKind();
+                const subs = _getTargetSubs();
+                subs.forEach(({ sub }) => {
+                    const cur = window.getSubFontSize(sub, cewState.target, dev);
+                    window.setSubFontSize(sub, cewState.target, Math.round(cur + delta), dev);
+                });
+                _commitLayoutChange();
+            }
+            function _applyFontSizeExact(px) {
+                cewState.activeMiniKey = 'fontSize';
+                const num = parseInt(px, 10);
+                if (!Number.isFinite(num)) return;
+                const dev = _devKind();
+                const subs = _getTargetSubs();
+                subs.forEach(({ sub }) => {
+                    window.setSubFontSize(sub, cewState.target, num, dev);
+                });
+                _commitLayoutChange();
+            }
+            function _applyBoxWidthDelta(delta) {
+                cewState.activeMiniKey = 'boxWidth';
+                const subs = _getTargetSubs();
+                subs.forEach(({ sub }) => {
+                    const cur = Number(sub.flexWeight) || 1.0;
+                    sub.flexWeight = Math.max(0.2, Math.min(5.0, Math.round((cur + delta) * 10) / 10));
+                });
+                _commitLayoutChange();
+            }
+            function _applyBoxWidthExact(val) {
+                cewState.activeMiniKey = 'boxWidth';
+                const num = parseFloat(val);
+                if (!Number.isFinite(num)) return;
+                const clamped = Math.max(0.2, Math.min(5.0, Math.round(num * 10) / 10));
+                _getTargetSubs().forEach(({ sub }) => { sub.flexWeight = clamped; });
+                _commitLayoutChange();
+            }
+            function _applyColWidthDelta(delta) {
+                cewState.activeMiniKey = 'colWidth';
+                _getTargetCols().forEach(({ col }) => {
+                    const curPx = Math.max(80, (Number(appState.universalWidth) || 260) + (Number(col.offset) || 0));
+                    const nextPx = Math.max(80, Math.min(600, Math.round(curPx + delta)));
+                    col.offset = Math.max(-400, Math.min(340, nextPx - (Number(appState.universalWidth) || 260)));
+                });
+                _commitLayoutChange();
+            }
+            function _applyColWidthExact(val) {
+                cewState.activeMiniKey = 'colWidth';
+                const num = parseInt(val, 10);
+                if (!Number.isFinite(num)) return;
+                const nextPx = Math.max(80, Math.min(600, num));
+                _getTargetCols().forEach(({ col }) => {
+                    col.offset = Math.max(-400, Math.min(340, nextPx - (Number(appState.universalWidth) || 260)));
+                });
+                _commitLayoutChange();
+            }
+            function _applyLineHeightDelta(delta) {
+                cewState.activeMiniKey = 'lineHeight';
+                _getTargetLines().forEach(({ pill }) => {
+                    const cur = Number(pill.heightWeight) || 1.0;
+                    pill.heightWeight = Math.max(0.2, Math.min(5.0, Math.round((cur + delta) * 10) / 10));
+                });
+                _commitLayoutChange();
+            }
+            function _applyLineHeightExact(val) {
+                cewState.activeMiniKey = 'lineHeight';
+                const num = parseFloat(val);
+                if (!Number.isFinite(num)) return;
+                const clamped = Math.max(0.2, Math.min(5.0, Math.round(num * 10) / 10));
+                _getTargetLines().forEach(({ pill }) => { pill.heightWeight = clamped; });
+                _commitLayoutChange();
+            }
+            function _applyCardHeightDelta(delta) {
+                cewState.activeMiniKey = 'cardHeight';
+                appState.universalHeight = Math.max(80, Math.min(250, Math.round((Number(appState.universalHeight) || 160) + delta)));
+                _commitLayoutChange();
+            }
+            function _applyCardHeightExact(val) {
+                cewState.activeMiniKey = 'cardHeight';
+                const num = parseInt(val, 10);
+                if (!Number.isFinite(num)) return;
+                appState.universalHeight = Math.max(80, Math.min(250, num));
+                _commitLayoutChange();
+            }
+            function _applyColGapDelta(delta) {
+                cewState.activeMiniKey = 'colGap';
+                appState.colGap = Math.max(0, Math.min(24, Math.round((Number(appState.colGap) || 0) + delta)));
+                _commitLayoutChange();
+            }
+            function _applyColGapExact(val) {
+                cewState.activeMiniKey = 'colGap';
+                const num = parseInt(val, 10);
+                if (!Number.isFinite(num)) return;
+                appState.colGap = Math.max(0, Math.min(24, num));
+                _commitLayoutChange();
+            }
+            function _applyRowGapDelta(delta) {
+                cewState.activeMiniKey = 'rowGap';
+                appState.rowGap = Math.max(0, Math.min(32, Math.round((Number(appState.rowGap) || 0) + delta)));
+                _commitLayoutChange();
+            }
+            function _applyRowGapExact(val) {
+                cewState.activeMiniKey = 'rowGap';
+                const num = parseInt(val, 10);
+                if (!Number.isFinite(num)) return;
+                appState.rowGap = Math.max(0, Math.min(32, num));
+                _commitLayoutChange();
+            }
+            function _applyNudgeDir(dir, shiftKey) {
+                const dev = _devKind();
+                const step = shiftKey ? 5 : 1;
+                _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                    const cur = window.getSubNudge(sub, cewState.target, dev);
+                    let nx = cur.x, ny = cur.y;
+                    if (dir === 'center') { nx = 0; ny = 0; }
+                    else if (dir === 'left') nx -= step;
+                    else if (dir === 'right') nx += step;
+                    else if (dir === 'up') ny -= step;
+                    else if (dir === 'down') ny += step;
+                    else return;
+                    if (dir !== 'center' && typeof window.measureNudgeBoundsForCell === 'function') {
+                        const bounds = window.measureNudgeBoundsForCell(c, p, s, cewState.target);
+                        if (bounds) {
+                            nx = Math.max(bounds.minX, Math.min(bounds.maxX, nx));
+                            ny = Math.max(bounds.minY, Math.min(bounds.maxY, ny));
+                        }
+                    }
+                    window.setSubNudge(sub, cewState.target, nx, ny, dev);
+                });
+                _commitLayoutChange();
+            }
+
+            function _getMiniBarSpec() {
+                const dev = _devKind();
+                const subs = _getTargetSubs();
+                const lines = _getTargetLines();
+                const cols = _getTargetCols();
+                const k = cewState.activeMiniKey || 'fontSize';
+                if (k === 'cardHeight') {
+                    return {
+                        label: 'Card height',
+                        unit: 'px',
+                        step: 5,
+                        val: String(appState.universalHeight || 160),
+                        onMinus: () => _applyCardHeightDelta(-5),
+                        onPlus: () => _applyCardHeightDelta(5),
+                        onExact: (v) => _applyCardHeightExact(v)
+                    };
+                }
+                if (k === 'colWidth' && cols.length) {
+                    const u = _uniformOrMixed(cols.map(({ col }) => Math.max(80, (Number(appState.universalWidth) || 260) + (Number(col.offset) || 0))));
+                    return {
+                        label: 'Column width',
+                        unit: 'px',
+                        step: 5,
+                        val: u.mixed ? '' : String(u.value),
+                        mixed: u.mixed,
+                        onMinus: () => _applyColWidthDelta(-5),
+                        onPlus: () => _applyColWidthDelta(5),
+                        onExact: (v) => _applyColWidthExact(v)
+                    };
+                }
+                if (k === 'boxWidth' && subs.length) {
+                    const u = _uniformOrMixed(subs.map(({ sub }) => Number((Number(sub.flexWeight) || 1).toFixed(1))));
+                    return {
+                        label: 'Box width',
+                        unit: '',
+                        step: 0.1,
+                        val: u.mixed ? '' : u.value.toFixed(1),
+                        mixed: u.mixed,
+                        onMinus: () => _applyBoxWidthDelta(-0.1),
+                        onPlus: () => _applyBoxWidthDelta(0.1),
+                        onExact: (v) => _applyBoxWidthExact(v)
+                    };
+                }
+                if (k === 'lineHeight' && lines.length) {
+                    const u = _uniformOrMixed(lines.map(({ pill }) => Number((Number(pill.heightWeight) || 1).toFixed(1))));
+                    return {
+                        label: 'Line height',
+                        unit: '',
+                        step: 0.1,
+                        val: u.mixed ? '' : u.value.toFixed(1),
+                        mixed: u.mixed,
+                        onMinus: () => _applyLineHeightDelta(-0.1),
+                        onPlus: () => _applyLineHeightDelta(0.1),
+                        onExact: (v) => _applyLineHeightExact(v)
+                    };
+                }
+                if (k === 'colGap') {
+                    return {
+                        label: 'Column gap',
+                        unit: 'px',
+                        step: 1,
+                        val: String(appState.colGap || 0),
+                        onMinus: () => _applyColGapDelta(-1),
+                        onPlus: () => _applyColGapDelta(1),
+                        onExact: (v) => _applyColGapExact(v)
+                    };
+                }
+                if (k === 'rowGap') {
+                    return {
+                        label: 'Card gap',
+                        unit: 'px',
+                        step: 1,
+                        val: String(appState.rowGap || 0),
+                        onMinus: () => _applyRowGapDelta(-1),
+                        onPlus: () => _applyRowGapDelta(1),
+                        onExact: (v) => _applyRowGapExact(v)
+                    };
+                }
+                const tLbl = cewState.target === 'label' ? 'Label size' : (cewState.target === 'header' ? 'Header size' : 'Value size');
+                const uFs = _uniformOrMixed(subs.map(({ sub }) => Math.round(window.getSubFontSize(sub, cewState.target, dev))));
+                return {
+                    label: tLbl,
+                    unit: 'px',
+                    step: 1,
+                    val: uFs.mixed ? '' : String(uFs.value),
+                    mixed: uFs.mixed,
+                    onMinus: () => _applyFontSizeDelta(-1),
+                    onPlus: () => _applyFontSizeDelta(1),
+                    onExact: (v) => _applyFontSizeExact(v)
+                };
+            }
+
+            window.syncCardEditSelectionHighlights = function () {
+                const grid = document.getElementById('canvasGrid');
+                if (!grid) return;
+                grid.querySelectorAll('.edit-pick-primary, .edit-pick-mirror').forEach(el => {
+                    el.classList.remove('edit-pick-primary', 'edit-pick-mirror');
+                });
+                if (!window.CARD_EDIT_MODE) return;
+                const picks = _ensureValidPicked();
+                const primaryRow = cewState.lastRow >= 0 ? cewState.lastRow : 0;
+
+                if (cewState.scope === 'card') {
+                    grid.querySelectorAll('[data-edit-card-row]').forEach(el => {
+                        const r = Number(el.getAttribute('data-edit-card-row'));
+                        el.classList.add(r === primaryRow ? 'edit-pick-primary' : 'edit-pick-mirror');
+                    });
+                    return;
+                }
+                if (cewState.scope === 'column') {
+                    const colSet = new Set(picks.map(pk => String(pk.c)));
+                    grid.querySelectorAll('[data-edit-col-box]').forEach(el => {
+                        const c = el.getAttribute('data-edit-col-box');
+                        if (!colSet.has(c)) return;
+                        const rAttr = el.getAttribute('data-edit-row');
+                        const isPrim = rAttr !== null ? (Number(rAttr) === primaryRow) : (cewState.lastRow === -1);
+                        el.classList.add(isPrim ? 'edit-pick-primary' : 'edit-pick-mirror');
+                    });
+                    return;
+                }
+                if (cewState.scope === 'line') {
+                    const lineSet = new Set(picks.map(pk => `${pk.c}:${pk.p}`));
+                    grid.querySelectorAll('[data-edit-line]').forEach(el => {
+                        const k = el.getAttribute('data-edit-line');
+                        if (!lineSet.has(k)) return;
+                        const rAttr = el.getAttribute('data-edit-row');
+                        const isPrim = rAttr !== null ? (Number(rAttr) === primaryRow) : (cewState.lastRow === -1);
+                        el.classList.add(isPrim ? 'edit-pick-primary' : 'edit-pick-mirror');
+                    });
+                    return;
+                }
+                // scope === 'box'
+                const cellSet = new Set(picks.map(pk => `${pk.c}:${pk.p}:${pk.s}`));
+                grid.querySelectorAll('[data-edit-cell]').forEach(el => {
+                    const k = el.getAttribute('data-edit-cell');
+                    if (!cellSet.has(k)) return;
+                    const r = Number(el.getAttribute('data-edit-row'));
+                    el.classList.add(r === primaryRow ? 'edit-pick-primary' : 'edit-pick-mirror');
+                });
+                grid.querySelectorAll('[data-edit-header-cell]').forEach(el => {
+                    const k = el.getAttribute('data-edit-header-cell');
+                    if (!cellSet.has(k)) return;
+                    el.classList.add(cewState.lastRow === -1 ? 'edit-pick-primary' : 'edit-pick-mirror');
+                });
+            };
+
+            window.handleCardEditPick = function (c, p, s, rowIdx, isHeader, ev) {
+                if (!window.CARD_EDIT_MODE) return;
+                const savedScroll = cewState.scrollTop;
+                const r = isHeader ? -1 : (Number.isFinite(Number(rowIdx)) ? Number(rowIdx) : 0);
+                cewState.lastRow = r;
+
+                if (cewState.scope === 'card') {
+                    cewState.picked = [{ c, p, s, row: r }];
+                } else if (cewState.multi) {
+                    const keyFn = (pk) => cewState.scope === 'column' ? `${pk.c}` : (cewState.scope === 'line' ? `${pk.c}:${pk.p}` : `${pk.c}:${pk.p}:${pk.s}`);
+                    const hitKey = keyFn({ c, p, s });
+                    const idx = cewState.picked.findIndex(pk => keyFn(pk) === hitKey);
+                    if (idx >= 0) {
+                        if (cewState.picked.length > 1) {
+                            cewState.picked.splice(idx, 1);
+                        }
+                    } else {
+                        cewState.picked.push({ c, p, s, row: r });
+                    }
+                } else {
+                    cewState.picked = [{ c, p, s, row: r }];
+                }
+
+                // Part C4: Keep exact same half, same target, and same scroll position!
+                window.syncCardEditSelectionHighlights();
+                window.refreshCardEditWindowUI({ preserveScrollTop: savedScroll });
+            };
+
+            window.undoCardEditChange = function () {
+                if (!cewState.undoStack.length) return;
+                const raw = cewState.undoStack.pop();
+                try {
+                    const snap = JSON.parse(raw);
+                    if (snap && Array.isArray(snap.columns)) {
+                        appState.columns = snap.columns;
+                        if (Number.isFinite(Number(snap.universalWidth))) appState.universalWidth = Number(snap.universalWidth);
+                        if (Number.isFinite(Number(snap.universalHeight))) appState.universalHeight = Number(snap.universalHeight);
+                        if (Number.isFinite(Number(snap.colGap))) appState.colGap = Number(snap.colGap);
+                        if (Number.isFinite(Number(snap.rowGap))) appState.rowGap = Number(snap.rowGap);
+                        if (typeof sanitizeAppState === 'function') sanitizeAppState();
+                        _commitLayoutChange();
+                    }
+                } catch (e) { }
+            };
+
+            window.refreshCardEditWindowUI = function (opts) {
+                const win = document.getElementById('card-edit-window');
+                if (!win || !window.CARD_EDIT_MODE) return;
+
+                const dev = _devKind();
+                if (cewState.geomLoadedDev && cewState.geomLoadedDev !== dev) {
+                    _applySavedGeom(win);
+                }
+
+                const body = win.querySelector('#cew-body');
+                const savedScroll = (opts && Number.isFinite(opts.preserveScrollTop)) ? opts.preserveScrollTop : body.scrollTop;
+
+                const titleEl = win.querySelector('#cew-picked-title');
+                if (titleEl) titleEl.textContent = _getSelectionTitle();
+
+                const undoBtn = win.querySelector('#cew-undo-btn');
+                if (undoBtn) {
+                    undoBtn.disabled = cewState.undoStack.length === 0;
+                    undoBtn.title = cewState.undoStack.length ? `Undo (${cewState.undoStack.length} saved)` : 'Nothing to undo yet';
+                }
+                const miniBtn = win.querySelector('#cew-mini-btn');
+                if (miniBtn) {
+                    miniBtn.innerHTML = cewState.mini ? '&#9633;' : '&minus;';
+                    miniBtn.title = cewState.mini ? 'Big window' : 'Small bar';
+                }
+
+                if (cewState.mini) {
+                    // Part D1: Small form (especially 390px phone) shows ONLY minus | number | plus for the current setting
+                    const spec = _getMiniBarSpec();
+                    const shrinkNote = (cewState.activeMiniKey === 'fontSize') ? _getPhoneShrinkNote() : '';
+                    body.innerHTML = `
+                        <div class="flex flex-col gap-1.5" data-cew-mini-bar="1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${_esc(spec.label)}</span>
+                                ${shrinkNote ? `<span data-cew-phone-shrink="1" class="text-[10px] font-bold text-amber-400">${_esc(shrinkNote)}</span>` : ''}
+                            </div>
+                            <div class="flex items-center justify-center gap-2">
+                                <button type="button" id="cew-mini-minus" class="cew-step-btn flex-1 text-base">&minus;</button>
+                                <input type="number" id="cew-mini-input" class="cew-num-input" step="${spec.step}" value="${_esc(spec.val)}" placeholder="${spec.mixed ? '—' : ''}" aria-label="${_esc(spec.label)}">
+                                <button type="button" id="cew-mini-plus" class="cew-step-btn flex-1 text-base">+</button>
+                            </div>
+                        </div>
+                    `;
+                    _bindRepeatableButton(body.querySelector('#cew-mini-minus'), () => spec.onMinus());
+                    _bindRepeatableButton(body.querySelector('#cew-mini-plus'), () => spec.onPlus());
+                    const mInp = body.querySelector('#cew-mini-input');
+                    if (mInp) {
+                        mInp.addEventListener('change', () => {
+                            _pushUndoSnapshot();
+                            spec.onExact(mInp.value);
+                        });
+                    }
+                    _clampEditWindowToViewport(win);
+                    return;
+                }
+
+                const picks = _ensureValidPicked();
+                const subs = _getTargetSubs();
+                const lines = _getTargetLines();
+                const cols = _getTargetCols();
+                const firstSub = subs[0] ? subs[0].sub : null;
+                const firstCol = subs[0] ? subs[0].col : null;
+
+                // Scope bar + Pick several + Half tabs
+                let html = `
+                    <div class="flex flex-col gap-1.5">
+                        <div class="cew-seg" role="group" aria-label="Pick size">
+                            <button type="button" class="cew-seg-btn ${cewState.scope === 'box' ? 'is-active' : ''}" data-cew-scope="box">Box</button>
+                            <button type="button" class="cew-seg-btn ${cewState.scope === 'line' ? 'is-active' : ''}" data-cew-scope="line">Line</button>
+                            <button type="button" class="cew-seg-btn ${cewState.scope === 'column' ? 'is-active' : ''}" data-cew-scope="column">Column</button>
+                            <button type="button" class="cew-seg-btn ${cewState.scope === 'card' ? 'is-active' : ''}" data-cew-scope="card">Whole card</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" id="cew-multi-btn" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold border cursor-pointer transition-colors ${cewState.multi ? 'bg-cyan-600 border-cyan-400 text-white' : 'bg-slate-800 border-slate-600 text-slate-300'}" aria-pressed="${cewState.multi ? 'true' : 'false'}">
+                                Pick several${cewState.multi ? ` (${picks.length})` : ''}
+                            </button>
+                            <div class="cew-seg flex-1" role="tablist" aria-label="Edit section">
+                                <button type="button" class="cew-seg-btn ${cewState.half === 'box' ? 'is-active' : ''}" data-cew-half="box" role="tab" aria-selected="${cewState.half === 'box'}">Box</button>
+                                <button type="button" class="cew-seg-btn ${cewState.half === 'contents' ? 'is-active' : ''}" data-cew-half="contents" role="tab" aria-selected="${cewState.half === 'contents'}">Contents</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                if (cewState.half === 'box') {
+                    const uBoxW = _uniformOrMixed(subs.map(({ sub }) => Number((Number(sub.flexWeight) || 1).toFixed(1))));
+                    const uColW = _uniformOrMixed(cols.map(({ col }) => Math.max(80, (Number(appState.universalWidth) || 260) + (Number(col.offset) || 0))));
+                    const uLineH = _uniformOrMixed(lines.map(({ pill }) => Number((Number(pill.heightWeight) || 1).toFixed(1))));
+
+                    html += `<div class="flex flex-col gap-2" data-cew-panel="box">`;
+                    if (cewState.scope === 'box') {
+                        html += `
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between"><span class="cew-sec-lbl">Width (share of line)</span><span class="text-[10px] text-slate-400">${uBoxW.mixed ? 'Mixed' : uBoxW.value.toFixed(1)}</span></div>
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxW" data-cew-delta="-0.5">-0.5</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxW" data-cew-delta="-0.1">-0.1</button>
+                                    <input type="number" step="0.1" id="cew-inp-boxW" class="cew-num-input" value="${uBoxW.mixed ? '' : uBoxW.value.toFixed(1)}" placeholder="${uBoxW.mixed ? '—' : ''}" aria-label="Box width">
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxW" data-cew-delta="0.1">+0.1</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxW" data-cew-delta="0.5">+0.5</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    if (cewState.scope !== 'card') {
+                        html += `
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between"><span class="cew-sec-lbl">Column width (px)</span><span class="text-[10px] text-slate-400">${uColW.mixed ? 'Mixed' : `${uColW.value}px`}</span></div>
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="-20">-20</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="-5">-5</button>
+                                    <input type="number" step="5" id="cew-inp-colW" class="cew-num-input" value="${uColW.mixed ? '' : uColW.value}" placeholder="${uColW.mixed ? '—' : ''}" aria-label="Column width">
+                                    <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="5">+5</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="20">+20</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    if (cewState.scope === 'box' || cewState.scope === 'line') {
+                        html += `
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between"><span class="cew-sec-lbl">Line height (share of card)</span><span class="text-[10px] text-slate-400">${uLineH.mixed ? 'Mixed' : uLineH.value.toFixed(1)}</span></div>
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="lineH" data-cew-delta="-0.5">-0.5</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="lineH" data-cew-delta="-0.1">-0.1</button>
+                                    <input type="number" step="0.1" id="cew-inp-lineH" class="cew-num-input" value="${uLineH.mixed ? '' : uLineH.value.toFixed(1)}" placeholder="${uLineH.mixed ? '—' : ''}" aria-label="Line height">
+                                    <button type="button" class="cew-step-btn" data-cew-act="lineH" data-cew-delta="0.1">+0.1</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="lineH" data-cew-delta="0.5">+0.5</button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    html += `
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between"><span class="cew-sec-lbl">Card height (px)</span><span class="text-[10px] text-slate-400">${appState.universalHeight}px</span></div>
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-10">-10</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-5">-5</button>
+                                <input type="number" step="1" id="cew-inp-cardH" class="cew-num-input" value="${appState.universalHeight}" aria-label="Card height">
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="5">+5</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="10">+10</button>
+                            </div>
+                        </div>
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between"><span class="cew-sec-lbl">Gap between columns (px)</span><span class="text-[10px] text-slate-400">${appState.colGap}px</span></div>
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="-5">-5</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="-1">-1</button>
+                                <input type="number" step="1" id="cew-inp-colGap" class="cew-num-input" value="${appState.colGap}" aria-label="Gap between columns">
+                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="1">+1</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="5">+5</button>
+                            </div>
+                        </div>
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between"><span class="cew-sec-lbl">Gap between cards (px)</span><span class="text-[10px] text-slate-400">${appState.rowGap}px</span></div>
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="-5">-5</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="-1">-1</button>
+                                <input type="number" step="1" id="cew-inp-rowGap" class="cew-num-input" value="${appState.rowGap}" aria-label="Gap between cards">
+                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="1">+1</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="5">+5</button>
+                            </div>
+                        </div>
+                    `;
+                    // Step 2 hook: Split / Stack / Move box controls will mount right here in the Box half
+                    html += `</div>`;
+                } else {
+                    // CONTENTS half
+                    const uFs = _uniformOrMixed(subs.map(({ sub }) => Math.round(window.getSubFontSize(sub, cewState.target, dev))));
+                    const shrinkNote = _getPhoneShrinkNote();
+                    const hKey = cewState.target === 'label' ? 'inlineLabelAlign' : (cewState.target === 'header' ? 'headerAlign' : 'dataAlign');
+                    const vKey = cewState.target === 'label' ? 'inlineLabelValign' : (cewState.target === 'header' ? 'headerValign' : 'dataValign');
+                    const uH = _uniformOrMixed(subs.map(({ sub }) => sub[hKey] || 'center'));
+                    const uV = _uniformOrMixed(subs.map(({ sub }) => sub[vKey] || 'middle'));
+
+                    const curNudge = firstSub ? window.getSubNudge(firstSub, cewState.target, dev) : { x: 0, y: 0 };
+                    const targetLabel = cewState.target === 'label' ? 'Label' : (cewState.target === 'header' ? 'Header' : 'Value');
+                    const nudgeReadout = subs.length > 1
+                        ? (window.formatNudgePlain(curNudge.x, curNudge.y) + ' (first)')
+                        : window.formatNudgePlain(curNudge.x, curNudge.y);
+                    const nudgePadHtml = (typeof window.renderNudgePad === 'function')
+                        ? window.renderNudgePad({
+                            label: targetLabel + ' nudge',
+                            x: curNudge.x,
+                            y: curNudge.y,
+                            unit: 'px',
+                            coarse: 5,
+                            readoutHtml: '<span data-cew-nudge-readout="1">' + _esc(nudgeReadout) + '</span>',
+                            attrs: dir => 'data-cew-nudge-dir="' + dir + '"'
+                        })
+                        : '';
+
+                    const resolvedPositions = subs.map(({ col, sub }) => (typeof getResolvedLabelPosition === 'function' ? getResolvedLabelPosition(col, sub) : (sub.labelPosition || 'inline-left')));
+                    const anyLblOn = resolvedPositions.some(p => p !== 'hidden');
+                    const uLblPos = _uniformOrMixed(resolvedPositions.filter(p => p !== 'hidden'));
+                    const curLblPos = uLblPos.value || 'inline-left';
+                    const uLblWords = _uniformOrMixed(subs.map(({ sub }) => String(sub.label || '')));
+
+                    const allowedFields = (typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : [];
+                    const uMap = _uniformOrMixed(subs.map(({ sub }) => sub.mapping || 'unmapped'));
+                    const fieldOptionsHtml = (uMap.mixed ? `<option value="" selected>Mixed fields</option>` : '') +
+                        `<option value="unmapped" ${!uMap.mixed && uMap.value === 'unmapped' ? 'selected' : ''}>Custom / Empty</option>` +
+                        allowedFields.map(f => `<option value="${_esc(f.key)}" ${!uMap.mixed && uMap.value === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
+
+                    html += `
+                        <div class="flex flex-col gap-2" data-cew-panel="contents">
+                            <div class="cew-seg" role="group" aria-label="Text part">
+                                <button type="button" class="cew-seg-btn ${cewState.target === 'value' ? 'is-active' : ''}" data-cew-target="value">Value</button>
+                                <button type="button" class="cew-seg-btn ${cewState.target === 'label' ? 'is-active' : ''}" data-cew-target="label">Label</button>
+                                <button type="button" class="cew-seg-btn ${cewState.target === 'header' ? 'is-active' : ''}" data-cew-target="header">Header</button>
+                            </div>
+
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="cew-sec-lbl">Text size (px)</span>
+                                    <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
+                                </div>
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="-5">-5</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="-1">-1</button>
+                                    <input type="number" step="1" min="4" max="72" id="cew-inp-font" class="cew-num-input" value="${uFs.mixed ? '' : uFs.value}" placeholder="${uFs.mixed ? '—' : ''}" aria-label="Text size in px">
+                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="1">+1</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="5">+5</button>
+                                </div>
+                                ${shrinkNote ? `<div data-cew-phone-shrink="1" class="text-[11px] font-bold text-amber-400 text-center">${_esc(shrinkNote)}</div>` : ''}
+                            </div>
+
+                            <div class="cew-card-sec">
+                                <span class="cew-sec-lbl">Position</span>
+                                <div class="cew-seg" role="group" aria-label="Horizontal position">
+                                    <button type="button" class="cew-seg-btn ${!uH.mixed && uH.value === 'left' ? 'is-active' : ''}" data-cew-halign="left">Left</button>
+                                    <button type="button" class="cew-seg-btn ${!uH.mixed && uH.value === 'center' ? 'is-active' : ''}" data-cew-halign="center">Center</button>
+                                    <button type="button" class="cew-seg-btn ${!uH.mixed && uH.value === 'right' ? 'is-active' : ''}" data-cew-halign="right">Right</button>
+                                </div>
+                                <div class="cew-seg" role="group" aria-label="Vertical position">
+                                    <button type="button" class="cew-seg-btn ${!uV.mixed && uV.value === 'top' ? 'is-active' : ''}" data-cew-valign="top">Top</button>
+                                    <button type="button" class="cew-seg-btn ${!uV.mixed && uV.value === 'middle' ? 'is-active' : ''}" data-cew-valign="middle">Middle</button>
+                                    <button type="button" class="cew-seg-btn ${!uV.mixed && uV.value === 'bottom' ? 'is-active' : ''}" data-cew-valign="bottom">Bottom</button>
+                                </div>
+                            </div>
+
+                            <div class="cew-card-sec" id="cew-nudge-host">
+                                ${nudgePadHtml}
+                            </div>
+
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="cew-sec-lbl">Label</span>
+                                    <div class="cew-seg" style="width: 112px;">
+                                        <button type="button" class="cew-seg-btn ${anyLblOn ? 'is-active' : ''}" data-cew-lblon="1">On</button>
+                                        <button type="button" class="cew-seg-btn ${!anyLblOn ? 'is-active' : ''}" data-cew-lblon="0">Off</button>
+                                    </div>
+                                </div>
+                                <div class="cew-seg" role="group" aria-label="Label placement">
+                                    <button type="button" class="cew-seg-btn ${anyLblOn && !uLblPos.mixed && curLblPos === 'inline-left' ? 'is-active' : ''}" data-cew-lblpos="inline-left">On the left</button>
+                                    <button type="button" class="cew-seg-btn ${anyLblOn && !uLblPos.mixed && curLblPos === 'stacked-top' ? 'is-active' : ''}" data-cew-lblpos="stacked-top">On top</button>
+                                    <button type="button" class="cew-seg-btn ${anyLblOn && !uLblPos.mixed && curLblPos === 'inline-right' ? 'is-active' : ''}" data-cew-lblpos="inline-right">On the right</button>
+                                </div>
+                                <input type="text" id="cew-inp-lblwords" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100" value="${uLblWords.mixed ? '' : _esc(uLblWords.value)}" placeholder="${uLblWords.mixed ? 'Mixed words' : 'Own words'}" aria-label="Label words">
+                            </div>
+
+                            <div class="cew-card-sec">
+                                <span class="cew-sec-lbl">Shows</span>
+                                <select id="cew-sel-shows" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100 cursor-pointer" aria-label="Shows field">
+                                    ${fieldOptionsHtml}
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                body.innerHTML = html;
+
+                // Wire controls
+                body.querySelectorAll('[data-cew-scope]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const next = btn.getAttribute('data-cew-scope');
+                        if (!next || next === cewState.scope) return;
+                        cewState.scope = next;
+                        _ensureValidPicked();
+                        window.syncCardEditSelectionHighlights();
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                    });
+                });
+                const multiBtn = body.querySelector('#cew-multi-btn');
+                if (multiBtn) {
+                    multiBtn.addEventListener('click', () => {
+                        cewState.multi = !cewState.multi;
+                        if (!cewState.multi && cewState.picked.length > 1) {
+                            cewState.picked = [cewState.picked[cewState.picked.length - 1]];
+                        }
+                        window.syncCardEditSelectionHighlights();
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                    });
+                }
+                body.querySelectorAll('[data-cew-half]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const next = btn.getAttribute('data-cew-half');
+                        if (!next || next === cewState.half) return;
+                        cewState.half = next;
+                        cewState.scrollTop = 0;
+                        window.refreshCardEditWindowUI({ preserveScrollTop: 0 });
+                    });
+                });
+                body.querySelectorAll('[data-cew-target]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const next = btn.getAttribute('data-cew-target');
+                        if (!next || next === cewState.target) return;
+                        cewState.target = next;
+                        cewState.activeMiniKey = 'fontSize';
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                    });
+                });
+
+                // Repeatable step buttons
+                body.querySelectorAll('[data-cew-act]').forEach(btn => {
+                    const act = btn.getAttribute('data-cew-act');
+                    const delta = parseFloat(btn.getAttribute('data-cew-delta'));
+                    _bindRepeatableButton(btn, () => {
+                        if (act === 'font') _applyFontSizeDelta(delta);
+                        else if (act === 'boxW') _applyBoxWidthDelta(delta);
+                        else if (act === 'colW') _applyColWidthDelta(delta);
+                        else if (act === 'lineH') _applyLineHeightDelta(delta);
+                        else if (act === 'cardH') _applyCardHeightDelta(delta);
+                        else if (act === 'colGap') _applyColGapDelta(delta);
+                        else if (act === 'rowGap') _applyRowGapDelta(delta);
+                    });
+                });
+
+                // Direct numeric inputs (tap number to type!)
+                const bindNumInp = (id, fn) => {
+                    const inp = body.querySelector('#' + id);
+                    if (!inp) return;
+                    inp.addEventListener('change', () => {
+                        _pushUndoSnapshot();
+                        fn(inp.value);
+                    });
+                };
+                bindNumInp('cew-inp-font', _applyFontSizeExact);
+                bindNumInp('cew-inp-boxW', _applyBoxWidthExact);
+                bindNumInp('cew-inp-colW', _applyColWidthExact);
+                bindNumInp('cew-inp-lineH', _applyLineHeightExact);
+                bindNumInp('cew-inp-cardH', _applyCardHeightExact);
+                bindNumInp('cew-inp-colGap', _applyColGapExact);
+                bindNumInp('cew-inp-rowGap', _applyRowGapExact);
+
+                // Position buttons
+                body.querySelectorAll('[data-cew-halign]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const v = btn.getAttribute('data-cew-halign');
+                        const k = cewState.target === 'label' ? 'inlineLabelAlign' : (cewState.target === 'header' ? 'headerAlign' : 'dataAlign');
+                        _pushUndoSnapshot();
+                        _getTargetSubs().forEach(({ sub }) => { sub[k] = v; });
+                        _commitLayoutChange();
+                    });
+                });
+                body.querySelectorAll('[data-cew-valign]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const v = btn.getAttribute('data-cew-valign');
+                        const k = cewState.target === 'label' ? 'inlineLabelValign' : (cewState.target === 'header' ? 'headerValign' : 'dataValign');
+                        _pushUndoSnapshot();
+                        _getTargetSubs().forEach(({ sub }) => { sub[k] = v; });
+                        _commitLayoutChange();
+                    });
+                });
+
+                // Reused Nudge Pad buttons (1 hold = 1 undo step!)
+                body.querySelectorAll('button[data-cew-nudge-dir]').forEach(btn => {
+                    const dir = btn.getAttribute('data-cew-nudge-dir');
+                    if (dir === 'center') {
+                        btn.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            _pushUndoSnapshot();
+                            _applyNudgeDir('center', false);
+                        });
+                    } else {
+                        _bindRepeatableButton(btn, (info) => _applyNudgeDir(dir, !!(info && info.shiftKey)));
+                    }
+                });
+
+                // Label On/Off & Placement
+                body.querySelectorAll('[data-cew-lblon]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const on = btn.getAttribute('data-cew-lblon') === '1';
+                        _pushUndoSnapshot();
+                        _getTargetSubs().forEach(({ col, sub }) => {
+                            const curPos = (typeof getResolvedLabelPosition === 'function') ? getResolvedLabelPosition(col, sub) : (sub.labelPosition || 'inline-left');
+                            if (on) {
+                                sub.labelPosition = (sub._lastVisibleLabelPos && sub._lastVisibleLabelPos !== 'hidden') ? sub._lastVisibleLabelPos : 'inline-left';
+                            } else {
+                                if (curPos !== 'hidden') sub._lastVisibleLabelPos = curPos;
+                                sub.labelPosition = 'hidden';
+                            }
+                        });
+                        _commitLayoutChange();
+                    });
+                });
+                body.querySelectorAll('[data-cew-lblpos]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pos = btn.getAttribute('data-cew-lblpos');
+                        _pushUndoSnapshot();
+                        _getTargetSubs().forEach(({ sub }) => {
+                            sub.labelPosition = pos;
+                            sub._lastVisibleLabelPos = pos;
+                        });
+                        _commitLayoutChange();
+                    });
+                });
+
+                // Label Own words (debounced single undo step per typing burst)
+                const lblWordsInp = body.querySelector('#cew-inp-lblwords');
+                if (lblWordsInp) {
+                    lblWordsInp.addEventListener('input', () => {
+                        if (!cewState.textUndoPending) {
+                            _pushUndoSnapshot();
+                            cewState.textUndoPending = true;
+                        }
+                        clearTimeout(cewState.textUndoTimer);
+                        cewState.textUndoTimer = setTimeout(() => { cewState.textUndoPending = false; }, 700);
+                        const val = lblWordsInp.value;
+                        _getTargetSubs().forEach(({ sub }) => { sub.label = val; });
+                        _commitLayoutChange(true);
+                        const tEl = win.querySelector('#cew-picked-title');
+                        if (tEl) tEl.textContent = _getSelectionTitle();
+                    });
+                }
+
+                // Shows field picker
+                const showsSel = body.querySelector('#cew-sel-shows');
+                if (showsSel) {
+                    showsSel.addEventListener('change', () => {
+                        const key = showsSel.value;
+                        if (!key) return;
+                        _pushUndoSnapshot();
+                        const hit = (typeof window.getAllowedGridFields === 'function')
+                            ? window.getAllowedGridFields().find(f => f && f.key === key)
+                            : null;
+                        const defLabel = (hit && hit.label) ? String(hit.label).toUpperCase() : ((typeof FIELD_DEFINITIONS === 'object' && FIELD_DEFINITIONS[key]) ? String(FIELD_DEFINITIONS[key]).toUpperCase() : '');
+                        _getTargetSubs().forEach(({ sub }) => {
+                            sub.mapping = key;
+                            if (key !== 'unmapped' && defLabel) sub.label = defLabel;
+                        });
+                        _commitLayoutChange();
+                    });
+                }
+
+                // Restore scrollTop cleanly (Part C4)
+                body.scrollTop = savedScroll;
+                cewState.scrollTop = body.scrollTop;
+                _clampEditWindowToViewport(win);
+            };
+
+            window.setCardEditMode = function (on) {
+                const want = !!on && _canUseEditMode();
+                window.CARD_EDIT_MODE = want;
+                document.body.classList.toggle('card-edit-mode', want);
+                const btn = document.getElementById('editLayoutBtn');
+                if (btn) {
+                    btn.classList.toggle('is-edit-active', want);
+                    btn.setAttribute('aria-pressed', want ? 'true' : 'false');
+                }
+                const win = want ? _ensureEditWindowEl() : document.getElementById('card-edit-window');
+                if (want && win) {
+                    _ensureValidPicked();
+                    win.classList.add('cew-open');
+                    _applySavedGeom(win);
+                    window.syncCardEditSelectionHighlights();
+                    window.refreshCardEditWindowUI({ preserveScrollTop: cewState.scrollTop });
+                } else {
+                    _stopHold();
+                    if (win) win.classList.remove('cew-open');
+                    window.syncCardEditSelectionHighlights();
+                }
+            };
+
+            window.toggleCardEditMode = function () {
+                window.setCardEditMode(!window.CARD_EDIT_MODE);
+            };
+
+            // Esc turns Edit OFF (unless a higher-priority popup is open); Ctrl/Cmd+Z undoes while Edit ON
+            document.addEventListener('keydown', (ev) => {
+                if (!window.CARD_EDIT_MODE) return;
+                if (ev.key === 'Escape') {
+                    const blockingOpen = ['headerFilterModal', 'issue-detail-modal', 'audit-modal', 'smartModal', 'systemDetailsModal']
+                        .some(id => {
+                            const el = document.getElementById(id);
+                            return el && !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none';
+                        });
+                    if (!blockingOpen) {
+                        ev.preventDefault();
+                        window.setCardEditMode(false);
+                    }
+                    return;
+                }
+                if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && String(ev.key).toLowerCase() === 'z') {
+                    const tag = document.activeElement ? document.activeElement.tagName : '';
+                    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                        ev.preventDefault();
+                        window.undoCardEditChange();
+                    }
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (!window.CARD_EDIT_MODE) return;
+                const win = document.getElementById('card-edit-window');
+                if (!win) return;
+                const dev = _devKind();
+                if (cewState.geomLoadedDev !== dev) {
+                    _applySavedGeom(win);
+                } else {
+                    _clampEditWindowToViewport(win);
+                }
+                window.refreshCardEditWindowUI();
+            });
+        })();
+
         // â”€â”€ TOAST NOTIFICATIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function showToast(message) {
             const container = document.getElementById('toast-container');
@@ -23612,6 +25762,9 @@
                 }
                 if (typeof saveAppState === 'function') saveAppState();
                 if (typeof renderGrid === 'function') renderGrid();
+                if (typeof window.runDesktopFontCalibrationIfNeeded === 'function') {
+                    window.runDesktopFontCalibrationIfNeeded(appState, { profileName: name });
+                }
                 if (typeof updatePrefLayoutUI === 'function') updatePrefLayoutUI();
                 if (typeof updateDensityUI === 'function') updateDensityUI();
                 if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
@@ -23746,7 +25899,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.31.00',
+                appVersion: 'v10.32.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -23756,7 +25909,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.31.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.32.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -23780,7 +25933,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.31.00',
+                appVersion: 'v10.32.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -23789,7 +25942,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.31.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.32.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35124,7 +37277,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.31.00';
+            const APP_VERSION = 'v10.32.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -35434,7 +37587,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.31.00';
+            const APP_VERSION = 'v10.32.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -37566,7 +39719,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.31.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.32.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -38235,7 +40388,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.31.00',
+                version: 'v10.32.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -38312,7 +40465,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.31.00';
+            const APP_VERSION = 'v10.32.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
