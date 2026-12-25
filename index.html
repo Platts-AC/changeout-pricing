@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.27.00 · 2026-12-24 20:00 | 4 System Columns, 3-Way Coastal Filter, Checklist Styles & Frozen Headers -->
+<!-- Changeout Lookup v10.28.00 · 2026-12-24 23:10 | Sheet-Controlled Filter Bar, Logo Rows, 3-Way Coastal Switch & Sizes -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.27.00</title>
+    <title>Changeout Lookup v10.28.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -710,9 +710,22 @@
         #sorter-hdr-preview .srt-sel-s { outline: 2px solid #10b981; }
         #sorter-hdr-preview .srt-sel-p { outline: 2px solid #60a5fa; background: rgba(59, 130, 246, 0.18); }
 
-        /* ===== Compact Always-Visible Filter Bar & Frozen Stack (Prompts no. 54 Part 2 / no. 60 Part 3) ===== */
-        #compact-filter-bar { position: sticky; top: var(--p1-header-h, 0px); z-index: 38; max-width: 100%; overflow-x: clip; background-color: #0f172a; isolation: isolate; }
+        /* ===== Compact Always-Visible Filter Bar, Logo Rows & Frozen Stack (Prompts no. 54 / no. 60 / no. 62 Stage 1) ===== */
+        :root {
+            --cfb-btn-h: 30px;
+            --cfb-font: 12px;
+            --cfb-gap: 6px;
+            --cfb-pad-y: 6px;
+            --logo-btn-h: 30px;
+            --logo-font: 12px;
+            --logo-gap: 8px;
+            --logo-pad-y: 8px;
+            --logo-toggle-h: 20px;
+        }
+        #compact-filter-bar { position: sticky; top: var(--p1-header-h, 0px); z-index: 38; max-width: 100%; overflow-x: clip; background-color: #0f172a; isolation: isolate; padding-top: var(--cfb-pad-y, 6px); padding-bottom: var(--cfb-pad-y, 6px); }
         #compact-filter-bar[data-collapsed="1"] { padding-top: 3px; padding-bottom: 3px; min-height: 26px; }
+        #top-ribbon-drawer { padding-top: var(--logo-pad-y, 8px); padding-bottom: var(--logo-pad-y, 8px); padding-left: 10px; padding-right: 10px; background-color: #020617; }
+        #logo-drawer-items { display: flex; flex-wrap: wrap; align-items: center; gap: var(--logo-gap, 8px); width: 100%; }
         #grid-sticky-headers { position: sticky; top: calc(var(--p1-header-h, 0px) + var(--p1-filter-h, 0px)); z-index: 35; background-color: #0f172a; isolation: isolate; }
         #grid-sticky-headers > summary { background-color: #020617; position: relative; z-index: 2; }
         #grid-sticky-headers .p1-sticky-header-row { position: relative; z-index: 1; background-color: #0f172a; }
@@ -721,37 +734,88 @@
         body.light-theme #grid-sticky-headers > summary { background-color: #e2e8f0 !important; border-bottom-color: #cbd5e1 !important; color: #334155 !important; }
         body.light-theme #grid-sticky-headers > summary span { color: #334155 !important; }
         body.light-theme #grid-sticky-headers .p1-sticky-header-row { background-color: #ffffff !important; border-bottom-color: #cbd5e1 !important; }
-        .cfb-chips-track { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .cfb-chips-track { -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: var(--cfb-gap, 6px); }
         .cfb-chips-track::-webkit-scrollbar { display: none; }
-        .cfb-chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 9999px; font-size: 11px; line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+        .cfb-chip { display: inline-flex; align-items: center; gap: 4px; height: var(--cfb-btn-h, 30px); padding: 0 9px; border-radius: 9999px; font-size: var(--cfb-font, 12px); line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+        #logo-drawer-items .cfb-chip { height: var(--logo-btn-h, 30px); font-size: var(--logo-font, 12px); }
         .cfb-chip:hover { background: #334155; color: #f8fafc; }
         .cfb-chip-active { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
         .cfb-chip-active:hover { background: #2563eb; color: #ffffff; }
-        .cfb-chip-coastal-only { background: #0369a1; border-color: #38bdf8; color: #ffffff; }
-        .cfb-chip-coastal-only:hover { background: #0284c7; color: #ffffff; }
-        .cfb-chip-coastal-not { background: #475569; border-color: #94a3b8; color: #ffffff; }
-        .cfb-chip-coastal-not:hover { background: #64748b; color: #ffffff; }
         .cfb-chip-issues { background: rgba(120, 53, 15, 0.55); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
         .cfb-chip-issues:hover { background: rgba(146, 64, 14, 0.75); color: #fef3c7; }
         .cfb-chip-issues-on { background: #f59e0b; border-color: #fbbf24; color: #0f172a; font-weight: 800; }
         .cfb-chip-issues-on:hover { background: #fbbf24; color: #0f172a; }
-        .cfb-chip-clear { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 9999px; background: rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 11px; line-height: 1; margin-left: 2px; }
+        .cfb-chip-clear { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 9999px; background: rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 11px; line-height: 1; margin-left: 2px; border: none; cursor: pointer; }
         .cfb-chip-clear:hover { background: rgba(244, 63, 94, 0.9); }
-        .cfb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 26px; padding: 0 8px; border-radius: 9999px; font-size: 11px; line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; cursor: pointer; transition: background-color .15s, color .15s; }
+        .cfb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: var(--cfb-btn-h, 30px); padding: 0 9px; border-radius: 9999px; font-size: var(--cfb-font, 12px); line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; cursor: pointer; transition: background-color .15s, color .15s; }
         .cfb-btn:hover { background: #1e293b; color: #ffffff; }
         .cfb-btn-clear { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; background: rgba(136, 19, 55, 0.3); }
         .cfb-btn-clear:hover { background: rgba(225, 29, 72, 0.45); color: #ffffff; }
+        /* Visible 3-way Coastal switch (Coastal | Any | Not coastal) */
+        .cfb-coastal-seg { display: inline-flex; align-items: stretch; height: var(--cfb-btn-h, 30px); padding: 2px; border-radius: 9999px; border: 1px solid #475569; background: #020617; flex-shrink: 0; gap: 2px; }
+        #logo-drawer-items .cfb-coastal-seg { height: var(--logo-btn-h, 30px); }
+        .cfb-seg-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; border-radius: 9999px; font-size: var(--cfb-font, 12px); line-height: 1; font-weight: 700; white-space: nowrap; color: #94a3b8; background: transparent; border: none; cursor: pointer; transition: background-color .15s, color .15s; }
+        #logo-drawer-items .cfb-seg-btn { font-size: var(--logo-font, 12px); }
+        .cfb-seg-btn:hover { color: #f8fafc; background: rgba(148, 163, 184, 0.16); }
+        .cfb-seg-btn.is-active[data-coastal-opt="any"] { background: #475569; color: #ffffff; }
+        .cfb-seg-btn.is-active[data-coastal-opt="only"] { background: #0284c7; color: #ffffff; }
+        .cfb-seg-btn.is-active[data-coastal-opt="not"] { background: #4f46e5; color: #ffffff; }
+        /* Neat toggle switch pill (used on Bar or Under Logo) */
+        .cfb-toggle-pill { display: inline-flex; align-items: center; gap: 7px; height: var(--cfb-btn-h, 30px); padding: 0 10px 0 7px; border-radius: 9999px; font-size: var(--cfb-font, 12px); line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+        #logo-drawer-items .cfb-toggle-pill { height: var(--logo-btn-h, 30px); font-size: var(--logo-font, 12px); }
+        .cfb-toggle-pill:hover { background: #334155; color: #ffffff; }
+        .cfb-toggle-pill.is-on { background: #172554; border-color: #3b82f6; color: #eff6ff; }
+        .cfb-toggle-track { position: relative; display: inline-flex; align-items: center; height: var(--logo-toggle-h, 20px); width: calc(var(--logo-toggle-h, 20px) * 1.8); border-radius: 9999px; background: #475569; flex-shrink: 0; transition: background-color .15s; padding: 2px; }
+        .cfb-toggle-pill.is-on .cfb-toggle-track { background: #2563eb; }
+        .cfb-toggle-knob { width: calc(var(--logo-toggle-h, 20px) - 4px); height: calc(var(--logo-toggle-h, 20px) - 4px); border-radius: 9999px; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.35); transform: translateX(0); transition: transform .15s; }
+        .cfb-toggle-pill.is-on .cfb-toggle-knob { transform: translateX(calc(var(--logo-toggle-h, 20px) * 0.8)); }
+        /* Neat stepper pill (- value +) for Columns and Limit */
+        .cfb-stepper-pill { display: inline-flex; align-items: center; gap: 4px; height: var(--cfb-btn-h, 30px); padding: 0 5px; border-radius: 9999px; font-size: var(--cfb-font, 12px); line-height: 1; font-weight: 700; white-space: nowrap; flex-shrink: 0; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
+        #logo-drawer-items .cfb-stepper-pill { height: var(--logo-btn-h, 30px); font-size: var(--logo-font, 12px); }
+        .cfb-stepper-pill.is-active { background: #064e3b; border-color: #10b981; color: #ecfdf5; }
+        .cfb-step-btn { display: inline-flex; align-items: center; justify-content: center; width: calc(var(--cfb-btn-h, 30px) - 8px); height: calc(var(--cfb-btn-h, 30px) - 8px); min-width: 20px; min-height: 20px; border-radius: 9999px; border: 1px solid #475569; background: #334155; color: #ffffff; font-weight: 900; font-size: 13px; line-height: 1; cursor: pointer; }
+        #logo-drawer-items .cfb-step-btn { width: calc(var(--logo-btn-h, 30px) - 8px); height: calc(var(--logo-btn-h, 30px) - 8px); }
+        .cfb-step-btn:hover { background: #475569; }
+        /* Owner-only Filter_Bar wrong-cell warning banner */
+        #filter-bar-warning-banner { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 5px; padding: 5px 10px; border-radius: 8px; background: rgba(120, 53, 15, 0.45); border: 1px solid rgba(245, 158, 11, 0.6); color: #fef3c7; font-size: 11px; font-weight: 600; line-height: 1.35; }
+        .cfb-warn-close { border: none; background: transparent; color: #fde68a; font-size: 14px; font-weight: 900; cursor: pointer; padding: 0 4px; line-height: 1; flex-shrink: 0; }
+        /* + More 3-place selector buttons */
+        .cfb-place-seg { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #f8fafc; }
+        .cfb-place-btn { padding: 3px 6px; font-size: 10px; font-weight: 800; color: #475569; background: transparent; border: none; border-right: 1px solid #cbd5e1; cursor: pointer; }
+        .cfb-place-btn:last-child { border-right: none; }
+        .cfb-place-btn.is-active[data-place="bar"] { background: #2563eb; color: #ffffff; }
+        .cfb-place-btn.is-active[data-place="logo"] { background: #0d9488; color: #ffffff; }
+        .cfb-place-btn.is-active[data-place="off"] { background: #475569; color: #ffffff; }
+        .cfb-ord-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+        .cfb-ord-btn:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; }
+        .cfb-ord-btn:disabled { opacity: 0.35; cursor: default; }
+
         body.light-theme #compact-filter-bar { background: #f1f5f9 !important; border-bottom-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme .cfb-chip { background: #ffffff; border-color: #cbd5e1; color: #334155; }
         body.light-theme .cfb-chip:hover { background: #e2e8f0; color: #0f172a; }
         body.light-theme .cfb-chip-active { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
-        body.light-theme .cfb-chip-coastal-only { background: #0284c7; border-color: #0369a1; color: #ffffff; }
-        body.light-theme .cfb-chip-coastal-not { background: #475569; border-color: #334155; color: #ffffff; }
         body.light-theme .cfb-chip-issues { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
         body.light-theme .cfb-chip-issues-on { background: #f59e0b; border-color: #d97706; color: #0f172a; }
         body.light-theme .cfb-btn { background: #ffffff; border-color: #cbd5e1; color: #334155; }
         body.light-theme .cfb-btn:hover { background: #e2e8f0; color: #0f172a; }
         body.light-theme .cfb-btn-clear { background: #fff1f2; border-color: #fda4af; color: #be123c; }
+        body.light-theme .cfb-coastal-seg { background: #e2e8f0; border-color: #94a3b8; }
+        body.light-theme .cfb-seg-btn { color: #334155; }
+        body.light-theme .cfb-seg-btn:hover { color: #0f172a; background: rgba(15, 23, 42, 0.08); }
+        body.light-theme .cfb-seg-btn.is-active[data-coastal-opt="any"] { background: #1e293b; color: #ffffff; }
+        body.light-theme .cfb-seg-btn.is-active[data-coastal-opt="only"] { background: #0284c7; color: #ffffff; }
+        body.light-theme .cfb-seg-btn.is-active[data-coastal-opt="not"] { background: #4338ca; color: #ffffff; }
+        body.light-theme .cfb-toggle-pill { background: #ffffff; border-color: #94a3b8; color: #1e293b; }
+        body.light-theme .cfb-toggle-pill:hover { background: #e2e8f0; color: #0f172a; }
+        body.light-theme .cfb-toggle-pill.is-on { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+        body.light-theme .cfb-toggle-track { background: #94a3b8; }
+        body.light-theme .cfb-toggle-pill.is-on .cfb-toggle-track { background: #2563eb; }
+        body.light-theme .cfb-stepper-pill { background: #ffffff; border-color: #94a3b8; color: #0f172a; }
+        body.light-theme .cfb-stepper-pill.is-active { background: #d1fae5; border-color: #059669; color: #065f46; }
+        body.light-theme .cfb-step-btn { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
+        body.light-theme .cfb-step-btn:hover { background: #cbd5e1; }
+        body.light-theme #filter-bar-warning-banner { background: #fef3c7; border-color: #d97706; color: #78350f; }
+        body.light-theme .cfb-warn-close { color: #92400e; }
         body.light-theme #filter-bar-collapsed-summary { color: #334155 !important; }
 
         /* ===== Prompts no. 57 Part 5: Daylight Mode High-Contrast Overhaul (>= 4.5:1 WCAG) =====
@@ -762,8 +826,8 @@
         body.light-theme #page1-header #master-match-counter { background-color: #d1fae5 !important; color: #065f46 !important; border-color: #10b981 !important; }
         body.light-theme #page1-header #navbarVerBadge { background-color: #dbeafe !important; color: #1e3a8a !important; border: 1px solid #60a5fa !important; }
         body.light-theme #page1-header #navbarVerBadge.text-amber-300 { background-color: #fef3c7 !important; color: #78350f !important; border-color: #d97706 !important; }
-        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn) { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
-        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):hover { background-color: #e2e8f0 !important; color: #0f172a !important; }
+        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):not(.cfb-chip):not(.cfb-btn):not(.cfb-seg-btn):not(.cfb-step-btn):not(.cfb-toggle-pill):not(.cfb-chip-clear):not(.cfb-warn-close) { background-color: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #1e293b !important; }
+        body.light-theme #page1-header button:not(#cartButton):not(#auth-user-pill):not(.pb-switch-btn):not(#price-book-exit-preview-btn):not(.cfb-chip):not(.cfb-btn):not(.cfb-seg-btn):not(.cfb-step-btn):not(.cfb-toggle-pill):not(.cfb-chip-clear):not(.cfb-warn-close):hover { background-color: #e2e8f0 !important; color: #0f172a !important; }
         body.light-theme #page1-header #btnNewQuote { color: #be123c !important; }
         body.light-theme #top-ribbon-drawer { background-color: #f8fafc !important; border-top-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme #top-ribbon-drawer .text-amber-300 { color: #92400e !important; }
@@ -1086,7 +1150,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.27.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.28.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -1175,94 +1239,9 @@
                 onclick="if (typeof window.switchPriceBook === 'function') window.switchPriceBook((window.CHANGEOUT_BOOK_STATE && window.CHANGEOUT_BOOK_STATE.liveBook) || 'old');"
                 class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold cursor-pointer whitespace-nowrap shrink-0">Back to live book</button>
         </div>
-        <!-- DRAWER (Hidden by default, triggered by Logo) -->
-        <div id="top-ribbon-drawer" class="hidden flex-col gap-3 pt-3 border-t border-slate-800/80 mt-1">
-            <!-- RESTORED FILTER PILLS CONTAINER -->
-            <div id="filterPillsContainer" class="flex flex-wrap items-center gap-2 text-xs w-full hidden">
-                <div class="flex items-center gap-1.5 text-slate-400 font-semibold">
-                    <i data-lucide="filter" class="w-3.5 h-3.5"></i> Filters:
-                </div>
-                <div id="filterPills" class="flex flex-wrap gap-1.5"></div>
-                <button onclick="clearAllFilters()"
-                    class="text-xs text-rose-400 hover:text-rose-300 font-semibold ml-1 hover:underline cursor-pointer">Clear
-                    all</button>
-            </div>
-            <!-- Drawer Tools -->
-            <div class="flex flex-wrap items-center gap-2">
-                <!-- Hide Filtered Rows -->
-                <label for="chkHideFiltered" class="flex items-center gap-2 cursor-pointer select-none">
-                    <div class="relative">
-                        <input type="checkbox" id="chkHideFiltered" onchange="toggleHideFiltered(this.checked)"
-                            class="sr-only peer">
-                        <div
-                            class="w-9 h-5 bg-slate-700 peer-focus:ring-2 peer-focus:ring-blue-500/40 rounded-full peer peer-checked:bg-blue-600 transition-colors">
-                        </div>
-                        <div
-                            class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4">
-                        </div>
-                    </div>
-                    <span class="text-xs font-medium text-slate-300">Hide Filtered</span>
-                </label>
-                <!-- Coastal Diff -->
-                <label for="chkShowCoastalDiff" class="flex items-center gap-1.5 cursor-pointer select-none ml-2">
-                    <div class="relative">
-                        <input type="checkbox" id="chkShowCoastalDiff" onchange="toggleCoastalDiff(this.checked)"
-                            class="sr-only peer">
-                        <div
-                            class="w-9 h-5 bg-slate-700 peer-focus:ring-2 peer-focus:ring-blue-500/40 rounded-full peer peer-checked:bg-blue-600 transition-colors">
-                        </div>
-                        <div
-                            class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4">
-                        </div>
-                    </div>
-                    <span class="text-xs font-medium text-slate-300">Show Coastal Price Difference</span>
-                </label>
-                <!-- Include Crossovers: Straight Cool also shows heat-pump CROSSOVER rows -->
-                <label for="chkIncludeCrossovers" class="flex items-center gap-1.5 cursor-pointer select-none ml-2"
-                    title="When System Type is Straight Cool, also show crossover heat pumps (Application: CROSSOVER)">
-                    <div class="relative">
-                        <input type="checkbox" id="chkIncludeCrossovers" onchange="toggleIncludeCrossovers(this.checked)"
-                            class="sr-only peer">
-                        <div
-                            class="w-9 h-5 bg-slate-700 peer-focus:ring-2 peer-focus:ring-blue-500/40 rounded-full peer peer-checked:bg-blue-600 transition-colors">
-                        </div>
-                        <div
-                            class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4">
-                        </div>
-                    </div>
-                    <span class="text-xs font-medium text-slate-300">Include Crossovers</span>
-                </label>
-                <!-- Issues Only: show only systems with a pricing checker Issue note or Price Pending -->
-                <label for="chkIssuesOnly" class="flex items-center gap-1.5 cursor-pointer select-none ml-2"
-                    title="Show only systems with a pricing issue or Price Pending">
-                    <div class="relative">
-                        <input type="checkbox" id="chkIssuesOnly" onchange="toggleIssuesOnly(this.checked)"
-                            class="sr-only peer">
-                        <div
-                            class="w-9 h-5 bg-slate-700 peer-focus:ring-2 peer-focus:ring-amber-500/40 rounded-full peer peer-checked:bg-amber-600 transition-colors">
-                        </div>
-                        <div
-                            class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4">
-                        </div>
-                    </div>
-                    <span class="text-xs font-medium text-amber-300">Issues only</span>
-                </label>
-                <!-- Fast Column Stepper -->
-                <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-2 py-1 rounded-lg ml-1">
-                    <button onclick="changeColCount(-1)"
-                        class="w-6 h-6 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded shadow-sm flex items-center justify-center transition-colors cursor-pointer">-</button>
-                    <span id="topColCount"
-                        class="text-[11px] font-bold text-slate-200 font-mono w-[45px] text-center">Cols</span>
-                    <button onclick="changeColCount(1)"
-                        class="w-6 h-6 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded shadow-sm flex items-center justify-center transition-colors cursor-pointer">+</button>
-                </div>
-                <!-- Force Desktop -->
-                <button id="desktopToggleBtn" onclick="toggleForceDesktop()"
-                    class="flex items-center justify-center w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors cursor-pointer text-slate-300 hover:text-white shadow-sm"
-                    title="Force Desktop View">
-                    <i data-lucide="monitor" class="w-4 h-4"></i>
-                </button>
-            </div>
+        <!-- DRAWER (Hidden by default, triggered by Logo; rendered dynamically from Filter_Bar 'Logo' items) -->
+        <div id="top-ribbon-drawer" class="hidden flex-col gap-2 border-t border-slate-800/80">
+            <div id="logo-drawer-items" class="flex flex-wrap items-center w-full"></div>
         </div>
     </header>
 
@@ -2107,7 +2086,7 @@
     <div id="zone-a-database" class="w-full h-full flex flex-col">
         <!-- Compact Always-Visible Filter Bar (Prompts no. 54 Part 2 / no. 60 Part 3: frozen right under #page1-header) -->
         <div id="compact-filter-bar"
-            class="w-full bg-slate-900 border-b border-slate-800 px-2 md:px-4 py-1.5 z-35 select-none sticky"
+            class="w-full bg-slate-900 border-b border-slate-800 px-2 md:px-4 z-35 select-none sticky"
             style="top: var(--p1-header-h, 0px);"
             data-collapsed="0" role="region" aria-label="Quick Filters">
             <!-- Populated dynamically by renderCompactFilterBar() -->
@@ -2170,7 +2149,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.27.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.28.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4804,7 +4783,7 @@
         };
 
         // ---- Prompts no. 52 Part 1b / 1d & no. 60 Stage 2: Dynamic Field Catalog, 4 System Fields & Per-Login LayoutStore ----
-        // Local derivation fallback so v10.27.00 works identically on Old Book and with v17.02.0 before Danny pastes v17.03.0
+        // Local derivation fallback so the page works identically on Old Book and with older script builds before main script updates
         window.deriveFourSystemFields = function (item) {
             const cat = String((item && (item.systemType || item.category)) || '').trim().toUpperCase();
             const sty = String((item && (item.applicationStyle || item.style)) || '').trim().toUpperCase();
@@ -4837,7 +4816,6 @@
             { key: 'coastal', label: 'Coastal', core: true },
             { key: 'seriesTier', label: 'Series / Tier', core: true },
             { key: 'mechanicalStage', label: 'Mechanical Stage', core: true },
-            { key: 'applicationStyle', label: 'App / Style (legacy)', core: true },
             { key: 'seer2', label: 'SEER2', core: true },
             { key: 'eer2', label: 'EER2', core: true },
             { key: 'hspf2', label: 'HSPF2', core: true },
@@ -4874,7 +4852,7 @@
                 if (!f || !f.key) return;
                 if (tier === 'none' && !f.core) return;
                 const key = window.normalizeCatalogFieldKey(String(f.key));
-                if (key === 'taxCreditable') return; // I-117: removed from field picker / filters / cards for every login
+                if (key === 'taxCreditable' || key === 'applicationStyle') return; // Retired / legacy fields hidden from pickers & bar
                 if (seen.has(key)) return;
                 seen.add(key);
                 let label = String(f.label || f.header || key);
@@ -4882,10 +4860,9 @@
                 else if (key === 'pbType') label = 'Type';
                 else if (key === 'application') label = 'Application';
                 else if (key === 'coastal') label = 'Coastal';
-                else if (key === 'applicationStyle') label = 'App / Style (legacy)';
                 out.push({ key: key, label: label, header: f.header || label, core: !!f.core });
             });
-            // Ensure the 4 system fields are always available (also on v17.02.0 before Danny pastes v17.03.0)
+            // Ensure the 4 system fields are always available (also on older scripts)
             FOUR_SYSTEM_FIELDS.forEach(ff => {
                 if (!seen.has(ff.key)) {
                     seen.add(ff.key);
@@ -4955,13 +4932,81 @@
             return k;
         };
         window.issueCardLayout = window.ISSUE_CARD_LAYOUT_DEFAULT.slice();
-        window.FILTER_BAR_DEFAULT_PINS = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly'];
+        window.FILTER_BAR_BUILT_IN_DEFAULTS = {
+            source: 'default',
+            items: [
+                { key: 'coastal', label: 'Coastal', computer: 'bar', phone: 'bar', order: 1, who: 'All', choices: ['Coastal', 'Any', 'Not coastal'] },
+                { key: 'capacity', label: 'Capacity', computer: 'bar', phone: 'bar', order: 2, who: 'All', choices: [] },
+                { key: 'systemType', label: 'System type', computer: 'bar', phone: 'bar', order: 3, who: 'All', choices: [] },
+                { key: 'brand', label: 'Brand', computer: 'bar', phone: 'bar', order: 4, who: 'All', choices: [] },
+                { key: 'mechanicalStage', label: 'Stage', computer: 'bar', phone: 'bar', order: 5, who: 'All', choices: [] },
+                { key: 'unitStyle', label: 'Style', computer: 'bar', phone: 'off', order: 6, who: 'All', choices: [] },
+                { key: 'application', label: 'Application', computer: 'bar', phone: 'off', order: 7, who: 'All', choices: [] },
+                { key: 'site', label: 'Site', computer: 'bar', phone: 'off', order: 8, who: 'All', choices: [] },
+                { key: '__issuesOnly', label: 'Issues only', computer: 'bar', phone: 'bar', order: 9, who: 'Permissions', choices: [] },
+                { key: '__hideFiltered', label: 'Hide Filtered', computer: 'logo', phone: 'logo', order: 10, who: 'All', choices: [] },
+                { key: '__coastalDiff', label: 'Coastal Price Difference', computer: 'logo', phone: 'logo', order: 11, who: 'All', choices: [] },
+                { key: '__includeCrossovers', label: 'Include Crossovers', computer: 'logo', phone: 'logo', order: 12, who: 'All', choices: [] },
+                { key: '__sort', label: 'Sort', computer: 'logo', phone: 'logo', order: 13, who: 'All', choices: [] },
+                { key: '__limit', label: 'Limit', computer: 'logo', phone: 'logo', order: 14, who: 'All', choices: [] },
+                { key: '__colCount', label: 'Columns', computer: 'logo', phone: 'off', order: 15, who: 'All', choices: [] },
+                { key: '__forceDesktop', label: 'Desktop view', computer: 'logo', phone: 'off', order: 16, who: 'All', choices: [] }
+            ],
+            look: {
+                computer: {
+                    bar_btn_height_px: 30, bar_font_size_px: 12, bar_gap_px: 6, bar_pad_y_px: 6,
+                    logo_btn_height_px: 30, logo_font_size_px: 12, logo_gap_px: 8, logo_pad_y_px: 8, logo_toggle_size_px: 20
+                },
+                phone: {
+                    bar_btn_height_px: 34, bar_font_size_px: 12, bar_gap_px: 6, bar_pad_y_px: 6,
+                    logo_btn_height_px: 34, logo_font_size_px: 12, logo_gap_px: 8, logo_pad_y_px: 8, logo_toggle_size_px: 22
+                }
+            }
+        };
+        window.FILTER_BAR_DEFAULT_PINS = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage', 'unitStyle', 'application', 'site', '__issuesOnly'];
+        window.HVAC_FILTER_BAR_CONFIG = null;
+        window.HVAC_FILTER_BAR_WARNINGS = [];
 
-        // Single storage facade for per-login layouts, profiles & filter bar prefs (Part 1d / Stage 3 — migrate, never wipe; ready for future sheet sync!)
+        window.migrateLegacyActiveFilters = function (activeMap) {
+            if (!activeMap || typeof activeMap !== 'object') return false;
+            let changed = false;
+            if (activeMap.taxCreditable !== undefined) {
+                delete activeMap.taxCreditable;
+                changed = true;
+            }
+            const rawLegacy = activeMap.applicationStyle;
+            if (rawLegacy !== undefined) {
+                const vals = Array.isArray(rawLegacy) ? rawLegacy : [rawLegacy];
+                const addUnique = (k, v) => {
+                    if (!Array.isArray(activeMap[k])) activeMap[k] = [];
+                    if (!activeMap[k].some(x => String(x).toUpperCase() === String(v).toUpperCase())) {
+                        activeMap[k].push(v);
+                    }
+                };
+                vals.forEach(v => {
+                    const u = String(v || '').trim().toUpperCase();
+                    if (!u) return;
+                    if (u === 'COASTAL') addUnique('coastal', 'Yes');
+                    else if (u === 'APARTMENT COASTAL') { addUnique('application', 'Apartment'); addUnique('coastal', 'Yes'); }
+                    else if (u === 'APARTMENT') addUnique('application', 'Apartment');
+                    else if (u === 'MOBILE HOME' || u === 'MOBILE') addUnique('application', 'Mobile Home');
+                    else if (u === 'STANDARD') addUnique('application', 'Standard');
+                    else if (u === 'CROSSOVER') addUnique('unitStyle', 'Crossover');
+                    else if (u === 'PACKAGE' || u === 'PACKAGED') addUnique('unitStyle', 'Package');
+                    else if (u === 'SPLIT') addUnique('unitStyle', 'Split');
+                });
+                delete activeMap.applicationStyle;
+                changed = true;
+            }
+            return changed;
+        };
+
+        // Single storage facade for per-login layouts, profiles & filter bar prefs (Part 1d / Stage 3 / no. 62 Stage 1 — migrate, never wipe)
         window.LayoutStore = (function () {
             const LEGACY_STATE_KEY = 'changeout_state_v1';
             const LEGACY_PROFILES_KEY = 'changeout_profiles_v1';
             const MIGRATED_MARKER = 'changeout_migrated_legacy_v2';
+            const OLD_V2_DEFAULT_PINS = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage', 'site', '__issuesOnly'];
             let activeEmail = '';
 
             function cleanEmail(em) {
@@ -5083,42 +5128,100 @@
                 if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                 if (typeof window.renderIssueCardSettingsUI === 'function') window.renderIssueCardSettingsUI();
             }
-            function loadFilterBarPrefs() {
+            function loadFilterBarLayout(deviceKind) {
                 const em = getActiveEmail();
                 if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
-                const k = keyFor('filter_bar', em);
-                const saved = readJson(k, null);
-                if (saved && typeof saved === 'object') {
-                    let pins = Array.isArray(saved.pins)
-                        ? saved.pins.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable')
-                        : window.FILTER_BAR_DEFAULT_PINS.slice();
-                    let changed = Array.isArray(saved.pins) && pins.length !== saved.pins.length;
-                    // Prompts no. 60 Part 1a: one-time migration so logins that already saved custom pins still get Coastal on the bar without opening + More
-                    if (!saved.coastalPinMigrated) {
-                        if (!pins.includes('coastal')) {
-                            pins.unshift('coastal');
-                        }
-                        changed = true;
+                const dev = deviceKind === 'phone' ? 'phone' : 'desktop';
+                const k3 = keyFor('filter_bar_v3_' + dev, em);
+                const saved3 = readJson(k3, null);
+                if (saved3 && typeof saved3 === 'object') {
+                    const places = {};
+                    if (saved3.places && typeof saved3.places === 'object') {
+                        Object.keys(saved3.places).forEach(fk => {
+                            if (fk === 'taxCreditable' || fk === 'applicationStyle') return;
+                            const pl = saved3.places[fk];
+                            if (pl === 'bar' || pl === 'logo' || pl === 'off') places[fk] = pl;
+                        });
                     }
-                    const out = { pins: pins, collapsed: !!saved.collapsed, coastalPinMigrated: true };
-                    if (changed) writeJson(k, out);
-                    return out;
+                    const order = Array.isArray(saved3.order)
+                        ? saved3.order.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable' && x !== 'applicationStyle')
+                        : [];
+                    return { custom: !!saved3.custom, places: places, order: order, collapsed: !!saved3.collapsed };
                 }
-                return { pins: window.FILTER_BAR_DEFAULT_PINS.slice(), collapsed: false, coastalPinMigrated: true };
+                const saved2 = readJson(keyFor('filter_bar', em), null);
+                if (saved2 && typeof saved2 === 'object' && Array.isArray(saved2.pins)) {
+                    const cleanV2 = [];
+                    saved2.pins.forEach(x => {
+                        if (typeof x !== 'string' || !x.trim() || x === 'taxCreditable') return;
+                        if (x === 'applicationStyle') {
+                            if (!cleanV2.includes('unitStyle')) cleanV2.push('unitStyle');
+                            if (!cleanV2.includes('application')) cleanV2.push('application');
+                            return;
+                        }
+                        if (!cleanV2.includes(x)) cleanV2.push(x);
+                    });
+                    const differsFromOldDefault = cleanV2.length !== OLD_V2_DEFAULT_PINS.length
+                        || cleanV2.some((x, idx) => x !== OLD_V2_DEFAULT_PINS[idx]);
+                    if (differsFromOldDefault) {
+                        const places = {};
+                        cleanV2.forEach(fk => { places[fk] = 'bar'; });
+                        const migrated = { custom: true, places: places, order: cleanV2.slice(), collapsed: !!saved2.collapsed };
+                        writeJson(k3, migrated);
+                        return migrated;
+                    }
+                }
+                return { custom: false, places: {}, order: [], collapsed: false };
+            }
+            function saveFilterBarLayout(deviceKind, layout) {
+                const em = getActiveEmail();
+                if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
+                const dev = deviceKind === 'phone' ? 'phone' : 'desktop';
+                const k3 = keyFor('filter_bar_v3_' + dev, em);
+                const l = layout && typeof layout === 'object' ? layout : {};
+                const places = {};
+                if (l.places && typeof l.places === 'object') {
+                    Object.keys(l.places).forEach(fk => {
+                        if (fk === 'taxCreditable' || fk === 'applicationStyle') return;
+                        const pl = l.places[fk];
+                        if (pl === 'bar' || pl === 'logo' || pl === 'off') places[fk] = pl;
+                    });
+                }
+                const order = Array.isArray(l.order)
+                    ? l.order.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable' && x !== 'applicationStyle')
+                    : [];
+                const clean = { custom: !!l.custom, places: places, order: order, collapsed: !!l.collapsed };
+                writeJson(k3, clean);
+                return clean;
+            }
+            function resetFilterBarLayout(deviceKind) {
+                const em = getActiveEmail();
+                if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
+                const dev = deviceKind === 'phone' ? 'phone' : 'desktop';
+                const k3 = keyFor('filter_bar_v3_' + dev, em);
+                const fresh = { custom: false, places: {}, order: [], collapsed: false };
+                writeJson(k3, fresh);
+                return fresh;
+            }
+            function loadFilterBarPrefs() {
+                const dev = (typeof window.getFilterBarDeviceKind === 'function') ? window.getFilterBarDeviceKind() : 'desktop';
+                const lay = loadFilterBarLayout(dev);
+                const pins = Object.keys(lay.places || {}).filter(k => lay.places[k] === 'bar');
+                return { pins: pins.length ? pins : window.FILTER_BAR_DEFAULT_PINS.slice(), collapsed: !!lay.collapsed, coastalPinMigrated: true };
             }
             function saveFilterBarPrefs(prefs) {
-                const em = getActiveEmail();
-                if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
+                const dev = (typeof window.getFilterBarDeviceKind === 'function') ? window.getFilterBarDeviceKind() : 'desktop';
+                const lay = loadFilterBarLayout(dev);
                 const p = prefs && typeof prefs === 'object' ? prefs : {};
-                const clean = {
-                    pins: Array.isArray(p.pins)
-                        ? p.pins.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable')
-                        : window.FILTER_BAR_DEFAULT_PINS.slice(),
-                    collapsed: !!p.collapsed,
-                    coastalPinMigrated: true
-                };
-                writeJson(keyFor('filter_bar', em), clean);
-                return clean;
+                if (Array.isArray(p.pins)) {
+                    const nextPlaces = Object.assign({}, lay.places || {});
+                    Object.keys(nextPlaces).forEach(k => { if (nextPlaces[k] === 'bar') nextPlaces[k] = 'off'; });
+                    p.pins.forEach(k => { if (k && k !== 'taxCreditable' && k !== 'applicationStyle') nextPlaces[k] = 'bar'; });
+                    lay.places = nextPlaces;
+                    lay.order = p.pins.slice();
+                    lay.custom = true;
+                }
+                if (p.collapsed !== undefined) lay.collapsed = !!p.collapsed;
+                return saveFilterBarLayout(dev, lay);
             }
             function loadBellPrefs() {
                 const em = getActiveEmail();
@@ -5146,6 +5249,7 @@
             return {
                 getActiveEmail, activateForUser, loadGridState, saveGridState,
                 loadProfiles, saveProfiles, loadIssueCardLayout, saveIssueCardLayout,
+                loadFilterBarLayout, saveFilterBarLayout, resetFilterBarLayout,
                 loadFilterBarPrefs, saveFilterBarPrefs,
                 loadBellPrefs, saveBellPrefs,
                 getActiveProfileMeta, setActiveProfileMeta
@@ -6701,6 +6805,9 @@
             }
             window.HVAC_PERMISSIONS = (result.permissions && typeof result.permissions === 'object' && !Array.isArray(result.permissions)) ? result.permissions : null;
             window.HVAC_WORDING = (result.wording && typeof result.wording === 'object' && !Array.isArray(result.wording)) ? result.wording : {};
+            window.HVAC_FILTER_BAR_CONFIG = (result.filterBar && typeof result.filterBar === 'object' && !Array.isArray(result.filterBar)) ? result.filterBar : null;
+            window.HVAC_FILTER_BAR_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.filterBarWarnings)) ? result.filterBarWarnings : [];
+            window._FILTER_BAR_WARNINGS_DISMISSED = false;
             const liveB = (result.liveBook === 'new' || result.liveBook === 'old') ? result.liveBook : 'old';
             const actB = (result.activeBook === 'new' || result.activeBook === 'old') ? result.activeBook : liveB;
             window.CHANGEOUT_BOOK_STATE = {
@@ -6872,7 +6979,6 @@
             brand: "Brand Name",
             seriesTier: "Series / Tier",
             mechanicalStage: "Mechanical Stage",
-            applicationStyle: "App / Style (legacy)",
             seer2: "SEER2 Rating",
             eer2: "EER2 Rating",
             hspf2: "HSPF2 Rating",
@@ -7617,22 +7723,24 @@
             isForceDesktop = !isForceDesktop;
             localStorage.setItem("isForceDesktop", isForceDesktop);
             applyForceDesktopUI();
+            if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
         }
 
         function applyForceDesktopUI() {
             const grid = document.getElementById("canvasGrid");
+            if (grid) {
+                if (isForceDesktop) {
+                    grid.classList.add("min-w-[1200px]");
+                    grid.classList.remove("w-full");
+                } else {
+                    grid.classList.remove("min-w-[1200px]");
+                    grid.classList.add("w-full");
+                }
+            }
             const btn = document.getElementById("desktopToggleBtn");
-            if (!grid || !btn) return;
-            if (isForceDesktop) {
-                grid.classList.add("min-w-[1200px]");
-                grid.classList.remove("w-full");
-                btn.classList.add("bg-blue-600", "text-white");
-                btn.classList.remove("bg-slate-800", "text-slate-300");
-            } else {
-                grid.classList.remove("min-w-[1200px]");
-                grid.classList.add("w-full");
-                btn.classList.remove("bg-blue-600", "text-white");
-                btn.classList.add("bg-slate-800", "text-slate-300");
+            if (btn) {
+                btn.classList.toggle("is-on", !!isForceDesktop);
+                btn.setAttribute("aria-pressed", isForceDesktop ? "true" : "false");
             }
         }
 
@@ -9657,7 +9765,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.27.00',
+                appVersion: 'v10.28.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -9851,7 +9959,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.27.00_${stamp}.json`;
+                `platts_config_v10.28.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -16731,13 +16839,25 @@
         // === ZONE B: NAVIGATION ENGINE ===
         function toggleDrawer() {
             const drawer = document.getElementById('top-ribbon-drawer');
-            if (drawer) {
-                drawer.classList.toggle('hidden');
-                drawer.classList.toggle('flex');
+            if (!drawer) return;
+            const logoCount = (typeof window.getLogoDrawerItemCount === 'function')
+                ? window.getLogoDrawerItemCount()
+                : 1;
+            if (logoCount <= 0) {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
                 if (typeof window.syncPage1StickyOffsets === 'function') {
                     window.syncPage1StickyOffsets();
                     requestAnimationFrame(() => window.syncPage1StickyOffsets());
                 }
+                return;
+            }
+            drawer.classList.toggle('hidden');
+            drawer.classList.toggle('flex');
+            if (typeof window.syncPage1StickyOffsets === 'function') {
+                window.syncPage1StickyOffsets();
+                requestAnimationFrame(() => window.syncPage1StickyOffsets());
             }
         }
 
@@ -19127,12 +19247,19 @@
             const canvas = document.getElementById("canvasGrid");
             canvas.innerHTML = "";
 
+            // Part 3b: auto-migrate any legacy saved applicationStyle / retired taxCreditable filters cleanly
+            if (typeof window.migrateLegacyActiveFilters === 'function' && appState && appState.activeFilters) {
+                if (window.migrateLegacyActiveFilters(appState.activeFilters) && typeof saveAppState === 'function') {
+                    saveAppState();
+                }
+            }
+
             // Get filter compliant database items
             const rawItems = HVAC_DATABASE;
             let itemsToShow = rawItems.filter(item => {
                 let passes = true;
                 for (const [fieldName, filterVals] of Object.entries(appState.activeFilters)) {
-                    if (fieldName === 'taxCreditable') continue; // I-117: retired filter ignored cleanly
+                    if (fieldName === 'taxCreditable' || fieldName === 'applicationStyle') continue;
                     const itemValue = (item[fieldName] !== undefined)
                         ? item[fieldName]
                         : (typeof window.getSystemFieldValue === 'function' ? window.getSystemFieldValue(item, fieldName) : undefined);
@@ -20346,210 +20473,14 @@
             activeInlineMenu = menu;
         }
 
+        // Unified Filter Bar + Logo Drawer replaces the old second row of filter pills under the logo (Prompts no. 62 Stage 1)
         function updateFilterPillsUI() {
-            const container = document.getElementById("filterPillsContainer");
-            const pills = document.getElementById("filterPills");
-            pills.innerHTML = "";
-
-            const filterKeys = Object.keys(appState.activeFilters || {});
-
-            container.classList.remove("hidden");
-
-            // --- VIEW SORT CONTROLS ---
-            const sortDiv = document.createElement("div");
-            let sBg = appState.resultSort ? "bg-purple-50 border-purple-100" : "bg-slate-50 border-slate-200 opacity-80 mix-blend-luminosity";
-            let sLabelTx = appState.resultSort ? "text-purple-900/60" : "text-slate-500";
-
-            sortDiv.className = `flex items-center gap-1.5 flex-wrap ${sBg} border rounded-lg p-1 pr-1.5 min-h-[32px] shadow-sm`;
-
-            const sortLabelSpan = document.createElement("span");
-            sortLabelSpan.className = `text-[11px] font-semibold ${sLabelTx} mr-1 ml-1 leading-none uppercase tracking-widest cursor-default`;
-            sortLabelSpan.textContent = "VIEW SORT:";
-            sortDiv.appendChild(sortLabelSpan);
-
-            const sortChip = document.createElement("div");
-            let sortChipBg = appState.resultSort ? "bg-white border-purple-200 text-purple-900 hover:bg-purple-50 group/chip" : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50";
-
-            sortChip.className = `flex items-center gap-1 border px-1.5 py-0.5 rounded shadow-sm text-xs font-semibold whitespace-nowrap transition-colors ${sortChipBg}`;
-
-            let sortLabelText = 'Default';
-            if (appState.resultSort) {
-                if (appState.resultSort.direction === 'asc') sortLabelText = 'Cheapest First';
-                else if (appState.resultSort.direction === 'desc') sortLabelText = 'Most Expensive First';
-                else if (appState.resultSort.direction === 'both') sortLabelText = 'Both Ends';
-                else sortLabelText = 'Most Expensive First';
+            if (typeof window.renderCompactFilterBar === 'function') {
+                window.renderCompactFilterBar();
             }
-
-            const sortValSpan = document.createElement("span");
-            sortValSpan.className = "cursor-pointer transition-colors";
-            if (appState.resultSort) sortValSpan.classList.add("hover:text-purple-700");
-            sortValSpan.textContent = sortLabelText;
-            sortValSpan.title = "Click to change sort order";
-            sortValSpan.onclick = openSortInlineMenu;
-
-            sortChip.appendChild(sortValSpan);
-
-            if (appState.resultSort) {
-                const sRmBtn = document.createElement("div");
-                sRmBtn.className = "hover:bg-red-100 hover:text-red-600 rounded-full p-0.5 cursor-pointer text-slate-400 sub-control-btn transition-colors ml-0.5";
-                sRmBtn.innerHTML = '<i data-lucide="x" class="w-3 h-3"></i>';
-                sRmBtn.onclick = (e) => { e.stopPropagation(); appState.resultSort = null; saveAppState(); renderGrid(); };
-                sortChip.appendChild(sRmBtn);
-            }
-
-            sortDiv.appendChild(sortChip);
-            pills.appendChild(sortDiv);
-
-            // --- VIEW LIMIT CONTROLS ---
-            const limDiv = document.createElement("div");
-            let lBg = appState.resultLimit ? "bg-emerald-50 border-emerald-100" : "bg-slate-50 border-slate-200 opacity-80 mix-blend-luminosity";
-            let lLabelTx = appState.resultLimit ? "text-emerald-900/60" : "text-slate-500";
-
-            limDiv.className = `flex items-center gap-1.5 flex-wrap ${lBg} border rounded-lg p-1 pr-1.5 min-h-[32px] shadow-sm`;
-            const lLabelSpan = document.createElement("span");
-            lLabelSpan.className = `text-[11px] font-semibold ${lLabelTx} mr-1 ml-1 leading-none uppercase tracking-widest cursor-default`;
-            lLabelSpan.textContent = "VIEW LIMIT:";
-            limDiv.appendChild(lLabelSpan);
-
-            if (appState.resultLimit) {
-                const stepMinBtn = document.createElement("div");
-                stepMinBtn.className = "flex items-center justify-center w-5 h-5 bg-white border border-emerald-200 rounded text-emerald-600 hover:bg-emerald-100 cursor-pointer shadow-[0_1px_1px_rgba(0,0,0,0.05)] select-none text-xs font-black";
-                stepMinBtn.innerHTML = "&minus;";
-                stepMinBtn.title = "Decrease limit";
-                stepMinBtn.onclick = (e) => { e.stopPropagation(); adjustResultLimit(-1); };
-                limDiv.appendChild(stepMinBtn);
-
-                const lChip = document.createElement("div");
-                lChip.className = "flex items-center gap-1 bg-white border border-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded shadow-sm text-xs font-semibold whitespace-nowrap hover:bg-emerald-50 transition-colors";
-
-                const lValSpan = document.createElement("span");
-                lValSpan.className = "cursor-pointer hover:text-emerald-700 transition-colors";
-                lValSpan.textContent = (appState.resultSort && appState.resultSort.direction === 'both') ? `${appState.resultLimit} EACH` : `Top ${appState.resultLimit}`;
-                lValSpan.title = "Click to change limit";
-                lValSpan.onclick = openLimitInlineMenu;
-
-                lChip.appendChild(lValSpan);
-                limDiv.appendChild(lChip);
-
-                const stepPlusBtn = document.createElement("div");
-                stepPlusBtn.className = "flex items-center justify-center w-5 h-5 bg-white border border-emerald-200 rounded text-emerald-600 hover:bg-emerald-100 cursor-pointer shadow-[0_1px_1px_rgba(0,0,0,0.05)] select-none text-xs font-black";
-                stepPlusBtn.innerHTML = "+";
-                stepPlusBtn.title = "Increase limit";
-                stepPlusBtn.onclick = (e) => { e.stopPropagation(); adjustResultLimit(1); };
-                limDiv.appendChild(stepPlusBtn);
-
-                const lRmBtn = document.createElement("div");
-                lRmBtn.className = "flex items-center justify-center w-5 h-5 ml-0.5 hover:bg-red-100 hover:text-red-600 border border-transparent rounded text-slate-400 cursor-pointer transition-colors group/x";
-                lRmBtn.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5"></i>';
-                lRmBtn.onclick = (e) => { e.stopPropagation(); clearResultLimit(); };
-                limDiv.appendChild(lRmBtn);
-            } else {
-                const lChip = document.createElement("div");
-                lChip.className = "flex items-center gap-1 bg-white border border-slate-200 text-slate-500 px-1.5 py-0.5 rounded shadow-sm text-xs font-semibold whitespace-nowrap hover:bg-slate-50 hover:text-slate-700 transition-colors cursor-pointer group/chip";
-                const lValSpan = document.createElement("span");
-                lValSpan.textContent = "All Results";
-                lChip.appendChild(lValSpan);
-                lChip.title = "Click to set limit";
-                lChip.onclick = openLimitInlineMenu;
-                limDiv.appendChild(lChip);
-            }
-            pills.appendChild(limDiv);
-
-            container.classList.remove("hidden");
-
-            filterKeys.forEach(key => {
-                const vals = appState.activeFilters[key];
-
-                const groupDiv = document.createElement("div");
-                groupDiv.className = "flex items-center gap-1.5 flex-wrap bg-blue-50 border border-blue-100 rounded-lg p-1 pr-1.5 min-h-[32px] shadow-sm";
-
-                const labelSpan = document.createElement("span");
-                labelSpan.className = "text-[11px] font-semibold text-blue-900 mr-1 ml-1 leading-none uppercase tracking-widest cursor-pointer hover:text-blue-700 transition-colors flex items-center gap-0.5";
-                labelSpan.innerHTML = `${FIELD_DEFINITIONS[key] || key}: <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i>`;
-                labelSpan.title = "Click to edit filter options";
-                labelSpan.onclick = (e) => {
-                    openHeaderFilterModalForField(key, e);
-                };
-                groupDiv.appendChild(labelSpan);
-
-                const formatLabel = (val) => {
-                    const strVal = String(val);
-                    if (strVal.startsWith('<') || strVal.startsWith('>')) {
-                        const op = strVal.charAt(0);
-                        const num = strVal.substring(1);
-                        let prefix = op === '<' ? 'Under' : 'Over';
-                        if (op === '>' && (key === 'seer2' || key === 'seer')) prefix = 'At least';
-                        let suffix = '';
-                        if (key === 'width' || key === 'height') suffix = ' in';
-                        let formattedNum = num;
-                        if (key === 'price' && !isNaN(Number(num))) {
-                            formattedNum = '$' + Number(num).toLocaleString();
-                        }
-                        return `${prefix} ${formattedNum}${suffix}`;
-                    }
-                    return val;
-                };
-
-                const renderChip = (val) => {
-                    const chip = document.createElement("div");
-                    chip.className = "flex items-center gap-0.5 bg-blue-200/50 text-blue-800 border border-blue-300/50 rounded-[4px] px-2 py-0.5 shadow-xs overflow-hidden";
-                    const textSpan = document.createElement("span");
-                    textSpan.className = "text-[11px] font-bold tracking-wide mt-px";
-                    textSpan.textContent = val;
-                    chip.appendChild(textSpan);
-
-                    const rmBtn = document.createElement("div");
-                    rmBtn.className = "hover:bg-blue-300/60 flex items-center justify-center cursor-pointer min-w-[24px] min-h-[24px] -my-0.5 -mr-2 ml-1 text-blue-500 hover:text-rose-500 transition-colors";
-                    rmBtn.innerHTML = '<i data-lucide="x" class="w-3.5 h-3.5"></i>';
-                    rmBtn.onclick = function (e) { e.stopPropagation(); removeFilterValue(key, val); };
-                    chip.appendChild(rmBtn);
-
-                    groupDiv.appendChild(chip);
-                };
-
-                if (Array.isArray(vals)) {
-                    vals.forEach(val => renderChip(val));
-                } else {
-                    renderChip(vals);
-                }
-
-                const clearFieldWrapper = document.createElement("div");
-                clearFieldWrapper.className = "flex items-center pl-1.5 ml-1 border-l border-blue-200/50 h-[80%] group";
-
-                const clearFieldBtn = document.createElement("div");
-                clearFieldBtn.className = "flex items-center justify-center min-w-[24px] min-h-[24px] rounded-full cursor-pointer text-slate-400 group-hover:text-rose-500 group-hover:bg-rose-50 transition-colors";
-                clearFieldBtn.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
-                clearFieldBtn.title = "Clear " + (FIELD_DEFINITIONS[key] || key);
-                clearFieldBtn.onclick = function () { removeFilter(key); };
-
-                clearFieldWrapper.appendChild(clearFieldBtn);
-                groupDiv.appendChild(clearFieldWrapper);
-
-                pills.appendChild(groupDiv);
-            });
-
-            // Quick 'Issues only' toggle chip (Prompts no. 33 Part C / Stage 3 Permissions check)
-            const approvedIssueCount = (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
-            const canSeeIssuesFilter = (typeof window.canShowIssuesFilterChip === 'function') ? window.canShowIssuesFilterChip() : true;
-            if (canSeeIssuesFilter && (approvedIssueCount > 0 || (typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly))) {
-                const isOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
-                const issBtn = document.createElement("button");
-                issBtn.id = "issues-only-pill-btn";
-                issBtn.type = "button";
-                issBtn.className = isOn
-                    ? "flex items-center gap-1.5 bg-amber-500 text-slate-950 border border-amber-400 rounded-lg px-2.5 py-1 min-h-[32px] text-xs font-extrabold shadow-sm cursor-pointer transition-colors"
-                    : "flex items-center gap-1.5 bg-amber-950/60 text-amber-300 border border-amber-500/50 hover:bg-amber-900/60 rounded-lg px-2.5 py-1 min-h-[32px] text-xs font-bold shadow-sm cursor-pointer transition-colors";
-                issBtn.title = isOn ? "Showing only systems with pricing issues (click to show all)" : "Filter to show only systems with pricing issues";
-                const issLbl = (typeof window.getAppWording === 'function') ? window.getAppWording('chip_issues_only', 'Issues only') : 'Issues only';
-                issBtn.textContent = `\u26a0 ${issLbl} (${approvedIssueCount})`;
-                issBtn.onclick = function (e) { e.stopPropagation(); window.setIssuesOnly(!isOn); };
-                pills.appendChild(issBtn);
-            }
-
-            lucide.createIcons();
         }
 
-        // === COMPACT ALWAYS-VISIBLE FILTER BAR (Prompts no. 54 Part 2 / no. 60 Stage 2 + Part 3) ===
+        // === UNIFIED SHEET-CONTROLLED FILTER BAR & LOGO ROWS (Prompts no. 62 Stage 1) ===
         window.FILTER_BAR_SHORT_LABELS = {
             capacity: 'Capacity',
             systemType: 'System type',
@@ -20560,7 +20491,6 @@
             brand: 'Brand',
             mechanicalStage: 'Stage',
             site: 'Site',
-            applicationStyle: 'App / Style (legacy)',
             seriesTier: 'Series',
             seer2: 'SEER2',
             eer2: 'EER2',
@@ -20572,7 +20502,94 @@
             height: 'Height',
             price: 'Price',
             page: 'Page',
-            sourceRow: 'Price Book ID'
+            sourceRow: 'Price Book ID',
+            __issuesOnly: 'Issues only',
+            __hideFiltered: 'Hide Filtered',
+            __coastalDiff: 'Coastal Price Difference',
+            __includeCrossovers: 'Include Crossovers',
+            __sort: 'Sort',
+            __limit: 'Limit',
+            __colCount: 'Columns',
+            __forceDesktop: 'Desktop view'
+        };
+
+        window.FILTER_BAR_SPECIAL_KEYS = [
+            '__issuesOnly',
+            '__hideFiltered',
+            '__coastalDiff',
+            '__includeCrossovers',
+            '__sort',
+            '__limit',
+            '__colCount',
+            '__forceDesktop'
+        ];
+
+        window.getFilterBarDeviceKind = function () {
+            if (typeof isForceDesktop !== 'undefined' && isForceDesktop) return 'desktop';
+            const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+            return vw < 768 ? 'phone' : 'desktop';
+        };
+
+        window.getActiveFilterBarConfig = function () {
+            const fb = window.FILTER_BAR_BUILT_IN_DEFAULTS || { items: [], look: { computer: {}, phone: {} } };
+            const srv = (window.HVAC_FILTER_BAR_CONFIG && typeof window.HVAC_FILTER_BAR_CONFIG === 'object')
+                ? window.HVAC_FILTER_BAR_CONFIG
+                : null;
+            const items = (srv && Array.isArray(srv.items) && srv.items.length)
+                ? srv.items
+                : fb.items;
+            const clamp = (val, defVal, minV, maxV) => {
+                const n = Number(val);
+                return (val !== '' && val !== null && val !== undefined && isFinite(n) && n >= minV && n <= maxV)
+                    ? Math.round(n)
+                    : defVal;
+            };
+            const limits = {
+                bar_btn_height_px: [24, 48],
+                bar_font_size_px: [10, 18],
+                bar_gap_px: [2, 16],
+                bar_pad_y_px: [2, 16],
+                logo_btn_height_px: [24, 48],
+                logo_font_size_px: [10, 18],
+                logo_gap_px: [2, 20],
+                logo_pad_y_px: [2, 20],
+                logo_toggle_size_px: [14, 32]
+            };
+            const mergeLook = (side) => {
+                const out = {};
+                const defSide = (fb.look && fb.look[side]) || {};
+                const srvSide = (srv && srv.look && srv.look[side]) || {};
+                Object.keys(limits).forEach(k => {
+                    const [mn, mx] = limits[k];
+                    out[k] = clamp(srvSide[k], defSide[k], mn, mx);
+                });
+                return out;
+            };
+            return {
+                source: (srv && srv.source) || 'default',
+                items: items,
+                look: {
+                    computer: mergeLook('computer'),
+                    phone: mergeLook('phone')
+                }
+            };
+        };
+
+        window.applyFilterBarLookCss = function () {
+            const cfg = window.getActiveFilterBarConfig();
+            const dev = window.getFilterBarDeviceKind();
+            const lk = dev === 'phone' ? cfg.look.phone : cfg.look.computer;
+            const root = document.documentElement;
+            if (!root || !lk) return;
+            root.style.setProperty('--cfb-btn-h', lk.bar_btn_height_px + 'px');
+            root.style.setProperty('--cfb-font', lk.bar_font_size_px + 'px');
+            root.style.setProperty('--cfb-gap', lk.bar_gap_px + 'px');
+            root.style.setProperty('--cfb-pad-y', lk.bar_pad_y_px + 'px');
+            root.style.setProperty('--logo-btn-h', lk.logo_btn_height_px + 'px');
+            root.style.setProperty('--logo-font', lk.logo_font_size_px + 'px');
+            root.style.setProperty('--logo-gap', lk.logo_gap_px + 'px');
+            root.style.setProperty('--logo-pad-y', lk.logo_pad_y_px + 'px');
+            root.style.setProperty('--logo-toggle-h', lk.logo_toggle_size_px + 'px');
         };
 
         window.getCoastalFilterMode = function () {
@@ -20587,7 +20604,7 @@
             return 'any';
         };
         window.formatCoastalModeLabel = function (mode) {
-            if (mode === 'only') return 'Only coastal';
+            if (mode === 'only') return 'Coastal';
             if (mode === 'not') return 'Not coastal';
             return (typeof window.getAppWording === 'function') ? window.getAppWording('filter_bar_any', 'Any') : 'Any';
         };
@@ -20604,48 +20621,6 @@
             if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
         };
-        window.openCoastalFilterPopover = function (event) {
-            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
-            const existing = document.getElementById('coastal-filter-popover');
-            if (existing) { existing.remove(); return; }
-            window.closeFilterBarMorePopover();
-            const curMode = window.getCoastalFilterMode();
-            const pop = document.createElement('div');
-            pop.id = 'coastal-filter-popover';
-            pop.setAttribute('role', 'menu');
-            pop.className = 'fixed z-[96] bg-white border border-slate-200 rounded-xl shadow-2xl w-[190px] overflow-hidden text-slate-800';
-            const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-            let top = 110;
-            let left = 12;
-            if (event && event.currentTarget && typeof event.currentTarget.getBoundingClientRect === 'function') {
-                const rect = event.currentTarget.getBoundingClientRect();
-                top = Math.min(vh - 150, Math.max(48, rect.bottom + 6));
-                left = Math.max(8, Math.min(vw - 198, rect.left));
-            }
-            pop.style.top = top + 'px';
-            pop.style.left = left + 'px';
-            const opts = [
-                { mode: 'any', label: 'Any', sub: 'Coastal + standard' },
-                { mode: 'only', label: 'Only coastal', sub: 'Coastal systems only' },
-                { mode: 'not', label: 'Not coastal', sub: 'Non-coastal only' }
-            ];
-            opts.forEach(opt => {
-                const isSel = curMode === opt.mode;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.setAttribute('role', 'menuitemradio');
-                btn.setAttribute('aria-checked', isSel ? 'true' : 'false');
-                btn.setAttribute('data-coastal-opt', opt.mode);
-                btn.className = 'w-full text-left px-3 py-2 flex items-center justify-between gap-2 text-xs transition-colors cursor-pointer '
-                    + (isSel ? 'bg-blue-50 text-blue-700 font-extrabold' : 'bg-white hover:bg-slate-100 text-slate-800 font-semibold');
-                btn.innerHTML = `<span class="flex flex-col"><span>${opt.label}</span><span class="text-[10px] font-normal text-slate-500">${opt.sub}</span></span>`
-                    + (isSel ? '<span class="text-blue-600 font-black">\u2713</span>' : '');
-                btn.onclick = (ev) => { ev.stopPropagation(); window.setCoastalFilterMode(opt.mode); };
-                pop.appendChild(btn);
-            });
-            document.body.appendChild(pop);
-        };
 
         window.canShowIssuesFilterChip = function () {
             if (typeof window.hasPermission !== 'function') return true;
@@ -20656,6 +20631,9 @@
             if (key === '__issuesOnly') {
                 return (typeof window.getAppWording === 'function') ? window.getAppWording('chip_issues_only', 'Issues only') : 'Issues only';
             }
+            const cfg = window.getActiveFilterBarConfig();
+            const srvHit = (cfg.items || []).find(it => it && it.key === key);
+            if (srvHit && srvHit.label) return srvHit.label;
             if (window.FILTER_BAR_SHORT_LABELS[key]) return window.FILTER_BAR_SHORT_LABELS[key];
             if (typeof window.getAllowedGridFields === 'function') {
                 const hit = window.getAllowedGridFields().find(f => f && f.key === key);
@@ -20664,66 +20642,334 @@
             return (typeof FIELD_DEFINITIONS !== 'undefined' && FIELD_DEFINITIONS[key]) ? FIELD_DEFINITIONS[key] : key;
         };
 
-        window.getFilterBarAllFields = function () {
-            const list = (typeof window.getAllowedGridFields === 'function')
-                ? window.getAllowedGridFields()
-                : Object.keys(FIELD_DEFINITIONS || {}).map(k => ({ key: k, label: FIELD_DEFINITIONS[k], core: true }));
-            const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
-            const hasActiveLegacyStyle = Array.isArray(activeMap.applicationStyle) && activeMap.applicationStyle.length > 0;
-            const seen = new Set();
-            const out = [];
-            list.forEach(f => {
-                if (!f || !f.key || f.key === 'unmapped' || f.key === 'issue' || f.key === 'taxCreditable') return;
-                // Part 1b: never show a second 'Style' filter; hide legacy applicationStyle unless an old saved filter is actively using it
-                if (f.key === 'applicationStyle' && !hasActiveLegacyStyle) return;
-                if (seen.has(f.key)) return;
-                seen.add(f.key);
-                out.push({ key: f.key, label: window.getFilterFieldLabel(f.key) });
-            });
-            if (window.canShowIssuesFilterChip()) {
-                out.push({ key: '__issuesOnly', label: window.getFilterFieldLabel('__issuesOnly') });
+        window.getCoastalSwitchChoices = function () {
+            const cfg = window.getActiveFilterBarConfig();
+            const hit = (cfg.items || []).find(it => it && it.key === 'coastal');
+            const raw = (hit && Array.isArray(hit.choices) && hit.choices.length === 3)
+                ? hit.choices
+                : ['Coastal', 'Any', 'Not coastal'];
+            const mapMode = (lbl) => {
+                const s = String(lbl || '').trim().toLowerCase();
+                if (s === 'any' || s === 'all') return 'any';
+                if (s.includes('not') || s.includes('non')) return 'not';
+                return 'only';
+            };
+            const mapped = raw.map(lbl => ({ label: String(lbl), mode: mapMode(lbl) }));
+            const modes = mapped.map(m => m.mode);
+            if (modes.includes('only') && modes.includes('any') && modes.includes('not')) {
+                return mapped;
             }
-            return out;
+            return [
+                { label: 'Coastal', mode: 'only' },
+                { label: 'Any', mode: 'any' },
+                { label: 'Not coastal', mode: 'not' }
+            ];
+        };
+
+        // Resolve EVERY allowed item with its single authoritative place ('bar' | 'logo' | 'off') & order for current device
+        window.resolveFilterBarItems = function () {
+            const cfg = window.getActiveFilterBarConfig();
+            const dev = window.getFilterBarDeviceKind();
+            const canSeeIssues = window.canShowIssuesFilterChip();
+            const saved = (window.LayoutStore && typeof window.LayoutStore.loadFilterBarLayout === 'function')
+                ? window.LayoutStore.loadFilterBarLayout(dev)
+                : { custom: false, places: {}, order: [], collapsed: false };
+
+            const baseMap = new Map();
+            const baseOrder = [];
+
+            // 1. Items from Filter_Bar sheet (or built-in defaults)
+            (cfg.items || []).forEach(it => {
+                if (!it || !it.key) return;
+                const k = String(it.key);
+                if (k === 'taxCreditable' || k === 'applicationStyle') return;
+                if (k === '__issuesOnly' && !canSeeIssues) return;
+                if (!k.startsWith('__') && typeof window.isFieldKeyAllowedForUser === 'function' && !window.isFieldKeyAllowedForUser(k)) return;
+                if (baseMap.has(k)) return;
+                const sheetPlace = dev === 'phone' ? it.phone : it.computer;
+                const normPlace = (sheetPlace === 'bar' || sheetPlace === 'logo' || sheetPlace === 'off') ? sheetPlace : 'off';
+                baseMap.set(k, {
+                    key: k,
+                    label: it.label || window.getFilterFieldLabel(k),
+                    sheetPlace: normPlace,
+                    choices: Array.isArray(it.choices) ? it.choices.slice() : []
+                });
+                baseOrder.push(k);
+            });
+
+            // 2. Append any extra allowed Price Book fields not explicitly listed on Filter_Bar tab (default 'off', selectable in + More)
+            const gridFields = (typeof window.getAllowedGridFields === 'function')
+                ? window.getAllowedGridFields()
+                : Object.keys(FIELD_DEFINITIONS || {}).map(k => ({ key: k, label: FIELD_DEFINITIONS[k] }));
+            gridFields.forEach(f => {
+                if (!f || !f.key) return;
+                const k = String(f.key);
+                if (k === 'unmapped' || k === 'issue' || k === 'taxCreditable' || k === 'applicationStyle') return;
+                if (baseMap.has(k)) return;
+                baseMap.set(k, {
+                    key: k,
+                    label: window.getFilterFieldLabel(k),
+                    sheetPlace: 'off',
+                    choices: []
+                });
+                baseOrder.push(k);
+            });
+
+            // 3. Apply user's per-device order & place overrides (if customized)
+            const finalOrder = [];
+            if (saved.custom && Array.isArray(saved.order) && saved.order.length) {
+                saved.order.forEach(k => {
+                    if (baseMap.has(k) && !finalOrder.includes(k)) finalOrder.push(k);
+                });
+            }
+            baseOrder.forEach(k => {
+                if (!finalOrder.includes(k)) finalOrder.push(k);
+            });
+
+            const items = finalOrder.map(k => {
+                const entry = baseMap.get(k);
+                let place = entry.sheetPlace;
+                if (saved.custom && saved.places && (saved.places[k] === 'bar' || saved.places[k] === 'logo' || saved.places[k] === 'off')) {
+                    place = saved.places[k];
+                }
+                return {
+                    key: k,
+                    label: entry.label,
+                    place: place,
+                    sheetPlace: entry.sheetPlace,
+                    choices: entry.choices
+                };
+            });
+
+            return { deviceKind: dev, collapsed: !!saved.collapsed, custom: !!saved.custom, items: items };
+        };
+
+        window.getLogoDrawerItemCount = function () {
+            const st = window.resolveFilterBarItems();
+            return st.items.filter(it => it.place === 'logo').length;
+        };
+
+        window.getFilterBarAllFields = function () {
+            return window.resolveFilterBarItems().items.map(it => ({ key: it.key, label: it.label, place: it.place }));
         };
 
         window.getFilterBarPrefs = function () {
-            if (window.LayoutStore && typeof window.LayoutStore.loadFilterBarPrefs === 'function') {
-                return window.LayoutStore.loadFilterBarPrefs();
-            }
-            return { pins: (window.FILTER_BAR_DEFAULT_PINS || ['capacity', 'systemType', 'brand', 'mechanicalStage', 'coastal', 'site', '__issuesOnly']).slice(), collapsed: false };
+            const st = window.resolveFilterBarItems();
+            return {
+                pins: st.items.filter(it => it.place === 'bar').map(it => it.key),
+                collapsed: st.collapsed
+            };
         };
 
-        window.saveFilterBarPrefsUI = function (prefs) {
-            if (window.LayoutStore && typeof window.LayoutStore.saveFilterBarPrefs === 'function') {
-                window.LayoutStore.saveFilterBarPrefs(prefs);
+        window._saveResolvedFilterBarState = function (mutator) {
+            const st = window.resolveFilterBarItems();
+            const places = {};
+            const order = st.items.map(it => {
+                places[it.key] = it.place;
+                return it.key;
+            });
+            const draft = { custom: true, places: places, order: order, collapsed: st.collapsed };
+            mutator(draft);
+            if (window.LayoutStore && typeof window.LayoutStore.saveFilterBarLayout === 'function') {
+                window.LayoutStore.saveFilterBarLayout(st.deviceKind, draft);
             }
             window.renderCompactFilterBar();
         };
 
         window.setFilterBarCollapsed = function (collapsed) {
-            const prefs = window.getFilterBarPrefs();
-            prefs.collapsed = !!collapsed;
+            const st = window.resolveFilterBarItems();
+            const saved = (window.LayoutStore && typeof window.LayoutStore.loadFilterBarLayout === 'function')
+                ? window.LayoutStore.loadFilterBarLayout(st.deviceKind)
+                : { custom: false, places: {}, order: [], collapsed: false };
+            saved.collapsed = !!collapsed;
             window.closeFilterBarMorePopover();
-            window.saveFilterBarPrefsUI(prefs);
+            if (window.LayoutStore && typeof window.LayoutStore.saveFilterBarLayout === 'function') {
+                window.LayoutStore.saveFilterBarLayout(st.deviceKind, saved);
+            }
+            window.renderCompactFilterBar();
+        };
+
+        window.setFilterBarItemPlace = function (key, place) {
+            if (place !== 'bar' && place !== 'logo' && place !== 'off') return;
+            window._saveResolvedFilterBarState(draft => {
+                draft.places[key] = place;
+            });
+        };
+
+        window.moveFilterBarItem = function (key, delta) {
+            window._saveResolvedFilterBarState(draft => {
+                const idx = draft.order.indexOf(key);
+                if (idx < 0) return;
+                const nextIdx = idx + (delta < 0 ? -1 : 1);
+                if (nextIdx < 0 || nextIdx >= draft.order.length) return;
+                const tmp = draft.order[idx];
+                draft.order[idx] = draft.order[nextIdx];
+                draft.order[nextIdx] = tmp;
+            });
         };
 
         window.toggleFilterBarPin = function (fieldKey) {
-            const prefs = window.getFilterBarPrefs();
-            const idx = prefs.pins.indexOf(fieldKey);
-            if (idx >= 0) prefs.pins.splice(idx, 1);
-            else prefs.pins.push(fieldKey);
-            window.saveFilterBarPrefsUI(prefs);
+            const st = window.resolveFilterBarItems();
+            const hit = st.items.find(it => it.key === fieldKey);
+            const nextPlace = (hit && hit.place === 'bar') ? 'off' : 'bar';
+            window.setFilterBarItemPlace(fieldKey, nextPlace);
         };
 
-        window.resetFilterBarPins = function () {
-            const prefs = window.getFilterBarPrefs();
-            prefs.pins = (window.FILTER_BAR_DEFAULT_PINS || ['capacity', 'systemType', 'brand', 'mechanicalStage', 'coastal', 'site', '__issuesOnly']).slice();
-            window.saveFilterBarPrefsUI(prefs);
+        window.resetFilterBarToSheet = function () {
+            const dev = window.getFilterBarDeviceKind();
+            if (window.LayoutStore && typeof window.LayoutStore.resetFilterBarLayout === 'function') {
+                window.LayoutStore.resetFilterBarLayout(dev);
+            }
+            window.renderCompactFilterBar();
         };
+        window.resetFilterBarPins = window.resetFilterBarToSheet;
 
         window.closeFilterBarMorePopover = function () {
             const pop = document.getElementById('filter-bar-more-popover');
             if (pop) pop.remove();
+        };
+
+        window._renderFilterBarMoreBody = function (bodyEl) {
+            if (!bodyEl) return;
+            bodyEl.innerHTML = '';
+            const st = window.resolveFilterBarItems();
+            const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
+
+            st.items.forEach((item, idx) => {
+                const key = item.key;
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors border-b border-slate-100 last:border-b-0';
+                row.setAttribute('data-more-row', key);
+
+                // Left: clickable name (opens filter picker or toggles switch immediately)
+                const pickBtn = document.createElement('button');
+                pickBtn.type = 'button';
+                pickBtn.setAttribute('data-pick-field', key);
+                pickBtn.className = 'flex-1 min-w-0 text-left flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-blue-700 cursor-pointer';
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'truncate';
+                nameSpan.textContent = key === '__issuesOnly' ? ('\u26a0 ' + item.label) : item.label;
+                pickBtn.appendChild(nameSpan);
+
+                // Active badge
+                let badgeText = '';
+                if (key === '__issuesOnly' && window.isIssuesOnlyOn && window.isIssuesOnlyOn()) badgeText = 'On';
+                else if (key === '__hideFiltered' && appState.hideFiltered) badgeText = 'On';
+                else if (key === '__coastalDiff' && (appState.showCoastalDiff === undefined || appState.showCoastalDiff)) badgeText = 'On';
+                else if (key === '__includeCrossovers' && window.isIncludeCrossoversOn && window.isIncludeCrossoversOn()) badgeText = 'On';
+                else if (key === '__forceDesktop' && typeof isForceDesktop !== 'undefined' && isForceDesktop) badgeText = 'On';
+                else if (key === '__sort' && appState.resultSort) badgeText = 'On';
+                else if (key === '__limit' && appState.resultLimit) badgeText = String(appState.resultLimit);
+                else if (key === 'coastal' && window.getCoastalFilterMode() !== 'any') badgeText = window.formatCoastalModeLabel(window.getCoastalFilterMode());
+                else if (!key.startsWith('__') && Array.isArray(activeMap[key]) && activeMap[key].length) {
+                    badgeText = activeMap[key].length === 1 ? String(activeMap[key][0]) : (activeMap[key].length + ' chosen');
+                }
+                if (badgeText) {
+                    const b = document.createElement('span');
+                    b.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 shrink-0';
+                    b.textContent = badgeText;
+                    pickBtn.appendChild(b);
+                }
+
+                pickBtn.onclick = (ev) => {
+                    ev.stopPropagation();
+                    if (key === '__issuesOnly') {
+                        window.setIssuesOnly(!(window.isIssuesOnlyOn && window.isIssuesOnlyOn()));
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else if (key === '__hideFiltered') {
+                        toggleHideFiltered(!appState.hideFiltered);
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else if (key === '__coastalDiff') {
+                        if (typeof toggleCoastalDiff === 'function') toggleCoastalDiff(!(appState.showCoastalDiff === undefined || appState.showCoastalDiff));
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else if (key === '__includeCrossovers') {
+                        window.setIncludeCrossovers(!(window.isIncludeCrossoversOn && window.isIncludeCrossoversOn()));
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else if (key === '__forceDesktop') {
+                        if (typeof toggleForceDesktop === 'function') toggleForceDesktop();
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else if (key === '__sort') {
+                        window.closeFilterBarMorePopover();
+                        openSortInlineMenu(ev);
+                    } else if (key === '__limit') {
+                        window.closeFilterBarMorePopover();
+                        openLimitInlineMenu(ev);
+                    } else if (key === '__colCount') {
+                        if (typeof changeColCount === 'function') changeColCount(1);
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else if (key === 'coastal') {
+                        const cur = window.getCoastalFilterMode();
+                        const next = cur === 'any' ? 'only' : (cur === 'only' ? 'not' : 'any');
+                        window.setCoastalFilterMode(next);
+                        window._renderFilterBarMoreBody(bodyEl);
+                    } else {
+                        window.closeFilterBarMorePopover();
+                        openHeaderFilterModalForField(key, ev);
+                    }
+                };
+                row.appendChild(pickBtn);
+
+                // Middle: 3-place segmented selector (Bar | Logo | Off)
+                const seg = document.createElement('div');
+                seg.className = 'cfb-place-seg';
+                seg.setAttribute('role', 'group');
+                seg.setAttribute('aria-label', item.label + ' placement');
+                [
+                    { val: 'bar', lbl: 'Bar' },
+                    { val: 'logo', lbl: 'Logo' },
+                    { val: 'off', lbl: 'Off' }
+                ].forEach(opt => {
+                    const pBtn = document.createElement('button');
+                    pBtn.type = 'button';
+                    pBtn.className = 'cfb-place-btn' + (item.place === opt.val ? ' is-active' : '');
+                    pBtn.setAttribute('data-place-key', key);
+                    pBtn.setAttribute('data-place', opt.val);
+                    pBtn.setAttribute('aria-pressed', item.place === opt.val ? 'true' : 'false');
+                    pBtn.textContent = opt.lbl;
+                    pBtn.onclick = (ev) => {
+                        ev.stopPropagation();
+                        window.setFilterBarItemPlace(key, opt.val);
+                        window._renderFilterBarMoreBody(bodyEl);
+                    };
+                    seg.appendChild(pBtn);
+                });
+                row.appendChild(seg);
+
+                // Right: Up / Down reorder buttons
+                const ordWrap = document.createElement('div');
+                ordWrap.className = 'flex items-center gap-0.5 shrink-0';
+                const upBtn = document.createElement('button');
+                upBtn.type = 'button';
+                upBtn.className = 'cfb-ord-btn';
+                upBtn.setAttribute('data-move-up', key);
+                upBtn.setAttribute('aria-label', 'Move ' + item.label + ' up');
+                upBtn.title = 'Move up';
+                upBtn.textContent = '\u2191';
+                upBtn.disabled = idx === 0;
+                upBtn.onclick = (ev) => {
+                    ev.stopPropagation();
+                    window.moveFilterBarItem(key, -1);
+                    window._renderFilterBarMoreBody(bodyEl);
+                };
+                const dnBtn = document.createElement('button');
+                dnBtn.type = 'button';
+                dnBtn.className = 'cfb-ord-btn';
+                dnBtn.setAttribute('data-move-down', key);
+                dnBtn.setAttribute('aria-label', 'Move ' + item.label + ' down');
+                dnBtn.title = 'Move down';
+                dnBtn.textContent = '\u2193';
+                dnBtn.disabled = idx === st.items.length - 1;
+                dnBtn.onclick = (ev) => {
+                    ev.stopPropagation();
+                    window.moveFilterBarItem(key, 1);
+                    window._renderFilterBarMoreBody(bodyEl);
+                };
+                ordWrap.appendChild(upBtn);
+                ordWrap.appendChild(dnBtn);
+                row.appendChild(ordWrap);
+
+                bodyEl.appendChild(row);
+            });
         };
 
         window.openFilterBarMorePopover = function (event) {
@@ -20731,29 +20977,28 @@
             const existing = document.getElementById('filter-bar-more-popover');
             if (existing) { existing.remove(); return; }
 
-            const w = (k, fb) => (typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb);
-            const prefs = window.getFilterBarPrefs();
-            const allFields = window.getFilterBarAllFields();
+            const dev = window.getFilterBarDeviceKind();
+            const devLabel = dev === 'phone' ? 'Phone' : 'Computer';
 
             const pop = document.createElement('div');
             pop.id = 'filter-bar-more-popover';
-            pop.className = 'fixed z-[95] bg-white border border-slate-200 rounded-xl shadow-2xl w-[92vw] max-w-[300px] max-h-[70vh] flex flex-col overflow-hidden text-slate-800';
+            pop.className = 'fixed z-[95] bg-white border border-slate-200 rounded-xl shadow-2xl w-[94vw] max-w-[380px] max-h-[75vh] flex flex-col overflow-hidden text-slate-800';
 
             const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
             const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
             let top = 110;
-            let left = Math.max(8, Math.min(vw - 308, 12));
+            let left = Math.max(8, Math.min(vw - 388, 12));
             if (event && event.currentTarget && typeof event.currentTarget.getBoundingClientRect === 'function') {
                 const rect = event.currentTarget.getBoundingClientRect();
-                top = Math.min(vh - 220, Math.max(48, rect.bottom + 6));
-                left = Math.max(8, Math.min(vw - 308, rect.right - 300));
+                top = Math.min(vh - 240, Math.max(48, rect.bottom + 6));
+                left = Math.max(8, Math.min(vw - 388, rect.right - 380));
             }
             pop.style.top = top + 'px';
             pop.style.left = left + 'px';
 
             const hdr = document.createElement('div');
             hdr.className = 'px-3 py-2 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0';
-            hdr.innerHTML = `<span class="text-xs font-extrabold tracking-wide">${w('filter_bar_more_title', 'Pin or pick filters')}</span>`;
+            hdr.innerHTML = `<span class="text-xs font-extrabold tracking-wide">Bar &amp; Logo Items (${devLabel})</span>`;
             const closeBtn = document.createElement('button');
             closeBtn.type = 'button';
             closeBtn.className = 'text-slate-300 hover:text-white text-sm font-bold px-1 cursor-pointer';
@@ -20765,62 +21010,13 @@
 
             const hint = document.createElement('div');
             hint.className = 'px-3 py-1.5 bg-slate-50 border-b border-slate-200 text-[10px] text-slate-500 shrink-0';
-            hint.textContent = 'Tick to pin on the bar, or tap a filter name to pick values now.';
+            hint.textContent = 'Pick one place per item (Bar, Logo, or Off) and use \u2191/\u2193 to reorder. Tap a name to use it now.';
             pop.appendChild(hint);
 
             const body = document.createElement('div');
-            body.className = 'p-2 overflow-y-auto flex-1 space-y-1';
-
-            allFields.forEach(f => {
-                const isPinned = prefs.pins.includes(f.key);
-                const isIssues = f.key === '__issuesOnly';
-                const activeVals = isIssues
-                    ? (window.isIssuesOnlyOn && window.isIssuesOnlyOn() ? ['On'] : [])
-                    : (appState.activeFilters && appState.activeFilters[f.key] ? appState.activeFilters[f.key] : []);
-                const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors';
-
-                const pinLabel = document.createElement('label');
-                pinLabel.className = 'flex items-center gap-2 cursor-pointer shrink-0';
-                pinLabel.title = isPinned ? 'Unpin from filter bar' : 'Pin on filter bar';
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.checked = isPinned;
-                cb.setAttribute('data-pin-field', f.key);
-                cb.className = 'w-3.5 h-3.5 accent-blue-600 cursor-pointer';
-                cb.onchange = (ev) => {
-                    ev.stopPropagation();
-                    window.toggleFilterBarPin(f.key);
-                };
-                pinLabel.appendChild(cb);
-                row.appendChild(pinLabel);
-
-                const pickBtn = document.createElement('button');
-                pickBtn.type = 'button';
-                pickBtn.setAttribute('data-pick-field', f.key);
-                pickBtn.className = 'flex-1 min-w-0 text-left flex items-center justify-between gap-1 text-xs font-semibold text-slate-800 hover:text-blue-700 cursor-pointer';
-                const nameSpan = document.createElement('span');
-                nameSpan.className = 'truncate';
-                nameSpan.textContent = isIssues ? ('\u26a0 ' + f.label) : f.label;
-                pickBtn.appendChild(nameSpan);
-                if (activeVals.length > 0) {
-                    const badge = document.createElement('span');
-                    badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 shrink-0';
-                    badge.textContent = activeVals.length === 1 ? String(activeVals[0]) : (activeVals.length + ' chosen');
-                    pickBtn.appendChild(badge);
-                }
-                pickBtn.onclick = (ev) => {
-                    ev.stopPropagation();
-                    window.closeFilterBarMorePopover();
-                    if (isIssues) {
-                        window.setIssuesOnly(!(window.isIssuesOnlyOn && window.isIssuesOnlyOn()));
-                    } else {
-                        openHeaderFilterModalForField(f.key, ev);
-                    }
-                };
-                row.appendChild(pickBtn);
-                body.appendChild(row);
-            });
+            body.id = 'filter-bar-more-body';
+            body.className = 'p-1.5 overflow-y-auto flex-1';
+            window._renderFilterBarMoreBody(body);
             pop.appendChild(body);
 
             const ftr = document.createElement('div');
@@ -20829,12 +21025,11 @@
             rstBtn.id = 'filter-bar-reset-pins-btn';
             rstBtn.type = 'button';
             rstBtn.className = 'text-[11px] font-bold text-slate-600 hover:text-blue-600 cursor-pointer';
-            rstBtn.textContent = w('filter_bar_reset_pins', 'Reset pins');
+            rstBtn.textContent = 'Reset to sheet';
             rstBtn.onclick = (ev) => {
                 ev.stopPropagation();
-                window.resetFilterBarPins();
-                window.closeFilterBarMorePopover();
-                window.openFilterBarMorePopover();
+                window.resetFilterBarToSheet();
+                window._renderFilterBarMoreBody(body);
             };
             const doneBtn = document.createElement('button');
             doneBtn.type = 'button';
@@ -20856,20 +21051,245 @@
                     window.closeFilterBarMorePopover();
                 }
             }
-            const cPop = document.getElementById('coastal-filter-popover');
-            if (cPop) {
-                const cChip = document.querySelector('[data-filter-chip="coastal"]');
-                if (!cPop.contains(e.target) && (!cChip || !cChip.contains(e.target))) {
-                    window.closeCoastalFilterPopover();
-                }
-            }
         });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 window.closeFilterBarMorePopover();
-                window.closeCoastalFilterPopover();
             }
         });
+
+        // Shared renderer for ONE item on either 'bar' or 'logo' — guarantees identical sleek styling & zero duplication
+        function _renderUnifiedFilterItem(item, ctx) {
+            const key = item.key;
+            const { w, activeMap, issuesOn, approvedIssueCount, anyWord } = ctx;
+
+            // 1. Visible 3-way Coastal switch (Coastal | Any | Not coastal) — NO dropdown menu!
+            if (key === 'coastal') {
+                const mode = window.getCoastalFilterMode();
+                const choices = window.getCoastalSwitchChoices();
+                const seg = document.createElement('div');
+                seg.setAttribute('data-filter-chip', 'coastal');
+                seg.setAttribute('data-coastal-mode', mode);
+                seg.setAttribute('role', 'group');
+                seg.setAttribute('aria-label', 'Coastal filter');
+                seg.className = 'cfb-coastal-seg';
+                choices.forEach(opt => {
+                    const isAct = mode === opt.mode;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.setAttribute('data-coastal-opt', opt.mode);
+                    btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+                    btn.className = 'cfb-seg-btn' + (isAct ? ' is-active' : '');
+                    btn.textContent = opt.label;
+                    btn.onclick = (ev) => {
+                        ev.stopPropagation();
+                        window.setCoastalFilterMode(opt.mode);
+                    };
+                    seg.appendChild(btn);
+                });
+                return seg;
+            }
+
+            // 2. Issues only toggle chip (single place only)
+            if (key === '__issuesOnly') {
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.setAttribute('data-filter-chip', '__issuesOnly');
+                chip.className = 'cfb-chip ' + (issuesOn ? 'cfb-chip-issues-on' : 'cfb-chip-issues');
+                chip.title = issuesOn ? 'Showing flagged systems only (tap to show all)' : 'Show only flagged systems';
+                const lbl = w('chip_issues_only', item.label || 'Issues only');
+                const cnt = approvedIssueCount > 0 ? ` (${approvedIssueCount})` : '';
+                chip.textContent = `\u26a0 ${lbl}${cnt}`;
+                chip.onclick = (ev) => { ev.stopPropagation(); window.setIssuesOnly(!issuesOn); };
+                return chip;
+            }
+
+            // 3. Neat ON/OFF toggle pills (Hide Filtered, Coastal Diff, Include Crossovers, Desktop view)
+            const makeTogglePill = (toggleKey, label, isOn, onClickFn, extraId) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                if (extraId) btn.id = extraId;
+                btn.setAttribute('data-filter-chip', toggleKey);
+                btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+                btn.className = 'cfb-toggle-pill' + (isOn ? ' is-on' : '');
+                const track = document.createElement('span');
+                track.className = 'cfb-toggle-track';
+                const knob = document.createElement('span');
+                knob.className = 'cfb-toggle-knob';
+                track.appendChild(knob);
+                const text = document.createElement('span');
+                text.textContent = label;
+                btn.appendChild(track);
+                btn.appendChild(text);
+                btn.onclick = (ev) => { ev.stopPropagation(); onClickFn(!isOn); };
+                return btn;
+            };
+
+            if (key === '__hideFiltered') {
+                return makeTogglePill(key, item.label || 'Hide Filtered', !!appState.hideFiltered, (next) => toggleHideFiltered(next));
+            }
+            if (key === '__coastalDiff') {
+                const on = appState.showCoastalDiff === undefined ? true : !!appState.showCoastalDiff;
+                return makeTogglePill(key, item.label || 'Coastal Price Difference', on, (next) => {
+                    if (typeof toggleCoastalDiff === 'function') toggleCoastalDiff(next);
+                });
+            }
+            if (key === '__includeCrossovers') {
+                const on = !!(window.isIncludeCrossoversOn && window.isIncludeCrossoversOn());
+                return makeTogglePill(key, item.label || 'Include Crossovers', on, (next) => window.setIncludeCrossovers(next));
+            }
+            if (key === '__forceDesktop') {
+                const on = typeof isForceDesktop !== 'undefined' && !!isForceDesktop;
+                return makeTogglePill(key, item.label || 'Desktop view', on, () => {
+                    if (typeof toggleForceDesktop === 'function') toggleForceDesktop();
+                }, 'desktopToggleBtn');
+            }
+
+            // 4. Sort choice chip
+            if (key === '__sort') {
+                const isAct = !!appState.resultSort;
+                let sortText = 'Default';
+                if (appState.resultSort) {
+                    if (appState.resultSort.direction === 'asc') sortText = 'Cheapest';
+                    else if (appState.resultSort.direction === 'both') sortText = 'Both Ends';
+                    else sortText = 'Highest';
+                }
+                const chip = document.createElement('div');
+                chip.setAttribute('data-filter-chip', '__sort');
+                chip.setAttribute('data-active', isAct ? '1' : '0');
+                chip.setAttribute('role', 'button');
+                chip.setAttribute('tabindex', '0');
+                chip.className = 'cfb-chip' + (isAct ? ' cfb-chip-active' : '');
+                const txt = document.createElement('span');
+                txt.textContent = `${item.label || 'Sort'}: ${sortText} \u25be`;
+                chip.appendChild(txt);
+                if (isAct) {
+                    const xBtn = document.createElement('button');
+                    xBtn.type = 'button';
+                    xBtn.className = 'cfb-chip-clear';
+                    xBtn.setAttribute('aria-label', 'Clear Sort');
+                    xBtn.textContent = '\u00d7';
+                    xBtn.onclick = (ev) => { ev.stopPropagation(); appState.resultSort = null; saveAppState(); renderGrid(); };
+                    chip.appendChild(xBtn);
+                }
+                chip.onclick = (ev) => openSortInlineMenu(ev);
+                return chip;
+            }
+
+            // 5. Limit stepper + preset menu
+            if (key === '__limit') {
+                const isAct = !!appState.resultLimit;
+                if (!isAct) {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.setAttribute('data-filter-chip', '__limit');
+                    chip.setAttribute('data-active', '0');
+                    chip.className = 'cfb-chip';
+                    chip.textContent = `${item.label || 'Limit'}: All \u25be`;
+                    chip.onclick = (ev) => openLimitInlineMenu(ev);
+                    return chip;
+                }
+                const wrap = document.createElement('div');
+                wrap.setAttribute('data-filter-chip', '__limit');
+                wrap.setAttribute('data-active', '1');
+                wrap.className = 'cfb-stepper-pill is-active';
+                const minus = document.createElement('button');
+                minus.type = 'button';
+                minus.className = 'cfb-step-btn';
+                minus.setAttribute('aria-label', 'Decrease limit');
+                minus.textContent = '\u2212';
+                minus.onclick = (ev) => { ev.stopPropagation(); adjustResultLimit(-1); };
+                const valBtn = document.createElement('button');
+                valBtn.type = 'button';
+                valBtn.className = 'px-1 font-bold cursor-pointer bg-transparent border-0 text-inherit';
+                valBtn.textContent = (appState.resultSort && appState.resultSort.direction === 'both')
+                    ? `${appState.resultLimit} Each`
+                    : `Top ${appState.resultLimit}`;
+                valBtn.onclick = (ev) => openLimitInlineMenu(ev);
+                const plus = document.createElement('button');
+                plus.type = 'button';
+                plus.className = 'cfb-step-btn';
+                plus.setAttribute('aria-label', 'Increase limit');
+                plus.textContent = '+';
+                plus.onclick = (ev) => { ev.stopPropagation(); adjustResultLimit(1); };
+                const clr = document.createElement('button');
+                clr.type = 'button';
+                clr.className = 'cfb-chip-clear';
+                clr.setAttribute('aria-label', 'Clear Limit');
+                clr.textContent = '\u00d7';
+                clr.onclick = (ev) => { ev.stopPropagation(); clearResultLimit(); };
+                wrap.appendChild(minus);
+                wrap.appendChild(valBtn);
+                wrap.appendChild(plus);
+                wrap.appendChild(clr);
+                return wrap;
+            }
+
+            // 6. Fast Column Stepper (- N cols +)
+            if (key === '__colCount') {
+                const wrap = document.createElement('div');
+                wrap.setAttribute('data-filter-chip', '__colCount');
+                wrap.className = 'cfb-stepper-pill';
+                const minus = document.createElement('button');
+                minus.type = 'button';
+                minus.className = 'cfb-step-btn';
+                minus.setAttribute('aria-label', 'Fewer columns');
+                minus.textContent = '\u2212';
+                minus.onclick = (ev) => { ev.stopPropagation(); changeColCount(-1); };
+                const lbl = document.createElement('span');
+                lbl.id = 'topColCount';
+                lbl.className = 'px-1 font-mono font-bold';
+                lbl.textContent = `${appState.colCount || 3} Cols`;
+                const plus = document.createElement('button');
+                plus.type = 'button';
+                plus.className = 'cfb-step-btn';
+                plus.setAttribute('aria-label', 'More columns');
+                plus.textContent = '+';
+                plus.onclick = (ev) => { ev.stopPropagation(); changeColCount(1); };
+                wrap.appendChild(minus);
+                wrap.appendChild(lbl);
+                wrap.appendChild(plus);
+                return wrap;
+            }
+
+            // 7. Standard Price Book filter field chip
+            const vals = Array.isArray(activeMap[key]) ? activeMap[key] : (activeMap[key] ? [activeMap[key]] : []);
+            const isActive = vals.length > 0;
+            const label = item.label || window.getFilterFieldLabel(key);
+            const valText = !isActive ? anyWord : (vals.length === 1 ? String(vals[0]) : `${vals.length} chosen`);
+
+            const chip = document.createElement('div');
+            chip.setAttribute('data-filter-chip', key);
+            chip.setAttribute('data-active', isActive ? '1' : '0');
+            chip.setAttribute('role', 'button');
+            chip.setAttribute('tabindex', '0');
+            chip.className = 'cfb-chip' + (isActive ? ' cfb-chip-active' : '');
+            chip.title = `Filter by ${label}`;
+
+            const txt = document.createElement('span');
+            txt.textContent = `${label}: ${valText} \u25be`;
+            chip.appendChild(txt);
+
+            if (isActive) {
+                const xBtn = document.createElement('button');
+                xBtn.type = 'button';
+                xBtn.className = 'cfb-chip-clear';
+                xBtn.setAttribute('aria-label', `Clear ${label}`);
+                xBtn.title = `Clear ${label}`;
+                xBtn.textContent = '\u00d7';
+                xBtn.onclick = (ev) => { ev.stopPropagation(); removeFilter(key); };
+                chip.appendChild(xBtn);
+            }
+
+            chip.onclick = (ev) => { ev.stopPropagation(); openHeaderFilterModalForField(key, ev); };
+            chip.onkeydown = (ev) => {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                    ev.preventDefault();
+                    openHeaderFilterModalForField(key, ev);
+                }
+            };
+            return chip;
+        }
 
         let lastFilterBarMatchInfo = { qualifying: 0, total: 0 };
         window.renderCompactFilterBar = function (matchInfo) {
@@ -20878,20 +21298,69 @@
             if (matchInfo && typeof matchInfo.total === 'number') {
                 lastFilterBarMatchInfo = matchInfo;
             }
+            window.applyFilterBarLookCss();
+
             const w = (k, fb) => (typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb);
-            const prefs = window.getFilterBarPrefs();
+            const st = window.resolveFilterBarItems();
             const canSeeIssues = window.canShowIssuesFilterChip();
             const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
-            const activeKeys = Object.keys(activeMap).filter(k => k !== 'taxCreditable' && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k]));
+            const activeKeys = Object.keys(activeMap).filter(k =>
+                k !== 'taxCreditable' && k !== 'applicationStyle'
+                && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k])
+            );
             const issuesOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
             const hasAnyActive = activeKeys.length > 0 || issuesOn || !!(appState && (appState.resultSort || appState.resultLimit));
             const approvedIssueCount = (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
+            const anyWord = w('filter_bar_any', 'Any');
+            const ctx = { w, activeMap, issuesOn, approvedIssueCount, anyWord };
 
-            bar.setAttribute('data-collapsed', prefs.collapsed ? '1' : '0');
+            // Partition items cleanly: every item belongs to AT MOST ONE surface (Bar or Logo)
+            const barItems = [];
+            const logoItems = [];
+            const placedSet = new Set();
+            st.items.forEach(it => {
+                if (it.place === 'bar') {
+                    barItems.push(it);
+                    placedSet.add(it.key);
+                } else if (it.place === 'logo') {
+                    logoItems.push(it);
+                    placedSet.add(it.key);
+                }
+            });
+
+            // Active filters set to 'off' still appear temporarily on Bar so an active filter is never invisible
+            activeKeys.forEach(k => {
+                if (!placedSet.has(k)) {
+                    const hit = st.items.find(it => it.key === k) || { key: k, label: window.getFilterFieldLabel(k), place: 'bar', choices: [] };
+                    barItems.push(hit);
+                    placedSet.add(k);
+                }
+            });
+            if (issuesOn && canSeeIssues && !placedSet.has('__issuesOnly')) {
+                const hit = st.items.find(it => it.key === '__issuesOnly') || { key: '__issuesOnly', label: w('chip_issues_only', 'Issues only'), place: 'bar', choices: [] };
+                barItems.push(hit);
+                placedSet.add('__issuesOnly');
+            }
+
+            // 1. Render Logo Drawer (#logo-drawer-items inside #top-ribbon-drawer)
+            const logoHost = document.getElementById('logo-drawer-items');
+            const drawer = document.getElementById('top-ribbon-drawer');
+            if (logoHost) {
+                logoHost.innerHTML = '';
+                logoItems.forEach(item => {
+                    logoHost.appendChild(_renderUnifiedFilterItem(item, ctx));
+                });
+                if (drawer && logoItems.length === 0) {
+                    drawer.classList.add('hidden');
+                    drawer.classList.remove('flex');
+                }
+            }
+
+            // 2. Render Bar (#compact-filter-bar)
+            bar.setAttribute('data-collapsed', st.collapsed ? '1' : '0');
             bar.innerHTML = '';
 
-            // --- COLLAPSED ONE-LINE SUMMARY ---
-            if (prefs.collapsed) {
+            if (st.collapsed) {
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between gap-2 w-full min-w-0';
 
@@ -20945,176 +21414,89 @@
 
                 row.appendChild(right);
                 bar.appendChild(row);
-                if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
-                return;
+            } else {
+                const wrap = document.createElement('div');
+                wrap.className = 'flex items-center gap-1.5 w-full min-w-0';
+
+                const track = document.createElement('div');
+                track.id = 'filter-bar-chips';
+                track.className = 'cfb-chips-track flex-1 min-w-0 flex items-center flex-nowrap overflow-x-auto md:flex-wrap py-0.5';
+
+                barItems.forEach(item => {
+                    track.appendChild(_renderUnifiedFilterItem(item, ctx));
+                });
+
+                wrap.appendChild(track);
+
+                const ctrls = document.createElement('div');
+                ctrls.className = 'flex items-center gap-1 shrink-0';
+
+                const moreBtn = document.createElement('button');
+                moreBtn.id = 'filter-bar-more-btn';
+                moreBtn.type = 'button';
+                moreBtn.className = 'cfb-btn';
+                moreBtn.textContent = w('filter_bar_more_btn', '+ More');
+                moreBtn.title = 'Choose what shows on the bar or under the logo';
+                moreBtn.onclick = (ev) => window.openFilterBarMorePopover(ev);
+                ctrls.appendChild(moreBtn);
+
+                if (hasAnyActive) {
+                    const clrBtn = document.createElement('button');
+                    clrBtn.id = 'filter-bar-clear-btn';
+                    clrBtn.type = 'button';
+                    clrBtn.className = 'cfb-btn cfb-btn-clear';
+                    clrBtn.textContent = w('filter_bar_clear_btn', 'Clear');
+                    clrBtn.title = 'Clear all filters';
+                    clrBtn.onclick = (ev) => { ev.stopPropagation(); clearAllFilters(); };
+                    ctrls.appendChild(clrBtn);
+                }
+
+                const colBtn = document.createElement('button');
+                colBtn.id = 'filter-bar-collapse-btn';
+                colBtn.type = 'button';
+                colBtn.className = 'cfb-btn';
+                colBtn.title = w('filter_bar_collapse_title', 'Collapse filter bar');
+                colBtn.setAttribute('aria-expanded', 'true');
+                colBtn.textContent = '\u25b4';
+                colBtn.onclick = (ev) => { ev.stopPropagation(); window.setFilterBarCollapsed(true); };
+                ctrls.appendChild(colBtn);
+
+                wrap.appendChild(ctrls);
+                bar.appendChild(wrap);
             }
 
-            // --- EXPANDED COMPACT CHIP BAR ---
-            const wrap = document.createElement('div');
-            wrap.className = 'flex items-center gap-1.5 w-full min-w-0';
-
-            const track = document.createElement('div');
-            track.id = 'filter-bar-chips';
-            track.className = 'cfb-chips-track flex-1 min-w-0 flex items-center gap-1.5 flex-nowrap overflow-x-auto md:flex-wrap py-0.5';
-
-            // Ordered chips = user's pinned chips + any active unpinned filters (so active filters are never hidden!)
-            const shownKeys = [];
-            prefs.pins.forEach(k => {
-                if (k === 'taxCreditable') return; // I-117
-                if (k === '__issuesOnly' && !canSeeIssues) return;
-                if (k !== '__issuesOnly' && typeof window.isFieldKeyAllowedForUser === 'function' && !window.isFieldKeyAllowedForUser(k)) return;
-                if (!shownKeys.includes(k)) shownKeys.push(k);
-            });
-            activeKeys.forEach(k => {
-                if (!shownKeys.includes(k)) shownKeys.push(k);
-            });
-            if (issuesOn && canSeeIssues && !shownKeys.includes('__issuesOnly')) {
-                shownKeys.push('__issuesOnly');
-            }
-
-            const anyWord = w('filter_bar_any', 'Any');
-            shownKeys.forEach(key => {
-                if (key === '__issuesOnly') {
-                    const chip = document.createElement('button');
-                    chip.type = 'button';
-                    chip.setAttribute('data-filter-chip', '__issuesOnly');
-                    chip.className = 'cfb-chip ' + (issuesOn ? 'cfb-chip-issues-on' : 'cfb-chip-issues');
-                    chip.title = issuesOn ? 'Showing flagged systems only (tap to show all)' : 'Show only flagged systems';
-                    const lbl = w('chip_issues_only', 'Issues only');
-                    const cnt = approvedIssueCount > 0 ? ` (${approvedIssueCount})` : '';
-                    chip.textContent = `\u26a0 ${lbl}${cnt}`;
-                    chip.onclick = (ev) => { ev.stopPropagation(); window.setIssuesOnly(!issuesOn); };
-                    track.appendChild(chip);
-                    return;
-                }
-
-                // Part 1a: Three-way Coastal filter chip (Any / Only coastal / Not coastal)
-                if (key === 'coastal') {
-                    const mode = window.getCoastalFilterMode();
-                    const isActive = mode !== 'any';
-                    const modeLabel = window.formatCoastalModeLabel(mode);
-                    const chip = document.createElement('div');
-                    chip.setAttribute('data-filter-chip', 'coastal');
-                    chip.setAttribute('data-coastal-mode', mode);
-                    chip.setAttribute('data-active', isActive ? '1' : '0');
-                    chip.setAttribute('role', 'button');
-                    chip.setAttribute('tabindex', '0');
-                    chip.className = 'cfb-chip' + (mode === 'only' ? ' cfb-chip-coastal-only' : (mode === 'not' ? ' cfb-chip-coastal-not' : ''));
-                    chip.title = 'Filter Coastal: Any / Only coastal / Not coastal';
-
-                    const txt = document.createElement('span');
-                    txt.textContent = `Coastal: ${modeLabel} \u25be`;
-                    chip.appendChild(txt);
-
-                    if (isActive) {
-                        const xBtn = document.createElement('button');
-                        xBtn.type = 'button';
-                        xBtn.className = 'cfb-chip-clear';
-                        xBtn.setAttribute('aria-label', 'Clear Coastal');
-                        xBtn.title = 'Reset Coastal to Any';
-                        xBtn.textContent = '\u00d7';
-                        xBtn.onclick = (ev) => { ev.stopPropagation(); window.setCoastalFilterMode('any'); };
-                        chip.appendChild(xBtn);
-                    }
-
-                    chip.onclick = (ev) => {
-                        ev.stopPropagation();
-                        window.openCoastalFilterPopover(ev);
-                    };
-                    chip.onkeydown = (ev) => {
-                        if (ev.key === 'Enter' || ev.key === ' ') {
-                            ev.preventDefault();
-                            window.openCoastalFilterPopover(ev);
-                        }
-                    };
-                    track.appendChild(chip);
-                    return;
-                }
-
-                const vals = Array.isArray(activeMap[key]) ? activeMap[key] : (activeMap[key] ? [activeMap[key]] : []);
-                const isActive = vals.length > 0;
-                const label = window.getFilterFieldLabel(key);
-                const valText = !isActive ? anyWord : (vals.length === 1 ? String(vals[0]) : `${vals.length} chosen`);
-
-                const chip = document.createElement('div');
-                chip.setAttribute('data-filter-chip', key);
-                chip.setAttribute('data-active', isActive ? '1' : '0');
-                chip.setAttribute('role', 'button');
-                chip.setAttribute('tabindex', '0');
-                chip.className = 'cfb-chip' + (isActive ? ' cfb-chip-active' : '');
-                chip.title = `Filter by ${label}`;
-
-                const txt = document.createElement('span');
-                txt.textContent = `${label}: ${valText} \u25be`;
-                chip.appendChild(txt);
-
-                if (isActive) {
-                    const xBtn = document.createElement('button');
-                    xBtn.type = 'button';
-                    xBtn.className = 'cfb-chip-clear';
-                    xBtn.setAttribute('aria-label', `Clear ${label}`);
-                    xBtn.title = `Clear ${label}`;
-                    xBtn.textContent = '\u00d7';
-                    xBtn.onclick = (ev) => { ev.stopPropagation(); removeFilter(key); };
-                    chip.appendChild(xBtn);
-                }
-
-                chip.onclick = (ev) => {
+            // 3. Owner-only wrong-cell note for Filter_Bar (Part 3e)
+            const isOwner = !!(window.CHANGEOUT_USER && window.CHANGEOUT_USER.role === 'Owner');
+            const warns = (isOwner && !window._FILTER_BAR_WARNINGS_DISMISSED && Array.isArray(window.HVAC_FILTER_BAR_WARNINGS))
+                ? window.HVAC_FILTER_BAR_WARNINGS
+                : [];
+            if (warns.length > 0) {
+                const wb = document.createElement('div');
+                wb.id = 'filter-bar-warning-banner';
+                wb.setAttribute('role', 'status');
+                const txt = document.createElement('div');
+                txt.textContent = 'Filter_Bar sheet note (Owner only): ' + warns.join(' | ');
+                const xBtn = document.createElement('button');
+                xBtn.type = 'button';
+                xBtn.className = 'cfb-warn-close';
+                xBtn.setAttribute('aria-label', 'Dismiss Filter_Bar note');
+                xBtn.textContent = '\u00d7';
+                xBtn.onclick = (ev) => {
                     ev.stopPropagation();
-                    openHeaderFilterModalForField(key, ev);
+                    window._FILTER_BAR_WARNINGS_DISMISSED = true;
+                    window.renderCompactFilterBar();
                 };
-                chip.onkeydown = (ev) => {
-                    if (ev.key === 'Enter' || ev.key === ' ') {
-                        ev.preventDefault();
-                        openHeaderFilterModalForField(key, ev);
-                    }
-                };
-                track.appendChild(chip);
-            });
-
-            wrap.appendChild(track);
-
-            // Right-side pinned controls: + More, Clear (when active), Collapse ▴ (always reachable, zero overflow on 390px!)
-            const ctrls = document.createElement('div');
-            ctrls.className = 'flex items-center gap-1 shrink-0';
-
-            const moreBtn = document.createElement('button');
-            moreBtn.id = 'filter-bar-more-btn';
-            moreBtn.type = 'button';
-            moreBtn.className = 'cfb-btn';
-            moreBtn.textContent = w('filter_bar_more_btn', '+ More');
-            moreBtn.title = w('filter_bar_more_title', 'Pin or pick filters');
-            moreBtn.onclick = (ev) => window.openFilterBarMorePopover(ev);
-            ctrls.appendChild(moreBtn);
-
-            if (hasAnyActive) {
-                const clrBtn = document.createElement('button');
-                clrBtn.id = 'filter-bar-clear-btn';
-                clrBtn.type = 'button';
-                clrBtn.className = 'cfb-btn cfb-btn-clear';
-                clrBtn.textContent = w('filter_bar_clear_btn', 'Clear');
-                clrBtn.title = 'Clear all filters';
-                clrBtn.onclick = (ev) => { ev.stopPropagation(); clearAllFilters(); };
-                ctrls.appendChild(clrBtn);
+                wb.appendChild(txt);
+                wb.appendChild(xBtn);
+                bar.appendChild(wb);
             }
 
-            const colBtn = document.createElement('button');
-            colBtn.id = 'filter-bar-collapse-btn';
-            colBtn.type = 'button';
-            colBtn.className = 'cfb-btn';
-            colBtn.title = w('filter_bar_collapse_title', 'Collapse filter bar');
-            colBtn.setAttribute('aria-expanded', 'true');
-            colBtn.textContent = '\u25b4';
-            colBtn.onclick = (ev) => { ev.stopPropagation(); window.setFilterBarCollapsed(true); };
-            ctrls.appendChild(colBtn);
-
-            wrap.appendChild(ctrls);
-            bar.appendChild(wrap);
             if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
         };
 
         // === PART 3: DYNAMIC FROZEN HEADER + FILTER BAR + COLUMN HEADERS MEASUREMENT ===
         let _p1StickyObserver = null;
+        let _lastFbDeviceKind = null;
         window.syncPage1StickyOffsets = function () {
             const root = document.documentElement;
             const hdr = document.getElementById('page1-header');
@@ -21136,10 +21518,19 @@
                 if (hdr) _p1StickyObserver.observe(hdr);
                 if (fbar) _p1StickyObserver.observe(fbar);
             }
-            window.addEventListener('resize', window.syncPage1StickyOffsets, { passive: true });
+            window.addEventListener('resize', () => {
+                const curDev = window.getFilterBarDeviceKind();
+                if (_lastFbDeviceKind !== curDev) {
+                    _lastFbDeviceKind = curDev;
+                    if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+                } else {
+                    window.syncPage1StickyOffsets();
+                }
+            }, { passive: true });
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            _lastFbDeviceKind = window.getFilterBarDeviceKind();
             if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
             _initPage1StickyObservers();
             requestAnimationFrame(window.syncPage1StickyOffsets);
@@ -21607,7 +21998,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.27.00',
+                appVersion: 'v10.28.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -21617,7 +22008,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.27.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.28.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -21641,7 +22032,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.27.00',
+                appVersion: 'v10.28.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -21650,7 +22041,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.27.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.28.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -21986,7 +22377,8 @@
                 if (text.match(/CAPACITY/) && active.capacity) { delete active.capacity; intents.actionLog.removed.push('Capacity'); filterChanged = true; }
                 if (text.match(/BRAND/) && active.brand) { delete active.brand; intents.actionLog.removed.push('Brand'); filterChanged = true; }
                 if (text.match(/SYSTEM TYPE/) && active.systemType) { delete active.systemType; intents.actionLog.removed.push('System Type'); filterChanged = true; }
-                if (text.match(/APPLICATION STYLE/) && active.applicationStyle) { delete active.applicationStyle; intents.actionLog.removed.push('Application Style'); filterChanged = true; }
+                if (text.match(/APPLICATION STYLE|STYLE/)) { delete active.unitStyle; delete active.application; delete active.applicationStyle; intents.actionLog.removed.push('Style / Application'); filterChanged = true; }
+                if (text.match(/COASTAL/) && active.coastal) { delete active.coastal; intents.actionLog.removed.push('Coastal'); filterChanged = true; }
             }
 
             if (text.match(/1\.5 TONS?|ONE AND A HALF TONS?/)) applyVal('capacity', '1.5 Ton', '1.5 Ton');
@@ -22010,14 +22402,21 @@
             if (text.includes("RUUD")) applyVal('brand', 'RUUD', 'Ruud');
             if (text.includes("DURASTAR")) applyVal('brand', 'DURASTAR', 'DuraStar');
 
-            if (text.includes("ANY COASTAL") || text.includes("ALL COASTAL")) {
-                applyMultiVal('applicationStyle', ['COASTAL', 'APARTMENT COASTAL'], 'Any Coastal');
-            } else if (text.includes("APARTMENT COASTAL")) applyVal('applicationStyle', 'APARTMENT COASTAL', 'Apartment Coastal');
-            else if (/\bAPARTMENTS?\b/.test(text)) applyVal('applicationStyle', 'APARTMENT', 'Apartment');
-            else if (text.includes("COASTAL")) applyVal('applicationStyle', 'COASTAL', 'Coastal');
-            else if (/\bCROSS ?OVERS?\b/.test(text)) applyVal('applicationStyle', 'CROSSOVER', 'Crossover');
-            else if (/\bPACKAGED?\b|\bPACKAGES\b/.test(text)) applyVal('applicationStyle', 'PACKAGE', 'Package');
-            else if (text.includes("STANDARD")) applyVal('applicationStyle', 'STANDARD', 'Standard');
+            if (text.includes("NOT COASTAL") || text.includes("NON COASTAL") || text.includes("NON-COASTAL")) {
+                applyVal('coastal', 'No', 'Not coastal');
+            } else if (text.includes("APARTMENT COASTAL")) {
+                applyVal('application', 'Apartment', 'Apartment');
+                applyVal('coastal', 'Yes', 'Coastal');
+            } else if (text.includes("ANY COASTAL") || text.includes("ALL COASTAL") || text.includes("COASTAL")) {
+                applyVal('coastal', 'Yes', 'Coastal');
+            }
+            if (/\bAPARTMENTS?\b/.test(text) && !text.includes("APARTMENT COASTAL")) applyVal('application', 'Apartment', 'Apartment');
+            else if (/\bMOBILE HOMES?\b/.test(text)) applyVal('application', 'Mobile Home', 'Mobile Home');
+            else if (text.includes("STANDARD")) applyVal('application', 'Standard', 'Standard');
+
+            if (/\bCROSS ?OVERS?\b/.test(text)) applyVal('unitStyle', 'Crossover', 'Crossover');
+            else if (/\bPACKAGED?\b|\bPACKAGES\b/.test(text)) applyVal('unitStyle', 'Package', 'Package');
+            else if (/\bSPLITS?\b/.test(text)) applyVal('unitStyle', 'Split', 'Split');
 
             // 'straight cool crossover' also turns ON Include Crossovers (crossovers are heat-pump rows)
             if (!isRemove && /\bCROSS ?OVERS?\b/.test(text) && (active.systemType || []).some(v => String(v).toUpperCase() === 'STRAIGHT COOL')) {
@@ -32952,7 +33351,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.27.00';
+            const APP_VERSION = 'v10.28.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -33262,7 +33661,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.27.00';
+            const APP_VERSION = 'v10.28.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -35394,7 +35793,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.27.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.28.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -36060,7 +36459,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.27.00',
+                version: 'v10.28.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -36137,7 +36536,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.27.00';
+            const APP_VERSION = 'v10.28.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
