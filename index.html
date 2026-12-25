@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.32.00 · 2026-12-25 14:35 | Floating Card Edit Window (Step 1 of 2), Desktop Exact Font Sizes, Day-1 A4 Calibration, Daylight Settings & Phone STYLE/COASTAL Fix -->
+<!-- Changeout Lookup v10.32.01 · 2026-12-25 16:45 | Repair of no. 66 (I-143): Tight Desktop Card Spacing, Exact v10.31.00 A4 v2 Calibration, Top/Middle/Bottom & Edit Window 5a/5b/5c -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.32.00</title>
+    <title>Changeout Lookup v10.32.01</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1801,6 +1801,50 @@
             background-color: transparent !important;
             border-color: transparent !important;
         }
+
+        /* Prompts no. 67 Items 1-3: Tight single-line spacing on computer so letters stay centered, never jump, and Top/Middle/Bottom moves real letters */
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body:not([data-stacked-top="1"]),
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body.is-tight-stacked {
+            line-height: 1.02;
+        }
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body:not([data-stacked-top="1"]) .grid-data-slot,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body:not([data-stacked-top="1"]) .grid-data-slot > span,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body:not([data-stacked-top="1"]) .grid-data-slot > div,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body.is-tight-stacked .grid-data-slot,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body.is-tight-stacked .grid-data-slot > span,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body.is-tight-stacked .grid-data-slot > div {
+            line-height: 1.02 !important;
+        }
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body:not([data-stacked-top="1"]) .grid-label-slot,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body:not([data-stacked-top="1"]) .grid-label-slot > span,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body.is-tight-stacked .grid-label-slot,
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body.is-tight-stacked .grid-label-slot > span {
+            line-height: 1.0 !important;
+        }
+        body.desktop-exact-cards #canvasGrid .grid-subcell-body[data-inline-center="1"] > .grid-data-slot {
+            height: 100%;
+        }
+
+        /* Prompts no. 67 Item 5b: Active highlight for Small / Big header buttons */
+        #card-edit-window .cew-header button.cew-mode-active {
+            background-color: #0891b2 !important;
+            border-color: #22d3ee !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #card-edit-window .cew-header button.cew-mode-active {
+            background-color: #0284c7 !important;
+            border-color: #0369a1 !important;
+            color: #ffffff !important;
+        }
+
+        /* Prompts no. 67 Item 5c: Light hover tint on card boxes in Daylight Mode (never dark gray) */
+        body.light-theme #canvasGrid [data-edit-cell]:hover,
+        body.light-theme.card-edit-mode #canvasGrid [data-edit-cell]:hover {
+            background-color: rgba(14, 165, 233, 0.12) !important;
+        }
+        body.light-theme.card-edit-mode #canvasGrid [data-edit-header-cell]:hover {
+            background-color: rgba(255, 255, 255, 0.22) !important;
+        }
 </style>
 </head>
 
@@ -1832,7 +1876,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.32.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.32.01</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2837,7 +2881,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.32.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.32.01</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11069,7 +11113,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.32.00',
+                appVersion: 'v10.32.01',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11263,7 +11307,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.32.00_${stamp}.json`;
+                `platts_config_v10.32.01_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -21763,6 +21807,7 @@
                                 else if (sub.inlineLabelAlign === "right") inlineLabelSelfH = "self-end";
 
                                 subBody.className = `grid-subcell-body flex flex-col w-full h-full min-h-0 overflow-hidden ${cellJustifyV} gap-0.5`;
+                                subBody.setAttribute('data-stacked-top', '1');
                                 bodyHtml = `
                     <div class="grid-label-slot flex max-w-full ${inlineLabelSelfH} ${inlineLabelH}" style="font-size: ${inlineLblFs}px;">
                       <span class="text-slate-400 select-none font-semibold uppercase tracking-wider whitespace-normal break-words leading-tight">${labelText}</span>
@@ -22062,6 +22107,7 @@
             const forceLegacyFit = !!(fitOpts && fitOpts.forceLegacyFit);
             const dev = (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
             const isDesktopExact = (dev === 'desktop') && !forceLegacyFit;
+            document.body.classList.toggle('desktop-exact-cards', isDesktopExact);
 
             const applyInlineCenterPush = () => {
                 // Part F1: also protect non-centered inline-left flex-row cells on narrow viewports so long labels wrap cleanly
@@ -22122,8 +22168,10 @@
             applyInlineCenterPush();
 
             if (isDesktopExact) {
-                // Part A1 & A2: Desktop NEVER shrinks value, label, or price and NEVER alters line-height or spacing.
-                // Only un-sized badges (issue badge, Coastal +$, NEW PRICE) may shrink to fit their box.
+                // Prompts no. 66 Part A1/A2 + Prompts no. 67 Items 1-3:
+                // Desktop ALWAYS keeps tight single-line spacing (via body.desktop-exact-cards), NEVER shrinks value, label, or price,
+                // shrinks inter-item gap/margin FIRST on stacked-top (WIDTH/HEIGHT) and price+badge cells as far as needed,
+                // and only shrinks un-sized badges (issue badge, Coastal +$, NEW PRICE) if still overflowing.
                 grid.querySelectorAll('.grid-subcell-body').forEach(body => {
                     const ch = body.clientHeight;
                     const cw = body.clientWidth;
@@ -22132,6 +22180,17 @@
                     if (dataSlot) dataSlot.removeAttribute('data-rendered-fs');
                     if (labelSlot) labelSlot.removeAttribute('data-rendered-fs');
                     if (ch <= 10 || cw <= 10) return;
+
+                    // Stacked-top (label above value, e.g. WIDTH / HEIGHT): when tight, shrink gap to 0 and remove empty leading together (never shrinks saved font sizes)
+                    if (body.getAttribute('data-stacked-top') === '1') {
+                        body.classList.remove('is-tight-stacked');
+                        body.style.gap = '';
+                        if (body.scrollHeight > ch + 1) {
+                            body.style.gap = '0px';
+                            body.classList.add('is-tight-stacked');
+                        }
+                    }
+
                     const badgeBtn = body.querySelector('button.issue-badge');
                     const coastalEl = body.querySelector('.coastal-diff-badge');
                     const newPriceEl = body.querySelector('.new-price-tag');
@@ -22149,6 +22208,17 @@
 
                     if (body.scrollHeight <= ch + 1) return;
 
+                    // Shrink space between price and badges first, as far as needed
+                    body.style.gap = '0px';
+                    body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                        el.style.marginTop = '1px';
+                        el.style.paddingTop = '0px';
+                    });
+                    if (body.scrollHeight > ch + 1) {
+                        body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                            el.style.marginTop = '0px';
+                        });
+                    }
                     if (badgeBtn) {
                         badgeBtn.style.lineHeight = '1.05';
                         badgeBtn.style.paddingTop = '1px';
@@ -22297,15 +22367,20 @@
         };
 
         // Prompts no. 66 Part A4 & A5: One-time Day-1 desktop font calibration.
-        // Measures what v10.31.00 really showed for each value & label on desktop (taking the mode across cards,
-        // and finding the biggest whole/half size >= 7 that fits where v10.31.00 gave up), saves old numbers in
-        // _legacyFontSizesV1031 + sub.phoneFontSizes so phone looks identical to v10.31.00 and rollback is lossless.
+        // Prompts no. 66 Part A4 & A5 + Prompts no. 67 Item 4 (4a, 4b, 4c):
+        // One-time desktop font calibration (desktopFontCalibratedV2):
+        //  - Measures what v10.31.00 really showed to the nearest 0.5px (6.5px allowed when shown by v10.31.00),
+        //    stepping down ONLY where v10.31.00 gave up and cut the text off.
+        //  - Path 4a (already converted by v10.32.00): replays the exact v10.32.00 calculation from _legacyFontSizesV1031;
+        //    any box still matching that v10.32.00 result is untouched and gets the exact v10.32.01 size;
+        //    any box changed by hand (or in doubt) stays untouched.
+        //  - Path 4b (straight from v10.31.00 or older): computes directly and backs up _legacyFontSizesV1031 + phoneFontSizes.
         window._lastDesktopFontCalibrationReport = null;
         window._a4RetryTimer = null;
         window.runDesktopFontCalibrationIfNeeded = function (stateObj, opts) {
             const st = stateObj || appState;
             if (!st || typeof st !== 'object' || !Array.isArray(st.columns)) return false;
-            if (st.desktopFontCalibratedV1) return false;
+            if (st.desktopFontCalibratedV2) return false;
             const dev = (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
             if (dev !== 'desktop') return false;
             if (!Array.isArray(HVAC_DATABASE) || HVAC_DATABASE.length === 0) return false;
@@ -22314,10 +22389,17 @@
             const initialRows = grid.querySelectorAll('#canvasGrid > div[data-source-row]');
             if (!initialRows.length) return false;
 
-            // Ensure Tailwind CDN utility classes (flex, py-1.5, h-full) have injected before measuring!
+            // Ensure Tailwind CDN utility & JIT arbitrary classes (flex, py-1.5, py-[0.15em], self-center) have injected before measuring!
             const firstRow = initialRows[0];
+            const firstSubCell = firstRow && firstRow.querySelector('[data-edit-cell]');
             const firstBody = firstRow && firstRow.querySelector('.grid-subcell-body');
-            const cssReady = firstRow && firstBody
+            const firstBadge = firstRow && firstRow.querySelector('.preserve-color');
+            const firstInlineSlot = firstRow && firstRow.querySelector('.grid-subcell-body[data-inline-center="1"] > .grid-data-slot.self-center');
+            const subPadOk = firstSubCell && parseFloat(getComputedStyle(firstSubCell).paddingTop) > 0;
+            const badgePadOk = !firstBadge || parseFloat(getComputedStyle(firstBadge).paddingTop) > 0;
+            const inlineAlignOk = !firstInlineSlot || getComputedStyle(firstInlineSlot).alignSelf === 'center';
+            const preflightOk = getComputedStyle(document.documentElement).lineHeight !== 'normal';
+            const cssReady = firstRow && firstBody && subPadOk && badgePadOk && inlineAlignOk && preflightOk
                 && getComputedStyle(firstRow).display === 'flex'
                 && firstBody.clientHeight > 0
                 && firstBody.clientHeight <= (Number(st.universalHeight) || 250) + 4;
@@ -22330,7 +22412,16 @@
                 return false;
             }
 
-            const roundHalf = (n) => Math.max(7, Math.round(Number(n) * 2) / 2);
+            const isV1Upgrade = !!st.desktopFontCalibratedV1;
+            if (isV1Upgrade && (!st._legacyFontSizesV1031 || typeof st._legacyFontSizesV1031 !== 'object')) {
+                // When in doubt, leave it alone (Item 4a)
+                st.desktopFontCalibratedV2 = true;
+                if (typeof saveAppState === 'function') saveAppState();
+                return false;
+            }
+
+            const roundHalf65 = (n) => Math.max(6.5, Math.round(Number(n) * 2) / 2);
+            const roundHalf7 = (n) => Math.max(7, Math.round(Number(n) * 2) / 2);
             const pickMode = (arr) => {
                 if (!arr || !arr.length) return null;
                 const counts = new Map();
@@ -22346,8 +22437,8 @@
                 return bestVal;
             };
 
-            // 1) Preserve pre-A4 numbers in _legacyFontSizesV1031 AND sub.phoneFontSizes (Part A5)
-            const legacySnap = {};
+            // Capture current sizes on disk before temporarily loading legacy sizes for measurement
+            const currentSnap = {};
             st.columns.forEach((col, c) => {
                 if (!col || !Array.isArray(col.pills)) return;
                 col.pills.forEach((p, pIdx) => {
@@ -22355,30 +22446,88 @@
                     p.subdivisions.forEach((sub, sIdx) => {
                         if (!sub) return;
                         const k = `${c}:${pIdx}:${sIdx}`;
-                        const origVal = Number(sub.dataFontSize) || 12;
-                        const origLbl = Number(sub.inlineLabelFontSize) || 9;
-                        const origHdr = Number(sub.labelFontSize) || 11;
-                        legacySnap[k] = { dataFontSize: origVal, inlineLabelFontSize: origLbl, labelFontSize: origHdr };
-                        if (!sub.phoneFontSizes || typeof sub.phoneFontSizes !== 'object') {
-                            sub.phoneFontSizes = { value: origVal, label: origLbl, header: origHdr };
-                        }
+                        currentSnap[k] = {
+                            dataFontSize: Number(sub.dataFontSize) || 12,
+                            inlineLabelFontSize: Number(sub.inlineLabelFontSize) || 9,
+                            labelFontSize: Number(sub.labelFontSize) || 11
+                        };
                     });
                 });
             });
-            st._legacyFontSizesV1031 = legacySnap;
 
-            // 2) Render cleanly at pre-A4 numbers and run exact v10.31.00 legacy fit pass
-            renderGrid({ skipFit: true });
-            window.fitGridCellsToBoxes({ forceLegacyFit: true });
+            // 1) Resolve legacy baseline snapshot (_legacyFontSizesV1031) and ensure phoneFontSizes stays apart (Part A5)
+            let legacySnap;
+            if (isV1Upgrade) {
+                legacySnap = st._legacyFontSizesV1031;
+                // Temporarily apply legacy sizes in memory so we can replay v10.31.00 / v10.32.00 / v10.32.01 accurately
+                st.columns.forEach((col, c) => {
+                    if (!col || !Array.isArray(col.pills)) return;
+                    col.pills.forEach((p, pIdx) => {
+                        if (!p || !Array.isArray(p.subdivisions)) return;
+                        p.subdivisions.forEach((sub, sIdx) => {
+                            if (!sub) return;
+                            const k = `${c}:${pIdx}:${sIdx}`;
+                            const leg = legacySnap[k];
+                            if (leg) {
+                                sub.dataFontSize = Number(leg.dataFontSize) || 12;
+                                sub.inlineLabelFontSize = Number(leg.inlineLabelFontSize) || 9;
+                                sub.labelFontSize = Number(leg.labelFontSize) || 11;
+                                if (!sub.phoneFontSizes || typeof sub.phoneFontSizes !== 'object') {
+                                    sub.phoneFontSizes = { value: sub.dataFontSize, label: sub.inlineLabelFontSize, header: sub.labelFontSize };
+                                }
+                            }
+                        });
+                    });
+                });
+            } else {
+                legacySnap = {};
+                st.columns.forEach((col, c) => {
+                    if (!col || !Array.isArray(col.pills)) return;
+                    col.pills.forEach((p, pIdx) => {
+                        if (!p || !Array.isArray(p.subdivisions)) return;
+                        p.subdivisions.forEach((sub, sIdx) => {
+                            if (!sub) return;
+                            const k = `${c}:${pIdx}:${sIdx}`;
+                            const cur = currentSnap[k];
+                            legacySnap[k] = {
+                                dataFontSize: cur.dataFontSize,
+                                inlineLabelFontSize: cur.inlineLabelFontSize,
+                                labelFontSize: cur.labelFontSize
+                            };
+                            if (!sub.phoneFontSizes || typeof sub.phoneFontSizes !== 'object') {
+                                sub.phoneFontSizes = { value: cur.dataFontSize, label: cur.inlineLabelFontSize, header: cur.labelFontSize };
+                            }
+                        });
+                    });
+                });
+                st._legacyFontSizesV1031 = legacySnap;
+            }
 
-            // 3) Measure every (c:p:s) across all rendered cards
-            const valSamples = {};
-            const lblSamples = {};
-            const rows = grid.querySelectorAll('#canvasGrid > div[data-source-row]');
-            rows.forEach(rowEl => {
+            // Helper: run exact v10.31.00 legacy fit pass (with desktop-exact-cards OFF)
+            const runLegacyDomPass = (preObserverSim) => {
+                document.body.classList.remove('desktop-exact-cards');
+                renderGrid({ skipFit: true });
+                if (preObserverSim) {
+                    // Mimic v10.32.00 first-paint synchronous run before Tailwind's MutationObserver compiled self-center & py-[0.15em]
+                    grid.querySelectorAll('.grid-subcell-body[data-inline-center="1"] > .grid-data-slot.self-center').forEach(el => {
+                        el.style.alignSelf = 'stretch';
+                    });
+                    grid.querySelectorAll('.preserve-color').forEach(el => {
+                        el.style.paddingTop = '0px';
+                        el.style.paddingBottom = '0px';
+                    });
+                }
+                window.fitGridCellsToBoxes({ forceLegacyFit: true });
+            };
+
+            // 2) Compute NEW v10.32.01 (tight-spacing) target sizes from v10.31.00 real rendered sizes
+            runLegacyDomPass(false);
+            const v2ValSamples = {};
+            const v2LblSamples = {};
+            grid.querySelectorAll('#canvasGrid > div[data-source-row]').forEach(rowEl => {
                 rowEl.querySelectorAll('[data-edit-cell]').forEach(subCell => {
                     const key = subCell.getAttribute('data-edit-cell');
-                    if (!key) return;
+                    if (!key || !legacySnap[key]) return;
                     const [c, pIdx, sIdx] = key.split(':').map(Number);
                     const sub = st.columns[c] && st.columns[c].pills[pIdx] && st.columns[c].pills[pIdx].subdivisions[sIdx];
                     if (!sub) return;
@@ -22393,8 +22542,8 @@
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
                         : body.scrollHeight;
 
-                    const origVal = legacySnap[key] ? legacySnap[key].dataFontSize : (Number(sub.dataFontSize) || 12);
-                    const origLbl = legacySnap[key] ? legacySnap[key].inlineLabelFontSize : (Number(sub.inlineLabelFontSize) || 9);
+                    const origVal = legacySnap[key].dataFontSize;
+                    const origLbl = legacySnap[key].inlineLabelFontSize;
 
                     let measuredVal = origVal;
                     if (sub.mapping === 'price' && priceEl) {
@@ -22404,64 +22553,159 @@
                         const dFs = parseFloat(getComputedStyle(dataSlot).fontSize);
                         if (Number.isFinite(dFs) && dFs > 0) measuredVal = dFs;
                     }
-
-                    let measuredLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || origLbl) : null;
+                    const measuredLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || origLbl) : null;
                     const gaveUp = (ch <= 10) || (measureH() > ch + 1);
-                    const wasShrunk = (measuredVal < origVal - 0.15) || (measuredLbl !== null && measuredLbl < origLbl - 0.15);
 
-                    let chosenVal = origVal;
-                    let chosenLbl = measuredLbl !== null ? origLbl : null;
+                    let chosenVal = (Math.abs(measuredVal - origVal) < 0.15) ? origVal : roundHalf65(measuredVal);
+                    let chosenLbl = (measuredLbl === null) ? null : ((Math.abs(measuredLbl - origLbl) < 0.15) ? origLbl : roundHalf65(measuredLbl));
 
-                    if (gaveUp || wasShrunk) {
-                        // Reset temporary legacy line-height overrides so our calibrated size fits cleanly in v10.32.00 desktop!
-                        body.style.gap = '';
-                        body.style.lineHeight = '';
-                        if (dataSlot) dataSlot.style.lineHeight = '';
+                    // ONLY where v10.31.00 gave up and cut the text off: find the biggest whole/half size that fits under our tight spacing!
+                    if (gaveUp) {
+                        body.style.gap = '0px';
+                        body.style.lineHeight = '1.02';
+                        if (dataSlot) dataSlot.style.lineHeight = '1.02';
                         if (labelSlot) {
-                            labelSlot.style.lineHeight = '';
+                            labelSlot.style.lineHeight = '1.0';
                             const lSpan = labelSlot.querySelector('span');
-                            if (lSpan) lSpan.style.lineHeight = '';
+                            if (lSpan) lSpan.style.lineHeight = '1.0';
                         }
                         if (priceEl) priceEl.style.fontSize = '1.15em';
-
-                        let candidateVal = gaveUp ? Math.min(origVal, roundHalf(measuredVal)) : roundHalf(measuredVal);
-                        let candidateLbl = measuredLbl !== null ? Math.min(origLbl, roundHalf(measuredLbl)) : null;
-
-                        if (dataSlot) dataSlot.style.fontSize = candidateVal + 'px';
-                        if (labelSlot && candidateLbl !== null) labelSlot.style.fontSize = candidateLbl + 'px';
-
-                        // Step down in 0.5px increments (at least 7) only while overflowing at normal desktop styling
+                        let candVal = Math.min(origVal, roundHalf65(measuredVal));
+                        let candLbl = measuredLbl !== null ? Math.min(origLbl, roundHalf65(measuredLbl)) : null;
+                        if (dataSlot) dataSlot.style.fontSize = candVal + 'px';
+                        if (labelSlot && candLbl !== null) labelSlot.style.fontSize = candLbl + 'px';
                         let guard = 0;
-                        while (ch > 0 && measureH() > ch + 1 && candidateVal > 7 && guard < 120) {
-                            candidateVal = Math.max(7, Math.round((candidateVal - 0.5) * 2) / 2);
-                            if (dataSlot) dataSlot.style.fontSize = candidateVal + 'px';
-                            if (labelSlot && candidateLbl !== null && candidateLbl > 7 && candidateLbl > candidateVal * 0.75) {
-                                candidateLbl = Math.max(7, Math.round((candidateLbl - 0.5) * 2) / 2);
-                                labelSlot.style.fontSize = candidateLbl + 'px';
+                        while (ch > 0 && measureH() > ch + 1 && candVal > 7 && guard < 120) {
+                            candVal = Math.max(7, Math.round((candVal - 0.5) * 2) / 2);
+                            if (dataSlot) dataSlot.style.fontSize = candVal + 'px';
+                            if (labelSlot && candLbl !== null && candLbl > 6.5 && candLbl > candVal * 0.75) {
+                                candLbl = Math.max(6.5, Math.round((candLbl - 0.5) * 2) / 2);
+                                labelSlot.style.fontSize = candLbl + 'px';
                             }
                             guard++;
                         }
-                        // If label alone still overflows (e.g. stacked-top tight line), step label down to >= 7
                         let lGuard = 0;
-                        while (ch > 0 && labelSlot && candidateLbl !== null && measureH() > ch + 1 && candidateLbl > 7 && lGuard < 40) {
-                            candidateLbl = Math.max(7, Math.round((candidateLbl - 0.5) * 2) / 2);
-                            labelSlot.style.fontSize = candidateLbl + 'px';
+                        while (ch > 0 && labelSlot && candLbl !== null && measureH() > ch + 1 && candLbl > 6.5 && lGuard < 40) {
+                            candLbl = Math.max(6.5, Math.round((candLbl - 0.5) * 2) / 2);
+                            labelSlot.style.fontSize = candLbl + 'px';
                             lGuard++;
                         }
-                        chosenVal = candidateVal;
-                        chosenLbl = candidateLbl;
+                        chosenVal = candVal;
+                        chosenLbl = candLbl;
                     }
 
-                    if (!valSamples[key]) valSamples[key] = [];
-                    valSamples[key].push(chosenVal);
+                    if (!v2ValSamples[key]) v2ValSamples[key] = [];
+                    v2ValSamples[key].push(chosenVal);
                     if (chosenLbl !== null) {
-                        if (!lblSamples[key]) lblSamples[key] = [];
-                        lblSamples[key].push(chosenLbl);
+                        if (!v2LblSamples[key]) v2LblSamples[key] = [];
+                        v2LblSamples[key].push(chosenLbl);
                     }
                 });
             });
 
-            // 4) Apply mode per box, mark calibrated once, save & re-render in exact desktop mode
+            // 3) Path 4a ONLY: Replay the exact v10.32.00 wide-spacing calculation so we can distinguish untouched boxes from user edits!
+            const replayV1Mode = (preObserverSim) => {
+                const valSamples = {};
+                const lblSamples = {};
+                runLegacyDomPass(preObserverSim);
+                grid.querySelectorAll('#canvasGrid > div[data-source-row]').forEach(rowEl => {
+                    rowEl.querySelectorAll('[data-edit-cell]').forEach(subCell => {
+                        const key = subCell.getAttribute('data-edit-cell');
+                        if (!key || !legacySnap[key]) return;
+                        const [c, pIdx, sIdx] = key.split(':').map(Number);
+                        const sub = st.columns[c] && st.columns[c].pills[pIdx] && st.columns[c].pills[pIdx].subdivisions[sIdx];
+                        if (!sub) return;
+                        const body = subCell.querySelector('.grid-subcell-body');
+                        if (!body) return;
+                        const dataSlot = body.querySelector('.grid-data-slot');
+                        const labelSlot = body.querySelector('.grid-label-slot');
+                        const priceEl = body.querySelector('.grid-price-value');
+                        const ch = body.clientHeight;
+                        const isInlineCenter = body.getAttribute('data-inline-center') === '1';
+                        const measureH = () => (isInlineCenter && dataSlot)
+                            ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
+                            : body.scrollHeight;
+
+                        const origVal = legacySnap[key].dataFontSize;
+                        const origLbl = legacySnap[key].inlineLabelFontSize;
+                        let measuredVal = origVal;
+                        if (sub.mapping === 'price' && priceEl) {
+                            const prcFs = parseFloat(getComputedStyle(priceEl).fontSize);
+                            if (Number.isFinite(prcFs) && prcFs > 0) measuredVal = prcFs / 1.15;
+                        } else if (dataSlot) {
+                            const dFs = parseFloat(getComputedStyle(dataSlot).fontSize);
+                            if (Number.isFinite(dFs) && dFs > 0) measuredVal = dFs;
+                        }
+                        const measuredLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || origLbl) : null;
+                        const gaveUp = (ch <= 10) || (measureH() > ch + 1);
+                        const wasShrunk = (measuredVal < origVal - 0.15) || (measuredLbl !== null && measuredLbl < origLbl - 0.15);
+
+                        let v1Val = origVal;
+                        let v1Lbl = measuredLbl !== null ? origLbl : null;
+                        if (gaveUp || wasShrunk) {
+                            body.style.gap = '';
+                            body.style.lineHeight = '';
+                            if (dataSlot) dataSlot.style.lineHeight = '';
+                            if (labelSlot) {
+                                labelSlot.style.lineHeight = '';
+                                const lSpan = labelSlot.querySelector('span');
+                                if (lSpan) lSpan.style.lineHeight = '';
+                            }
+                            if (priceEl) priceEl.style.fontSize = '1.15em';
+                            let candVal = gaveUp ? Math.min(origVal, roundHalf7(measuredVal)) : roundHalf7(measuredVal);
+                            let candLbl = measuredLbl !== null ? Math.min(origLbl, roundHalf7(measuredLbl)) : null;
+                            if (dataSlot) dataSlot.style.fontSize = candVal + 'px';
+                            if (labelSlot && candLbl !== null) labelSlot.style.fontSize = candLbl + 'px';
+                            let guard = 0;
+                            while (ch > 0 && measureH() > ch + 1 && candVal > 7 && guard < 120) {
+                                candVal = Math.max(7, Math.round((candVal - 0.5) * 2) / 2);
+                                if (dataSlot) dataSlot.style.fontSize = candVal + 'px';
+                                if (labelSlot && candLbl !== null && candLbl > 7 && candLbl > candVal * 0.75) {
+                                    candLbl = Math.max(7, Math.round((candLbl - 0.5) * 2) / 2);
+                                    labelSlot.style.fontSize = candLbl + 'px';
+                                }
+                                guard++;
+                            }
+                            let lGuard = 0;
+                            while (ch > 0 && labelSlot && candLbl !== null && measureH() > ch + 1 && candLbl > 7 && lGuard < 40) {
+                                candLbl = Math.max(7, Math.round((candLbl - 0.5) * 2) / 2);
+                                labelSlot.style.fontSize = candLbl + 'px';
+                                lGuard++;
+                            }
+                            v1Val = candVal;
+                            v1Lbl = candLbl;
+                        }
+                        if (!valSamples[key]) valSamples[key] = [];
+                        valSamples[key].push(v1Val);
+                        if (v1Lbl !== null) {
+                            if (!lblSamples[key]) lblSamples[key] = [];
+                            lblSamples[key].push(v1Lbl);
+                        }
+                    });
+                });
+                return { valSamples, lblSamples };
+            };
+
+            let chosenV1 = { valSamples: {}, lblSamples: {} };
+            if (isV1Upgrade) {
+                const warmV1 = replayV1Mode(false);
+                const syncV1 = replayV1Mode(true);
+                // Pick the single v10.32.00 run mode (post-observer vs first-paint sync) that matches more changed boxes in currentSnap
+                let warmScore = 0;
+                let syncScore = 0;
+                Object.keys(legacySnap).forEach(k => {
+                    const cur = currentSnap[k];
+                    const leg = legacySnap[k];
+                    if (!cur || !leg) return;
+                    const wv = pickMode(warmV1.valSamples[k]);
+                    const sv = pickMode(syncV1.valSamples[k]);
+                    if (wv !== null && Math.abs(wv - leg.dataFontSize) > 0.01 && Math.abs(cur.dataFontSize - wv) < 0.01) warmScore++;
+                    if (sv !== null && Math.abs(sv - leg.dataFontSize) > 0.01 && Math.abs(cur.dataFontSize - sv) < 0.01) syncScore++;
+                });
+                chosenV1 = (syncScore > warmScore) ? syncV1 : warmV1;
+            }
+
+            // 4) Apply final calibrated sizes (preserving manual edits on Path 4a)
             const reportBefore = {};
             const reportAfter = {};
             let changedCount = 0;
@@ -22472,14 +22716,36 @@
                     p.subdivisions.forEach((sub, sIdx) => {
                         if (!sub) return;
                         const k = `${c}:${pIdx}:${sIdx}`;
-                        const orig = legacySnap[k];
-                        const mVal = pickMode(valSamples[k]);
-                        const mLbl = pickMode(lblSamples[k]);
-                        const nextVal = (mVal !== null) ? mVal : orig.dataFontSize;
-                        const nextLbl = (mLbl !== null) ? mLbl : orig.inlineLabelFontSize;
-                        reportBefore[k] = { field: sub.mapping, label: sub.label, value: orig.dataFontSize, inlineLabel: orig.inlineLabelFontSize };
+                        const cur = currentSnap[k];
+                        const leg = legacySnap[k];
+                        // Always restore current user sizes first so anything unknown/in-doubt stays untouched
+                        sub.dataFontSize = cur.dataFontSize;
+                        sub.inlineLabelFontSize = cur.inlineLabelFontSize;
+                        sub.labelFontSize = cur.labelFontSize;
+
+                        if (!leg) return;
+                        const mV2Val = pickMode(v2ValSamples[k]);
+                        const mV2Lbl = pickMode(v2LblSamples[k]);
+                        const targetVal = (mV2Val !== null) ? mV2Val : leg.dataFontSize;
+                        const targetLbl = (mV2Lbl !== null) ? mV2Lbl : leg.inlineLabelFontSize;
+
+                        let nextVal = cur.dataFontSize;
+                        let nextLbl = cur.inlineLabelFontSize;
+                        if (isV1Upgrade) {
+                            const mV1Val = pickMode(chosenV1.valSamples[k]);
+                            const mV1Lbl = pickMode(chosenV1.lblSamples[k]);
+                            const expectedV1Val = (mV1Val !== null) ? mV1Val : leg.dataFontSize;
+                            const expectedV1Lbl = (mV1Lbl !== null) ? mV1Lbl : leg.inlineLabelFontSize;
+                            if (Math.abs(cur.dataFontSize - expectedV1Val) < 0.01) nextVal = targetVal;
+                            if (Math.abs(cur.inlineLabelFontSize - expectedV1Lbl) < 0.01) nextLbl = targetLbl;
+                        } else {
+                            nextVal = targetVal;
+                            nextLbl = targetLbl;
+                        }
+
+                        reportBefore[k] = { field: sub.mapping, label: sub.label, value: cur.dataFontSize, inlineLabel: cur.inlineLabelFontSize };
                         reportAfter[k] = { field: sub.mapping, label: sub.label, value: nextVal, inlineLabel: nextLbl };
-                        if (nextVal !== orig.dataFontSize || nextLbl !== orig.inlineLabelFontSize) changedCount++;
+                        if (nextVal !== cur.dataFontSize || nextLbl !== cur.inlineLabelFontSize) changedCount++;
                         sub.dataFontSize = nextVal;
                         sub.inlineLabelFontSize = nextLbl;
                     });
@@ -22487,7 +22753,10 @@
             });
 
             st.desktopFontCalibratedV1 = true;
+            st.desktopFontCalibratedV2 = true;
             window._lastDesktopFontCalibrationReport = {
+                version: 2,
+                upgradedFromV1: isV1Upgrade,
                 cardHeight: st.universalHeight,
                 changedCount,
                 before: reportBefore,
@@ -24448,6 +24717,31 @@
                 return '';
             }
 
+            function _applySizeModeClasses(win) {
+                if (!win) return;
+                const mode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
+                cewState.sizeMode = mode;
+                cewState.mini = (mode === 'small');
+                win.classList.toggle('cew-mini', mode === 'small');
+                win.classList.toggle('cew-big', mode === 'big');
+            }
+
+            function _computeFirstOpenRect(vw, vh, isPhone) {
+                const margin = 12;
+                if (isPhone) {
+                    const w = Math.min(350, vw - 12);
+                    const h = Math.min(340, Math.round(vh * 0.46));
+                    return { width: w, height: h, left: Math.round((vw - w) / 2), top: Math.max(margin, vh - h - 10) };
+                }
+                const card1 = document.querySelector('#canvasGrid > div[data-source-row]');
+                const card1Bot = card1 ? Math.ceil(card1.getBoundingClientRect().bottom) : 260;
+                const w = Math.min(326, vw - margin * 2);
+                const availBelow = vh - card1Bot - margin * 2;
+                const h = Math.max(250, Math.min(460, availBelow >= 250 ? availBelow : Math.round(vh * 0.48)));
+                const top = Math.max(card1Bot + 10, vh - h - margin);
+                return { width: w, height: h, left: margin, top: top };
+            }
+
             function _clampEditWindowToViewport(win) {
                 if (!win) return;
                 const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
@@ -24456,17 +24750,18 @@
                 const margin = 6;
                 const maxW = Math.max(210, vw - margin * 2);
                 const maxH = Math.max(120, vh - margin * 2);
+                const mode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
 
                 let w = parseFloat(win.style.width) || (isPhone ? Math.min(340, maxW) : 326);
-                if (cewState.mini) {
+                if (mode === 'small') {
                     w = isPhone ? Math.min(300, maxW) : Math.min(280, maxW);
                 } else {
                     w = Math.max(240, Math.min(maxW, w));
                 }
                 win.style.width = Math.round(w) + 'px';
 
-                if (!cewState.mini) {
-                    let h = parseFloat(win.style.height) || (isPhone ? Math.min(380, Math.round(vh * 0.56)) : Math.min(540, maxH));
+                if (mode !== 'small') {
+                    let h = parseFloat(win.style.height) || (isPhone ? Math.min(360, Math.round(vh * 0.52)) : Math.min(460, maxH));
                     h = Math.max(220, Math.min(maxH, h));
                     win.style.height = Math.round(h) + 'px';
                 } else {
@@ -24479,11 +24774,10 @@
 
                 let left = parseFloat(win.style.left);
                 let top = parseFloat(win.style.top);
-                if (!Number.isFinite(left)) {
-                    left = isPhone ? Math.round((vw - effW) / 2) : Math.max(margin, vw - effW - 18);
-                }
-                if (!Number.isFinite(top)) {
-                    top = isPhone ? Math.max(margin, vh - effH - 12) : 78;
+                if (!Number.isFinite(left) || !Number.isFinite(top)) {
+                    const defR = _computeFirstOpenRect(vw, vh, isPhone);
+                    if (!Number.isFinite(left)) left = defR.left;
+                    if (!Number.isFinite(top)) top = defR.top;
                 }
                 left = Math.max(margin, Math.min(vw - effW - margin, left));
                 top = Math.max(margin, Math.min(vh - Math.min(effH, 52) - margin, top));
@@ -24498,36 +24792,98 @@
                 if (!win || !window.LayoutStore || typeof window.LayoutStore.saveEditWindowGeom !== 'function') return;
                 const dev = _devKind();
                 const prev = window.LayoutStore.loadEditWindowGeom(dev) || {};
+                const mode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
+                const normalW = Number(win.dataset.normW) || prev.normalWidth || prev.width || (dev === 'phone' ? 340 : 326);
+                const normalH = Number(win.dataset.normH) || prev.normalHeight || prev.height || (dev === 'phone' ? 340 : 460);
+                const curW = Math.round(parseFloat(win.style.width) || normalW);
+                const curH = Math.round(parseFloat(win.style.height) || normalH);
                 const geom = {
-                    left: Math.round(parseFloat(win.style.left) || prev.left || 16),
-                    top: Math.round(parseFloat(win.style.top) || prev.top || 78),
-                    width: cewState.mini ? (prev.width || (dev === 'phone' ? 340 : 326)) : Math.round(parseFloat(win.style.width) || 326),
-                    height: cewState.mini ? (prev.height || (dev === 'phone' ? 360 : 520)) : Math.round(parseFloat(win.style.height) || 520),
-                    mini: !!cewState.mini
+                    left: Math.round(parseFloat(win.style.left) || prev.left || 14),
+                    top: Math.round(parseFloat(win.style.top) || prev.top || 360),
+                    width: mode === 'normal' ? curW : normalW,
+                    height: mode === 'normal' ? curH : normalH,
+                    normalWidth: mode === 'normal' ? curW : normalW,
+                    normalHeight: mode === 'normal' ? curH : normalH,
+                    mini: mode === 'small',
+                    sizeMode: mode
                 };
                 window.LayoutStore.saveEditWindowGeom(dev, geom);
             }
 
+            function _setEditWindowSizeMode(win, nextMode, shouldSave) {
+                if (!win) return;
+                const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+                const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+                const isPhone = vw < 768;
+                const prevMode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
+
+                if (prevMode === 'normal') {
+                    const curW = parseFloat(win.style.width);
+                    const curH = parseFloat(win.style.height);
+                    if (Number.isFinite(curW) && curW >= 240) win.dataset.normW = String(Math.round(curW));
+                    if (Number.isFinite(curH) && curH >= 220) win.dataset.normH = String(Math.round(curH));
+                }
+
+                cewState.sizeMode = nextMode;
+                _applySizeModeClasses(win);
+
+                if (nextMode === 'big') {
+                    const bigW = isPhone ? Math.max(260, vw - 12) : Math.min(440, vw - 24);
+                    const bigH = isPhone ? Math.min(620, Math.round(vh * 0.78)) : Math.min(720, vh - 24);
+                    win.style.width = Math.round(bigW) + 'px';
+                    win.style.height = Math.round(bigH) + 'px';
+                } else if (nextMode === 'normal') {
+                    const nw = Number(win.dataset.normW) || (isPhone ? Math.min(350, vw - 12) : 326);
+                    const nh = Number(win.dataset.normH) || (isPhone ? Math.min(340, Math.round(vh * 0.46)) : 460);
+                    win.style.width = Math.round(nw) + 'px';
+                    win.style.height = Math.round(nh) + 'px';
+                }
+
+                window.refreshCardEditWindowUI();
+                _clampEditWindowToViewport(win);
+                if (shouldSave) _saveGeom(win);
+            }
+
             function _applySavedGeom(win) {
                 const dev = _devKind();
+                const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+                const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+                const isPhone = dev === 'phone';
                 cewState.geomLoadedDev = dev;
                 const saved = (window.LayoutStore && typeof window.LayoutStore.loadEditWindowGeom === 'function')
                     ? window.LayoutStore.loadEditWindowGeom(dev)
                     : null;
                 if (saved && typeof saved === 'object') {
+                    const normW = Number(saved.normalWidth || saved.width) || (isPhone ? Math.min(350, vw - 12) : 326);
+                    const normH = Number(saved.normalHeight || saved.height) || (isPhone ? Math.min(340, Math.round(vh * 0.46)) : 460);
+                    win.dataset.normW = String(Math.round(normW));
+                    win.dataset.normH = String(Math.round(normH));
                     if (Number.isFinite(Number(saved.left))) win.style.left = Number(saved.left) + 'px';
                     if (Number.isFinite(Number(saved.top))) win.style.top = Number(saved.top) + 'px';
-                    if (Number.isFinite(Number(saved.width))) win.style.width = Number(saved.width) + 'px';
-                    if (Number.isFinite(Number(saved.height))) win.style.height = Number(saved.height) + 'px';
-                    cewState.mini = !!saved.mini;
+                    const mode = (saved.sizeMode === 'small' || saved.sizeMode === 'big' || saved.sizeMode === 'normal')
+                        ? saved.sizeMode
+                        : (saved.mini ? 'small' : 'normal');
+                    cewState.sizeMode = mode;
+                    _applySizeModeClasses(win);
+                    if (mode === 'big') {
+                        win.style.width = Math.round(isPhone ? Math.max(260, vw - 12) : Math.min(440, vw - 24)) + 'px';
+                        win.style.height = Math.round(isPhone ? Math.min(620, Math.round(vh * 0.78)) : Math.min(720, vh - 24)) + 'px';
+                    } else if (mode === 'normal') {
+                        win.style.width = Math.round(normW) + 'px';
+                        win.style.height = Math.round(normH) + 'px';
+                    }
                 } else {
-                    win.style.left = '';
-                    win.style.top = '';
-                    win.style.width = dev === 'phone' ? Math.min(350, window.innerWidth - 12) + 'px' : '326px';
-                    win.style.height = dev === 'phone' ? Math.min(360, Math.round(window.innerHeight * 0.54)) + 'px' : '520px';
-                    cewState.mini = false;
+                    // Item 5a: First time opening — use free space (bottom-left below first card), never covering Card 1 or Price column!
+                    const defR = _computeFirstOpenRect(vw, vh, isPhone);
+                    win.dataset.normW = String(Math.round(defR.width));
+                    win.dataset.normH = String(Math.round(defR.height));
+                    win.style.left = Math.round(defR.left) + 'px';
+                    win.style.top = Math.round(defR.top) + 'px';
+                    win.style.width = Math.round(defR.width) + 'px';
+                    win.style.height = Math.round(defR.height) + 'px';
+                    cewState.sizeMode = 'normal';
+                    _applySizeModeClasses(win);
                 }
-                win.classList.toggle('cew-mini', cewState.mini);
                 _clampEditWindowToViewport(win);
             }
 
@@ -24546,8 +24902,9 @@
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
                             <button type="button" id="cew-undo-btn" class="px-1.5 py-0.5 rounded text-[11px] font-bold border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 disabled:opacity-35 cursor-pointer" title="Undo">&#8630; Undo</button>
-                            <button type="button" id="cew-mini-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-extrabold cursor-pointer" title="Small / Big">&minus;</button>
-                            <button type="button" id="cew-close-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-rose-600 text-slate-200 hover:text-white text-sm font-extrabold cursor-pointer" title="Close Edit">&times;</button>
+                            <button type="button" id="cew-mini-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-extrabold cursor-pointer" title="Small" aria-label="Small">&minus;</button>
+                            <button type="button" id="cew-big-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-extrabold cursor-pointer" title="Big" aria-label="Big">&#9633;</button>
+                            <button type="button" id="cew-close-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-rose-600 text-slate-200 hover:text-white text-sm font-extrabold cursor-pointer" title="Close" aria-label="Close">&times;</button>
                         </div>
                     </div>
                     <div class="cew-body" id="cew-body"></div>
@@ -24603,6 +24960,8 @@
                 });
                 resizer.addEventListener('pointermove', (ev) => {
                     if (!resizing) return;
+                    cewState.sizeMode = 'normal';
+                    _applySizeModeClasses(win);
                     win.style.width = Math.max(240, origW + (ev.clientX - rStartX)) + 'px';
                     win.style.height = Math.max(220, origH + (ev.clientY - rStartY)) + 'px';
                     _clampEditWindowToViewport(win);
@@ -24612,6 +24971,8 @@
                     resizing = false;
                     try { resizer.releasePointerCapture(ev.pointerId); } catch (e) { }
                     _clampEditWindowToViewport(win);
+                    win.dataset.normW = String(Math.round(parseFloat(win.style.width) || 326));
+                    win.dataset.normH = String(Math.round(parseFloat(win.style.height) || 460));
                     _saveGeom(win);
                 };
                 resizer.addEventListener('pointerup', endResize);
@@ -24625,21 +24986,14 @@
                 win.querySelector('#cew-mini-btn').addEventListener('click', (ev) => {
                     ev.preventDefault();
                     ev.stopPropagation();
-                    const prevW = parseFloat(win.style.width);
-                    const prevH = parseFloat(win.style.height);
-                    if (!cewState.mini && Number.isFinite(prevW) && Number.isFinite(prevH)) {
-                        win.dataset.bigW = String(Math.round(prevW));
-                        win.dataset.bigH = String(Math.round(prevH));
-                    }
-                    cewState.mini = !cewState.mini;
-                    win.classList.toggle('cew-mini', cewState.mini);
-                    if (!cewState.mini && win.dataset.bigW) {
-                        win.style.width = win.dataset.bigW + 'px';
-                        if (win.dataset.bigH) win.style.height = win.dataset.bigH + 'px';
-                    }
-                    window.refreshCardEditWindowUI();
-                    _clampEditWindowToViewport(win);
-                    _saveGeom(win);
+                    const cur = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
+                    _setEditWindowSizeMode(win, cur === 'small' ? 'normal' : 'small', true);
+                });
+                win.querySelector('#cew-big-btn').addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    const cur = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
+                    _setEditWindowSizeMode(win, cur === 'big' ? 'normal' : 'big', true);
                 });
                 win.querySelector('#cew-close-btn').addEventListener('click', (ev) => {
                     ev.preventDefault();
@@ -25000,10 +25354,18 @@
                     undoBtn.disabled = cewState.undoStack.length === 0;
                     undoBtn.title = cewState.undoStack.length ? `Undo (${cewState.undoStack.length} saved)` : 'Nothing to undo yet';
                 }
+                const curMode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
                 const miniBtn = win.querySelector('#cew-mini-btn');
                 if (miniBtn) {
-                    miniBtn.innerHTML = cewState.mini ? '&#9633;' : '&minus;';
-                    miniBtn.title = cewState.mini ? 'Big window' : 'Small bar';
+                    miniBtn.classList.toggle('cew-mode-active', curMode === 'small');
+                    miniBtn.setAttribute('aria-pressed', curMode === 'small' ? 'true' : 'false');
+                    miniBtn.title = curMode === 'small' ? 'Normal size' : 'Small';
+                }
+                const bigBtn = win.querySelector('#cew-big-btn');
+                if (bigBtn) {
+                    bigBtn.classList.toggle('cew-mode-active', curMode === 'big');
+                    bigBtn.setAttribute('aria-pressed', curMode === 'big' ? 'true' : 'false');
+                    bigBtn.title = curMode === 'big' ? 'Normal size' : 'Big';
                 }
 
                 if (cewState.mini) {
@@ -25899,7 +26261,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.32.00',
+                appVersion: 'v10.32.01',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -25909,7 +26271,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.32.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.32.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -25933,7 +26295,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.32.00',
+                appVersion: 'v10.32.01',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -25942,7 +26304,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.32.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.32.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -37277,7 +37639,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.32.00';
+            const APP_VERSION = 'v10.32.01';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -37587,7 +37949,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.32.00';
+            const APP_VERSION = 'v10.32.01';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -39719,7 +40081,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.32.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.32.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -40388,7 +40750,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.32.00',
+                version: 'v10.32.01',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -40465,7 +40827,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.32.00';
+            const APP_VERSION = 'v10.32.01';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
