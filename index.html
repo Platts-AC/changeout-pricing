@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.29.00 · 2026-12-25 00:43 | Normal/Select/Exclude Filters, Real Card Filter Icons, Twin Alignment & Dark/Daylight Fixes -->
+<!-- Changeout Lookup v10.29.01 · 2026-12-25 07:00 | Restore Application / Style Box, Zero-Shift Corner Filter Icons, Header-Centered Inline Values & Issue Link Wording -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.29.00</title>
+    <title>Changeout Lookup v10.29.01</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -853,25 +853,27 @@
         .cfb-inline-menu-item { color: #e2e8f0; background: transparent; border: none; }
         .cfb-inline-menu-item:hover { background: #1e293b; color: #ffffff; }
 
-        /* Part 2: Real Card Box Filter Icon Button (never overlaps text, faint on phone, hover/keyboard on computer, solid when active) */
-        .has-card-filter > .grid-subcell-body { padding-top: 22px; }
-        .has-card-filter.is-inline-left-filter > .grid-subcell-body { padding-top: 2px; padding-right: 30px; }
-        .has-card-filter.is-narrow-split > .grid-subcell-body { padding-top: 24px; padding-left: 1px; padding-right: 1px; }
+        /* Part 2 (Prompts no. 63): Real Card Box Filter Icon Button — ZERO extra padding on card text; always in a free corner */
         .card-filter-btn {
             position: absolute; top: 2px; right: 2px; z-index: 15;
             display: inline-flex; align-items: center; justify-content: center;
-            width: 24px; height: 24px; border-radius: 6px;
+            width: 20px; height: 20px; border-radius: 5px;
             border: 1px solid rgba(148, 163, 184, 0.35);
-            background: rgba(15, 23, 42, 0.72); color: #93c5fd;
+            background: rgba(15, 23, 42, 0.78); color: #93c5fd;
             cursor: pointer; opacity: 0;
-            transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+            transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
         }
-        .card-filter-btn svg { width: 13px; height: 13px; pointer-events: none; }
-        .has-card-filter.is-narrow-split > .card-filter-btn {
-            left: 50%; right: auto; transform: translateX(-50%);
-            width: 20px; height: 20px;
-        }
-        .has-card-filter.is-narrow-split > .card-filter-btn svg { width: 11px; height: 11px; }
+        .card-filter-btn svg { width: 11px; height: 11px; pointer-events: none; }
+        .card-filter-btn[data-corner="br"] { top: auto; bottom: 4px; right: 2px; left: auto; }
+        .card-filter-btn[data-corner="tl"] { top: 2px; left: 2px; right: auto; bottom: auto; }
+        .card-filter-btn[data-corner="bl"] { top: auto; bottom: 4px; left: 2px; right: auto; }
+        .card-filter-btn.is-compact { width: 15px; height: 15px; border-radius: 4px; }
+        .card-filter-btn.is-compact svg { width: 9px; height: 9px; }
+        .card-filter-btn.is-micro { width: 11px; height: 11px; border-radius: 3px; top: 1px; right: 1px; }
+        .card-filter-btn.is-micro[data-corner="br"] { top: auto; bottom: 2px; right: 1px; left: auto; }
+        .card-filter-btn.is-micro[data-corner="tl"] { top: 1px; left: 1px; right: auto; bottom: auto; }
+        .card-filter-btn.is-micro[data-corner="bl"] { top: auto; bottom: 2px; left: 1px; right: auto; }
+        .card-filter-btn.is-micro svg { width: 7px; height: 7px; }
         .group\/data:hover > .card-filter-btn,
         .card-filter-btn:focus-visible,
         .card-filter-btn:hover { opacity: 1; }
@@ -883,17 +885,47 @@
             box-shadow: 0 1px 4px rgba(37, 99, 235, 0.45);
         }
         @media (hover: none), (max-width: 767px) {
-            .card-filter-btn { opacity: 0.4; width: 26px; height: 26px; }
-            .has-card-filter > .grid-subcell-body { padding-top: 26px; }
-            .has-card-filter.is-inline-left-filter > .grid-subcell-body { padding-top: 2px; padding-right: 32px; }
-            .has-card-filter.is-narrow-split > .card-filter-btn { width: 22px; height: 22px; }
-            .has-card-filter.is-narrow-split > .grid-subcell-body { padding-top: 25px; }
+            .card-filter-btn { opacity: 0.35; width: 18px; height: 18px; }
+            .card-filter-btn svg { width: 10px; height: 10px; }
+            .card-filter-btn.is-compact { width: 14px; height: 14px; }
+            .card-filter-btn.is-compact svg { width: 8px; height: 8px; }
+            .card-filter-btn.is-micro { width: 11px; height: 11px; }
+            .card-filter-btn.is-micro svg { width: 7px; height: 7px; }
         }
         body.light-theme .card-filter-btn {
             background: rgba(241, 245, 249, 0.92); border-color: #94a3b8; color: #334155;
         }
         body.light-theme .card-filter-btn:hover {
             background: #2563eb; border-color: #1d4ed8; color: #ffffff;
+        }
+
+        /* Point 3 (Prompts no. 63): Centered inline-left values align directly under the centered header word; shift right only if touching the left label */
+        .grid-subcell-body[data-inline-center="1"] {
+            position: relative;
+        }
+        .grid-subcell-body[data-inline-center="1"] > .grid-label-slot {
+            position: relative;
+            z-index: 1;
+        }
+        .grid-subcell-body[data-inline-center="1"] > .grid-data-slot {
+            position: absolute;
+            inset: 0;
+            padding-left: 10px;
+            padding-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .grid-subcell-body[data-inline-center="1"] > .grid-data-slot > * {
+            pointer-events: auto;
+        }
+        .grid-subcell-body[data-inline-center="1"][data-valign="top"] > .grid-data-slot { align-items: flex-start; }
+        .grid-subcell-body[data-inline-center="1"][data-valign="center"] > .grid-data-slot,
+        .grid-subcell-body[data-inline-center="1"][data-valign="middle"] > .grid-data-slot { align-items: center; }
+        .grid-subcell-body[data-inline-center="1"][data-valign="bottom"] > .grid-data-slot { align-items: flex-end; }
+        .grid-subcell-body[data-inline-center="1"].is-inline-pushed > .grid-data-slot {
+            justify-content: flex-start;
         }
 
         /* Part 3a (I-119): Aligned 4-column grid for Same unit sold in two sizes (regular + Oceana) */
@@ -1317,7 +1349,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.29.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.29.01</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2316,7 +2348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.29.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.29.01</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4979,7 +5011,8 @@
             { key: 'pbType', label: 'Type', header: 'Type', core: true },
             { key: 'unitStyle', label: 'Style', header: 'Unit Style', core: true },
             { key: 'application', label: 'Application', header: 'Application', core: true },
-            { key: 'coastal', label: 'Coastal', header: 'Coastal', core: true }
+            { key: 'coastal', label: 'Coastal', header: 'Coastal', core: true },
+            { key: 'applicationStyle', label: 'Application / Style', header: 'Application / Style', core: true }
         ];
         window.CORE_FALLBACK_FIELDS = [
             { key: 'brand', label: 'Brand', core: true },
@@ -4989,6 +5022,7 @@
             { key: 'unitStyle', label: 'Style', core: true },
             { key: 'application', label: 'Application', core: true },
             { key: 'coastal', label: 'Coastal', core: true },
+            { key: 'applicationStyle', label: 'Application / Style', core: true },
             { key: 'seriesTier', label: 'Series / Tier', core: true },
             { key: 'mechanicalStage', label: 'Mechanical Stage', core: true },
             { key: 'seer2', label: 'SEER2', core: true },
@@ -5027,7 +5061,7 @@
                 if (!f || !f.key) return;
                 if (tier === 'none' && !f.core) return;
                 const key = window.normalizeCatalogFieldKey(String(f.key));
-                if (key === 'taxCreditable' || key === 'applicationStyle') return; // Retired / legacy fields hidden from pickers & bar
+                if (key === 'taxCreditable') return; // I-117: retired from field picker / filters / cards
                 if (seen.has(key)) return;
                 seen.add(key);
                 let label = String(f.label || f.header || key);
@@ -5035,15 +5069,24 @@
                 else if (key === 'pbType') label = 'Type';
                 else if (key === 'application') label = 'Application';
                 else if (key === 'coastal') label = 'Coastal';
+                else if (key === 'applicationStyle') label = 'Application / Style';
                 out.push({ key: key, label: label, header: f.header || label, core: !!f.core });
             });
-            // Ensure the 4 system fields are always available (also on older scripts)
+            // Ensure Type, Style, Application, Coastal & combined Application / Style are always available next to each other
             FOUR_SYSTEM_FIELDS.forEach(ff => {
                 if (!seen.has(ff.key)) {
                     seen.add(ff.key);
                     out.push(Object.assign({}, ff));
                 }
             });
+            // Position Application / Style right after Coastal in the box picker so combined & individual fields sit together
+            const appStyIdx = out.findIndex(f => f.key === 'applicationStyle');
+            const coastalIdx = out.findIndex(f => f.key === 'coastal');
+            if (appStyIdx >= 0 && coastalIdx >= 0 && appStyIdx !== coastalIdx + 1) {
+                const [moved] = out.splice(appStyIdx, 1);
+                const newCoastalIdx = out.findIndex(f => f.key === 'coastal');
+                out.splice(newCoastalIdx + 1, 0, moved);
+            }
             return out;
         };
         window.isFieldKeyAllowedForUser = function (key) {
@@ -5073,6 +5116,14 @@
             if (norm === 'pbType' || norm === 'unitStyle' || norm === 'application' || norm === 'coastal') {
                 const d4 = window.deriveFourSystemFields(item);
                 return d4[norm] || '';
+            }
+            if (norm === 'applicationStyle') {
+                const d4 = window.deriveFourSystemFields(item);
+                const parts = [];
+                if (d4.unitStyle && d4.unitStyle !== 'Split') parts.push(d4.unitStyle);
+                if (d4.application && d4.application !== 'Standard') parts.push(d4.application);
+                if (d4.coastal === 'Yes') parts.push('Coastal');
+                return parts.length ? parts.join(' ') : 'Standard';
             }
             return '';
         };
@@ -6450,7 +6501,7 @@
             const randyUrl = cleanHttps(detail.randyUrl);
             const catalogUrl = cleanHttps(detail.catalogUrl);
             const catalogPdfUrl = cleanHttps(detail.catalogPdfUrl);
-            const randyLbl = window.getAppWording('link_randy_sheet', "Randy's sheet");
+            const randyLbl = window.getAppWording('link_randy_sheet', 'Change Out Pricing');
             const catLbl = window.getAppWording('link_catalog', 'Catalog');
             const pdfLbl = detail.catalogPdfLabel || catalogPage || window.getAppWording('link_catalog_pdf', 'Catalog PDF');
 
@@ -7158,6 +7209,7 @@
             unitStyle: "Style",
             application: "Application",
             coastal: "Coastal",
+            applicationStyle: "Application / Style",
             brand: "Brand Name",
             seriesTier: "Series / Tier",
             mechanicalStage: "Mechanical Stage",
@@ -9947,7 +9999,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.29.00',
+                appVersion: 'v10.29.01',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10141,7 +10193,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.29.00_${stamp}.json`;
+                `platts_config_v10.29.01_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -20305,7 +20357,12 @@
                     <div class="grid-data-slot flex w-full min-w-0 ${dataH}" style="font-size: ${sub.dataFontSize || 12}px;">${formattedValue}</div>
                   `;
                             } else if (resolvedPos === "inline-left") {
+                                const isCenteredInline = (!sub.dataAlign || sub.dataAlign === "center");
                                 subBody.className = `grid-subcell-body flex flex-row w-full h-full min-h-0 overflow-hidden items-center justify-between gap-2 px-2.5`;
+                                if (isCenteredInline) {
+                                    subBody.setAttribute('data-inline-center', '1');
+                                    subBody.setAttribute('data-valign', sub.dataValign || 'center');
+                                }
                                 bodyHtml = `
                     <div class="grid-label-slot flex-shrink-0 flex ${inlineLabelV_self} justify-start text-left" style="font-size: ${sub.inlineLabelFontSize || 9}px;">
                         <span class="text-slate-400 select-none font-semibold uppercase tracking-wider whitespace-normal leading-tight">${labelText}</span>
@@ -20364,12 +20421,12 @@
 
                                     if (isItemFiltered) return;
                                     if (sub.mapping !== "unmapped" && rawValue !== undefined) {
-                                        window.toggleCardQuickFilter(sub.mapping, String(rawValue));
+                                        window.toggleCardQuickFilter(sub.mapping, String(rawValue), item);
                                     }
                                 };
                             }
 
-                            // Part 2 (Prompts no. 62 Stage 2): Real filter icon button on every filterable card box (incl. Brand, NEVER Price or AHRI)
+                            // Part 2 (Prompts no. 62 Stage 2 / no. 63): Real filter icon button in a free corner — NEVER moves or shrinks card text
                             const isCardFilterable = !!(
                                 mappingAllowed
                                 && sub.mapping !== "unmapped"
@@ -20380,13 +20437,8 @@
                                 && displayText !== "N/A"
                             );
                             if (isCardFilterable) {
-                                const visibleSubsInPill = (p.subdivisions || []).filter(s => !_isTaxOnlySub(s)).length;
-                                subCell.classList.add('has-card-filter');
-                                if (visibleSubsInPill >= 3) subCell.classList.add('is-narrow-split');
-                                if (resolvedPos === 'inline-left') subCell.classList.add('is-inline-left-filter');
-
                                 const rawStr = String(rawValue);
-                                const isValFiltered = window.isCardFilterValueActive(sub.mapping, rawStr);
+                                const isValFiltered = window.isCardFilterValueActive(sub.mapping, rawStr, item);
                                 const fLbl = (typeof window.getFilterFieldLabel === 'function') ? window.getFilterFieldLabel(sub.mapping) : sub.mapping;
 
                                 const filterBtn = document.createElement("button");
@@ -20401,7 +20453,7 @@
                                 filterBtn.onclick = (e) => {
                                     e.preventDefault();
                                     e.stopPropagation();
-                                    window.toggleCardQuickFilter(sub.mapping, rawStr);
+                                    window.toggleCardQuickFilter(sub.mapping, rawStr, item);
                                 };
                                 subCell.appendChild(filterBtn);
                             }
@@ -20441,11 +20493,134 @@
             }
         }
 
-        // Prompts no. 57 Part 6: Shrink ONLY rendered DOM text/prices/badges when they overflow their box on narrow phones.
+        // Measure actual rendered text/image rects inside an element (ignores empty flex wrapper space)
+        function _collectRenderedGlyphRects(container) {
+            const rects = [];
+            if (!container) return rects;
+            try {
+                const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (!node.nodeValue || !node.nodeValue.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(node);
+                    const r = range.getBoundingClientRect();
+                    if (r.width > 0.5 && r.height > 0.5) rects.push(r);
+                }
+            } catch (e) {}
+            container.querySelectorAll('img').forEach(img => {
+                const r = img.getBoundingClientRect();
+                if (r.width > 0.5 && r.height > 0.5) rects.push(r);
+            });
+            return rects;
+        }
+
+        // Prompts no. 63 Point 2: Place each card filter icon in a free corner without EVER moving or shrinking text!
+        window.positionCardFilterButtons = function () {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return;
+            grid.querySelectorAll('.card-filter-btn').forEach(btn => {
+                const cell = btn.parentElement;
+                if (!cell) return;
+                btn.removeAttribute('data-corner');
+                btn.classList.remove('is-compact', 'is-micro');
+                const body = cell.querySelector('.grid-subcell-body');
+                if (!body) return;
+                body.querySelectorAll('img').forEach(img => {
+                    if (!img.complete && !img.dataset.cfLoadBound) {
+                        img.dataset.cfLoadBound = '1';
+                        img.addEventListener('load', () => {
+                            if (typeof window.positionCardFilterButtons === 'function') {
+                                window.positionCardFilterButtons();
+                            }
+                        }, { once: true });
+                    }
+                });
+                const cellRect = cell.getBoundingClientRect();
+                if (cellRect.width <= 12 || cellRect.height <= 12) return;
+                const contentRects = _collectRenderedGlyphRects(body);
+                if (!contentRects.length) return;
+
+                const isPhone = window.innerWidth <= 767;
+                const sizes = isPhone
+                    ? [[18, 18, '', 2, 4], [14, 14, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]]
+                    : [[20, 20, '', 2, 4], [15, 15, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]];
+                const corners = ['tr', 'br', 'tl', 'bl'];
+                const cornerBox = (c, w, h, edge, bot) => {
+                    if (c === 'tr') return { left: cellRect.right - edge - w, top: cellRect.top + edge, right: cellRect.right - edge, bottom: cellRect.top + edge + h };
+                    if (c === 'br') return { left: cellRect.right - edge - w, top: cellRect.bottom - bot - h, right: cellRect.right - edge, bottom: cellRect.bottom - bot };
+                    if (c === 'tl') return { left: cellRect.left + edge, top: cellRect.top + edge, right: cellRect.left + edge + w, bottom: cellRect.top + edge + h };
+                    return { left: cellRect.left + edge, top: cellRect.bottom - bot - h, right: cellRect.left + edge + w, bottom: cellRect.bottom - bot };
+                };
+                const overlapArea = (a, rects) => {
+                    let total = 0;
+                    for (let i = 0; i < rects.length; i++) {
+                        const b = rects[i];
+                        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                        if (ox > 1 && oy > 1) total += ox * oy;
+                    }
+                    return total;
+                };
+
+                let chosen = null;
+                let bestArea = Infinity;
+                let bestFallback = { corner: 'tr', cls: 'is-micro' };
+                for (let si = 0; si < sizes.length && !chosen; si++) {
+                    const [w, h, cls, edge, bot] = sizes[si];
+                    for (let ci = 0; ci < corners.length; ci++) {
+                        const c = corners[ci];
+                        const area = overlapArea(cornerBox(c, w, h, edge, bot), contentRects);
+                        if (area === 0) {
+                            chosen = { corner: c, cls };
+                            break;
+                        }
+                        if (area < bestArea) {
+                            bestArea = area;
+                            bestFallback = { corner: c, cls };
+                        }
+                    }
+                }
+                const pick = chosen || bestFallback;
+                if (pick.corner !== 'tr') btn.setAttribute('data-corner', pick.corner);
+                if (pick.cls) btn.classList.add(pick.cls);
+            });
+        };
+
+        // Prompts no. 57 Part 6 + Prompts no. 63 Points 2 & 3:
+        //  - Centers inline-left values directly under header words; shifts right JUST enough if touching left label.
+        //  - Shrinks ONLY rendered DOM text/prices/badges when they overflow their box on narrow phones.
+        //  - Places each card filter icon in a free corner without touching or shrinking text.
         // Never mutates appState or any saved layout font size, column width, or height!
         window.fitGridCellsToBoxes = function () {
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
+
+            const applyInlineCenterPush = () => {
+                grid.querySelectorAll('.grid-subcell-body[data-inline-center="1"]').forEach(body => {
+                    body.classList.remove('is-inline-pushed');
+                    const labelSlot = body.querySelector('.grid-label-slot');
+                    const dataSlot = body.querySelector('.grid-data-slot');
+                    if (!labelSlot || !dataSlot) return;
+                    dataSlot.style.paddingLeft = '';
+                    dataSlot.style.paddingRight = '';
+                    const lblRects = _collectRenderedGlyphRects(labelSlot);
+                    const valRects = _collectRenderedGlyphRects(dataSlot);
+                    if (!lblRects.length || !valRects.length) return;
+                    const lblRight = Math.max(...lblRects.map(r => r.right));
+                    const valLeft = Math.min(...valRects.map(r => r.left));
+                    if (valLeft < lblRight + 6) {
+                        const bodyRect = body.getBoundingClientRect();
+                        const padL = Math.max(10, Math.ceil(lblRight - bodyRect.left + 6));
+                        body.classList.add('is-inline-pushed');
+                        dataSlot.style.paddingLeft = padL + 'px';
+                        dataSlot.style.paddingRight = '6px';
+                    }
+                });
+            };
+
+            // 0) Point 3 initial pass: apply push-right on narrow inline-left cells BEFORE vertical fit so wrapping is measured accurately
+            applyInlineCenterPush();
 
             // 1) Fit price spans horizontally inside their box (e.g. fake 5-digit prices on a 3-col iPhone layout)
             grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
@@ -20481,6 +20656,10 @@
                 const priceEl = body.querySelector('.grid-price-value');
                 const coastalEl = body.querySelector('.coastal-diff-badge');
                 const newPriceEl = body.querySelector('.new-price-tag');
+                const isInlineCenter = body.getAttribute('data-inline-center') === '1';
+                const measureScrollH = () => (isInlineCenter && dataSlot)
+                    ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
+                    : body.scrollHeight;
 
                 if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
                     let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
@@ -20492,7 +20671,7 @@
                     }
                 }
 
-                if (body.scrollHeight <= ch + 1) return;
+                if (measureScrollH() <= ch + 1) return;
 
                 // Tighten spacing & line height first
                 body.style.gap = '0px';
@@ -20527,7 +20706,7 @@
                 const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
                 const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
 
-                for (let step = 0; step < 9 && body.scrollHeight > ch + 1; step++) {
+                for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
                     if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
                     if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
                     if (priceEl) priceEl.style.fontSize = Math.max(10, Math.round(basePrc * scale * 10) / 10) + 'px';
@@ -20537,6 +20716,12 @@
                     scale *= 0.88;
                 }
             });
+
+            // 3) Point 3 final pass: refine push-right padding using final fitted font sizes
+            applyInlineCenterPush();
+
+            // 4) Place each card filter icon in a free corner AFTER text layout so it never touches text
+            window.positionCardFilterButtons();
         };
 
         if (!window._gridFitResizeBound) {
@@ -20550,9 +20735,35 @@
             });
         }
 
-        // Live Filters Logic (supports Normal / Select / Exclude and 2nd-tap card icon toggle)
-        window.isCardFilterValueActive = function (fieldName, val) {
+        // Helper for Prompts no. 63 Point 1: Resolve combined Application / Style card box into the 3 real filters (Application, Style, Coastal)
+        window.getRealFiltersForAppStyle = function (item, rawVal) {
+            if (item && typeof window.getSystemFieldValue === 'function') {
+                const app = String(window.getSystemFieldValue(item, 'application') || '').trim();
+                const style = String(window.getSystemFieldValue(item, 'unitStyle') || '').trim();
+                const coastal = String(window.getSystemFieldValue(item, 'coastal') || '').trim();
+                if (app || style || coastal) {
+                    return {
+                        application: app || 'Standard',
+                        unitStyle: style || 'Split',
+                        coastal: coastal || 'No'
+                    };
+                }
+            }
+            const d4 = (typeof window.deriveFourSystemFields === 'function')
+                ? window.deriveFourSystemFields({ applicationStyle: rawVal || '' })
+                : { application: 'Standard', unitStyle: 'Split', coastal: 'No' };
+            return { application: d4.application || 'Standard', unitStyle: d4.unitStyle || 'Split', coastal: d4.coastal || 'No' };
+        };
+
+        // Live Filters Logic (supports Normal / Select / Exclude, 2nd-tap card icon toggle, and 3-field Application / Style card icon)
+        window.isCardFilterValueActive = function (fieldName, val, item) {
             if (!fieldName || val === undefined || val === null) return false;
+            if (fieldName === 'applicationStyle') {
+                const real = window.getRealFiltersForAppStyle(item, val);
+                return window.isCardFilterValueActive('application', real.application)
+                    && window.isCardFilterValueActive('unitStyle', real.unitStyle)
+                    && window.isCardFilterValueActive('coastal', real.coastal);
+            }
             const rawStr = String(val).trim().toUpperCase();
             if (fieldName === 'coastal') {
                 const mode = typeof window.getCoastalFilterMode === 'function' ? window.getCoastalFilterMode() : 'any';
@@ -20566,9 +20777,32 @@
             return arr.some(v => String(v).trim().toUpperCase() === rawStr);
         };
 
-        window.toggleCardQuickFilter = function (fieldName, val) {
+        window.toggleCardQuickFilter = function (fieldName, val, item) {
             if (!fieldName || val === undefined || val === null) return;
             const valStr = String(val);
+            if (fieldName === 'applicationStyle') {
+                // Prompts no. 63 Point 1: sets the 3 real filters (Application, Style, Coastal) together, and 2nd tap takes them off together!
+                if (!appState.activeFilters || typeof appState.activeFilters !== 'object') appState.activeFilters = {};
+                if (!appState.activeFilterModes || typeof appState.activeFilterModes !== 'object') appState.activeFilterModes = {};
+                const real = window.getRealFiltersForAppStyle(item, valStr);
+                const alreadyOn = window.isCardFilterValueActive('applicationStyle', valStr, item);
+                if (alreadyOn) {
+                    delete appState.activeFilters.application;
+                    delete appState.activeFilters.unitStyle;
+                    delete appState.activeFilters.coastal;
+                    delete appState.activeFilterModes.application;
+                    delete appState.activeFilterModes.unitStyle;
+                } else {
+                    appState.activeFilters.application = [real.application];
+                    appState.activeFilters.unitStyle = [real.unitStyle];
+                    appState.activeFilters.coastal = [real.coastal];
+                    appState.activeFilterModes.application = 'normal';
+                    appState.activeFilterModes.unitStyle = 'normal';
+                }
+                if (typeof saveAppState === 'function') saveAppState();
+                renderGrid();
+                return;
+            }
             if (fieldName === 'coastal') {
                 const want = valStr.trim().toUpperCase() === 'YES' ? 'only' : (valStr.trim().toUpperCase() === 'NO' ? 'not' : 'any');
                 const cur = typeof window.getCoastalFilterMode === 'function' ? window.getCoastalFilterMode() : 'any';
@@ -22433,7 +22667,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.29.00',
+                appVersion: 'v10.29.01',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -22443,7 +22677,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.29.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.29.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -22467,7 +22701,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.29.00',
+                appVersion: 'v10.29.01',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -22476,7 +22710,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.29.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.29.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -33792,7 +34026,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.29.00';
+            const APP_VERSION = 'v10.29.01';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -34102,7 +34336,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.29.00';
+            const APP_VERSION = 'v10.29.01';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -36234,7 +36468,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.29.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.29.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -36900,7 +37134,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.29.00',
+                version: 'v10.29.01',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -36977,7 +37211,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.29.00';
+            const APP_VERSION = 'v10.29.01';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
