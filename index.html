@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.30.00 · 2026-12-25 08:15 | Card Box Nudge Pad, Smart Modal Dark Mode, Platt's Logo Connection Glow & Live Version Badge -->
+<!-- Changeout Lookup v10.31.00 · 2026-12-25 08:55 | New System Words (System Type, Style, Equipment, Coastal / Standard), Price Badge Colors & Column-Order Independence -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.30.00</title>
+    <title>Changeout Lookup v10.31.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1209,6 +1209,7 @@
 
         /* Grid cards & badges in Daylight Mode */
         body.light-theme #canvasGrid .coastal-diff-badge { background-color: #dbeafe !important; color: #1e3a8a !important; border-color: #3b82f6 !important; }
+        body.light-theme #canvasGrid .coastal-diff-badge.coastal-diff-badge-standard { background-color: #f1f5f9 !important; color: #1e293b !important; border-color: #94a3b8 !important; }
         body.light-theme #canvasGrid button.issue-badge { background-color: #fef3c7 !important; color: #78350f !important; border-color: #d97706 !important; }
         body.light-theme #canvasGrid button.issue-badge:hover { background-color: #fde68a !important; color: #451a03 !important; }
         body.light-theme #canvasGrid button.new-price-tag { background-color: #fef3c7 !important; color: #78350f !important; border-color: #d97706 !important; }
@@ -1528,7 +1529,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.30.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.31.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2527,7 +2528,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.30.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.31.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5189,39 +5190,78 @@
         };
 
         // ---- Prompts no. 52 Part 1b / 1d & no. 60 Stage 2: Dynamic Field Catalog, 4 System Fields & Per-Login LayoutStore ----
-        // Local derivation fallback so the page works identically on Old Book and with older script builds before main script updates
-        window.deriveFourSystemFields = function (item) {
-            const cat = String((item && (item.systemType || item.category)) || '').trim().toUpperCase();
-            const sty = String((item && (item.applicationStyle || item.style)) || '').trim().toUpperCase();
-            let pbType = '';
-            if (cat.indexOf('FURNACE') >= 0 || cat === 'GF' || cat.indexOf('GAS') >= 0) pbType = 'Gas Furnace';
-            else if (cat.indexOf('HEAT PUMP') >= 0 || cat.indexOf('HP') >= 0) pbType = 'Heat Pump';
-            else if (cat.indexOf('STRAIGHT COOL') >= 0 || cat.indexOf('AC') >= 0 || cat.indexOf('A/C') >= 0) pbType = 'Straight Cool';
-            let unitStyle = 'Split';
-            if (sty.indexOf('CROSSOVER') >= 0) unitStyle = 'Crossover';
-            else if (cat.indexOf('PACKAGE') >= 0 || sty.indexOf('PACKAGE') >= 0 || cat.indexOf('PKG') >= 0) unitStyle = 'Package';
-            let application = 'Standard';
-            if (sty.indexOf('APARTMENT') >= 0 || sty.indexOf('APT') >= 0) application = 'Apartment';
-            else if (sty.indexOf('MOBILE') >= 0) application = 'Mobile Home';
-            const coastal = sty.indexOf('COASTAL') >= 0 ? 'Yes' : 'No';
-            return { pbType: pbType, unitStyle: unitStyle, application: application, coastal: coastal };
+        // Local derivation & canonical normalization so the page works identically with BOTH old main script (v17.04.0) and new main script (v17.05.0)
+        window.deriveFourSystemFields = function (item, extraObj) {
+            const it = item || {};
+            const ex = extraObj || ((window.HVAC_EXTRA_FIELDS_BY_ID && it.sourceRow) ? window.HVAC_EXTRA_FIELDS_BY_ID[String(it.sourceRow).trim()] : null) || {};
+            const cat = String(it.systemType || it.category || '').trim().toUpperCase();
+            const sty = String(it.applicationStyle || it.style || '').trim().toUpperCase();
+            const rawEq = String(ex.equipment || ex.pbType || it.equipment || it.pbType || it.systemType || '').trim();
+            const rawSysType = String(ex.sysType || it.sysType || '').trim();
+            const rawUnitStyle = String(ex.unitStyle || it.unitStyle || '').trim();
+            const rawApp = String(ex.application || it.application || '').trim();
+            const rawCoastal = String(ex.coastal || it.coastal || '').trim();
+
+            // 1) Equipment (key 'systemType' in page, aliases equipment/pbType)
+            let equipment = '';
+            const eqU = rawEq.toUpperCase();
+            if (eqU.indexOf('HEAT PUMP') >= 0 || eqU === 'HP') equipment = 'Heat Pump';
+            else if (eqU.indexOf('FURNACE') >= 0 || eqU.indexOf('GAS') >= 0 || eqU === 'GF') equipment = 'Gas Furnace';
+            else if (eqU.indexOf('STRAIGHT COOL') >= 0 || eqU === 'AC' || eqU === 'A/C') equipment = 'Straight Cool';
+            else {
+                if (cat.indexOf('FURNACE') >= 0 || cat === 'GF' || cat.indexOf('GAS') >= 0) equipment = 'Gas Furnace';
+                else if (cat.indexOf('HEAT PUMP') >= 0 || cat.indexOf('HP') >= 0) equipment = 'Heat Pump';
+                else if (cat.indexOf('STRAIGHT COOL') >= 0 || cat.indexOf('AC') >= 0 || cat.indexOf('A/C') >= 0) equipment = 'Straight Cool';
+                else equipment = 'Straight Cool';
+            }
+
+            // 2) Style (key 'unitStyle'): Regular Split, Apartment, Crossover, Mini Split, Package Unit, Rooftop Unit, Water Source
+            const stU = rawUnitStyle.toUpperCase();
+            const appU = rawApp.toUpperCase();
+            const isPkg = cat.indexOf('PACKAGE') >= 0 || cat.indexOf('PKG') >= 0 || stU.indexOf('PACKAGE') >= 0 || stU.indexOf('ROOFTOP') >= 0 || stU.indexOf('WATER SOURCE') >= 0 || appU.indexOf('MOBILE') >= 0 || sty.indexOf('MOBILE') >= 0 || sty.indexOf('PACKAGE') >= 0;
+            let unitStyle = '';
+            if (stU === 'ROOFTOP UNIT' || stU === 'ROOFTOP') unitStyle = 'Rooftop Unit';
+            else if (stU === 'WATER SOURCE') unitStyle = 'Water Source';
+            else if (stU === 'MINI SPLIT' || stU === 'MINI-SPLIT' || cat === 'DUCTLESS') unitStyle = 'Mini Split';
+            else if (stU === 'PACKAGE UNIT' || isPkg) unitStyle = 'Package Unit';
+            else if (stU === 'CROSSOVER' || sty.indexOf('CROSSOVER') >= 0) unitStyle = 'Crossover';
+            else if (stU === 'APARTMENT' || appU.indexOf('APARTMENT') >= 0 || appU === 'APT' || sty.indexOf('APARTMENT') >= 0 || sty.indexOf('APT') >= 0) unitStyle = 'Apartment';
+            else unitStyle = 'Regular Split';
+
+            // 3) System Type (key 'sysType'): follows from Style (first 4 = Split, last 3 = Package)
+            let sysType = (unitStyle === 'Package Unit' || unitStyle === 'Rooftop Unit' || unitStyle === 'Water Source')
+                ? 'Package'
+                : 'Split';
+            if (!rawUnitStyle && rawSysType) {
+                const syU = rawSysType.toUpperCase();
+                if (syU === 'PACKAGE') sysType = 'Package';
+                else if (syU === 'SPLIT') sysType = 'Split';
+            }
+
+            // 4) Coastal / Standard (key 'coastal'): 'Standard' ONLY means not coastal
+            const cU = rawCoastal.toUpperCase();
+            let coastal = 'Standard';
+            if (cU === 'COASTAL' || cU === 'YES' || cU === 'TRUE' || cU === 'Y') coastal = 'Coastal';
+            else if (cU === 'STANDARD' || cU === 'NO' || cU === 'FALSE' || cU === 'N' || cU === 'NOT COASTAL') coastal = 'Standard';
+            else coastal = sty.indexOf('COASTAL') >= 0 ? 'Coastal' : 'Standard';
+
+            return { sysType: sysType, unitStyle: unitStyle, equipment: equipment, pbType: equipment, coastal: coastal };
         };
         const FOUR_SYSTEM_FIELDS = [
-            { key: 'pbType', label: 'Type', header: 'Type', core: true },
-            { key: 'unitStyle', label: 'Style', header: 'Unit Style', core: true },
-            { key: 'application', label: 'Application', header: 'Application', core: true },
-            { key: 'coastal', label: 'Coastal', header: 'Coastal', core: true },
-            { key: 'applicationStyle', label: 'Application / Style', header: 'Application / Style', core: true }
+            { key: 'sysType', label: 'System Type', header: 'System Type', core: true },
+            { key: 'unitStyle', label: 'Style', header: 'System Style', core: true },
+            { key: 'systemType', label: 'Equipment', header: 'Equipment', core: true },
+            { key: 'coastal', label: 'Coastal / Standard', header: 'Coastal / Standard', core: true },
+            { key: 'applicationStyle', label: 'Style / Coastal', header: 'Style / Coastal', core: true }
         ];
         window.CORE_FALLBACK_FIELDS = [
             { key: 'brand', label: 'Brand', core: true },
             { key: 'capacity', label: 'Capacity', core: true },
-            { key: 'systemType', label: 'System Type', core: true },
-            { key: 'pbType', label: 'Type', core: true },
+            { key: 'sysType', label: 'System Type', core: true },
             { key: 'unitStyle', label: 'Style', core: true },
-            { key: 'application', label: 'Application', core: true },
-            { key: 'coastal', label: 'Coastal', core: true },
-            { key: 'applicationStyle', label: 'Application / Style', core: true },
+            { key: 'systemType', label: 'Equipment', core: true },
+            { key: 'coastal', label: 'Coastal / Standard', core: true },
+            { key: 'applicationStyle', label: 'Style / Coastal', core: true },
             { key: 'seriesTier', label: 'Series / Tier', core: true },
             { key: 'mechanicalStage', label: 'Mechanical Stage', core: true },
             { key: 'seer2', label: 'SEER2', core: true },
@@ -5241,9 +5281,18 @@
             series: 'seriesTier',
             stage: 'mechanicalStage',
             style: 'applicationStyle',
-            type: 'pbType',
+            type: 'systemType',
+            pbType: 'systemType',
+            equipment: 'systemType',
+            sysType: 'sysType',
+            systype: 'sysType',
+            system_type: 'sysType',
             unitstyle: 'unitStyle',
-            unit_style: 'unitStyle'
+            unit_style: 'unitStyle',
+            systemstyle: 'unitStyle',
+            system_style: 'unitStyle',
+            application: 'unitStyle',
+            coastal_standard: 'coastal'
         };
         window.normalizeCatalogFieldKey = function (k) {
             return SERVER_TO_PAGE_FIELD_KEY[k] || k;
@@ -5264,21 +5313,21 @@
                 if (seen.has(key)) return;
                 seen.add(key);
                 let label = String(f.label || f.header || key);
-                if (key === 'unitStyle') label = 'Style';
-                else if (key === 'pbType') label = 'Type';
-                else if (key === 'application') label = 'Application';
-                else if (key === 'coastal') label = 'Coastal';
-                else if (key === 'applicationStyle') label = 'Application / Style';
+                if (key === 'sysType') label = 'System Type';
+                else if (key === 'unitStyle') label = 'Style';
+                else if (key === 'systemType') label = 'Equipment';
+                else if (key === 'coastal') label = 'Coastal / Standard';
+                else if (key === 'applicationStyle') label = 'Style / Coastal';
                 out.push({ key: key, label: label, header: f.header || label, core: !!f.core });
             });
-            // Ensure Type, Style, Application, Coastal & combined Application / Style are always available next to each other
+            // Ensure System Type, Style, Equipment, Coastal / Standard & combined Style / Coastal are always available
             FOUR_SYSTEM_FIELDS.forEach(ff => {
                 if (!seen.has(ff.key)) {
                     seen.add(ff.key);
                     out.push(Object.assign({}, ff));
                 }
             });
-            // Position Application / Style right after Coastal in the box picker so combined & individual fields sit together
+            // Position Style / Coastal right after Coastal / Standard in the box picker so combined & individual fields sit together
             const appStyIdx = out.findIndex(f => f.key === 'applicationStyle');
             const coastalIdx = out.findIndex(f => f.key === 'coastal');
             if (appStyIdx >= 0 && coastalIdx >= 0 && appStyIdx !== coastalIdx + 1) {
@@ -5306,23 +5355,26 @@
                 return (window.HVAC_ISSUES && window.HVAC_ISSUES[pbId]) || '';
             }
             const ex = (window.HVAC_EXTRA_FIELDS_BY_ID && pbId) ? window.HVAC_EXTRA_FIELDS_BY_ID[pbId] : null;
+            if (norm === 'sysType' || norm === 'unitStyle' || norm === 'coastal' || norm === 'systemType') {
+                const d4 = window.deriveFourSystemFields(item, ex);
+                if (norm === 'systemType') return d4.equipment || item.systemType || '';
+                return d4[norm] || '';
+            }
+            if (norm === 'applicationStyle') {
+                const legacyTxt = String(item.applicationStyle || item.style || (ex && ex.applicationStyle) || '').trim();
+                if (legacyTxt) return legacyTxt;
+                const d4 = window.deriveFourSystemFields(item, ex);
+                const parts = [];
+                if (d4.unitStyle === 'Package Unit') parts.push('Mobile Home');
+                else if (d4.unitStyle && d4.unitStyle !== 'Regular Split') parts.push(d4.unitStyle);
+                if (d4.coastal === 'Coastal') parts.push('Coastal');
+                return parts.length ? parts.join(' ') : 'Standard';
+            }
             if (ex && ex[norm] !== undefined && ex[norm] !== null && String(ex[norm]).trim() !== '') {
                 return ex[norm];
             }
             if (item[norm] !== undefined && item[norm] !== null && String(item[norm]).trim() !== '') {
                 return item[norm];
-            }
-            if (norm === 'pbType' || norm === 'unitStyle' || norm === 'application' || norm === 'coastal') {
-                const d4 = window.deriveFourSystemFields(item);
-                return d4[norm] || '';
-            }
-            if (norm === 'applicationStyle') {
-                const d4 = window.deriveFourSystemFields(item);
-                const parts = [];
-                if (d4.unitStyle && d4.unitStyle !== 'Split') parts.push(d4.unitStyle);
-                if (d4.application && d4.application !== 'Standard') parts.push(d4.application);
-                if (d4.coastal === 'Yes') parts.push('Coastal');
-                return parts.length ? parts.join(' ') : 'Standard';
             }
             return '';
         };
@@ -5347,7 +5399,7 @@
             if (k === 'models') return window.getAppWording('card_box_models', 'Models');
             if (k === 'references') return window.getAppWording('card_box_references', 'Links');
             if (k.indexOf('field:') === 0) {
-                const fKey = k.slice(6);
+                const fKey = window.normalizeCatalogFieldKey(k.slice(6));
                 const allowed = typeof window.getAllowedGridFields === 'function' ? window.getAllowedGridFields() : [];
                 const hit = allowed.find(f => f && f.key === fKey);
                 if (hit && hit.label) return hit.label;
@@ -5360,13 +5412,13 @@
         window.FILTER_BAR_BUILT_IN_DEFAULTS = {
             source: 'default',
             items: [
-                { key: 'coastal', label: 'Coastal', computer: 'bar', phone: 'bar', order: 1, who: 'All', choices: ['Coastal', 'Any', 'Not coastal'] },
+                { key: 'coastal', label: 'Coastal / Standard', computer: 'bar', phone: 'bar', order: 1, who: 'All', choices: ['Coastal', 'Any', 'Standard'] },
                 { key: 'capacity', label: 'Capacity', computer: 'bar', phone: 'bar', order: 2, who: 'All', choices: [] },
-                { key: 'systemType', label: 'System type', computer: 'bar', phone: 'bar', order: 3, who: 'All', choices: [] },
+                { key: 'systemType', label: 'Equipment', computer: 'bar', phone: 'bar', order: 3, who: 'All', choices: [] },
                 { key: 'brand', label: 'Brand', computer: 'bar', phone: 'bar', order: 4, who: 'All', choices: [] },
                 { key: 'mechanicalStage', label: 'Stage', computer: 'bar', phone: 'bar', order: 5, who: 'All', choices: [] },
-                { key: 'unitStyle', label: 'Style', computer: 'bar', phone: 'off', order: 6, who: 'All', choices: [] },
-                { key: 'application', label: 'Application', computer: 'bar', phone: 'off', order: 7, who: 'All', choices: [] },
+                { key: 'sysType', label: 'System Type', computer: 'bar', phone: 'off', order: 6, who: 'All', choices: [] },
+                { key: 'unitStyle', label: 'Style', computer: 'bar', phone: 'off', order: 7, who: 'All', choices: [] },
                 { key: 'site', label: 'Site', computer: 'bar', phone: 'off', order: 8, who: 'All', choices: [] },
                 { key: '__issuesOnly', label: 'Issues only', computer: 'bar', phone: 'bar', order: 9, who: 'Permissions', choices: [] },
                 { key: '__hideFiltered', label: 'Hide Filtered', computer: 'logo', phone: 'logo', order: 10, who: 'All', choices: [] },
@@ -5388,37 +5440,85 @@
                 }
             }
         };
-        window.FILTER_BAR_DEFAULT_PINS = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage', 'unitStyle', 'application', 'site', '__issuesOnly'];
+        window.FILTER_BAR_DEFAULT_PINS = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage', 'sysType', 'unitStyle', 'site', '__issuesOnly'];
         window.HVAC_FILTER_BAR_CONFIG = null;
         window.HVAC_FILTER_BAR_WARNINGS = [];
 
         window.migrateLegacyActiveFilters = function (activeMap) {
             if (!activeMap || typeof activeMap !== 'object') return false;
             let changed = false;
+            const addUnique = (k, v) => {
+                if (!Array.isArray(activeMap[k])) activeMap[k] = [];
+                if (!activeMap[k].some(x => String(x).toUpperCase() === String(v).toUpperCase())) {
+                    activeMap[k].push(v);
+                }
+            };
             if (activeMap.taxCreditable !== undefined) {
                 delete activeMap.taxCreditable;
                 changed = true;
             }
-            const rawLegacy = activeMap.applicationStyle;
-            if (rawLegacy !== undefined) {
-                const vals = Array.isArray(rawLegacy) ? rawLegacy : [rawLegacy];
-                const addUnique = (k, v) => {
-                    if (!Array.isArray(activeMap[k])) activeMap[k] = [];
-                    if (!activeMap[k].some(x => String(x).toUpperCase() === String(v).toUpperCase())) {
-                        activeMap[k].push(v);
-                    }
-                };
+            // Migrate legacy pbType / equipment keys -> systemType (Equipment)
+            ['pbType', 'equipment'].forEach(oldK => {
+                if (activeMap[oldK] !== undefined) {
+                    const vals = Array.isArray(activeMap[oldK]) ? activeMap[oldK] : [activeMap[oldK]];
+                    vals.forEach(v => { if (v) addUnique('systemType', v); });
+                    delete activeMap[oldK];
+                    changed = true;
+                }
+            });
+            // Migrate legacy 'application' filter -> unitStyle ('Style')
+            if (activeMap.application !== undefined) {
+                const vals = Array.isArray(activeMap.application) ? activeMap.application : [activeMap.application];
                 vals.forEach(v => {
                     const u = String(v || '').trim().toUpperCase();
                     if (!u) return;
-                    if (u === 'COASTAL') addUnique('coastal', 'Yes');
-                    else if (u === 'APARTMENT COASTAL') { addUnique('application', 'Apartment'); addUnique('coastal', 'Yes'); }
-                    else if (u === 'APARTMENT') addUnique('application', 'Apartment');
-                    else if (u === 'MOBILE HOME' || u === 'MOBILE') addUnique('application', 'Mobile Home');
-                    else if (u === 'STANDARD') addUnique('application', 'Standard');
+                    if (u === 'STANDARD') addUnique('unitStyle', 'Regular Split');
+                    else if (u === 'APARTMENT' || u === 'APT') addUnique('unitStyle', 'Apartment');
+                    else if (u === 'MOBILE HOME' || u === 'MOBILE') addUnique('unitStyle', 'Package Unit');
                     else if (u === 'CROSSOVER') addUnique('unitStyle', 'Crossover');
-                    else if (u === 'PACKAGE' || u === 'PACKAGED') addUnique('unitStyle', 'Package');
-                    else if (u === 'SPLIT') addUnique('unitStyle', 'Split');
+                    else addUnique('unitStyle', v);
+                });
+                delete activeMap.application;
+                changed = true;
+            }
+            // Upgrade legacy unitStyle values ('Split' -> 'Regular Split', 'Package' -> 'Package Unit')
+            if (Array.isArray(activeMap.unitStyle) && activeMap.unitStyle.length) {
+                const nextUS = [];
+                activeMap.unitStyle.forEach(v => {
+                    const u = String(v || '').trim().toUpperCase();
+                    let nv = v;
+                    if (u === 'SPLIT') { nv = 'Regular Split'; changed = true; }
+                    else if (u === 'PACKAGE' || u === 'PACKAGED' || u === 'MOBILE HOME') { nv = 'Package Unit'; changed = true; }
+                    if (nv && !nextUS.some(x => String(x).toUpperCase() === String(nv).toUpperCase())) nextUS.push(nv);
+                });
+                activeMap.unitStyle = nextUS;
+            }
+            // Upgrade legacy coastal values ('Yes' -> 'Coastal', 'No'/'Not coastal' -> 'Standard')
+            if (Array.isArray(activeMap.coastal) && activeMap.coastal.length) {
+                const nextC = [];
+                activeMap.coastal.forEach(v => {
+                    const u = String(v || '').trim().toUpperCase();
+                    let nv = v;
+                    if (u === 'YES') { nv = 'Coastal'; changed = true; }
+                    else if (u === 'NO' || u === 'NOT COASTAL' || u === 'NON COASTAL') { nv = 'Standard'; changed = true; }
+                    if (nv && !nextC.some(x => String(x).toUpperCase() === String(nv).toUpperCase())) nextC.push(nv);
+                });
+                activeMap.coastal = nextC;
+            }
+            const rawLegacy = activeMap.applicationStyle;
+            if (rawLegacy !== undefined) {
+                const vals = Array.isArray(rawLegacy) ? rawLegacy : [rawLegacy];
+                vals.forEach(v => {
+                    const u = String(v || '').trim().toUpperCase();
+                    if (!u) return;
+                    if (u === 'COASTAL') addUnique('coastal', 'Coastal');
+                    else if (u === 'APARTMENT COASTAL' || u === 'APT COASTAL') { addUnique('sysType', 'Split'); addUnique('unitStyle', 'Apartment'); addUnique('coastal', 'Coastal'); }
+                    else if (u === 'APARTMENT') { addUnique('sysType', 'Split'); addUnique('unitStyle', 'Apartment'); }
+                    else if (u === 'MOBILE HOME' || u === 'MOBILE' || u === 'PACKAGE UNIT') { addUnique('sysType', 'Package'); addUnique('unitStyle', 'Package Unit'); }
+                    else if (u === 'STANDARD' || u === 'REGULAR SPLIT') { addUnique('sysType', 'Split'); addUnique('unitStyle', 'Regular Split'); addUnique('coastal', 'Standard'); }
+                    else if (u === 'CROSSOVER') { addUnique('sysType', 'Split'); addUnique('unitStyle', 'Crossover'); }
+                    else if (u === 'PACKAGE' || u === 'PACKAGED') addUnique('sysType', 'Package');
+                    else if (u === 'SPLIT') addUnique('sysType', 'Split');
                 });
                 delete activeMap.applicationStyle;
                 changed = true;
@@ -5564,13 +5664,19 @@
                     if (saved3.places && typeof saved3.places === 'object') {
                         Object.keys(saved3.places).forEach(fk => {
                             if (fk === 'taxCreditable' || fk === 'applicationStyle') return;
+                            const mappedK = (fk === 'application') ? 'sysType' : (fk === 'pbType' || fk === 'equipment' ? 'systemType' : fk);
                             const pl = saved3.places[fk];
-                            if (pl === 'bar' || pl === 'logo' || pl === 'off') places[fk] = pl;
+                            if ((pl === 'bar' || pl === 'logo' || pl === 'off') && places[mappedK] === undefined) places[mappedK] = pl;
                         });
                     }
-                    const order = Array.isArray(saved3.order)
-                        ? saved3.order.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable' && x !== 'applicationStyle')
-                        : [];
+                    const order = [];
+                    if (Array.isArray(saved3.order)) {
+                        saved3.order.forEach(x => {
+                            if (typeof x !== 'string' || !x.trim() || x === 'taxCreditable' || x === 'applicationStyle') return;
+                            const mx = (x === 'application') ? 'sysType' : (x === 'pbType' || x === 'equipment' ? 'systemType' : x);
+                            if (!order.includes(mx)) order.push(mx);
+                        });
+                    }
                     return { custom: !!saved3.custom, places: places, order: order, collapsed: !!saved3.collapsed };
                 }
                 const saved2 = readJson(keyFor('filter_bar', em), null);
@@ -5579,11 +5685,12 @@
                     saved2.pins.forEach(x => {
                         if (typeof x !== 'string' || !x.trim() || x === 'taxCreditable') return;
                         if (x === 'applicationStyle') {
+                            if (!cleanV2.includes('sysType')) cleanV2.push('sysType');
                             if (!cleanV2.includes('unitStyle')) cleanV2.push('unitStyle');
-                            if (!cleanV2.includes('application')) cleanV2.push('application');
                             return;
                         }
-                        if (!cleanV2.includes(x)) cleanV2.push(x);
+                        const mx = (x === 'application') ? 'sysType' : (x === 'pbType' || x === 'equipment' ? 'systemType' : x);
+                        if (!cleanV2.includes(mx)) cleanV2.push(mx);
                     });
                     const differsFromOldDefault = cleanV2.length !== OLD_V2_DEFAULT_PINS.length
                         || cleanV2.some((x, idx) => x !== OLD_V2_DEFAULT_PINS[idx]);
@@ -5606,13 +5713,13 @@
                 const places = {};
                 if (l.places && typeof l.places === 'object') {
                     Object.keys(l.places).forEach(fk => {
-                        if (fk === 'taxCreditable' || fk === 'applicationStyle') return;
+                        if (fk === 'taxCreditable' || fk === 'applicationStyle' || fk === 'application') return;
                         const pl = l.places[fk];
                         if (pl === 'bar' || pl === 'logo' || pl === 'off') places[fk] = pl;
                     });
                 }
                 const order = Array.isArray(l.order)
-                    ? l.order.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable' && x !== 'applicationStyle')
+                    ? l.order.filter(x => typeof x === 'string' && x.trim() !== '' && x !== 'taxCreditable' && x !== 'applicationStyle' && x !== 'application')
                     : [];
                 const clean = { custom: !!l.custom, places: places, order: order, collapsed: !!l.collapsed };
                 writeJson(k3, clean);
@@ -7628,7 +7735,38 @@
             }
             window.HVAC_PERMISSIONS = (result.permissions && typeof result.permissions === 'object' && !Array.isArray(result.permissions)) ? result.permissions : null;
             window.HVAC_WORDING = (result.wording && typeof result.wording === 'object' && !Array.isArray(result.wording)) ? result.wording : {};
-            window.HVAC_FILTER_BAR_CONFIG = (result.filterBar && typeof result.filterBar === 'object' && !Array.isArray(result.filterBar)) ? result.filterBar : null;
+            const rawFb = (result.filterBar && typeof result.filterBar === 'object' && !Array.isArray(result.filterBar)) ? result.filterBar : null;
+            if (rawFb && Array.isArray(rawFb.items)) {
+                const seenFb = new Set();
+                const normItems = [];
+                rawFb.items.forEach(it => {
+                    if (!it || !it.key) return;
+                    let k = String(it.key);
+                    if (k === 'taxCreditable' || k === 'applicationStyle') return;
+                    if (k === 'pbType' || k === 'equipment') k = 'systemType';
+                    if (k === 'application') k = 'sysType';
+                    if (seenFb.has(k)) return;
+                    seenFb.add(k);
+                    const copy = Object.assign({}, it, { key: k });
+                    if (k === 'coastal') {
+                        copy.label = 'Coastal / Standard';
+                        copy.choices = ['Coastal', 'Any', 'Standard'];
+                    } else if (k === 'systemType') {
+                        copy.label = 'Equipment';
+                    } else if (k === 'sysType') {
+                        copy.label = 'System Type';
+                    } else if (k === 'unitStyle') {
+                        copy.label = 'Style';
+                    }
+                    normItems.push(copy);
+                });
+                if (!seenFb.has('sysType')) {
+                    normItems.push({ key: 'sysType', label: 'System Type', computer: 'bar', phone: 'off', order: 6, who: 'All', choices: [] });
+                }
+                window.HVAC_FILTER_BAR_CONFIG = Object.assign({}, rawFb, { items: normItems });
+            } else {
+                window.HVAC_FILTER_BAR_CONFIG = rawFb;
+            }
             window.HVAC_FILTER_BAR_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.filterBarWarnings)) ? result.filterBarWarnings : [];
             window._FILTER_BAR_WARNINGS_DISMISSED = false;
             const liveB = (result.liveBook === 'new' || result.liveBook === 'old') ? result.liveBook : 'old';
@@ -7668,11 +7806,12 @@
                 };
                 const pbId = String(it.sourceRow || '').trim();
                 const ex = (pbId && window.HVAC_EXTRA_FIELDS_BY_ID && window.HVAC_EXTRA_FIELDS_BY_ID[pbId]) || null;
-                const d4 = window.deriveFourSystemFields(it);
-                it.pbType = (ex && ex.pbType) ? String(ex.pbType).trim() : d4.pbType;
-                it.unitStyle = (ex && ex.unitStyle) ? String(ex.unitStyle).trim() : d4.unitStyle;
-                it.application = (ex && ex.application) ? String(ex.application).trim() : d4.application;
-                it.coastal = (ex && ex.coastal) ? String(ex.coastal).trim() : d4.coastal;
+                const d4 = window.deriveFourSystemFields(it, ex);
+                it.sysType = d4.sysType;
+                it.unitStyle = d4.unitStyle;
+                it.equipment = d4.equipment;
+                it.pbType = d4.equipment;
+                it.coastal = d4.coastal;
                 return it;
             });
             if (typeof window.clearCoastalTwinCache === 'function') window.clearCoastalTwinCache();
@@ -7800,12 +7939,11 @@
             sourceRow: "Source Row",
             site: "Site / Location",
             capacity: "Capacity (Tons)",
-            systemType: "System Type",
-            pbType: "Type",
+            sysType: "System Type",
             unitStyle: "Style",
-            application: "Application",
-            coastal: "Coastal",
-            applicationStyle: "Application / Style",
+            systemType: "Equipment",
+            coastal: "Coastal / Standard",
+            applicationStyle: "Style / Coastal",
             brand: "Brand Name",
             seriesTier: "Series / Tier",
             mechanicalStage: "Mechanical Stage",
@@ -10595,7 +10733,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.30.00',
+                appVersion: 'v10.31.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10789,7 +10927,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.30.00_${stamp}.json`;
+                `platts_config_v10.31.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -17869,7 +18007,7 @@
                             subdivisions: [
                                 {
                                     mapping: "systemType",
-                                    label: "SYSTEM TYPE",
+                                    label: "EQUIPMENT",
                                     flexWeight: 1.0,
                                     fontSize: 12,
                                     align: "center",
@@ -18098,9 +18236,25 @@
                 if (!stateObj.activeFilterModes || typeof stateObj.activeFilterModes !== 'object' || Array.isArray(stateObj.activeFilterModes)) {
                     stateObj.activeFilterModes = {};
                 }
-                if (stateObj.activeFilters && typeof stateObj.activeFilters === 'object' && stateObj.activeFilters.taxCreditable) {
-                    delete stateObj.activeFilters.taxCreditable;
-                    delete stateObj.activeFilterModes.taxCreditable;
+                if (stateObj.activeFilters && typeof stateObj.activeFilters === 'object') {
+                    if (stateObj.activeFilters.taxCreditable) {
+                        delete stateObj.activeFilters.taxCreditable;
+                        delete stateObj.activeFilterModes.taxCreditable;
+                    }
+                    // Migrate legacy filter modes alongside filters (pbType/equipment -> systemType, application -> unitStyle)
+                    ['pbType', 'equipment'].forEach(ok => {
+                        if (stateObj.activeFilterModes[ok] && !stateObj.activeFilterModes.systemType) {
+                            stateObj.activeFilterModes.systemType = stateObj.activeFilterModes[ok];
+                        }
+                        delete stateObj.activeFilterModes[ok];
+                    });
+                    if (stateObj.activeFilterModes.application && !stateObj.activeFilterModes.unitStyle) {
+                        stateObj.activeFilterModes.unitStyle = stateObj.activeFilterModes.application;
+                    }
+                    delete stateObj.activeFilterModes.application;
+                    if (typeof window.migrateLegacyActiveFilters === 'function') {
+                        window.migrateLegacyActiveFilters(stateObj.activeFilters);
+                    }
                 }
             }
             if (!stateObj.columns) return;
@@ -18110,6 +18264,25 @@
                     col.pills.forEach(pill => {
                         if (pill.subdivisions) {
                             pill.subdivisions.forEach(sub => {
+                                // Prompts no. 65 Part 2b: auto-migrate saved mappings & automatic labels (custom typed labels stay!)
+                                if (sub.mapping === 'pbType' || sub.mapping === 'equipment') {
+                                    sub.mapping = 'systemType';
+                                } else if (sub.mapping === 'application') {
+                                    sub.mapping = 'unitStyle';
+                                }
+                                const curLblU = String(sub.label || '').trim().toUpperCase();
+                                if (sub.mapping === 'systemType' && (!curLblU || curLblU === 'SYSTEM TYPE' || curLblU === 'TYPE' || curLblU === 'SYSTEMTYPE' || curLblU === 'PBTYPE')) {
+                                    sub.label = 'EQUIPMENT';
+                                } else if (sub.mapping === 'unitStyle' && (!curLblU || curLblU === 'UNIT STYLE' || curLblU === 'APPLICATION' || curLblU === 'UNITSTYLE')) {
+                                    sub.label = 'STYLE';
+                                } else if (sub.mapping === 'coastal' && (!curLblU || curLblU === 'COASTAL')) {
+                                    sub.label = 'COASTAL / STANDARD';
+                                } else if (sub.mapping === 'applicationStyle' && (!curLblU || curLblU === 'APPLICATION / STYLE' || curLblU === 'APP / STYLE' || curLblU === 'APPLICATION STYLE' || curLblU === 'STYLE / APPLICATION')) {
+                                    sub.label = 'STYLE / COASTAL';
+                                } else if (sub.mapping === 'sysType' && !curLblU) {
+                                    sub.label = 'SYSTEM TYPE';
+                                }
+
                                 if (!sub.labelPosition) sub.labelPosition = "inherit";
                                 if (sub.fontSize && !sub.labelFontSize) {
                                     sub.labelFontSize = sub.fontSize;
@@ -19972,9 +20145,18 @@
 
             content.innerHTML += `<div class="flex justify-between items-center border-b border-slate-700/50 pb-2 mb-2 gap-2"><span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider min-w-0 flex-1 break-words pr-2">AHRI</span><span class="font-semibold text-[13px] sm:text-sm text-slate-100 text-right shrink-0 break-words">${esc(itemObj.ahri || 'N/A')}</span></div>`;
 
+            const detailLabelMap = {
+                sysType: 'SYSTEM TYPE',
+                unitStyle: 'STYLE',
+                systemType: 'EQUIPMENT',
+                coastal: 'COASTAL / STANDARD',
+                applicationStyle: 'STYLE / COASTAL',
+                sourceRow: 'PRICE BOOK ID'
+            };
             Object.entries(itemObj).forEach(([key, val]) => {
                 if (key.toLowerCase() === 'ahri') return;
-                const niceKey = key.replace(/([A-Z])/g, ' $1').toUpperCase();
+                if (key === 'pbType' || key === 'equipment' || key === 'application' || key === 'taxCreditable') return;
+                const niceKey = detailLabelMap[key] || key.replace(/([A-Z])/g, ' $1').toUpperCase();
                 let displayVal = (val !== undefined && val !== null && val !== '') ? val : 'N/A';
                 if (typeof displayVal === 'string') {
                     displayVal = displayVal.toUpperCase();
@@ -20012,7 +20194,7 @@
                     const normalizedSystemType = String(displayVal || '').trim().toUpperCase();
                     if (normalizedSystemType === 'HEAT PUMP' || normalizedSystemType === 'HP') valColorClass = "text-red-500 font-extrabold";
                     else if (normalizedSystemType === 'STRAIGHT COOL' || normalizedSystemType === 'AC') valColorClass = "text-sky-400 font-extrabold";
-                } else if (key === "applicationStyle" && displayVal.includes("COASTAL")) {
+                } else if ((key === "applicationStyle" || key === "coastal") && displayVal.includes("COASTAL")) {
                     valColorClass = "text-blue-400 font-bold";
                 } else if (key === "site" && displayVal !== "STANDARD" && displayVal !== "N/A") {
                     valColorClass = "text-orange-400 font-black tracking-widest";
@@ -20279,8 +20461,9 @@
 
             uniqueValues.forEach(val => {
                 const valStr = String(val);
+                const valU = valStr.toUpperCase();
                 const displayLbl = isCoastalField
-                    ? (valStr.toUpperCase() === 'YES' ? 'Only coastal' : (valStr.toUpperCase() === 'NO' ? 'Not coastal' : valStr))
+                    ? ((valU === 'YES' || valU === 'COASTAL') ? 'Coastal' : ((valU === 'NO' || valU === 'STANDARD' || valU === 'NOT COASTAL') ? 'Standard' : valStr))
                     : valStr;
                 const isSelected = activeUpper.includes(valStr.toUpperCase());
                 const row = document.createElement("button");
@@ -20980,7 +21163,10 @@
                                                 badgeScale = 0.55;
                                             }
                                             badgeScale = Math.max(0.25, Math.min(0.80, badgeScale));
-                                            coastalDiffHtml = `<div class="mt-1 flex items-center justify-center shrink-0 w-full px-1"><span class="coastal-diff-badge border border-blue-500/60 bg-blue-900/30 text-blue-300 px-1.5 py-[1px] rounded-full font-bold tracking-wide max-w-full whitespace-normal text-center leading-tight" style="font-size: ${badgeScale}em;">${diffStr}</span></div>`;
+                                            const diffBadgeColorCls = targetLabel === 'Standard'
+                                                ? 'coastal-diff-badge coastal-diff-badge-standard border border-slate-500/70 bg-slate-800/80 text-slate-100'
+                                                : 'coastal-diff-badge coastal-diff-badge-coastal border border-blue-500/60 bg-blue-900/30 text-blue-300';
+                                            coastalDiffHtml = `<div class="mt-1 flex items-center justify-center shrink-0 w-full px-1"><span class="${diffBadgeColorCls} px-1.5 py-[1px] rounded-full font-bold tracking-wide max-w-full whitespace-normal text-center leading-tight" style="font-size: ${badgeScale}em;">${diffStr}</span></div>`;
                                         }
                                     }
 
@@ -21003,10 +21189,11 @@
               `;
                                 }
                             } else if (sub.mapping === "coastal") {
-                                const isCstl = String(displayValue || "").trim().toUpperCase() === "YES";
+                                const cU = String(displayValue || "").trim().toUpperCase();
+                                const isCstl = cU === "COASTAL" || cU === "YES";
                                 formattedValue = isCstl
-                                    ? `<span class="px-2 py-0.5 rounded border border-sky-700 bg-sky-950 text-sky-300 font-extrabold tracking-wide uppercase" style="font-size: 0.85em;">COASTAL</span>`
-                                    : `<span class="text-slate-400 font-semibold" style="font-size: 0.85em;">NO</span>`;
+                                    ? `<span class="coastal-box-coastal text-blue-400 font-bold tracking-wide uppercase">COASTAL</span>`
+                                    : `<span class="coastal-box-standard text-slate-100 font-medium tracking-wide uppercase">STANDARD</span>`;
                             } else if (sub.mapping === "seer2") {
                                 const auditState = window.getCurrentAuditStateForItem ? window.getCurrentAuditStateForItem(item) : { found: false };
                                 let sColorClass = "text-slate-100 font-extrabold";
@@ -21622,40 +21809,40 @@
             });
         }
 
-        // Helper for Prompts no. 63 Point 1: Resolve combined Application / Style card box into the 3 real filters (Application, Style, Coastal)
+        // Helper for Prompts no. 63 / 65: Resolve combined Style / Coastal card box into the 3 real filters (System Type, Style, Coastal / Standard)
         window.getRealFiltersForAppStyle = function (item, rawVal) {
             if (item && typeof window.getSystemFieldValue === 'function') {
-                const app = String(window.getSystemFieldValue(item, 'application') || '').trim();
+                const sysType = String(window.getSystemFieldValue(item, 'sysType') || '').trim();
                 const style = String(window.getSystemFieldValue(item, 'unitStyle') || '').trim();
                 const coastal = String(window.getSystemFieldValue(item, 'coastal') || '').trim();
-                if (app || style || coastal) {
+                if (sysType || style || coastal) {
                     return {
-                        application: app || 'Standard',
-                        unitStyle: style || 'Split',
-                        coastal: coastal || 'No'
+                        sysType: sysType || 'Split',
+                        unitStyle: style || 'Regular Split',
+                        coastal: coastal || 'Standard'
                     };
                 }
             }
             const d4 = (typeof window.deriveFourSystemFields === 'function')
                 ? window.deriveFourSystemFields({ applicationStyle: rawVal || '' })
-                : { application: 'Standard', unitStyle: 'Split', coastal: 'No' };
-            return { application: d4.application || 'Standard', unitStyle: d4.unitStyle || 'Split', coastal: d4.coastal || 'No' };
+                : { sysType: 'Split', unitStyle: 'Regular Split', coastal: 'Standard' };
+            return { sysType: d4.sysType || 'Split', unitStyle: d4.unitStyle || 'Regular Split', coastal: d4.coastal || 'Standard' };
         };
 
-        // Live Filters Logic (supports Normal / Select / Exclude, 2nd-tap card icon toggle, and 3-field Application / Style card icon)
+        // Live Filters Logic (supports Normal / Select / Exclude, 2nd-tap card icon toggle, and 3-field Style / Coastal card icon)
         window.isCardFilterValueActive = function (fieldName, val, item) {
             if (!fieldName || val === undefined || val === null) return false;
             if (fieldName === 'applicationStyle') {
                 const real = window.getRealFiltersForAppStyle(item, val);
-                return window.isCardFilterValueActive('application', real.application)
+                return window.isCardFilterValueActive('sysType', real.sysType)
                     && window.isCardFilterValueActive('unitStyle', real.unitStyle)
                     && window.isCardFilterValueActive('coastal', real.coastal);
             }
             const rawStr = String(val).trim().toUpperCase();
             if (fieldName === 'coastal') {
                 const mode = typeof window.getCoastalFilterMode === 'function' ? window.getCoastalFilterMode() : 'any';
-                if (rawStr === 'YES') return mode === 'only';
-                if (rawStr === 'NO') return mode === 'not';
+                if (rawStr === 'COASTAL' || rawStr === 'YES') return mode === 'only';
+                if (rawStr === 'STANDARD' || rawStr === 'NO' || rawStr === 'NOT COASTAL') return mode === 'not';
                 return false;
             }
             const arr = appState && appState.activeFilters && appState.activeFilters[fieldName];
@@ -21668,22 +21855,22 @@
             if (!fieldName || val === undefined || val === null) return;
             const valStr = String(val);
             if (fieldName === 'applicationStyle') {
-                // Prompts no. 63 Point 1: sets the 3 real filters (Application, Style, Coastal) together, and 2nd tap takes them off together!
+                // Prompts no. 63 / 65: sets the 3 real filters (System Type, Style, Coastal / Standard) together, and 2nd tap takes them off together!
                 if (!appState.activeFilters || typeof appState.activeFilters !== 'object') appState.activeFilters = {};
                 if (!appState.activeFilterModes || typeof appState.activeFilterModes !== 'object') appState.activeFilterModes = {};
                 const real = window.getRealFiltersForAppStyle(item, valStr);
                 const alreadyOn = window.isCardFilterValueActive('applicationStyle', valStr, item);
                 if (alreadyOn) {
-                    delete appState.activeFilters.application;
+                    delete appState.activeFilters.sysType;
                     delete appState.activeFilters.unitStyle;
                     delete appState.activeFilters.coastal;
-                    delete appState.activeFilterModes.application;
+                    delete appState.activeFilterModes.sysType;
                     delete appState.activeFilterModes.unitStyle;
                 } else {
-                    appState.activeFilters.application = [real.application];
+                    appState.activeFilters.sysType = [real.sysType];
                     appState.activeFilters.unitStyle = [real.unitStyle];
                     appState.activeFilters.coastal = [real.coastal];
-                    appState.activeFilterModes.application = 'normal';
+                    appState.activeFilterModes.sysType = 'normal';
                     appState.activeFilterModes.unitStyle = 'normal';
                 }
                 if (typeof saveAppState === 'function') saveAppState();
@@ -21691,7 +21878,8 @@
                 return;
             }
             if (fieldName === 'coastal') {
-                const want = valStr.trim().toUpperCase() === 'YES' ? 'only' : (valStr.trim().toUpperCase() === 'NO' ? 'not' : 'any');
+                const vU = valStr.trim().toUpperCase();
+                const want = (vU === 'COASTAL' || vU === 'YES') ? 'only' : ((vU === 'STANDARD' || vU === 'NO' || vU === 'NOT COASTAL') ? 'not' : 'any');
                 const cur = typeof window.getCoastalFilterMode === 'function' ? window.getCoastalFilterMode() : 'any';
                 if (typeof window.setCoastalFilterMode === 'function') {
                     window.setCoastalFilterMode(cur === want ? 'any' : want);
@@ -22034,11 +22222,11 @@
         // === UNIFIED SHEET-CONTROLLED FILTER BAR & LOGO ROWS (Prompts no. 62 Stage 1) ===
         window.FILTER_BAR_SHORT_LABELS = {
             capacity: 'Capacity',
-            systemType: 'System type',
-            pbType: 'Type',
+            sysType: 'System Type',
             unitStyle: 'Style',
-            application: 'Application',
-            coastal: 'Coastal',
+            systemType: 'Equipment',
+            coastal: 'Coastal / Standard',
+            applicationStyle: 'Style / Coastal',
             brand: 'Brand',
             mechanicalStage: 'Stage',
             site: 'Site',
@@ -22149,14 +22337,14 @@
                 : [];
             if (vals.length === 1) {
                 const v = String(vals[0]).trim().toUpperCase();
-                if (v === 'YES') return 'only';
-                if (v === 'NO') return 'not';
+                if (v === 'COASTAL' || v === 'YES') return 'only';
+                if (v === 'STANDARD' || v === 'NO' || v === 'NOT COASTAL' || v === 'NON COASTAL') return 'not';
             }
             return 'any';
         };
         window.formatCoastalModeLabel = function (mode) {
             if (mode === 'only') return 'Coastal';
-            if (mode === 'not') return 'Not coastal';
+            if (mode === 'not') return 'Standard';
             return (typeof window.getAppWording === 'function') ? window.getAppWording('filter_bar_any', 'Any') : 'Any';
         };
         window.closeCoastalFilterPopover = function () {
@@ -22165,8 +22353,8 @@
         };
         window.setCoastalFilterMode = function (mode) {
             if (!appState.activeFilters) appState.activeFilters = {};
-            if (mode === 'only') appState.activeFilters.coastal = ['Yes'];
-            else if (mode === 'not') appState.activeFilters.coastal = ['No'];
+            if (mode === 'only') appState.activeFilters.coastal = ['Coastal'];
+            else if (mode === 'not') appState.activeFilters.coastal = ['Standard'];
             else delete appState.activeFilters.coastal;
             window.closeCoastalFilterPopover();
             if (typeof saveAppState === 'function') saveAppState();
@@ -22198,14 +22386,18 @@
             const hit = (cfg.items || []).find(it => it && it.key === 'coastal');
             const raw = (hit && Array.isArray(hit.choices) && hit.choices.length === 3)
                 ? hit.choices
-                : ['Coastal', 'Any', 'Not coastal'];
+                : ['Coastal', 'Any', 'Standard'];
             const mapMode = (lbl) => {
                 const s = String(lbl || '').trim().toLowerCase();
                 if (s === 'any' || s === 'all') return 'any';
-                if (s.includes('not') || s.includes('non')) return 'not';
+                if (s === 'standard' || s.includes('not') || s.includes('non')) return 'not';
                 return 'only';
             };
-            const mapped = raw.map(lbl => ({ label: String(lbl), mode: mapMode(lbl) }));
+            const mapped = raw.map(lbl => {
+                const mode = mapMode(lbl);
+                const cleanLbl = mode === 'not' ? 'Standard' : (mode === 'any' ? 'Any' : 'Coastal');
+                return { label: cleanLbl, mode: mode };
+            });
             const modes = mapped.map(m => m.mode);
             if (modes.includes('only') && modes.includes('any') && modes.includes('not')) {
                 return mapped;
@@ -22213,7 +22405,7 @@
             return [
                 { label: 'Coastal', mode: 'only' },
                 { label: 'Any', mode: 'any' },
-                { label: 'Not coastal', mode: 'not' }
+                { label: 'Standard', mode: 'not' }
             ];
         };
 
@@ -22233,7 +22425,7 @@
             (cfg.items || []).forEach(it => {
                 if (!it || !it.key) return;
                 const k = String(it.key);
-                if (k === 'taxCreditable' || k === 'applicationStyle') return;
+                if (k === 'taxCreditable' || k === 'applicationStyle' || k === 'application') return;
                 if (k === '__issuesOnly' && !canSeeIssues) return;
                 if (!k.startsWith('__') && typeof window.isFieldKeyAllowedForUser === 'function' && !window.isFieldKeyAllowedForUser(k)) return;
                 if (baseMap.has(k)) return;
@@ -22255,7 +22447,7 @@
             gridFields.forEach(f => {
                 if (!f || !f.key) return;
                 const k = String(f.key);
-                if (k === 'unmapped' || k === 'issue' || k === 'taxCreditable' || k === 'applicationStyle') return;
+                if (k === 'unmapped' || k === 'issue' || k === 'taxCreditable' || k === 'applicationStyle' || k === 'application') return;
                 if (baseMap.has(k)) return;
                 baseMap.set(k, {
                     key: k,
@@ -22860,7 +23052,7 @@
             const canSeeIssues = window.canShowIssuesFilterChip();
             const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
             const activeKeys = Object.keys(activeMap).filter(k =>
-                k !== 'taxCreditable' && k !== 'applicationStyle'
+                k !== 'taxCreditable' && k !== 'applicationStyle' && k !== 'application'
                 && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k])
             );
             const issuesOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
@@ -22927,7 +23119,7 @@
                 const parts = [];
                 activeKeys.forEach(k => {
                     if (k === 'coastal') {
-                        parts.push('Coastal: ' + window.formatCoastalModeLabel(window.getCoastalFilterMode()));
+                        parts.push('Coastal / Standard: ' + window.formatCoastalModeLabel(window.getCoastalFilterMode()));
                     } else {
                         const vals = Array.isArray(activeMap[k]) ? activeMap[k] : [activeMap[k]];
                         parts.push(window.getFilterFieldLabel(k) + ': ' + window.formatFilterValuesSummary(k, vals));
@@ -23554,7 +23746,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.30.00',
+                appVersion: 'v10.31.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -23564,7 +23756,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.30.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.31.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -23588,7 +23780,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.30.00',
+                appVersion: 'v10.31.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -23597,7 +23789,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.30.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.31.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -23742,13 +23934,13 @@
             _coastalTwinCache.clear();
         };
         function _getCoastalMeta(it) {
-            if (!it) return { isCoastal: false, app: 'STANDARD', unitStyle: 'SPLIT' };
+            if (!it) return { isCoastal: false, sysType: 'SPLIT', unitStyle: 'REGULAR SPLIT' };
             const d4 = (typeof window.deriveFourSystemFields === 'function') ? window.deriveFourSystemFields(it) : null;
-            const cVal = String((it.coastal !== undefined && it.coastal !== '') ? it.coastal : (d4 ? d4.coastal : '')).trim().toUpperCase();
-            const isCoastal = cVal === 'YES' || String(it.applicationStyle || it.style || '').toUpperCase().includes('COASTAL');
-            const app = String((it.application !== undefined && it.application !== '') ? it.application : (d4 ? d4.application : 'Standard')).trim().toUpperCase();
-            const unitStyle = String((it.unitStyle !== undefined && it.unitStyle !== '') ? it.unitStyle : (d4 ? d4.unitStyle : 'Split')).trim().toUpperCase();
-            return { isCoastal: isCoastal, app: app, unitStyle: unitStyle };
+            const cVal = String((d4 ? d4.coastal : '') || it.coastal || '').trim().toUpperCase();
+            const isCoastal = cVal === 'COASTAL' || cVal === 'YES' || String(it.applicationStyle || it.style || '').toUpperCase().includes('COASTAL');
+            const sysType = String((d4 ? d4.sysType : '') || it.sysType || 'Split').trim().toUpperCase();
+            const unitStyle = String((d4 ? d4.unitStyle : '') || it.unitStyle || 'Regular Split').trim().toUpperCase();
+            return { isCoastal: isCoastal, sysType: sysType, unitStyle: unitStyle };
         }
         window.findCoastalTwin = function (currentItem) {
             if (!currentItem) return null;
@@ -23772,8 +23964,8 @@
                 if (String(item.brand || '').trim().toUpperCase() !== currentBrand) return false;
                 if (String(item.seriesTier || '').trim().toUpperCase() !== currentSeriesTier) return false;
                 const candMeta = _getCoastalMeta(item);
-                // Pair Standard<->Coastal and Apartment<->Apartment Coastal (never cross Standard with Apartment)
-                if (candMeta.app !== curMeta.app) return false;
+                // Pair Regular Split<->Regular Split Coastal and Apartment<->Apartment Coastal (never cross styles or System Types)
+                if (candMeta.sysType !== curMeta.sysType) return false;
                 if (candMeta.unitStyle !== curMeta.unitStyle) return false;
                 if (candMeta.isCoastal === curMeta.isCoastal) return false;
                 const p = String(item.price || '0').replace(/[^0-9.-]+/g, '');
@@ -23932,9 +24124,13 @@
                 if (text.match(/STAGE/) && active.mechanicalStage) { delete active.mechanicalStage; intents.actionLog.removed.push('Stage'); filterChanged = true; }
                 if (text.match(/CAPACITY/) && active.capacity) { delete active.capacity; intents.actionLog.removed.push('Capacity'); filterChanged = true; }
                 if (text.match(/BRAND/) && active.brand) { delete active.brand; intents.actionLog.removed.push('Brand'); filterChanged = true; }
-                if (text.match(/SYSTEM TYPE/) && active.systemType) { delete active.systemType; intents.actionLog.removed.push('System Type'); filterChanged = true; }
-                if (text.match(/APPLICATION STYLE|STYLE/)) { delete active.unitStyle; delete active.application; delete active.applicationStyle; intents.actionLog.removed.push('Style / Application'); filterChanged = true; }
-                if (text.match(/COASTAL/) && active.coastal) { delete active.coastal; intents.actionLog.removed.push('Coastal'); filterChanged = true; }
+                if (text.match(/EQUIPMENT/) && active.systemType) { delete active.systemType; intents.actionLog.removed.push('Equipment'); filterChanged = true; }
+                if (text.match(/SYSTEM TYPE/)) {
+                    if (active.sysType) { delete active.sysType; intents.actionLog.removed.push('System Type'); filterChanged = true; }
+                    if (active.systemType) { delete active.systemType; intents.actionLog.removed.push('Equipment'); filterChanged = true; }
+                }
+                if (text.match(/APPLICATION STYLE|STYLE|APPLICATION/)) { delete active.unitStyle; delete active.application; delete active.applicationStyle; intents.actionLog.removed.push('Style'); filterChanged = true; }
+                if (text.match(/COASTAL|STANDARD/) && active.coastal) { delete active.coastal; intents.actionLog.removed.push('Coastal / Standard'); filterChanged = true; }
             }
 
             if (text.match(/1\.5 TONS?|ONE AND A HALF TONS?/)) applyVal('capacity', '1.5 Ton', '1.5 Ton');
@@ -23958,21 +24154,26 @@
             if (text.includes("RUUD")) applyVal('brand', 'RUUD', 'Ruud');
             if (text.includes("DURASTAR")) applyVal('brand', 'DURASTAR', 'DuraStar');
 
-            if (text.includes("NOT COASTAL") || text.includes("NON COASTAL") || text.includes("NON-COASTAL")) {
-                applyVal('coastal', 'No', 'Not coastal');
+            // Coastal / Standard ('Standard' ONLY means not coastal; also understands legacy 'not coastal')
+            if (text.includes("NOT COASTAL") || text.includes("NON COASTAL") || text.includes("NON-COASTAL") || /\bSTANDARD\b/.test(text)) {
+                applyVal('coastal', 'Standard', 'Standard');
             } else if (text.includes("APARTMENT COASTAL")) {
-                applyVal('application', 'Apartment', 'Apartment');
-                applyVal('coastal', 'Yes', 'Coastal');
+                applyVal('unitStyle', 'Apartment', 'Apartment');
+                applyVal('coastal', 'Coastal', 'Coastal');
             } else if (text.includes("ANY COASTAL") || text.includes("ALL COASTAL") || text.includes("COASTAL")) {
-                applyVal('coastal', 'Yes', 'Coastal');
+                applyVal('coastal', 'Coastal', 'Coastal');
             }
-            if (/\bAPARTMENTS?\b/.test(text) && !text.includes("APARTMENT COASTAL")) applyVal('application', 'Apartment', 'Apartment');
-            else if (/\bMOBILE HOMES?\b/.test(text)) applyVal('application', 'Mobile Home', 'Mobile Home');
-            else if (text.includes("STANDARD")) applyVal('application', 'Standard', 'Standard');
 
-            if (/\bCROSS ?OVERS?\b/.test(text)) applyVal('unitStyle', 'Crossover', 'Crossover');
-            else if (/\bPACKAGED?\b|\bPACKAGES\b/.test(text)) applyVal('unitStyle', 'Package', 'Package');
-            else if (/\bSPLITS?\b/.test(text)) applyVal('unitStyle', 'Split', 'Split');
+            // Style (new 7 values + legacy 'mobile home' -> 'Package Unit')
+            if (/\bREGULAR SPLITS?\b/.test(text)) applyVal('unitStyle', 'Regular Split', 'Regular Split');
+            else if (/\bMINI[- ]?SPLITS?\b/.test(text)) applyVal('unitStyle', 'Mini Split', 'Mini Split');
+            else if (/\bCROSS ?OVERS?\b/.test(text)) applyVal('unitStyle', 'Crossover', 'Crossover');
+            else if (/\bAPARTMENTS?\b/.test(text) && !text.includes("APARTMENT COASTAL")) applyVal('unitStyle', 'Apartment', 'Apartment');
+            else if (/\bROOFTOP( UNITS?)?\b/.test(text)) applyVal('unitStyle', 'Rooftop Unit', 'Rooftop Unit');
+            else if (/\bWATER SOURCE\b/.test(text)) applyVal('unitStyle', 'Water Source', 'Water Source');
+            else if (/\bPACKAGE UNITS?\b|\bMOBILE HOMES?\b/.test(text)) applyVal('unitStyle', 'Package Unit', 'Package Unit');
+            else if (/\bPACKAGED?\b|\bPACKAGES\b/.test(text)) applyVal('sysType', 'Package', 'Package');
+            else if (/\bSPLITS?\b/.test(text)) applyVal('sysType', 'Split', 'Split');
 
             // 'straight cool crossover' also turns ON Include Crossovers (crossovers are heat-pump rows)
             if (!isRemove && /\bCROSS ?OVERS?\b/.test(text) && (active.systemType || []).some(v => String(v).toUpperCase() === 'STRAIGHT COOL')) {
@@ -28614,9 +28815,12 @@
                 {
                     let lbl = '';
                     if (f.showLabel) {
-                        if (f.field === 'systemType') lbl = 'System Type ';
+                        if (f.field === 'systemType') lbl = 'Equipment ';
+                        else if (f.field === 'sysType') lbl = 'System Type ';
+                        else if (f.field === 'unitStyle') lbl = 'Style ';
+                        else if (f.field === 'coastal') lbl = 'Coastal / Standard ';
                         else if (f.field === 'mechanicalStage') lbl = 'Mechanical Stage ';
-                        else if (f.field === 'applicationStyle') lbl = 'Style ';
+                        else if (f.field === 'applicationStyle') lbl = 'Style / Coastal ';
                         else if (f.field === 'seriesTier') lbl = 'Series / Tier ';
                         else if (f.field === 'seer2') lbl = 'SEER2 ';
                         else if (f.field === 'eer2') lbl = 'EER2 ';
@@ -28694,8 +28898,8 @@
         //   hasAuditMismatch, auditState, isNativeOceana, overrideBorder, emojiHtml, cleanBaseStr, cleanModStr, finalSorterPrice, otdFinalPrice.
         // Every mapping id the dropdown offers (the order and the words of the old dropdown; none is dropped, the legacy ones included):
         window.SORTER_MAPPINGS = [
-            ['desc', 'System Desc'], ['composite', 'Custom Description'], ['capacity', 'Capacity'], ['systemType', 'System Type'], ['mechanicalStage', 'Mechanical Stage'],
-            ['applicationStyle', 'Application / Style'], ['seriesTier', 'Series / Tier'], ['seer2', 'SEER2'], ['eer2', 'EER2'], ['hspf2', 'HSPF2'], ['ahri', 'AHRI'],
+            ['desc', 'System Desc'], ['composite', 'Custom Description'], ['capacity', 'Capacity'], ['systemType', 'Equipment'], ['mechanicalStage', 'Mechanical Stage'],
+            ['sysType', 'System Type'], ['unitStyle', 'Style'], ['coastal', 'Coastal / Standard'], ['applicationStyle', 'Style / Coastal'], ['seriesTier', 'Series / Tier'], ['seer2', 'SEER2'], ['eer2', 'EER2'], ['hspf2', 'HSPF2'], ['ahri', 'AHRI'],
             ['coolingBtu', 'Cooling BTU'], ['heatingBtu', 'Heating BTU'], ['brandLogo', 'Brand Logo'], ['brandName', 'Brand Name'], ['brand', 'Brand / Style / Series'],
             ['basePrice', 'Base Price'], ['adjustments', 'Adjustments'], ['totalPrice', 'Total Price'], ['otdPrice', 'Out the Door (OTD)'], ['icons', 'Icons/Flags'], ['empty', 'Empty']
         ];
@@ -28984,9 +29188,12 @@
                         return;
                     }
                     let dispName = f.field;
-                    if (f.field === 'systemType') dispName = 'System Type';
+                    if (f.field === 'systemType') dispName = 'Equipment';
+                    else if (f.field === 'sysType') dispName = 'System Type';
+                    else if (f.field === 'unitStyle') dispName = 'Style';
+                    else if (f.field === 'coastal') dispName = 'Coastal / Standard';
                     else if (f.field === 'mechanicalStage') dispName = 'Mechanical Stage';
-                    else if (f.field === 'applicationStyle') dispName = 'Style';
+                    else if (f.field === 'applicationStyle') dispName = 'Style / Coastal';
                     else if (f.field === 'seriesTier') dispName = 'Series / Tier';
                     else if (f.field === 'seer2') dispName = 'SEER2';
                     else if (f.field === 'eer2') dispName = 'EER2';
@@ -29017,10 +29224,13 @@
                 <option value="">+ Add Field</option>
                 <option value="brand">Brand</option>
                 <option value="capacity">Capacity</option>
-                <option value="systemType">System Type</option>
+                <option value="sysType">System Type</option>
+                <option value="unitStyle">Style</option>
+                <option value="systemType">Equipment</option>
+                <option value="coastal">Coastal / Standard</option>
+                <option value="applicationStyle">Style / Coastal</option>
                 <option value="seriesTier">Series / Tier</option>
                 <option value="mechanicalStage">Mechanical Stage</option>
-                <option value="applicationStyle">Application / Style</option>
                 <option value="seer2">SEER2</option>
                 <option value="eer2">EER2</option>
                 <option value="hspf2">HSPF2</option>
@@ -33437,10 +33647,11 @@
                         <div class="bg-slate-800 px-2 py-1 rounded">"four ton two stage"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"heat pump"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"coastal"</div>
+                        <div class="bg-slate-800 px-2 py-1 rounded">"standard"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"apartment coastal"</div>
-                        <div class="bg-slate-800 px-2 py-1 rounded">"any coastal"</div>
+                        <div class="bg-slate-800 px-2 py-1 rounded">"regular split"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"apartment"</div>
-                        <div class="bg-slate-800 px-2 py-1 rounded">"package"</div>
+                        <div class="bg-slate-800 px-2 py-1 rounded">"package unit"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"crossover"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"straight cool crossover"</div>
                         <div class="bg-slate-800 px-2 py-1 rounded">"price under 9000"</div>
@@ -34913,7 +35124,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.30.00';
+            const APP_VERSION = 'v10.31.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -35223,7 +35434,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.30.00';
+            const APP_VERSION = 'v10.31.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -35233,8 +35444,8 @@
             const displayName = label => (typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : String(label || '').replace('Heresite', 'HereShield'));
 
             // ---- package identity -----------------------------------------------------------------------------
-            const ID_FIELDS = [['ahri', 'AHRI'], ['brand', 'Brand'], ['seriesTier', 'Series'], ['capacity', 'Capacity'], ['systemType', 'System type'],
-                ['mechanicalStage', 'Stage'], ['applicationStyle', 'Application style'], ['seer2', 'SEER2'], ['site', 'Site']];
+            const ID_FIELDS = [['ahri', 'AHRI'], ['brand', 'Brand'], ['seriesTier', 'Series'], ['capacity', 'Capacity'], ['systemType', 'Equipment'],
+                ['mechanicalStage', 'Stage'], ['applicationStyle', 'Style / Coastal'], ['seer2', 'SEER2'], ['site', 'Site']];
             const fieldOf = (item, f) => (f === 'applicationStyle' && item.applicationStyle === undefined) ? item.style : item[f];
             function identityOf(item, sp) {
                 const id = {};
@@ -37355,7 +37566,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.30.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.31.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -38024,7 +38235,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.30.00',
+                version: 'v10.31.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -38101,7 +38312,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.30.00';
+            const APP_VERSION = 'v10.31.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
