@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.28.00 · 2026-12-24 23:10 | Sheet-Controlled Filter Bar, Logo Rows, 3-Way Coastal Switch & Sizes -->
+<!-- Changeout Lookup v10.29.00 · 2026-12-25 00:43 | Normal/Select/Exclude Filters, Real Card Filter Icons, Twin Alignment & Dark/Daylight Fixes -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.28.00</title>
+    <title>Changeout Lookup v10.29.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -776,24 +776,142 @@
         .cfb-step-btn { display: inline-flex; align-items: center; justify-content: center; width: calc(var(--cfb-btn-h, 30px) - 8px); height: calc(var(--cfb-btn-h, 30px) - 8px); min-width: 20px; min-height: 20px; border-radius: 9999px; border: 1px solid #475569; background: #334155; color: #ffffff; font-weight: 900; font-size: 13px; line-height: 1; cursor: pointer; }
         #logo-drawer-items .cfb-step-btn { width: calc(var(--logo-btn-h, 30px) - 8px); height: calc(var(--logo-btn-h, 30px) - 8px); }
         .cfb-step-btn:hover { background: #475569; }
+        .cfb-chip-exclude { background: #9f1239; border-color: #fb7185; color: #fff1f2; font-weight: 800; }
+        .cfb-chip-exclude:hover { background: #be123c; color: #ffffff; }
+        /* Empty state banner (Dark & Daylight) */
+        .filter-empty-banner { background-color: #1e293b; border-color: #f59e0b; color: #f8fafc; }
+        .filter-empty-title { color: #fef3c7; }
+        .filter-empty-hint { color: #cbd5e1; }
+        body.light-theme .filter-empty-banner { background-color: #fffbeb; border-color: #f59e0b; color: #0f172a; }
+        body.light-theme .filter-empty-title { color: #0f172a; }
+        body.light-theme .filter-empty-hint { color: #475569; }
         /* Owner-only Filter_Bar wrong-cell warning banner */
         #filter-bar-warning-banner { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 5px; padding: 5px 10px; border-radius: 8px; background: rgba(120, 53, 15, 0.45); border: 1px solid rgba(245, 158, 11, 0.6); color: #fef3c7; font-size: 11px; font-weight: 600; line-height: 1.35; }
         .cfb-warn-close { border: none; background: transparent; color: #fde68a; font-size: 14px; font-weight: 900; cursor: pointer; padding: 0 4px; line-height: 1; flex-shrink: 0; }
-        /* + More 3-place selector buttons */
-        .cfb-place-seg { display: inline-flex; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #f8fafc; }
-        .cfb-place-btn { padding: 3px 6px; font-size: 10px; font-weight: 800; color: #475569; background: transparent; border: none; border-right: 1px solid #cbd5e1; cursor: pointer; }
+        /* + More Popover (Part 3c: Dark-native by default, crisp Daylight via body.light-theme) */
+        .cfb-more-pop { background: #0f172a; border: 1px solid #334155; color: #f1f5f9; }
+        .cfb-more-hdr { background: #020617; border-bottom: 1px solid #1e293b; color: #f8fafc; }
+        .cfb-more-close { color: #94a3b8; }
+        .cfb-more-close:hover { color: #ffffff; }
+        .cfb-more-hint { background: #1e293b; border-bottom: 1px solid #334155; color: #94a3b8; }
+        .cfb-more-body { background: #0f172a; }
+        .cfb-more-row { border-bottom: 1px solid #1e293b; }
+        .cfb-more-row:last-child { border-bottom: none; }
+        .cfb-more-row:hover { background: #1e293b; }
+        .cfb-more-pick { color: #e2e8f0; }
+        .cfb-more-pick:hover { color: #60a5fa; }
+        .cfb-more-badge { background: rgba(37, 99, 235, 0.25); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.45); }
+        .cfb-more-badge.is-exclude { background: rgba(159, 18, 57, 0.45); color: #fda4af; border-color: rgba(251, 113, 133, 0.55); }
+        .cfb-more-ftr { background: #020617; border-top: 1px solid #334155; }
+        .cfb-more-reset { color: #94a3b8; }
+        .cfb-more-reset:hover { color: #60a5fa; }
+        .cfb-more-done { background: #2563eb; color: #ffffff; }
+        .cfb-more-done:hover { background: #3b82f6; }
+        .cfb-place-seg { display: inline-flex; border: 1px solid #475569; border-radius: 8px; overflow: hidden; flex-shrink: 0; background: #1e293b; }
+        .cfb-place-btn { padding: 3px 6px; font-size: 10px; font-weight: 800; color: #cbd5e1; background: transparent; border: none; border-right: 1px solid #475569; cursor: pointer; }
         .cfb-place-btn:last-child { border-right: none; }
+        .cfb-place-btn:hover { background: rgba(148, 163, 184, 0.16); color: #ffffff; }
         .cfb-place-btn.is-active[data-place="bar"] { background: #2563eb; color: #ffffff; }
         .cfb-place-btn.is-active[data-place="logo"] { background: #0d9488; color: #ffffff; }
         .cfb-place-btn.is-active[data-place="off"] { background: #475569; color: #ffffff; }
-        .cfb-ord-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-        .cfb-ord-btn:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; }
-        .cfb-ord-btn:disabled { opacity: 0.35; cursor: default; }
+        .cfb-ord-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+        .cfb-ord-btn:hover:not(:disabled) { background: #334155; color: #ffffff; }
+        .cfb-ord-btn:disabled { opacity: 0.3; cursor: default; }
+
+        /* Filter Modal (#headerFilterModal) + Sort/Limit Inline Menus (Dark-native by default, crisp Daylight via body.light-theme) */
+        .hfm-panel { background: #0f172a; border: 1px solid #334155; color: #f1f5f9; }
+        .hfm-header { background: #1e3a8a; border-bottom: 1px solid #334155; color: #ffffff; }
+        .hfm-panel[data-filter-mode="exclude"] .hfm-header { background: #9f1239; }
+        .hfm-body { background: #0f172a; color: #e2e8f0; }
+        .hfm-mode-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: 10px; background: #020617; border: 1px solid #334155; }
+        .hfm-mode-btn { padding: 5px 6px; border-radius: 7px; font-size: 11px; font-weight: 800; color: #94a3b8; background: transparent; border: none; cursor: pointer; transition: background-color .15s, color .15s; }
+        .hfm-mode-btn:hover { color: #ffffff; background: rgba(148, 163, 184, 0.14); }
+        .hfm-mode-btn.is-active[data-filter-mode-btn="normal"] { background: #334155; color: #ffffff; }
+        .hfm-mode-btn.is-active[data-filter-mode-btn="select"] { background: #2563eb; color: #ffffff; }
+        .hfm-mode-btn.is-active[data-filter-mode-btn="exclude"] { background: #be123c; color: #ffffff; }
+        .hfm-status { padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 1.3; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; }
+        .hfm-status.is-select { background: rgba(30, 58, 138, 0.55); border-color: #3b82f6; color: #dbeafe; }
+        .hfm-status.is-exclude { background: rgba(136, 19, 55, 0.55); border-color: #fb7185; color: #ffe4e6; }
+        .hfm-search-icon { color: #94a3b8; }
+        .hfm-search { background: #1e293b; border: 1px solid #334155; color: #f8fafc; }
+        .hfm-search::placeholder { color: #64748b; }
+        .hfm-search:focus { background: #020617; border-color: #3b82f6; }
+        .hfm-row { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        .hfm-row:hover { background: #263449; border-color: #475569; color: #ffffff; }
+        .hfm-row.is-selected { background: rgba(37, 99, 235, 0.25); border-color: #60a5fa; color: #eff6ff; }
+        .hfm-row.is-excluded { background: rgba(190, 18, 60, 0.28); border-color: #fb7185; color: #fff1f2; }
+        .hfm-dot { width: 8px; height: 8px; border-radius: 9999px; background: #475569; display: inline-block; }
+        .hfm-mark { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 9999px; font-size: 11px; font-weight: 900; line-height: 1; }
+        .hfm-mark-sel { background: #2563eb; color: #ffffff; }
+        .hfm-mark-ex { background: #e11d48; color: #ffffff; }
+        .hfm-footer { border-top: 1px solid #334155; }
+        .hfm-clear-btn { color: #fda4af; }
+        .hfm-clear-btn:hover { color: #ffffff; text-decoration: underline; }
+        .hfm-done-btn { background: #2563eb; color: #ffffff; border: 1px solid #3b82f6; }
+        .hfm-done-btn:hover { background: #3b82f6; }
+        .cfb-inline-menu { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; }
+        .cfb-inline-menu-item { color: #e2e8f0; background: transparent; border: none; }
+        .cfb-inline-menu-item:hover { background: #1e293b; color: #ffffff; }
+
+        /* Part 2: Real Card Box Filter Icon Button (never overlaps text, faint on phone, hover/keyboard on computer, solid when active) */
+        .has-card-filter > .grid-subcell-body { padding-top: 22px; }
+        .has-card-filter.is-inline-left-filter > .grid-subcell-body { padding-top: 2px; padding-right: 30px; }
+        .has-card-filter.is-narrow-split > .grid-subcell-body { padding-top: 24px; padding-left: 1px; padding-right: 1px; }
+        .card-filter-btn {
+            position: absolute; top: 2px; right: 2px; z-index: 15;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 24px; height: 24px; border-radius: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(15, 23, 42, 0.72); color: #93c5fd;
+            cursor: pointer; opacity: 0;
+            transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+        }
+        .card-filter-btn svg { width: 13px; height: 13px; pointer-events: none; }
+        .has-card-filter.is-narrow-split > .card-filter-btn {
+            left: 50%; right: auto; transform: translateX(-50%);
+            width: 20px; height: 20px;
+        }
+        .has-card-filter.is-narrow-split > .card-filter-btn svg { width: 11px; height: 11px; }
+        .group\/data:hover > .card-filter-btn,
+        .card-filter-btn:focus-visible,
+        .card-filter-btn:hover { opacity: 1; }
+        .card-filter-btn:hover { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
+        .card-filter-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 1px; }
+        .card-filter-btn.is-active {
+            opacity: 1 !important;
+            background: #2563eb !important; border-color: #93c5fd !important; color: #ffffff !important;
+            box-shadow: 0 1px 4px rgba(37, 99, 235, 0.45);
+        }
+        @media (hover: none), (max-width: 767px) {
+            .card-filter-btn { opacity: 0.4; width: 26px; height: 26px; }
+            .has-card-filter > .grid-subcell-body { padding-top: 26px; }
+            .has-card-filter.is-inline-left-filter > .grid-subcell-body { padding-top: 2px; padding-right: 32px; }
+            .has-card-filter.is-narrow-split > .card-filter-btn { width: 22px; height: 22px; }
+            .has-card-filter.is-narrow-split > .grid-subcell-body { padding-top: 25px; }
+        }
+        body.light-theme .card-filter-btn {
+            background: rgba(241, 245, 249, 0.92); border-color: #94a3b8; color: #334155;
+        }
+        body.light-theme .card-filter-btn:hover {
+            background: #2563eb; border-color: #1d4ed8; color: #ffffff;
+        }
+
+        /* Part 3a (I-119): Aligned 4-column grid for Same unit sold in two sizes (regular + Oceana) */
+        .twin-entry-row {
+            display: grid;
+            grid-template-columns: minmax(3.6rem, 1fr) minmax(4.2rem, 1fr) minmax(4.8rem, 1fr) 4.6rem;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
         body.light-theme #compact-filter-bar { background: #f1f5f9 !important; border-bottom-color: #cbd5e1 !important; color: #0f172a !important; }
         body.light-theme .cfb-chip { background: #ffffff; border-color: #cbd5e1; color: #334155; }
         body.light-theme .cfb-chip:hover { background: #e2e8f0; color: #0f172a; }
         body.light-theme .cfb-chip-active { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+        body.light-theme .cfb-chip-exclude { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+        body.light-theme .cfb-chip-exclude:hover { background: #fecdd3; color: #881337; }
+        body.light-theme .cfb-chip-exclude .cfb-chip-clear { background: rgba(159, 18, 57, 0.16); color: #9f1239; }
+        body.light-theme .cfb-chip-exclude .cfb-chip-clear:hover { background: #e11d48; color: #ffffff; }
         body.light-theme .cfb-chip-issues { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
         body.light-theme .cfb-chip-issues-on { background: #f59e0b; border-color: #d97706; color: #0f172a; }
         body.light-theme .cfb-btn { background: #ffffff; border-color: #cbd5e1; color: #334155; }
@@ -817,6 +935,52 @@
         body.light-theme #filter-bar-warning-banner { background: #fef3c7; border-color: #d97706; color: #78350f; }
         body.light-theme .cfb-warn-close { color: #92400e; }
         body.light-theme #filter-bar-collapsed-summary { color: #334155 !important; }
+        /* Daylight overrides for + More, Filter Modal & Inline Menus */
+        body.light-theme .cfb-more-pop { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+        body.light-theme .cfb-more-hdr { background: #f1f5f9; border-bottom-color: #cbd5e1; color: #0f172a; }
+        body.light-theme .cfb-more-close { color: #475569; }
+        body.light-theme .cfb-more-close:hover { color: #0f172a; }
+        body.light-theme .cfb-more-hint { background: #f8fafc; border-bottom-color: #e2e8f0; color: #475569; }
+        body.light-theme .cfb-more-body { background: #ffffff; }
+        body.light-theme .cfb-more-row { border-bottom-color: #f1f5f9; }
+        body.light-theme .cfb-more-row:hover { background: #f1f5f9; }
+        body.light-theme .cfb-more-pick { color: #0f172a; }
+        body.light-theme .cfb-more-pick:hover { color: #1d4ed8; }
+        body.light-theme .cfb-more-badge { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+        body.light-theme .cfb-more-badge.is-exclude { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+        body.light-theme .cfb-more-ftr { background: #f8fafc; border-top-color: #e2e8f0; }
+        body.light-theme .cfb-more-reset { color: #475569; }
+        body.light-theme .cfb-more-reset:hover { color: #1d4ed8; }
+        body.light-theme .cfb-more-done { background: #1e293b; color: #ffffff; }
+        body.light-theme .cfb-place-seg { background: #f8fafc; border-color: #cbd5e1; }
+        body.light-theme .cfb-place-btn { color: #475569; border-right-color: #cbd5e1; }
+        body.light-theme .cfb-place-btn:hover { background: #e2e8f0; color: #0f172a; }
+        body.light-theme .cfb-ord-btn { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+        body.light-theme .cfb-ord-btn:hover:not(:disabled) { background: #e2e8f0; color: #0f172a; }
+        body.light-theme .hfm-panel { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+        body.light-theme .hfm-header { background: #2563eb; border-bottom-color: #1d4ed8; color: #ffffff; }
+        body.light-theme .hfm-panel[data-filter-mode="exclude"] .hfm-header { background: #be123c; border-bottom-color: #9f1239; }
+        body.light-theme .hfm-body { background: #ffffff; color: #0f172a; }
+        body.light-theme .hfm-mode-seg { background: #f1f5f9; border-color: #cbd5e1; }
+        body.light-theme .hfm-mode-btn { color: #475569; }
+        body.light-theme .hfm-mode-btn:hover { background: #e2e8f0; color: #0f172a; }
+        body.light-theme .hfm-mode-btn.is-active[data-filter-mode-btn="normal"] { background: #1e293b; color: #ffffff; }
+        body.light-theme .hfm-status { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+        body.light-theme .hfm-status.is-select { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+        body.light-theme .hfm-status.is-exclude { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+        body.light-theme .hfm-search { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+        body.light-theme .hfm-search:focus { background: #ffffff; border-color: #2563eb; }
+        body.light-theme .hfm-row { background: #f8fafc; border-color: #e2e8f0; color: #1e293b; }
+        body.light-theme .hfm-row:hover { background: #ffffff; border-color: #cbd5e1; color: #0f172a; }
+        body.light-theme .hfm-row.is-selected { background: #eff6ff; border-color: #60a5fa; color: #1d4ed8; }
+        body.light-theme .hfm-row.is-excluded { background: #fff1f2; border-color: #fb7185; color: #9f1239; }
+        body.light-theme .hfm-dot { background: #cbd5e1; }
+        body.light-theme .hfm-footer { border-top-color: #e2e8f0; }
+        body.light-theme .hfm-clear-btn { color: #dc2626; }
+        body.light-theme .hfm-done-btn { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+        body.light-theme .cfb-inline-menu { background: #ffffff; border-color: #cbd5e1; color: #1e293b; }
+        body.light-theme .cfb-inline-menu-item { color: #1e293b; }
+        body.light-theme .cfb-inline-menu-item:hover { background: #f1f5f9; color: #0f172a; }
 
         /* ===== Prompts no. 57 Part 5: Daylight Mode High-Contrast Overhaul (>= 4.5:1 WCAG) =====
            Strictly scoped to body.light-theme so Dark Mode and Proposal PDF / Print are untouched. */
@@ -941,7 +1105,13 @@
         body.light-theme #issue-detail-body [data-twin-panel="1"] [data-twin-why-line="1"].text-emerald-300 { color: #065f46 !important; }
         body.light-theme #issue-detail-body [data-twin-panel="1"] [data-twin-oceana-wrap="1"] { border-top-color: #bae6fd !important; }
         body.light-theme #issue-detail-body [data-twin-panel="1"] .text-amber-200 { color: #78350f !important; }
+        body.light-theme #issue-detail-header button { color: #334155 !important; }
+        body.light-theme #issue-detail-header button:hover { color: #0f172a !important; }
+        body.light-theme #issue-detail-body [data-rule-price-note="1"] { background-color: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important; }
+        body.light-theme #issue-detail-body .border-slate-800 { border-color: #cbd5e1 !important; }
         body.light-theme #issue-detail-body #issue-multi-banner { background-color: #fef3c7 !important; border-color: #d97706 !important; color: #78350f !important; }
+        body.light-theme #issue-detail-body #issue-multi-banner button[data-sub-idx] { background-color: #ffffff !important; border-color: #d97706 !important; color: #78350f !important; }
+        body.light-theme #issue-detail-body #issue-multi-banner button[data-sub-idx].bg-amber-400 { background-color: #d97706 !important; border-color: #b45309 !important; color: #ffffff !important; }
         body.light-theme #issue-detail-body #issue-link-catalog,
         body.light-theme #issue-detail-body #issue-link-pdf,
         body.light-theme #issue-detail-body #link-open-issue-row { background-color: #f1f5f9 !important; border-color: #94a3b8 !important; color: #0369a1 !important; }
@@ -1000,16 +1170,13 @@
         body.light-theme #new-price-panel .text-emerald-400 { color: #047857 !important; }
         body.light-theme #new-price-panel .text-rose-400 { color: #be123c !important; }
         body.light-theme #question-info-panel #question-open-sheet-link { background-color: #e0f2fe !important; border-color: #0284c7 !important; color: #075985 !important; }
+        body.light-theme #question-info-panel .question-close-btn { background-color: #ffffff !important; border-color: #94a3b8 !important; color: #0f172a !important; }
+        body.light-theme #question-info-panel .question-close-btn:hover { background-color: #e2e8f0 !important; }
         body.light-theme #question-info-panel button,
         body.light-theme #new-price-panel button { color: #0f172a !important; }
         body.light-theme #new-price-close-btn { background-color: #f1f5f9 !important; border-color: #94a3b8 !important; color: #0f172a !important; }
 
-        /* Filter Bar + More Popover & Header Filter Modal in Daylight Mode */
-        body.light-theme #filter-bar-more-popover { background-color: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
-        body.light-theme #filter-bar-more-popover > div:first-child { background-color: #f1f5f9 !important; color: #0f172a !important; border-bottom: 1px solid #cbd5e1 !important; }
-        body.light-theme #filter-bar-more-popover > div:first-child span,
-        body.light-theme #filter-bar-more-popover > div:first-child button { color: #0f172a !important; }
-        body.light-theme #filter-bar-more-popover button[data-pick-field] { color: #0f172a !important; }
+        /* Filter Bar + More Popover & Header Filter Modal in Daylight Mode (handled via .cfb-more-* & .hfm-* above) */
 
         /* Page 2 / Cart Controls in Daylight Mode */
         body.light-theme #zone-b-proposal { background-color: #f8fafc !important; color: #0f172a !important; }
@@ -1150,7 +1317,7 @@
                 <div class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.28.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.29.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2149,7 +2316,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.28.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.29.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4161,25 +4328,25 @@
         </div>
     </div>
 
-    <!-- DYNAMIC HEADER FILTER MODAL -->
+    <!-- DYNAMIC HEADER FILTER MODAL (Normal / Select / Exclude, Dark & Daylight) -->
     <div id="headerFilterModal"
-        class="fixed z-50 bg-white border border-slate-200 rounded-xl shadow-2xl w-[92vw] max-w-sm flex flex-col overflow-hidden hidden"
+        class="hfm-panel fixed z-50 rounded-xl shadow-2xl w-[92vw] max-w-sm flex flex-col overflow-hidden hidden"
         style="top: 150px; left: 400px;">
         <!-- Modal Header -->
         <div id="headerFilterModalHeader"
-            class="bg-blue-600 text-white px-4 py-2.5 flex items-center justify-between cursor-grab active:cursor-grabbing select-none shrink-0"
+            class="hfm-header bg-blue-600 text-white px-4 py-2.5 flex items-center justify-between cursor-grab active:cursor-grabbing select-none shrink-0"
             style="touch-action: none;">
-            <div class="flex items-center gap-1.5">
-                <i data-lucide="filter" class="w-3.5 h-3.5 text-blue-200"></i>
-                <span class="text-xs font-bold font-display uppercase tracking-wide" id="headerFilterModalTitle">Filter
+            <div class="flex items-center gap-1.5 min-w-0">
+                <i data-lucide="filter" class="w-3.5 h-3.5 text-blue-200 shrink-0"></i>
+                <span class="text-xs font-bold font-display uppercase tracking-wide truncate" id="headerFilterModalTitle">Filter
                     Column</span>
             </div>
-            <div class="flex items-center gap-3">
-                <button onclick="toggleHeaderFilterModalSize()" id="header-filter-size-btn"
+            <div class="flex items-center gap-3 shrink-0">
+                <button type="button" onclick="toggleHeaderFilterModalSize()" id="header-filter-size-btn"
                     class="text-blue-200 hover:text-white transition cursor-pointer" title="Minimize/Maximize">
                     <i data-lucide="maximize-2" class="w-4 h-4"></i>
                 </button>
-                <button onclick="closeHeaderFilterModal()"
+                <button type="button" onclick="closeHeaderFilterModal()"
                     class="text-blue-200 hover:text-white transition-colors cursor-pointer" title="Close">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
@@ -4187,16 +4354,25 @@
         </div>
 
         <!-- Modal Body -->
-        <div class="p-3.5 flex-1 min-h-0 overflow-hidden flex flex-col space-y-3 text-xs">
-            <p class="text-[10px] text-slate-400 font-medium shrink-0">Select a value below to filter the database rows.
-                Clicking again removes the filter.</p>
+        <div class="hfm-body p-3 flex-1 min-h-0 overflow-hidden flex flex-col gap-2 text-xs">
+            <!-- 3-Way Filter Mode Bar: Normal | Select | Exclude -->
+            <div id="headerFilterModeBar" class="hfm-mode-seg shrink-0" role="group" aria-label="Filter picking mode">
+                <button type="button" data-filter-mode-btn="normal" onclick="window.switchHeaderFilterMode('normal')" class="hfm-mode-btn">Normal</button>
+                <button type="button" data-filter-mode-btn="select" onclick="window.switchHeaderFilterMode('select')" class="hfm-mode-btn">Select</button>
+                <button type="button" data-filter-mode-btn="exclude" onclick="window.switchHeaderFilterMode('exclude')" class="hfm-mode-btn">Exclude</button>
+            </div>
+
+            <!-- Plain 1-line status ("Showing only: 3 Ton, 4 Ton" / "Hiding: 5 Ton") -->
+            <div id="headerFilterStatusLine" class="hfm-status shrink-0" role="status" aria-live="polite">
+                Tap one value to pick it.
+            </div>
 
             <!-- Search input for values -->
             <div class="relative shrink-0">
-                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
-                <input id="headerFilterSearch" type="text" placeholder="Search unique values..."
+                <i data-lucide="search" class="w-3.5 h-3.5 hfm-search-icon absolute left-2.5 top-2.5 pointer-events-none"></i>
+                <input id="headerFilterSearch" type="text" placeholder="Search values..."
                     oninput="filterHeaderFilterList(this.value)"
-                    class="w-full bg-slate-50 hover:bg-slate-100/75 focus:bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 outline-none focus:border-blue-500 text-xs">
+                    class="hfm-search w-full rounded-lg pl-8 pr-3 py-1.5 outline-none text-xs">
             </div>
 
             <!-- Scrollable list of values -->
@@ -4205,12 +4381,11 @@
             </div>
 
             <!-- Footer Actions -->
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between shrink-0">
-                <button onclick="clearHeaderFilter()"
-                    class="text-[10px] text-red-500 hover:text-red-700 font-bold hover:underline cursor-pointer">Clear
-                    Filter</button>
-                <button onclick="closeHeaderFilterModal()"
-                    class="px-2.5 py-1 text-[10px] font-bold text-slate-700 bg-slate-50 border border-slate-200 hover:bg-slate-100 rounded cursor-pointer">Close</button>
+            <div class="hfm-footer pt-2 flex items-center justify-between shrink-0">
+                <button type="button" id="headerFilterClearBtn" onclick="clearHeaderFilter()"
+                    class="hfm-clear-btn text-[11px] font-bold cursor-pointer">Clear</button>
+                <button type="button" id="headerFilterDoneBtn" onclick="closeHeaderFilterModal()"
+                    class="hfm-done-btn px-3 py-1 text-[11px] font-bold rounded-md cursor-pointer">Done</button>
             </div>
         </div>
     </div>
@@ -5405,7 +5580,7 @@
                         ${safeUrl ? `<a id="question-open-sheet-link" href="${escH(safeUrl)}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 px-3 rounded-xl bg-sky-900/50 hover:bg-sky-800/70 border border-sky-500/50 text-sky-200 text-xs font-bold transition-colors">${escH(openRowTxt)} &#8599;</a>` : ''}
                     </div>
                     <div class="pl-4 pr-9 py-2.5 bg-slate-950/80 border-t border-slate-800 flex justify-end shrink-0">
-                        <button type="button" onclick="window.closeQuestionModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-bold cursor-pointer">${escH(closeLbl)}</button>
+                        <button type="button" onclick="window.closeQuestionModal()" class="question-close-btn px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-bold cursor-pointer">${escH(closeLbl)}</button>
                     </div>
                 </div>`;
             document.body.appendChild(modal);
@@ -5786,8 +5961,11 @@
             }
 
             const intro = window.getAppWording('twin_explain_intro', 'Same outdoor unit and air handler, sold as two sizes.');
-            const openLbl = window.getAppWording('twin_row_open', 'Open');
-            const thisCardLbl = window.getAppWording('twin_row_this_card', '(this card)');
+            const rawOpenLbl = window.getAppWording('twin_row_open', 'Open');
+            const openLbl = String(rawOpenLbl || 'Open').replace(/^[\s\u00b7\u2022.]+/, '').trim() || 'Open';
+            const rawThisCard = window.getAppWording('twin_row_this_card', 'This card');
+            const cleanThisCard = String(rawThisCard || 'This card').replace(/^\s*\((.+)\)\s*$/, '$1').trim() || 'This card';
+            const thisCardLbl = cleanThisCard.charAt(0).toUpperCase() + cleanThisCard.slice(1);
             const sharedAhri = item ? String(item.ahri || '').trim() : '';
             const ahriProofHtml = sharedAhri
                 ? `<div data-twin-ahri-proof="1" class="font-mono text-xs font-extrabold text-sky-300">AHRI ${escH(sharedAhri)}</div>`
@@ -5803,14 +5981,18 @@
                 const sz = formatTonShort(entry.item.capacity);
                 const priceTxt = p > 0 ? fmtMoney(p) : 'Price pending';
                 if (isCurrent) {
-                    return `<div data-twin-row="current" class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/70 border border-amber-500/40 text-xs">
-                        <span class="font-semibold text-slate-100">${escH(sz)} &middot; <span class="font-mono text-amber-200">${escH(entry.pbId)}</span> <span class="text-[10px] text-slate-400">${escH(thisCardLbl)}</span></span>
-                        <span class="font-mono font-bold text-slate-100 shrink-0">${escH(priceTxt)}</span>
+                    return `<div data-twin-row="current" class="twin-entry-row w-full px-2 py-1.5 rounded-lg bg-slate-900/70 border border-amber-500/40 text-xs">
+                        <span data-twin-col="size" class="font-semibold text-slate-100 whitespace-nowrap">${escH(sz)}</span>
+                        <span data-twin-col="id" class="font-mono text-amber-200 whitespace-nowrap">${escH(entry.pbId)}</span>
+                        <span data-twin-col="price" class="font-mono font-bold text-slate-100 text-right tabular-nums whitespace-nowrap">${escH(priceTxt)}</span>
+                        <span data-twin-col="action" class="text-[11px] font-semibold text-slate-400 text-right whitespace-nowrap">${escH(thisCardLbl)}</span>
                     </div>`;
                 }
-                return `<button type="button" data-twin-jump="${escH(entry.pbId)}" onclick="window.jumpToTwinCard('${escH(entry.pbId)}', ${entry.absIdx})" class="w-full text-left flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700 hover:border-sky-400/60 text-xs cursor-pointer transition-colors">
-                    <span class="font-semibold text-slate-100 min-w-0">${escH(sz)} &middot; <span class="font-mono text-sky-300">${escH(entry.pbId)}</span> &middot; <span class="font-mono font-bold">${escH(priceTxt)}</span></span>
-                    <span class="font-extrabold text-sky-300 underline decoration-sky-400/60 shrink-0 whitespace-nowrap">&middot; ${escH(openLbl)}</span>
+                return `<button type="button" data-twin-jump="${escH(entry.pbId)}" onclick="window.jumpToTwinCard('${escH(entry.pbId)}', ${entry.absIdx})" class="twin-entry-row w-full text-left px-2 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 border border-slate-700 hover:border-sky-400/60 text-xs cursor-pointer transition-colors">
+                    <span data-twin-col="size" class="font-semibold text-slate-100 whitespace-nowrap">${escH(sz)}</span>
+                    <span data-twin-col="id" class="font-mono text-sky-300 whitespace-nowrap">${escH(entry.pbId)}</span>
+                    <span data-twin-col="price" class="font-mono font-bold text-slate-100 text-right tabular-nums whitespace-nowrap">${escH(priceTxt)}</span>
+                    <span data-twin-col="action" class="font-extrabold text-sky-300 underline decoration-sky-400/60 text-right whitespace-nowrap">${escH(openLbl)}</span>
                 </button>`;
             };
 
@@ -6252,7 +6434,7 @@
             </div>` : '') + `</div>`;
 
             const ruleNoteHtml = (hasRulePrice && detail.rulePriceNote && !window.isForbiddenCostOrPctText(detail.rulePriceNote))
-                ? `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300 text-[10px] font-bold">${escH(detail.rulePriceNote)}</div>`
+                ? `<div data-rule-price-note="1" class="issue-rule-note mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-300 text-[10px] font-bold">${escH(detail.rulePriceNote)}</div>`
                 : '';
 
             // 4d: Models cell — hide blank lines, hide whole Models box when all 3 are empty!
@@ -9765,7 +9947,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.28.00',
+                appVersion: 'v10.29.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -9959,7 +10141,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.28.00_${stamp}.json`;
+                `platts_config_v10.29.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -16952,7 +17134,8 @@
             layoutArrangement: "tabbed", // "tabbed" or "scrolling"
             uiDensity: "cozy",           // "cozy" or "spacious"
             hideFiltered: false,
-            activeFilters: {},     // key is fieldName, value is exact string
+            activeFilters: {},     // key is fieldName, value is array of exact strings
+            activeFilterModes: {}, // key is fieldName -> 'normal' | 'select' | 'exclude'
 
             // Multi-pills layout data structure for Columns (A to H)
             columns: [
@@ -17229,12 +17412,14 @@
         window.resetGridLayoutToStandard = function () {
             if (!_DEFAULT_APP_STATE_SNAP) return;
             const preservedFilters = appState.activeFilters || {};
+            const preservedModes = appState.activeFilterModes || {};
             const preservedSort = appState.resultSort || null;
             const preservedLimit = appState.resultLimit || null;
             const def = JSON.parse(_DEFAULT_APP_STATE_SNAP);
             Object.keys(appState).forEach(k => delete appState[k]);
             Object.assign(appState, def);
             appState.activeFilters = preservedFilters;
+            appState.activeFilterModes = preservedModes;
             appState.resultSort = preservedSort;
             appState.resultLimit = preservedLimit;
             sanitizeAppState();
@@ -17262,8 +17447,12 @@
         function sanitizeAppState(stateObj = appState) {
             if (stateObj && typeof stateObj === 'object') {
                 stateObj.versionBadgeStyle = (stateObj.versionBadgeStyle === 'stacked') ? 'stacked' : 'oneline';
+                if (!stateObj.activeFilterModes || typeof stateObj.activeFilterModes !== 'object' || Array.isArray(stateObj.activeFilterModes)) {
+                    stateObj.activeFilterModes = {};
+                }
                 if (stateObj.activeFilters && typeof stateObj.activeFilters === 'object' && stateObj.activeFilters.taxCreditable) {
                     delete stateObj.activeFilters.taxCreditable;
+                    delete stateObj.activeFilterModes.taxCreditable;
                 }
             }
             if (!stateObj.columns) return;
@@ -19076,14 +19265,60 @@
             document.getElementById("systemDetailsModal").classList.add("hidden");
         }
 
-        // HEADER FILTER MODAL CONTROLLER
+        // HEADER FILTER MODAL CONTROLLER (Normal / Select / Exclude — Prompts no. 62 Stage 2)
         let activeFilterFieldName = null;
+        let _headerFilterPendingMode = 'normal';
+
+        window.getFilterMode = function (fieldName) {
+            if (!fieldName || fieldName === 'coastal') return 'normal';
+            const m = appState && appState.activeFilterModes && appState.activeFilterModes[fieldName];
+            if (m === 'exclude' || m === 'select' || m === 'normal') return m;
+            const vals = appState && appState.activeFilters && appState.activeFilters[fieldName];
+            if (Array.isArray(vals) && vals.length > 1) return 'select';
+            return 'normal';
+        };
+
+        window.setFilterMode = function (fieldName, mode) {
+            if (!fieldName || fieldName === 'coastal') return;
+            const clean = (mode === 'exclude' || mode === 'select') ? mode : 'normal';
+            if (!appState.activeFilterModes || typeof appState.activeFilterModes !== 'object') {
+                appState.activeFilterModes = {};
+            }
+            appState.activeFilterModes[fieldName] = clean;
+            if (typeof saveAppState === 'function') saveAppState();
+        };
+
+        window.formatFilterValuesSummary = function (fieldName, vals) {
+            const arr = Array.isArray(vals) ? vals : (vals ? [vals] : []);
+            if (!arr.length) return '';
+            const isEx = window.getFilterMode(fieldName) === 'exclude';
+            const listTxt = arr.length <= 2
+                ? arr.map(v => String(v)).join(', ')
+                : (arr.slice(0, 2).map(v => String(v)).join(', ') + ' +' + (arr.length - 2));
+            return isEx ? ('not ' + listTxt) : listTxt;
+        };
+
+        window.switchHeaderFilterMode = function (mode) {
+            const clean = (mode === 'exclude' || mode === 'select') ? mode : 'normal';
+            _headerFilterPendingMode = clean;
+            if (activeFilterFieldName && activeFilterFieldName !== 'coastal') {
+                window.setFilterMode(activeFilterFieldName, clean);
+                // Keep all existing ticks intact when flipping Select <-> Exclude (Part 1b) and immediately re-filter!
+                const curVals = appState.activeFilters && appState.activeFilters[activeFilterFieldName];
+                if (Array.isArray(curVals) && curVals.length > 0) {
+                    renderGrid();
+                }
+            }
+            populateHeaderFilterList();
+        };
 
         function openHeaderFilterModalForField(fieldName, event) {
             activeFilterFieldName = fieldName;
+            _headerFilterPendingMode = window.getFilterMode(fieldName);
 
             const modal = document.getElementById("headerFilterModal");
             modal.classList.remove("hidden");
+            modal.setAttribute("data-filter-field", fieldName);
 
             const fLbl = (typeof window.getFilterFieldLabel === 'function')
                 ? window.getFilterFieldLabel(fieldName)
@@ -19149,6 +19384,52 @@
             const fieldName = activeFilterFieldName;
             if (!fieldName) return;
 
+            const isCoastalField = (fieldName === 'coastal');
+            const curMode = isCoastalField ? 'normal' : _headerFilterPendingMode;
+            const modal = document.getElementById("headerFilterModal");
+            if (modal) modal.setAttribute("data-filter-mode", curMode);
+
+            // Sync 3-way mode switcher (hidden for Coastal — Part 1f)
+            const modeBar = document.getElementById("headerFilterModeBar");
+            if (modeBar) {
+                modeBar.classList.toggle("hidden", isCoastalField);
+                modeBar.querySelectorAll("button[data-filter-mode-btn]").forEach(btn => {
+                    const m = btn.getAttribute("data-filter-mode-btn");
+                    const active = (m === curMode);
+                    btn.classList.toggle("is-active", active);
+                    btn.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+            }
+
+            const activeValArray = Array.isArray(appState.activeFilters[fieldName]) ? appState.activeFilters[fieldName] : [];
+
+            // Plain 1-line status bar (Part 1b)
+            const statusEl = document.getElementById("headerFilterStatusLine");
+            if (statusEl) {
+                statusEl.classList.remove("is-select", "is-exclude");
+                if (activeValArray.length > 0) {
+                    const joined = activeValArray.join(', ');
+                    if (curMode === 'exclude') {
+                        statusEl.textContent = `Hiding: ${joined}`;
+                        statusEl.classList.add("is-exclude");
+                    } else {
+                        statusEl.textContent = `Showing only: ${joined}`;
+                        statusEl.classList.add("is-select");
+                    }
+                } else if (curMode === 'select') {
+                    statusEl.textContent = 'Tick values to show only those, then tap Done.';
+                } else if (curMode === 'exclude') {
+                    statusEl.textContent = 'Tick values to hide them, then tap Done.';
+                } else {
+                    statusEl.textContent = 'Tap one value to pick it.';
+                }
+            }
+
+            const doneBtn = document.getElementById("headerFilterDoneBtn");
+            if (doneBtn) {
+                doneBtn.textContent = (curMode === 'normal') ? 'Close' : 'Done';
+            }
+
             const listContainer = document.getElementById("headerFilterList");
             listContainer.innerHTML = "";
 
@@ -19165,47 +19446,84 @@
                     return String(a).localeCompare(String(b));
                 });
 
-            const activeValArray = appState.activeFilters[fieldName] || [];
+            const activeUpper = activeValArray.map(v => String(v).toUpperCase());
 
             uniqueValues.forEach(val => {
                 const valStr = String(val);
-                const displayLbl = (fieldName === 'coastal')
+                const displayLbl = isCoastalField
                     ? (valStr.toUpperCase() === 'YES' ? 'Only coastal' : (valStr.toUpperCase() === 'NO' ? 'Not coastal' : valStr))
                     : valStr;
-                const isSelected = activeValArray.includes(valStr);
+                const isSelected = activeUpper.includes(valStr.toUpperCase());
                 const row = document.createElement("button");
-                row.className = `w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] transition-all flex items-center justify-between cursor-pointer mb-1 ${isSelected
-                    ? 'bg-blue-50 border-blue-300 text-blue-700 font-bold shadow-3xs'
-                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-slate-300'
-                    }`;
+                row.type = "button";
+                row.setAttribute("data-filter-value", valStr);
+                row.setAttribute("aria-pressed", isSelected ? "true" : "false");
+                row.className = "hfm-row w-full text-left px-2.5 py-1.5 rounded-lg border text-xs transition-all flex items-center justify-between cursor-pointer"
+                    + (isSelected ? (curMode === 'exclude' ? ' is-excluded font-bold' : ' is-selected font-bold') : '');
 
-                row.innerHTML = `
-            <span class="truncate pr-2">${displayLbl}</span>
-            <div class="flex items-center gap-1">
-              ${isSelected ? '<i data-lucide="check" class="w-3 h-3 text-blue-600"></i>' : '<span class="w-2 h-2 rounded-full bg-slate-200"></span>'}
-            </div>
-          `;
+                const badgeIcon = isSelected
+                    ? (curMode === 'exclude'
+                        ? '<span class="hfm-mark hfm-mark-ex" aria-hidden="true">&#10005;</span>'
+                        : '<span class="hfm-mark hfm-mark-sel" aria-hidden="true">&#10003;</span>')
+                    : '<span class="hfm-dot" aria-hidden="true"></span>';
+
+                row.innerHTML = `<span class="truncate pr-2">${displayLbl}</span><span class="flex items-center shrink-0">${badgeIcon}</span>`;
 
                 row.onclick = () => {
-                    if (fieldName === 'coastal') {
+                    if (isCoastalField) {
                         if (isSelected) delete appState.activeFilters.coastal;
                         else appState.activeFilters.coastal = [valStr];
-                        renderGrid();
                         if (typeof saveAppState === 'function') saveAppState();
-                    } else {
-                        toggleFilter(fieldName, valStr);
+                        renderGrid();
+                        closeHeaderFilterModal();
+                        return;
                     }
-                    populateHeaderFilterList();
+                    if (!appState.activeFilterModes || typeof appState.activeFilterModes !== 'object') {
+                        appState.activeFilterModes = {};
+                    }
+                    if (curMode === 'normal') {
+                        // Normal: tap one -> picked and closes immediately (tapping the sole picked value clears it)
+                        if (isSelected && activeValArray.length === 1) {
+                            delete appState.activeFilters[fieldName];
+                            delete appState.activeFilterModes[fieldName];
+                        } else {
+                            appState.activeFilters[fieldName] = [valStr];
+                            appState.activeFilterModes[fieldName] = 'normal';
+                        }
+                        if (typeof saveAppState === 'function') saveAppState();
+                        renderGrid();
+                        closeHeaderFilterModal();
+                    } else {
+                        // Select or Exclude: toggle tick, keep list open until Done
+                        const list = Array.isArray(appState.activeFilters[fieldName]) ? appState.activeFilters[fieldName].slice() : [];
+                        const hitIdx = list.findIndex(v => String(v).toUpperCase() === valStr.toUpperCase());
+                        if (hitIdx > -1) list.splice(hitIdx, 1);
+                        else list.push(valStr);
+
+                        if (list.length === 0) {
+                            delete appState.activeFilters[fieldName];
+                        } else {
+                            appState.activeFilters[fieldName] = list;
+                        }
+                        appState.activeFilterModes[fieldName] = curMode;
+                        if (typeof saveAppState === 'function') saveAppState();
+                        renderGrid();
+                        populateHeaderFilterList();
+                    }
                 };
 
                 listContainer.appendChild(row);
             });
 
-            lucide.createIcons();
+            // Re-apply search filter if user typed something
+            const searchInp = document.getElementById("headerFilterSearch");
+            if (searchInp && searchInp.value) {
+                filterHeaderFilterList(searchInp.value);
+            }
         }
 
         function filterHeaderFilterList(query) {
-            const q = query.toLowerCase();
+            const q = String(query || '').toLowerCase();
             const listContainer = document.getElementById("headerFilterList");
             const buttons = listContainer.getElementsByTagName("button");
 
@@ -19222,11 +19540,19 @@
         function clearHeaderFilter() {
             if (!activeFilterFieldName) return;
             delete appState.activeFilters[activeFilterFieldName];
+            if (appState.activeFilterModes) delete appState.activeFilterModes[activeFilterFieldName];
+            _headerFilterPendingMode = 'normal';
+            if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
             populateHeaderFilterList();
         }
 
         function closeHeaderFilterModal() {
+            const field = activeFilterFieldName;
+            // If user left Select/Exclude with 0 values ticked, clean up mode back to normal
+            if (field && appState && appState.activeFilterModes && (!appState.activeFilters[field] || !appState.activeFilters[field].length)) {
+                delete appState.activeFilterModes[field];
+            }
             document.getElementById("headerFilterModal").classList.add("hidden");
             activeFilterFieldName = null;
         }
@@ -19254,39 +19580,46 @@
                 }
             }
 
-            // Get filter compliant database items
+            // Get filter compliant database items (supports Normal, Select, and Exclude modes)
             const rawItems = HVAC_DATABASE;
             let itemsToShow = rawItems.filter(item => {
                 let passes = true;
                 for (const [fieldName, filterVals] of Object.entries(appState.activeFilters)) {
                     if (fieldName === 'taxCreditable' || fieldName === 'applicationStyle') continue;
+                    if (!Array.isArray(filterVals) || filterVals.length === 0) continue;
                     const itemValue = (item[fieldName] !== undefined)
                         ? item[fieldName]
                         : (typeof window.getSystemFieldValue === 'function' ? window.getSystemFieldValue(item, fieldName) : undefined);
 
-                    // with 'Include Crossovers' ON, a Straight Cool filter (System Type or Type) also lets heat-pump CROSSOVER rows through
-                    if ((fieldName === 'systemType' || fieldName === 'pbType') && window.crossoverCountsAsStraightCool(item, filterVals)) continue;
+                    const isExclude = (fieldName !== 'coastal' && window.getFilterMode(fieldName) === 'exclude');
 
-                    // Math Interceptor Engine
+                    // Math Interceptor Engine + Include Crossovers parity
                     let isMatch = false;
-                    for (const filterVal of filterVals) {
-                        const strFilter = String(filterVal);
-                        if (strFilter.startsWith('<') || strFilter.startsWith('>')) {
-                            const operator = strFilter.charAt(0);
-                            const numTarget = parseFloat(strFilter.substring(1));
-                            // Strip non-numeric chars from DB value (e.g., '$8395.96' -> 8395.96, '53.5"' -> 53.5)
-                            const numActual = parseFloat(String(itemValue).replace(/[^0-9.-]/g, ''));
-
-                            if (!isNaN(numActual) && !isNaN(numTarget)) {
-                                if (operator === '<' && numActual < numTarget) isMatch = true;
-                                if (operator === '>' && numActual > numTarget) isMatch = true;
+                    if ((fieldName === 'systemType' || fieldName === 'pbType') && window.crossoverCountsAsStraightCool(item, filterVals)) {
+                        isMatch = true;
+                    } else {
+                        for (const filterVal of filterVals) {
+                            const strFilter = String(filterVal);
+                            if (strFilter.startsWith('<') || strFilter.startsWith('>')) {
+                                const operator = strFilter.charAt(0);
+                                const numTarget = parseFloat(strFilter.substring(1));
+                                const numActual = parseFloat(String(itemValue).replace(/[^0-9.-]/g, ''));
+                                if (!isNaN(numActual) && !isNaN(numTarget)) {
+                                    if (operator === '<' && numActual < numTarget) isMatch = true;
+                                    if (operator === '>' && numActual > numTarget) isMatch = true;
+                                }
+                            } else {
+                                if (String(itemValue).toUpperCase() === strFilter.toUpperCase()) isMatch = true;
                             }
-                        } else {
-                            // Standard exact match fallback
-                            if (String(itemValue).toUpperCase() === strFilter.toUpperCase()) isMatch = true;
                         }
                     }
-                    if (!isMatch) {
+
+                    if (isExclude) {
+                        if (isMatch) {
+                            passes = false;
+                            break;
+                        }
+                    } else if (!isMatch) {
                         passes = false;
                         break;
                     }
@@ -19563,27 +19896,38 @@
             headerDetails.appendChild(headerRow);
             canvas.appendChild(headerDetails);
 
-            // Part 2d (Prompts no. 54): Clear inline 0-results message right below grid header (visible whether Hide Filtered is on or off!)
+            // Part 2d (Prompts no. 54) + Part 1e (Prompts no. 62 Stage 2): Clear inline 0-results message (also when everything is excluded)
             if (totalCount > 0 && qualifyingCount === 0) {
+                const anyExcluded = Object.keys(appState.activeFilters || {}).some(k =>
+                    Array.isArray(appState.activeFilters[k]) && appState.activeFilters[k].length > 0 && window.getFilterMode(k) === 'exclude'
+                );
                 const emptyBox = document.createElement("div");
                 emptyBox.id = "filter-empty-state";
-                emptyBox.className = "my-3 mx-auto max-w-lg w-[94%] rounded-xl border border-amber-300 bg-amber-50 px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm";
-                const eTitle = (typeof window.getAppWording === 'function')
-                    ? window.getAppWording('filter_empty_title', 'No systems match these filters.')
-                    : 'No systems match these filters.';
-                const eHint = (typeof window.getAppWording === 'function')
-                    ? window.getAppWording('filter_empty_hint', 'Clear one or more filters to see matching systems again.')
-                    : 'Clear one or more filters to see matching systems again.';
+                emptyBox.className = "filter-empty-banner my-3 mx-auto max-w-lg w-[94%] rounded-xl border px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm";
+                const eTitle = anyExcluded
+                    ? ((typeof window.getAppWording === 'function')
+                        ? window.getAppWording('filter_empty_excluded_title', 'All systems are hidden by your filters.')
+                        : 'All systems are hidden by your filters.')
+                    : ((typeof window.getAppWording === 'function')
+                        ? window.getAppWording('filter_empty_title', 'No systems match these filters.')
+                        : 'No systems match these filters.');
+                const eHint = anyExcluded
+                    ? ((typeof window.getAppWording === 'function')
+                        ? window.getAppWording('filter_empty_excluded_hint', 'Clear your filters to bring all systems back.')
+                        : 'Clear your filters to bring all systems back.')
+                    : ((typeof window.getAppWording === 'function')
+                        ? window.getAppWording('filter_empty_hint', 'Clear one or more filters to see matching systems again.')
+                        : 'Clear one or more filters to see matching systems again.');
                 const eBtnTxt = (typeof window.getAppWording === 'function')
                     ? window.getAppWording('filter_empty_clear_btn', 'Clear filters')
                     : 'Clear filters';
                 const leftCol = document.createElement("div");
                 leftCol.className = "text-center sm:text-left";
                 const tEl = document.createElement("div");
-                tEl.className = "text-xs sm:text-sm font-extrabold text-slate-900";
+                tEl.className = "filter-empty-title text-xs sm:text-sm font-extrabold";
                 tEl.textContent = eTitle;
                 const hEl = document.createElement("p");
-                hEl.className = "text-[11px] text-slate-600 mt-0.5";
+                hEl.className = "filter-empty-hint text-[11px] mt-0.5";
                 hEl.textContent = eHint;
                 leftCol.appendChild(tEl);
                 leftCol.appendChild(hEl);
@@ -19983,23 +20327,23 @@
                             subBody.innerHTML = bodyHtml;
                             subCell.appendChild(subBody);
 
-                            // TASK 4: Wire brand cell click to proposal row toggle
+                            // TASK 4: Wire brand cell click to proposal row toggle (filter icon button stops propagation & filters Brand!)
                             if (sub.mapping === "brand") {
                                 subCell.onclick = (e) => {
-                                    if (e.target.closest('.micro-indicator')) return;
+                                    if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
                                     toggleProposalRow(absoluteIndex);
                                 };
                             } else if (sub.mapping === "price") {
                                 // Price pill routes directly to Proposal Cart
                                 subCell.onclick = (e) => {
-                                    if (e.target.closest('.micro-indicator')) return;
+                                    if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
                                     e.stopPropagation();
                                     toggleProposalRow(absoluteIndex);
                                 };
                             } else if (sub.mapping === "ahri") {
                                 // AHRI Click Interceptor: Open System Details instead of filtering
                                 subCell.onclick = (e) => {
-                                    if (e.target.closest('.micro-indicator')) return;
+                                    if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
                                     e.stopPropagation();
                                     if (typeof openSystemDetails === 'function') {
                                         const auditState = typeof window.getCurrentAuditStateForItem === 'function' ? window.getCurrentAuditStateForItem(item) : null;
@@ -20009,7 +20353,7 @@
                             } else {
                                 // Clicking the cell: select for Inspector overrides, then filter
                                 subCell.onclick = (e) => {
-                                    if (e.target.closest('.micro-indicator')) return; // Skip if indicator bar clicked
+                                    if (e.target.closest('.micro-indicator') || e.target.closest('.card-filter-btn')) return;
 
                                     // Select this body cell in the Inspector (enables local overrides)
                                     appState.selectedColIndex = c;
@@ -20020,17 +20364,46 @@
 
                                     if (isItemFiltered) return;
                                     if (sub.mapping !== "unmapped" && rawValue !== undefined) {
-                                        toggleFilter(sub.mapping, String(rawValue));
+                                        window.toggleCardQuickFilter(sub.mapping, String(rawValue));
                                     }
                                 };
                             }
 
-                            // Add indicator for filter on hover
-                            if (sub.mapping !== "unmapped" && rawValue !== undefined) {
-                                const filterTag = document.createElement("div");
-                                filterTag.className = "absolute top-1 right-1 opacity-0 group-hover/data:opacity-100 bg-blue-50 border border-blue-100 rounded p-0.5 text-blue-500 hover:text-blue-700 transition-opacity flex items-center pointer-events-none";
-                                filterTag.innerHTML = `<i data-lucide="filter" class="w-2.5 h-2.5"></i>`;
-                                subCell.appendChild(filterTag);
+                            // Part 2 (Prompts no. 62 Stage 2): Real filter icon button on every filterable card box (incl. Brand, NEVER Price or AHRI)
+                            const isCardFilterable = !!(
+                                mappingAllowed
+                                && sub.mapping !== "unmapped"
+                                && sub.mapping !== "price"
+                                && sub.mapping !== "ahri"
+                                && sub.mapping !== "taxCreditable"
+                                && rawValue !== undefined && rawValue !== null && String(rawValue).trim() !== ""
+                                && displayText !== "N/A"
+                            );
+                            if (isCardFilterable) {
+                                const visibleSubsInPill = (p.subdivisions || []).filter(s => !_isTaxOnlySub(s)).length;
+                                subCell.classList.add('has-card-filter');
+                                if (visibleSubsInPill >= 3) subCell.classList.add('is-narrow-split');
+                                if (resolvedPos === 'inline-left') subCell.classList.add('is-inline-left-filter');
+
+                                const rawStr = String(rawValue);
+                                const isValFiltered = window.isCardFilterValueActive(sub.mapping, rawStr);
+                                const fLbl = (typeof window.getFilterFieldLabel === 'function') ? window.getFilterFieldLabel(sub.mapping) : sub.mapping;
+
+                                const filterBtn = document.createElement("button");
+                                filterBtn.type = "button";
+                                filterBtn.className = "card-filter-btn" + (isValFiltered ? " is-active" : "");
+                                filterBtn.setAttribute("data-card-filter-field", sub.mapping);
+                                filterBtn.setAttribute("data-card-filter-val", rawStr);
+                                filterBtn.setAttribute("aria-pressed", isValFiltered ? "true" : "false");
+                                filterBtn.setAttribute("aria-label", isValFiltered ? `Remove ${fLbl}: ${rawStr} filter` : `Filter by ${fLbl}: ${rawStr}`);
+                                filterBtn.title = isValFiltered ? `Filtered by ${fLbl}: ${rawStr} (tap to turn off)` : `Filter by ${fLbl}: ${rawStr}`;
+                                filterBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="${isValFiltered ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>`;
+                                filterBtn.onclick = (e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    window.toggleCardQuickFilter(sub.mapping, rawStr);
+                                };
+                                subCell.appendChild(filterBtn);
                             }
 
                             // Thick high-precision micro-indicator strip for smart modals (z-10 inside isolated row so it never bleeds over sticky headers)
@@ -20177,22 +20550,67 @@
             });
         }
 
-        // Live Filters Logic
-        function toggleFilter(fieldName, val) {
-            if (!appState.activeFilters[fieldName]) {
-                appState.activeFilters[fieldName] = [];
+        // Live Filters Logic (supports Normal / Select / Exclude and 2nd-tap card icon toggle)
+        window.isCardFilterValueActive = function (fieldName, val) {
+            if (!fieldName || val === undefined || val === null) return false;
+            const rawStr = String(val).trim().toUpperCase();
+            if (fieldName === 'coastal') {
+                const mode = typeof window.getCoastalFilterMode === 'function' ? window.getCoastalFilterMode() : 'any';
+                if (rawStr === 'YES') return mode === 'only';
+                if (rawStr === 'NO') return mode === 'not';
+                return false;
+            }
+            const arr = appState && appState.activeFilters && appState.activeFilters[fieldName];
+            if (!Array.isArray(arr) || !arr.length) return false;
+            if (window.getFilterMode(fieldName) === 'exclude') return false;
+            return arr.some(v => String(v).trim().toUpperCase() === rawStr);
+        };
+
+        window.toggleCardQuickFilter = function (fieldName, val) {
+            if (!fieldName || val === undefined || val === null) return;
+            const valStr = String(val);
+            if (fieldName === 'coastal') {
+                const want = valStr.trim().toUpperCase() === 'YES' ? 'only' : (valStr.trim().toUpperCase() === 'NO' ? 'not' : 'any');
+                const cur = typeof window.getCoastalFilterMode === 'function' ? window.getCoastalFilterMode() : 'any';
+                if (typeof window.setCoastalFilterMode === 'function') {
+                    window.setCoastalFilterMode(cur === want ? 'any' : want);
+                }
+                return;
+            }
+            if (!appState.activeFilters || typeof appState.activeFilters !== 'object') appState.activeFilters = {};
+            if (!appState.activeFilterModes || typeof appState.activeFilterModes !== 'object') appState.activeFilterModes = {};
+
+            // If this field was in Exclude mode, tapping a card filter icon switches cleanly to filtering that value
+            if (window.getFilterMode(fieldName) === 'exclude') {
+                appState.activeFilters[fieldName] = [valStr];
+                appState.activeFilterModes[fieldName] = 'normal';
+                if (typeof saveAppState === 'function') saveAppState();
+                renderGrid();
+                return;
             }
 
-            const index = appState.activeFilters[fieldName].indexOf(val);
-            if (index > -1) {
-                appState.activeFilters[fieldName].splice(index, 1);
-                if (appState.activeFilters[fieldName].length === 0) {
+            const curArr = Array.isArray(appState.activeFilters[fieldName]) ? appState.activeFilters[fieldName].slice() : [];
+            const idx = curArr.findIndex(v => String(v).trim().toUpperCase() === valStr.trim().toUpperCase());
+            if (idx > -1) {
+                // 2nd tap takes that filter off again (Part 2c)
+                curArr.splice(idx, 1);
+                if (curArr.length === 0) {
                     delete appState.activeFilters[fieldName];
+                    delete appState.activeFilterModes[fieldName];
+                } else {
+                    appState.activeFilters[fieldName] = curArr;
                 }
             } else {
-                appState.activeFilters[fieldName].push(val);
+                curArr.push(valStr);
+                appState.activeFilters[fieldName] = curArr;
+                if (curArr.length > 1) appState.activeFilterModes[fieldName] = 'select';
             }
+            if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
+        };
+
+        function toggleFilter(fieldName, val) {
+            window.toggleCardQuickFilter(fieldName, val);
             closeHeaderFilterModal();
         }
 
@@ -20305,26 +20723,32 @@
 
         function removeFilter(fieldName) {
             delete appState.activeFilters[fieldName];
+            if (appState.activeFilterModes) delete appState.activeFilterModes[fieldName];
+            if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
         }
 
         function clearAllFilters() {
             appState.activeFilters = {};
+            appState.activeFilterModes = {};
             appState.resultSort = null;
             appState.resultLimit = null;
             changeoutIssuesOnly = false;
             window.syncIssuesOnlyToggle();
+            if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
         }
 
         function removeFilterValue(fieldName, val) {
             if (fieldName === 'SYSSORT') {
                 appState.resultSort = null;
+                if (typeof saveAppState === 'function') saveAppState();
                 renderGrid();
                 return;
             }
             if (fieldName === 'SYSLIMIT') {
                 appState.resultLimit = null;
+                if (typeof saveAppState === 'function') saveAppState();
                 renderGrid();
                 return;
             }
@@ -20333,6 +20757,8 @@
             if (!Array.isArray(values)) {
                 if (values === val) {
                     delete appState.activeFilters[fieldName];
+                    if (appState.activeFilterModes) delete appState.activeFilterModes[fieldName];
+                    if (typeof saveAppState === 'function') saveAppState();
                     renderGrid();
                 }
                 return;
@@ -20345,8 +20771,10 @@
 
             if (values.length === 0) {
                 delete appState.activeFilters[fieldName];
+                if (appState.activeFilterModes) delete appState.activeFilterModes[fieldName];
             }
 
+            if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
         }
 
@@ -20390,14 +20818,14 @@
             event.stopPropagation();
             closeInlineMenu();
             const menu = document.createElement('div');
-            menu.className = "absolute z-[999] bg-white border border-slate-200 rounded shadow-lg py-1 text-xs text-slate-700 w-40";
+            menu.className = "cfb-inline-menu absolute z-[999] rounded-lg shadow-xl py-1 text-xs w-44";
 
             const rect = event.currentTarget.getBoundingClientRect();
             menu.style.top = `${rect.bottom + window.scrollY + 5}px`;
 
             const vw = window.innerWidth;
             let targetLeft = rect.left + window.scrollX;
-            if (targetLeft + 160 > vw - 10) targetLeft = vw - 170;
+            if (targetLeft + 176 > vw - 10) targetLeft = vw - 186;
             menu.style.left = `${Math.max(10, targetLeft)}px`;
 
             const options = [
@@ -20409,7 +20837,8 @@
 
             options.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left px-3 py-1.5 hover:bg-slate-100 transition-colors block font-semibold";
+                btn.type = 'button';
+                btn.className = "cfb-inline-menu-item w-full text-left px-3 py-1.5 transition-colors block font-semibold cursor-pointer";
                 btn.textContent = opt.label;
                 btn.onclick = (e) => {
                     e.stopPropagation();
@@ -20432,14 +20861,14 @@
             event.stopPropagation();
             closeInlineMenu();
             const menu = document.createElement('div');
-            menu.className = "absolute z-[999] bg-white border border-slate-200 rounded shadow-lg py-1 text-xs text-slate-700 w-32";
+            menu.className = "cfb-inline-menu absolute z-[999] rounded-lg shadow-xl py-1 text-xs w-36";
 
             const rect = event.currentTarget.getBoundingClientRect();
             menu.style.top = `${rect.bottom + window.scrollY + 5}px`;
 
             const vw = window.innerWidth;
             let targetLeft = rect.left + window.scrollX;
-            if (targetLeft + 128 > vw - 10) targetLeft = vw - 138;
+            if (targetLeft + 144 > vw - 10) targetLeft = vw - 154;
             menu.style.left = `${Math.max(10, targetLeft)}px`;
 
             const isBoth = appState.resultSort && appState.resultSort.direction === 'both';
@@ -20454,7 +20883,8 @@
 
             options.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left px-3 py-1.5 hover:bg-slate-100 transition-colors block font-semibold";
+                btn.type = 'button';
+                btn.className = "cfb-inline-menu-item w-full text-left px-3 py-1.5 transition-colors block font-semibold cursor-pointer";
                 btn.textContent = opt.label;
                 btn.onclick = (e) => {
                     e.stopPropagation();
@@ -20838,21 +21268,22 @@
             st.items.forEach((item, idx) => {
                 const key = item.key;
                 const row = document.createElement('div');
-                row.className = 'flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg hover:bg-slate-100 transition-colors border-b border-slate-100 last:border-b-0';
+                row.className = 'cfb-more-row flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg transition-colors';
                 row.setAttribute('data-more-row', key);
 
                 // Left: clickable name (opens filter picker or toggles switch immediately)
                 const pickBtn = document.createElement('button');
                 pickBtn.type = 'button';
                 pickBtn.setAttribute('data-pick-field', key);
-                pickBtn.className = 'flex-1 min-w-0 text-left flex items-center gap-1 text-xs font-semibold text-slate-800 hover:text-blue-700 cursor-pointer';
+                pickBtn.className = 'cfb-more-pick flex-1 min-w-0 text-left flex items-center gap-1.5 text-xs font-semibold cursor-pointer';
                 const nameSpan = document.createElement('span');
                 nameSpan.className = 'truncate';
                 nameSpan.textContent = key === '__issuesOnly' ? ('\u26a0 ' + item.label) : item.label;
                 pickBtn.appendChild(nameSpan);
 
-                // Active badge
+                // Active badge (supports Select & Exclude labels)
                 let badgeText = '';
+                let badgeIsExclude = false;
                 if (key === '__issuesOnly' && window.isIssuesOnlyOn && window.isIssuesOnlyOn()) badgeText = 'On';
                 else if (key === '__hideFiltered' && appState.hideFiltered) badgeText = 'On';
                 else if (key === '__coastalDiff' && (appState.showCoastalDiff === undefined || appState.showCoastalDiff)) badgeText = 'On';
@@ -20862,11 +21293,12 @@
                 else if (key === '__limit' && appState.resultLimit) badgeText = String(appState.resultLimit);
                 else if (key === 'coastal' && window.getCoastalFilterMode() !== 'any') badgeText = window.formatCoastalModeLabel(window.getCoastalFilterMode());
                 else if (!key.startsWith('__') && Array.isArray(activeMap[key]) && activeMap[key].length) {
-                    badgeText = activeMap[key].length === 1 ? String(activeMap[key][0]) : (activeMap[key].length + ' chosen');
+                    badgeText = window.formatFilterValuesSummary(key, activeMap[key]);
+                    badgeIsExclude = window.getFilterMode(key) === 'exclude';
                 }
                 if (badgeText) {
                     const b = document.createElement('span');
-                    b.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 shrink-0';
+                    b.className = 'cfb-more-badge text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 max-w-[110px] truncate' + (badgeIsExclude ? ' is-exclude' : '');
                     b.textContent = badgeText;
                     pickBtn.appendChild(b);
                 }
@@ -20982,7 +21414,7 @@
 
             const pop = document.createElement('div');
             pop.id = 'filter-bar-more-popover';
-            pop.className = 'fixed z-[95] bg-white border border-slate-200 rounded-xl shadow-2xl w-[94vw] max-w-[380px] max-h-[75vh] flex flex-col overflow-hidden text-slate-800';
+            pop.className = 'cfb-more-pop fixed z-[95] rounded-xl shadow-2xl w-[94vw] max-w-[380px] max-h-[75vh] flex flex-col overflow-hidden';
 
             const vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
             const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
@@ -20997,11 +21429,11 @@
             pop.style.left = left + 'px';
 
             const hdr = document.createElement('div');
-            hdr.className = 'px-3 py-2 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0';
+            hdr.className = 'cfb-more-hdr px-3 py-2 flex items-center justify-between gap-2 shrink-0';
             hdr.innerHTML = `<span class="text-xs font-extrabold tracking-wide">Bar &amp; Logo Items (${devLabel})</span>`;
             const closeBtn = document.createElement('button');
             closeBtn.type = 'button';
-            closeBtn.className = 'text-slate-300 hover:text-white text-sm font-bold px-1 cursor-pointer';
+            closeBtn.className = 'cfb-more-close text-sm font-bold px-1 cursor-pointer';
             closeBtn.setAttribute('aria-label', 'Close');
             closeBtn.textContent = '\u00d7';
             closeBtn.onclick = () => window.closeFilterBarMorePopover();
@@ -21009,22 +21441,22 @@
             pop.appendChild(hdr);
 
             const hint = document.createElement('div');
-            hint.className = 'px-3 py-1.5 bg-slate-50 border-b border-slate-200 text-[10px] text-slate-500 shrink-0';
+            hint.className = 'cfb-more-hint px-3 py-1.5 text-[10px] shrink-0';
             hint.textContent = 'Pick one place per item (Bar, Logo, or Off) and use \u2191/\u2193 to reorder. Tap a name to use it now.';
             pop.appendChild(hint);
 
             const body = document.createElement('div');
             body.id = 'filter-bar-more-body';
-            body.className = 'p-1.5 overflow-y-auto flex-1';
+            body.className = 'cfb-more-body p-1.5 overflow-y-auto flex-1';
             window._renderFilterBarMoreBody(body);
             pop.appendChild(body);
 
             const ftr = document.createElement('div');
-            ftr.className = 'px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0';
+            ftr.className = 'cfb-more-ftr px-3 py-2 flex items-center justify-between shrink-0';
             const rstBtn = document.createElement('button');
             rstBtn.id = 'filter-bar-reset-pins-btn';
             rstBtn.type = 'button';
-            rstBtn.className = 'text-[11px] font-bold text-slate-600 hover:text-blue-600 cursor-pointer';
+            rstBtn.className = 'cfb-more-reset text-[11px] font-bold cursor-pointer';
             rstBtn.textContent = 'Reset to sheet';
             rstBtn.onclick = (ev) => {
                 ev.stopPropagation();
@@ -21033,7 +21465,7 @@
             };
             const doneBtn = document.createElement('button');
             doneBtn.type = 'button';
-            doneBtn.className = 'px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold cursor-pointer';
+            doneBtn.className = 'cfb-more-done px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer';
             doneBtn.textContent = 'Done';
             doneBtn.onclick = () => window.closeFilterBarMorePopover();
             ftr.appendChild(rstBtn);
@@ -21252,19 +21684,21 @@
                 return wrap;
             }
 
-            // 7. Standard Price Book filter field chip
+            // 7. Standard Price Book filter field chip (shows "3 Ton, 4 Ton" or "not 5 Ton" with distinct Exclude style)
             const vals = Array.isArray(activeMap[key]) ? activeMap[key] : (activeMap[key] ? [activeMap[key]] : []);
             const isActive = vals.length > 0;
+            const isExclude = isActive && window.getFilterMode(key) === 'exclude';
             const label = item.label || window.getFilterFieldLabel(key);
-            const valText = !isActive ? anyWord : (vals.length === 1 ? String(vals[0]) : `${vals.length} chosen`);
+            const valText = !isActive ? anyWord : window.formatFilterValuesSummary(key, vals);
 
             const chip = document.createElement('div');
             chip.setAttribute('data-filter-chip', key);
             chip.setAttribute('data-active', isActive ? '1' : '0');
+            chip.setAttribute('data-filter-mode', isActive ? window.getFilterMode(key) : 'normal');
             chip.setAttribute('role', 'button');
             chip.setAttribute('tabindex', '0');
-            chip.className = 'cfb-chip' + (isActive ? ' cfb-chip-active' : '');
-            chip.title = `Filter by ${label}`;
+            chip.className = 'cfb-chip' + (isExclude ? ' cfb-chip-exclude' : (isActive ? ' cfb-chip-active' : ''));
+            chip.title = isExclude ? `Excluding ${label}: ${vals.join(', ')}` : `Filter by ${label}`;
 
             const txt = document.createElement('span');
             txt.textContent = `${label}: ${valText} \u25be`;
@@ -21375,8 +21809,7 @@
                         parts.push('Coastal: ' + window.formatCoastalModeLabel(window.getCoastalFilterMode()));
                     } else {
                         const vals = Array.isArray(activeMap[k]) ? activeMap[k] : [activeMap[k]];
-                        const valTxt = vals.length === 1 ? String(vals[0]) : (vals.length + ' chosen');
-                        parts.push(window.getFilterFieldLabel(k) + ': ' + valTxt);
+                        parts.push(window.getFilterFieldLabel(k) + ': ' + window.formatFilterValuesSummary(k, vals));
                     }
                 });
                 if (issuesOn && canSeeIssues) parts.push('\u26a0 ' + w('chip_issues_only', 'Issues only'));
@@ -21619,7 +22052,7 @@
 
         // ── PROFILE MANAGER ("My layouts", Prompts no. 52 Part 1d / 1f) ──────────────────────────────────
         const _LAYOUT_EXCLUDED_KEYS = [
-            'activeFilters', 'resultSort', 'resultLimit', 'savedSelectedSystems',
+            'activeFilters', 'activeFilterModes', 'resultSort', 'resultLimit', 'savedSelectedSystems',
             'scratchpads', 'projectDetails', 'page2State', 'smartScopeState',
             'customerData', 'proposalData', 'jobData', 'quoteData', 'pricingData', 'prices'
         ];
@@ -21829,11 +22262,13 @@
             const bundle = _unpackProfileBundle(profiles[name]);
             if (bundle) {
                 const preservedFilters = appState.activeFilters || {};
+                const preservedModes = appState.activeFilterModes || {};
                 const preservedSort = appState.resultSort || null;
                 const preservedLimit = appState.resultLimit || null;
 
                 appState = bundle.layoutState;
                 appState.activeFilters = preservedFilters;
+                appState.activeFilterModes = preservedModes;
                 appState.resultSort = preservedSort;
                 appState.resultLimit = preservedLimit;
 
@@ -21998,7 +22433,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.28.00',
+                appVersion: 'v10.29.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -22008,7 +22443,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.28.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.29.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -22032,7 +22467,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.28.00',
+                appVersion: 'v10.29.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -22041,7 +22476,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.28.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.29.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -22494,6 +22929,12 @@
             }
             if (intents.filters !== undefined) {
                 appState.activeFilters = intents.filters;
+                if (!appState.activeFilterModes || typeof appState.activeFilterModes !== 'object') appState.activeFilterModes = {};
+                Object.keys(appState.activeFilterModes).forEach(k => {
+                    if (!appState.activeFilters[k] || !appState.activeFilters[k].length) {
+                        delete appState.activeFilterModes[k];
+                    }
+                });
                 changed = true;
             }
             if (intents.sort !== undefined) {
@@ -33351,7 +33792,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.28.00';
+            const APP_VERSION = 'v10.29.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -33661,7 +34102,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.28.00';
+            const APP_VERSION = 'v10.29.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -35793,7 +36234,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.28.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.29.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -36459,7 +36900,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.28.00',
+                version: 'v10.29.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -36536,7 +36977,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.28.00';
+            const APP_VERSION = 'v10.29.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
