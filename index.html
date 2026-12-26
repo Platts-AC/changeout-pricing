@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.41.00 · 2026-12-26 08:40 | Prompts no. 71 Stage 1: Unlimited Stack/Split, Side-Coupled Width, Always-On Remove/Move & Auto-Cleanup -->
+<!-- Changeout Lookup v10.42.00 · 2026-12-26 09:05 | Prompts no. 71 Stage 2: Attach a Column (Reusable), Purple Stack Lines Stop at Price, Phone Capacity >=10px -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.41.00</title>
+    <title>Changeout Lookup v10.42.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2403,6 +2403,26 @@
         body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-col-box]::after {
             border-color: rgba(2, 132, 199, 0.50);
         }
+        /* Prompts no. 71 Stage 2 Item 6 (I-165): Seamlessly attached columns (dark & daylight) + dashed blue seam when Pencil ON */
+        #canvasGrid [data-edit-col-box][data-attach-left="1"] {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            border-left-width: 0 !important;
+        }
+        #canvasGrid [data-edit-col-box][data-attach-right="1"] {
+            border-top-right-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            border-right-width: 0 !important;
+        }
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-col-box][data-attach-right="1"]::after {
+            border-right-width: 0;
+        }
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-col-box][data-attach-left="1"]::after {
+            border-left: 2px dashed rgba(56, 189, 248, 0.85);
+        }
+        body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-col-box][data-attach-left="1"]::after {
+            border-left-color: rgba(2, 132, 199, 0.85);
+        }
         body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-line] {
             position: relative;
         }
@@ -2573,7 +2593,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.41.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.42.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2847,7 +2867,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.41.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.42.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -10740,7 +10760,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.41.00',
+                appVersion: 'v10.42.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10934,7 +10954,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.41.00_${stamp}.json`;
+                `platts_config_v10.42.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -21445,21 +21465,71 @@
                 }
             }
 
-            // Reusable Stack-band dashed overlay renderer for CSS Grid merged columns (Item 4a/4b: 0px layout shift)
+            // Reusable Stack-band dashed overlay renderer for CSS Grid merged columns (Item 4a/4b + no. 71 Item 7a: stops at multi-stack box edges!)
             function renderStackOverlays(colEl, layout) {
                 if (!colEl || !layout || !layout.hasMerges || !Array.isArray(layout.rowTracks)) return;
-                const sum = layout.rowTracks.reduce((a, b) => a + b, 0) || 1;
-                let acc = 0;
-                layout.rowTracks.forEach((rw, idx) => {
-                    const topPct = (acc / sum) * 100;
-                    const hPct = (rw / sum) * 100;
-                    acc += rw;
+                const rowTracks = layout.rowTracks;
+                const colTracks = (Array.isArray(layout.colTracks) && layout.colTracks.length) ? layout.colTracks : [1];
+                const R = rowTracks.length;
+                const C = colTracks.length;
+                const rSum = rowTracks.reduce((a, b) => a + b, 0) || 1;
+                const cSum = colTracks.reduce((a, b) => a + b, 0) || 1;
+                const rTop = [], rBot = [];
+                let rAcc = 0;
+                for (let r = 0; r < R; r++) {
+                    rTop.push((rAcc / rSum) * 100);
+                    rAcc += rowTracks[r];
+                    rBot.push((rAcc / rSum) * 100);
+                }
+                const cLeft = [], cRight = [];
+                let cAcc = 0;
+                for (let c = 0; c < C; c++) {
+                    cLeft.push((cAcc / cSum) * 100);
+                    cAcc += colTracks[c];
+                    cRight.push((cAcc / cSum) * 100);
+                }
+
+                // Mark grid tracks covered by any multi-row box (rowEnd - rowStart > 1) so inner stack lines stop cleanly at its edge!
+                const coveredMulti = Array.from({ length: R }, () => Array(C).fill(false));
+                const multiCells = [];
+                (layout.cells || []).forEach(cell => {
+                    const rs = Math.max(0, (cell.gridRowStart || 1) - 1);
+                    const re = Math.min(R, (cell.gridRowEnd || (rs + 2)) - 1);
+                    const cs = Math.max(0, (cell.gridColStart || 1) - 1);
+                    const ce = Math.min(C, (cell.gridColEnd || (cs + 2)) - 1);
+                    if (re - rs > 1) {
+                        multiCells.push({ rs, re, cs, ce });
+                        for (let r = rs; r < re; r++) {
+                            for (let c = cs; c < ce; c++) coveredMulti[r][c] = true;
+                        }
+                    }
+                });
+
+                const appendBand = (idxTag, x0, x1, y0, y1) => {
                     const band = document.createElement('div');
                     band.className = 'cew-stack-band-overlay';
-                    band.setAttribute('data-stack-band', String(idx));
-                    band.style.top = `calc(${topPct.toFixed(4)}% + 1px)`;
-                    band.style.height = `calc(${hPct.toFixed(4)}% - 2px)`;
+                    band.setAttribute('data-stack-band', String(idxTag));
+                    band.style.left = `calc(${x0.toFixed(4)}% + 1px)`;
+                    band.style.right = 'auto';
+                    band.style.width = `calc(${(x1 - x0).toFixed(4)}% - 2px)`;
+                    band.style.top = `calc(${y0.toFixed(4)}% + 1px)`;
+                    band.style.height = `calc(${(y1 - y0).toFixed(4)}% - 2px)`;
                     colEl.appendChild(band);
+                };
+
+                for (let r = 0; r < R; r++) {
+                    let c = 0;
+                    while (c < C) {
+                        while (c < C && coveredMulti[r][c]) c++;
+                        if (c >= C) break;
+                        const cStart = c;
+                        while (c < C && !coveredMulti[r][c]) c++;
+                        const cEnd = c - 1;
+                        appendBand(r, cLeft[cStart], cRight[cEnd], rTop[r], rBot[r]);
+                    }
+                }
+                multiCells.forEach((mc, i) => {
+                    appendBand(`m${i}`, cLeft[mc.cs], cRight[mc.ce - 1], rTop[mc.rs], rBot[mc.re - 1]);
                 });
             }
 
@@ -22528,7 +22598,11 @@
                 // If removing ALL boxes in this column -> remove the column itself (if > 1 column!)
                 if (matched.length >= info.rects.length) {
                     if (activeCnt <= 1) return { ok: false, reason: 'Keep at least 1 box on the row' };
-                    columns.splice(colIdx, 1);
+                    if (window.ColumnGridAttach && typeof window.ColumnGridAttach.preservePairsAcrossMutation === 'function') {
+                        window.ColumnGridAttach.preservePairsAcrossMutation(columns, () => { columns.splice(colIdx, 1); });
+                    } else {
+                        columns.splice(colIdx, 1);
+                    }
                     return { ok: true, removedColumn: true, nextColCount: activeCnt - 1, c: Math.max(0, colIdx - 1), p: 0, s: 0 };
                 }
 
@@ -22715,9 +22789,16 @@
                 const cnt = Math.min(colCount || columns.length, columns.length);
                 if (scope === 'column') {
                     const dstC = dir === 'left' ? colIdx - 1 : colIdx + 1;
-                    const tmp = columns[colIdx];
-                    columns[colIdx] = columns[dstC];
-                    columns[dstC] = tmp;
+                    const doSwap = () => {
+                        const tmp = columns[colIdx];
+                        columns[colIdx] = columns[dstC];
+                        columns[dstC] = tmp;
+                    };
+                    if (window.ColumnGridAttach && typeof window.ColumnGridAttach.preservePairsAcrossMutation === 'function') {
+                        window.ColumnGridAttach.preservePairsAcrossMutation(columns, doSwap);
+                    } else {
+                        doSwap();
+                    }
                     return { ok: true, c: dstC, p: 0, s: 0 };
                 }
                 const col = columns[colIdx];
@@ -22919,6 +23000,118 @@
                 removeBoxes, addBeside, addBelow, evaluateMoveArrows, moveArrow,
                 evaluateJoinAbove, joinStackAbove
             };
+        })();
+
+        // =========================================================================
+        // Prompts no. 71 Stage 2 Item 6 (I-165): Reusable Column Attach Module
+        // Attaches adjacent columns seamlessly (0 gap, 0 inner border/radius, outer
+        // round corners kept, gap split between the 2 columns so row width stays).
+        // Separate per device (attachLeft / attachLeftMobile), 100% reusable for no. 72!
+        // =========================================================================
+        window.ColumnGridAttach = (function () {
+            function currentDev() {
+                return (typeof window !== 'undefined' && window.innerWidth <= 767) ? 'phone' : 'desktop';
+            }
+            function propFor(dev) {
+                const d = dev || currentDev();
+                return d === 'phone' ? 'attachLeftMobile' : 'attachLeft';
+            }
+            function isAttachedLeft(cols, cnt, c, dev) {
+                if (!Array.isArray(cols)) return false;
+                const n = Math.min(cnt || cols.length, cols.length);
+                if (c <= 0 || c >= n) return false;
+                return !!(cols[c] && cols[c][propFor(dev)]);
+            }
+            function isAttachedRight(cols, cnt, c, dev) {
+                if (!Array.isArray(cols)) return false;
+                const n = Math.min(cnt || cols.length, cols.length);
+                if (c < 0 || c >= n - 1) return false;
+                return !!(cols[c + 1] && cols[c + 1][propFor(dev)]);
+            }
+            function setAttached(cols, cnt, c, side, on, dev) {
+                if (!Array.isArray(cols)) return false;
+                const n = Math.min(cnt || cols.length, cols.length);
+                const prop = propFor(dev);
+                const targetIdx = (side === 'right') ? (c + 1) : c;
+                if (targetIdx <= 0 || targetIdx >= n || !cols[targetIdx]) return false;
+                if (on) cols[targetIdx][prop] = true;
+                else delete cols[targetIdx][prop];
+                return true;
+            }
+            function sanitize(cols) {
+                if (!Array.isArray(cols)) return;
+                for (let i = 0; i < cols.length; i++) {
+                    const col = cols[i];
+                    if (!col) continue;
+                    if (i === 0) {
+                        delete col.attachLeft;
+                        delete col.attachLeftMobile;
+                    } else {
+                        if (col.attachLeft) col.attachLeft = true; else delete col.attachLeft;
+                        if (col.attachLeftMobile) col.attachLeftMobile = true; else delete col.attachLeftMobile;
+                    }
+                }
+            }
+            function preservePairsAcrossMutation(cols, mutateFn) {
+                if (!Array.isArray(cols) || typeof mutateFn !== 'function') return;
+                const capture = (prop) => {
+                    const pairs = [];
+                    for (let i = 1; i < cols.length; i++) {
+                        if (cols[i] && cols[i][prop] && cols[i - 1]) {
+                            pairs.push([cols[i - 1], cols[i]]);
+                        }
+                    }
+                    return pairs;
+                };
+                const deskPairs = capture('attachLeft');
+                const mobPairs = capture('attachLeftMobile');
+                const ret = mutateFn();
+                const restore = (prop, pairs) => {
+                    for (let i = 0; i < cols.length; i++) {
+                        if (!cols[i]) continue;
+                        if (i === 0) { delete cols[i][prop]; continue; }
+                        const kept = pairs.some(([a, b]) =>
+                            (a === cols[i - 1] && b === cols[i]) || (a === cols[i] && b === cols[i - 1])
+                        );
+                        if (kept) cols[i][prop] = true;
+                        else delete cols[i][prop];
+                    }
+                };
+                restore('attachLeft', deskPairs);
+                restore('attachLeftMobile', mobPairs);
+                return ret;
+            }
+            function applyRowLayout(rowEl, entries, gapPx, dev) {
+                if (!rowEl || !Array.isArray(entries) || !entries.length) return;
+                const prop = propFor(dev);
+                const g = Math.max(0, Number(gapPx) || 0);
+                let anyAttached = false;
+                for (let i = 1; i < entries.length; i++) {
+                    if (entries[i].col && entries[i].col[prop]) { anyAttached = true; break; }
+                }
+                if (!anyAttached) {
+                    rowEl.style.gap = `${g}px`;
+                    entries.forEach(e => {
+                        e.el.style.marginLeft = '';
+                        e.el.style.flex = `${e.col.flexWeight} 1 ${e.basisPx}px`;
+                        e.el.removeAttribute('data-attach-left');
+                        e.el.removeAttribute('data-attach-right');
+                    });
+                    return;
+                }
+                rowEl.style.gap = '0px';
+                for (let i = 0; i < entries.length; i++) {
+                    const e = entries[i];
+                    const attL = i > 0 && !!(e.col && e.col[prop]);
+                    const attR = i < entries.length - 1 && !!(entries[i + 1].col && entries[i + 1].col[prop]);
+                    const extraGap = (attL ? g / 2 : 0) + (attR ? g / 2 : 0);
+                    e.el.style.marginLeft = (i > 0 && !attL) ? `${g}px` : '0px';
+                    e.el.style.flex = `${e.col.flexWeight} 1 ${e.basisPx + extraGap}px`;
+                    if (attL) e.el.setAttribute('data-attach-left', '1'); else e.el.removeAttribute('data-attach-left');
+                    if (attR) e.el.setAttribute('data-attach-right', '1'); else e.el.removeAttribute('data-attach-right');
+                }
+            }
+            return { currentDev, propFor, isAttachedLeft, isAttachedRight, setAttached, sanitize, preservePairsAcrossMutation, applyRowLayout };
         })();
 
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
@@ -23137,6 +23330,8 @@
             // Left row label column removed â€” full-width layout
 
             // Header cells
+            if (window.ColumnGridAttach) window.ColumnGridAttach.sanitize(appState.columns);
+            const headerEntries = [];
             for (let c = 0; c < appState.colCount; c++) {
                 const col = appState.columns[c];
                 if (_isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
@@ -23158,6 +23353,7 @@
                 headerCell.style.flex = `${col.flexWeight} 1 ${flexBasisPx}px`;
                 headerCell.style.height = `${appState.universalHeight}px`;
                 headerCell.setAttribute('data-edit-col-box', String(c));
+                headerEntries.push({ col, el: headerCell, basisPx: flexBasisPx, c });
 
                 const appendHeaderSubCell = (parentEl, pIdx, sIdx, sub, hasLeftBorder, hasTopBorder, gridCellSpec) => {
                     const subCell = document.createElement("div");
@@ -23277,6 +23473,9 @@
 
                 headerRow.appendChild(headerCell);
             }
+            if (window.ColumnGridAttach) {
+                window.ColumnGridAttach.applyRowLayout(headerRow, headerEntries, appState.colGap);
+            }
 
             headerDetails.appendChild(headerRow);
             canvas.appendChild(headerDetails);
@@ -23359,6 +23558,7 @@
                 // Left row badge col removed â€” full-width layout
 
                 // Render each column cell matching the Pills/Subdivisions matrix structure!
+                const dataEntries = [];
                 for (let c = 0; c < appState.colCount; c++) {
                     const col = appState.columns[c];
                     if (_isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
@@ -23382,6 +23582,7 @@
                     dataCell.style.height = `${appState.universalHeight}px`;
                     dataCell.setAttribute('data-edit-col-box', String(c));
                     dataCell.setAttribute('data-edit-row', String(rIndex));
+                    dataEntries.push({ col, el: dataCell, basisPx: flexBasisPx, c });
 
                     const appendDataSubCell = (parentEl, pIdx, sIdx, sub, hasLeftBorder, hasTopBorder, gridCellSpec) => {
                             const subCell = document.createElement("div");
@@ -23928,6 +24129,9 @@
 
                     rowEl.appendChild(dataCell);
                 }
+                if (window.ColumnGridAttach) {
+                    window.ColumnGridAttach.applyRowLayout(rowEl, dataEntries, appState.colGap);
+                }
 
                 canvas.appendChild(rowEl);
             });
@@ -24042,8 +24246,9 @@
                         }
                     }
                 }
-                // Prompts no. 70 Stage 3 Item 7b (I-157): Filter signs must never lie on top of text in narrow phone boxes
-                if (isPhone && !chosen && bestArea > 0 && !btn.classList.contains('is-active')) {
+                // Prompts no. 70 Stage 3 + no. 71 Stage 2 Item 7b (I-164): Filter signs must never crowd or cover text in narrow phone boxes
+                const isNarrowPhoneCell = isPhone && (cellRect.width < 68 || (body.getAttribute('data-stacked-fallback') === '1' && cellRect.width < 76));
+                if (isPhone && !btn.classList.contains('is-active') && (isNarrowPhoneCell || (!chosen && bestArea > 0))) {
                     btn.style.display = 'none';
                     return;
                 }
@@ -24670,9 +24875,11 @@
 
                         // Step 2: Only shrink if STILL overflowing after side-padding reduction!
                         // Shrink overflowing slots down to 7px floor (never shrink Price below 10px unless truly wider than box).
+                        const initDatFs = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
+                        const initLblFs = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
                         if (isHorizOver(0.5) || measureScrollH() > ch + 1) {
-                            let curDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
-                            let curLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
+                            let curDat = initDatFs;
+                            let curLbl = initLblFs;
                             let curPrc = priceEl ? (parseFloat(getComputedStyle(priceEl).fontSize) || 16) : 0;
                             let curBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
                             let curCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
@@ -24724,10 +24931,13 @@
                             }
                         }
 
-                        // Step 3: If an ultra-narrow phone cell STILL overflows at 7px:
-                        // stack inline label above value, and ONLY allow character wrap on data values (NEVER break labels mid-word!)
-                        if (isHorizOver()) {
-                            if (isInlineCenter && labelSlot && dataSlot) {
+                        // Step 3 (incl. Prompts no. 71 Item 7b): If an ultra-narrow phone inline cell STILL overflows OR crushed value below 10px
+                        // while having vertical room to stack: stack label above value, restore full-width value size, and re-fit cleanly!
+                        const curDatAfterStep2 = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 12;
+                        const isInlineLayout = !!(labelSlot && dataSlot && (isInlineCenter || body.classList.contains('flex-row')));
+                        const shouldStackForSize = isInlineLayout && ch >= 24 && initDatFs >= 10 && curDatAfterStep2 < 10;
+                        if (isHorizOver() || shouldStackForSize) {
+                            if (isInlineLayout) {
                                 stackedInlineFallback = true;
                                 body.removeAttribute('data-inline-center');
                                 body.classList.remove('is-inline-pushed');
@@ -24741,11 +24951,36 @@
                                 labelSlot.style.transform = 'none';
                                 labelSlot.style.left = '';
                                 labelSlot.style.maxWidth = '100%';
+                                labelSlot.style.lineHeight = '1.0';
                                 dataSlot.style.position = 'static';
                                 dataSlot.style.height = 'auto';
                                 dataSlot.style.paddingLeft = '0px';
                                 dataSlot.style.paddingRight = '0px';
                                 dataSlot.style.justifyContent = 'center';
+                                dataSlot.style.lineHeight = '1.05';
+
+                                // Restore value & label size and re-fit inside the full freed width!
+                                let sDat = initDatFs;
+                                let sLbl = initLblFs;
+                                dataSlot.style.fontSize = sDat + 'px';
+                                labelSlot.style.fontSize = sLbl + 'px';
+                                for (let step = 0; step < 16 && (isHorizOver(-0.5) || measureScrollH() > ch + 1); step++) {
+                                    let moved = false;
+                                    const vOver = measureScrollH() > ch + 1;
+                                    const lblOver = isSlotHorizOver(labelSlot, -0.5);
+                                    const datOver = isSlotHorizOver(dataSlot, -0.5);
+                                    if (sLbl > 7 && (lblOver || vOver)) {
+                                        sLbl = Math.max(7, Math.round((sLbl * 0.90) * 10) / 10);
+                                        labelSlot.style.fontSize = sLbl + 'px';
+                                        moved = true;
+                                    }
+                                    if (sDat > 7 && (datOver || (vOver && sLbl <= 7.5))) {
+                                        sDat = Math.max(7, Math.round((sDat * 0.90) * 10) / 10);
+                                        dataSlot.style.fontSize = sDat + 'px';
+                                        moved = true;
+                                    }
+                                    if (!moved) break;
+                                }
                             }
                             if (isSlotHorizOver(dataSlot)) {
                                 body.querySelectorAll('.grid-data-slot span:not(.grid-price-value), .grid-data-slot a').forEach(sp => {
@@ -29933,6 +30168,7 @@
                 _pushUndoSnapshot();
                 cewState.arrangeMsg = '';
                 cewState.pendingJoin = null;
+                cewState.pendingDrop = null;
                 const fresh = _makeFreshSub();
                 const insertC = Math.min(curCnt, pk.c + 1);
                 const newCol = {
@@ -29943,12 +30179,54 @@
                     masterLabelPos: 'inline-left',
                     pills: [{ heightWeight: 1, subdivisions: [fresh] }]
                 };
-                appState.columns.splice(insertC, 0, newCol);
+                if (window.ColumnGridAttach && typeof window.ColumnGridAttach.preservePairsAcrossMutation === 'function') {
+                    window.ColumnGridAttach.preservePairsAcrossMutation(appState.columns, () => {
+                        appState.columns.splice(insertC, 0, newCol);
+                    });
+                } else {
+                    appState.columns.splice(insertC, 0, newCol);
+                }
                 appState.colCount = curCnt + 1;
                 _retagColumns();
                 cewState.justAddedSubId = fresh.id;
+                cewState.justAddedColIdx = insertC;
                 cewState.scope = 'box';
                 _pickSingleSub(insertC, 0, 0);
+                _commitLayoutChange();
+                window.syncCardEditSelectionHighlights();
+            }
+
+            // Prompts no. 71 Stage 2 Item 6 (I-165): Attach a column left / right (per-device)
+            function _arrangeToggleAttach(side) {
+                if (!window.ColumnGridAttach) return;
+                const picks = _ensureValidPicked();
+                const pk = picks[0];
+                if (!pk) return;
+                const cnt = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
+                const dev = _devKind();
+                const curOn = (side === 'right')
+                    ? window.ColumnGridAttach.isAttachedRight(appState.columns, cnt, pk.c, dev)
+                    : window.ColumnGridAttach.isAttachedLeft(appState.columns, cnt, pk.c, dev);
+                if (side === 'left' && pk.c <= 0) return;
+                if (side === 'right' && pk.c >= cnt - 1) return;
+                _pushUndoSnapshot();
+                cewState.arrangeMsg = '';
+                cewState.justAddedColIdx = null;
+                window.ColumnGridAttach.setAttached(appState.columns, cnt, pk.c, side, !curOn, dev);
+                _commitLayoutChange();
+                window.syncCardEditSelectionHighlights();
+            }
+
+            function _arrangeAttachNewColLeft() {
+                if (!window.ColumnGridAttach) return;
+                const c = cewState.justAddedColIdx;
+                const cnt = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
+                if (!Number.isFinite(c) || c <= 0 || c >= cnt) return;
+                const dev = _devKind();
+                _pushUndoSnapshot();
+                cewState.arrangeMsg = '';
+                cewState.justAddedColIdx = null;
+                window.ColumnGridAttach.setAttached(appState.columns, cnt, c, 'left', true, dev);
                 _commitLayoutChange();
                 window.syncCardEditSelectionHighlights();
             }
@@ -31303,6 +31581,32 @@
                     `;
                 }
 
+                const _renderAttachColSection = () => {
+                    if (!window.ColumnGridAttach) return '';
+                    const cntAll = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
+                    if (cntAll <= 1) return '';
+                    const cIdx = firstPick.c;
+                    const attL = window.ColumnGridAttach.isAttachedLeft(appState.columns, cntAll, cIdx, dev);
+                    const attR = window.ColumnGridAttach.isAttachedRight(appState.columns, cntAll, cIdx, dev);
+                    const canL = cIdx > 0;
+                    const canR = cIdx < cntAll - 1;
+                    return `
+                        <div class="cew-card-sec" data-cew-attach-sec="1">
+                            <span class="cew-sec-lbl">Attach a column</span>
+                            <div class="flex flex-col gap-1.5">
+                                <button type="button" class="cew-arrange-btn w-full justify-between ${attL ? 'is-add' : ''}" data-cew-attach="left" aria-pressed="${attL ? 'true' : 'false'}" ${canL ? '' : 'disabled'} title="${canL ? (attL ? 'Detach from the column on the left' : 'Attach to the column on the left (no gap or inner border)') : 'Already the leftmost column'}">
+                                    <span>Attach to the column on the left</span>
+                                    <span class="text-[10px] font-extrabold">${attL ? 'ON' : 'OFF'}</span>
+                                </button>
+                                <button type="button" class="cew-arrange-btn w-full justify-between ${attR ? 'is-add' : ''}" data-cew-attach="right" aria-pressed="${attR ? 'true' : 'false'}" ${canR ? '' : 'disabled'} title="${canR ? (attR ? 'Detach from the column on the right' : 'Attach to the column on the right (no gap or inner border)') : 'Already the rightmost column'}">
+                                    <span>Attach to the column on the right</span>
+                                    <span class="text-[10px] font-extrabold">${attR ? 'ON' : 'OFF'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                };
+
                 let html = '';
                 if (cewState.half === 'box') {
                     // Prompts no. 70 Item 5 (I-162): Order from big to small:
@@ -31404,6 +31708,9 @@
                                     </div>` : ''}
                                 </div>
                             `;
+                        }
+                        if (cewState.scope === 'column') {
+                            html += _renderAttachColSection();
                         }
                     }
 
@@ -31838,7 +32145,11 @@
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addBelow" ${guard.addBelowOk ? '' : 'disabled'} title="${_esc(guard.addBelowReason || 'Add stack below')}">+ Below</button>
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addCol" ${cnt >= 8 ? 'disabled' : ''} title="${cnt >= 8 ? 'Maximum of 8 columns reached' : 'Add a column'}">+ Column</button>
                                 </div>
+                                ${(cewState.justAddedColIdx === firstPick.c && firstPick.c > 0 && window.ColumnGridAttach && !window.ColumnGridAttach.isAttachedLeft(appState.columns, cnt, firstPick.c, dev)) ? `
+                                <button type="button" id="cew-attach-new-col-left" class="cew-arrange-btn is-add w-full mt-1" data-cew-attach-new-left="1" title="Attach this new column to the column on its left">Attach to the left?</button>` : ''}
                             </div>
+
+                            ${(isColScope || cewState.scope === 'box') ? _renderAttachColSection() : ''}
 
                             <div class="cew-card-sec">
                                 <span class="cew-sec-lbl">Join boxes</span>
@@ -32209,6 +32520,10 @@
                         `;
                     }
 
+                    if (cewState.scope === 'column') {
+                        html += _renderAttachColSection();
+                    }
+
                     html += `</div>`;
                 }
 
@@ -32472,6 +32787,13 @@
                         else if (a === 'remove') _arrangeRemove();
                     });
                 });
+                body.querySelectorAll('[data-cew-attach]').forEach(btn => {
+                    btn.addEventListener('click', () => _arrangeToggleAttach(btn.getAttribute('data-cew-attach')));
+                });
+                const quickAttBtn = body.querySelector('[data-cew-attach-new-left]');
+                if (quickAttBtn) {
+                    quickAttBtn.addEventListener('click', () => _arrangeAttachNewColLeft());
+                }
                 body.querySelectorAll('[data-cew-join-keep]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const k = btn.getAttribute('data-cew-join-keep');
@@ -33259,7 +33581,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.41.00',
+                appVersion: 'v10.42.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -33269,7 +33591,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.41.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.42.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -33293,7 +33615,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.41.00',
+                appVersion: 'v10.42.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -33302,7 +33624,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.41.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.42.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -44636,7 +44958,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.41.00';
+            const APP_VERSION = 'v10.42.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -44946,7 +45268,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.41.00';
+            const APP_VERSION = 'v10.42.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -47078,7 +47400,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.41.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.42.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -47747,7 +48069,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.41.00',
+                version: 'v10.42.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -47824,7 +48146,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.41.00';
+            const APP_VERSION = 'v10.42.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
