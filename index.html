@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.00 · 2026-12-26 11:54 | Prompts no. 73 Stage 2: Phone Edit Window Without Hunting -->
+<!-- Changeout Lookup v10.44.01 · 2026-12-26 12:16 | Prompts no. 73 L74 Addition: Manual Nudge Always Wins Over Auto Overlap -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.00</title>
+    <title>Changeout Lookup v10.44.01</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2896,7 +2896,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.01</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3170,7 +3170,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.01</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11094,7 +11094,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.00',
+                appVersion: 'v10.44.01',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11288,7 +11288,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.00_${stamp}.json`;
+                `platts_config_v10.44.01_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -25205,7 +25205,18 @@
                     p.dataSlot.style.paddingRight = '6px';
                 }
 
-                // Prompts no. 68 Item 2b + no. 70 Item 1 (I-160): 9-spot overlay collision avoidance (batched reset -> read -> write)
+                const _hasManualNudgeInBox = (bodyEl) => {
+                    if (!bodyEl) return false;
+                    const els = bodyEl.querySelectorAll('[data-nudge-x], [data-nudge-y]');
+                    for (let ni = 0; ni < els.length; ni++) {
+                        const nx = Number(els[ni].getAttribute('data-nudge-x')) || 0;
+                        const ny = Number(els[ni].getAttribute('data-nudge-y')) || 0;
+                        if (nx !== 0 || ny !== 0) return true;
+                    }
+                    return false;
+                };
+
+                // Prompts no. 68 Item 2b + no. 70 Item 1 (I-160) + no. 73 L74: 9-spot overlay collision avoidance (skipped if price box has a manual nudge!)
                 const spotList = [];
                 grid.querySelectorAll('.grid-subcell-body[data-spot-layout="1"]').forEach(body => {
                     const labelSlot = body.querySelector('.grid-label-slot');
@@ -25217,6 +25228,7 @@
                     if (dataSlot.style.paddingBottom) dataSlot.style.paddingBottom = '';
                     if (dataSlot.style.justifyContent) dataSlot.style.justifyContent = '';
                     if (dataSlot.style.alignItems) dataSlot.style.alignItems = '';
+                    if (body.querySelector('[data-price-shell="1"]') && _hasManualNudgeInBox(body)) return;
                     spotList.push({ body, labelSlot, dataSlot });
                 });
                 const spotWrites = [];
@@ -25599,6 +25611,17 @@
                     return false;
                 };
 
+                const _boxHasManualNudge = (bodyEl) => {
+                    if (!bodyEl) return false;
+                    const els = bodyEl.querySelectorAll('[data-nudge-x], [data-nudge-y]');
+                    for (let ni = 0; ni < els.length; ni++) {
+                        const nx = Number(els[ni].getAttribute('data-nudge-x')) || 0;
+                        const ny = Number(els[ni].getAttribute('data-nudge-y')) || 0;
+                        if (nx !== 0 || ny !== 0) return true;
+                    }
+                    return false;
+                };
+
                 const allPhoneBodies = onlyPriceCells
                     ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
                     : Array.from(grid.querySelectorAll('.grid-subcell-body'));
@@ -25619,23 +25642,25 @@
                     const siteTagEl = body.querySelector('.site-tag-badge:not(.cew-badge-hidden)');
                     const isInlineCenter = body.getAttribute('data-inline-center') === '1';
                     const isSpotLayout = body.getAttribute('data-spot-layout') === '1';
+                    const hasManualNudge = !!(priceShell && _boxHasManualNudge(body));
                     const scrollH = ((isInlineCenter || isSpotLayout) && dataSlot)
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
                     const bdgOver = !!(badgeBtn && badgeBtn.scrollWidth > (cw - 6));
-                    const lblOv = !!(priceShell && labelSlot && _checkLabelContentOverlap(labelSlot, priceShell));
-                    const meta = { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout };
+                    // Prompts!L74: Item 8 automatic label-overlap help ONLY runs when nothing in the price box was nudged by hand
+                    const lblOv = !!(priceShell && labelSlot && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
+                    const meta = { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout, hasManualNudge };
                     bodyMeta.push(meta);
                     if (bdgOver || scrollH > ch + 1 || lblOv) {
                         vertWork.push({ ...meta, bdgOver, vOver: scrollH > ch + 1, lblOv });
                     }
                 }
                 for (let i = 0; i < vertWork.length; i++) {
-                    const { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout } = vertWork[i];
+                    const { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout, hasManualNudge } = vertWork[i];
                     const measureScrollH = () => ((isInlineCenter || isSpotLayout) && dataSlot)
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
-                    const needsShrink = () => (measureScrollH() > ch + 1) || !!(priceShell && labelSlot && _checkLabelContentOverlap(labelSlot, priceShell));
+                    const needsShrink = () => (measureScrollH() > ch + 1) || !!(priceShell && labelSlot && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
 
                     if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
                         if (!forceLegacyFit) tightenNarrowSubCellPad(body, 3);
@@ -25653,7 +25678,7 @@
                         if (!forceLegacyFit) {
                             const hBeforePad = measureScrollH();
                             if (tightenNarrowSubCellPad(body, 3)) {
-                                if (measureScrollH() >= hBeforePad - 0.5 && !(priceShell && labelSlot && _checkLabelContentOverlap(labelSlot, priceShell))) {
+                                if (measureScrollH() >= hBeforePad - 0.5 && !(priceShell && labelSlot && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell))) {
                                     revertNarrowSubCellPad(body);
                                 }
                             }
@@ -25686,8 +25711,8 @@
                                 coastalEl.style.paddingTop = '0px';
                                 coastalEl.style.paddingBottom = '0px';
                             }
-                            // If 9-spot overlay label touches price shell on phone, push dataSlot clear of the label first!
-                            if (isSpotLayout && labelSlot && dataSlot && priceShell && _checkLabelContentOverlap(labelSlot, priceShell)) {
+                            // If 9-spot overlay label touches price shell on phone (and nothing was nudged), push dataSlot clear of the label first!
+                            if (!hasManualNudge && isSpotLayout && labelSlot && dataSlot && priceShell && _checkLabelContentOverlap(labelSlot, priceShell)) {
                                 const br = body.getBoundingClientRect();
                                 const lr = labelSlot.getBoundingClientRect();
                                 const lv = labelSlot.getAttribute('data-spot-v') || 'top';
@@ -26497,6 +26522,14 @@
             return true;
         };
 
+        function _isElementInPriceBox(el) {
+            if (!el) return false;
+            if (el.querySelector && el.querySelector('[data-price-shell="1"]')) return true;
+            if (el.closest && el.closest('[data-price-shell="1"]')) return true;
+            const b = el.closest ? el.closest('.grid-subcell-body') : null;
+            return !!(b && b.querySelector('[data-price-shell="1"]'));
+        }
+
         function _measureElementNudgeLimits(el) {
             if (!el) return null;
             const cell = el.closest('.group\\/data, .group\\/sub') || el.parentElement;
@@ -26518,12 +26551,20 @@
             const rawMaxX = Math.floor((cellRect.right - pad) - gRight);
             const rawMinY = Math.ceil((cellRect.top + pad) - gTop);
             const rawMaxY = Math.floor((cellRect.bottom - stripH - pad) - gBottom);
-            return {
-                minX: Math.min(0, rawMinX),
-                maxX: Math.max(0, rawMaxX),
-                minY: Math.min(0, rawMinY),
-                maxY: Math.max(0, rawMaxY)
-            };
+            let minX = Math.min(0, rawMinX);
+            let maxX = Math.max(0, rawMaxX);
+            let minY = Math.min(0, rawMinY);
+            let maxY = Math.max(0, rawMaxY);
+            // Prompts!L74: In a price box, his manual nudge always wins — never clamp a downward price nudge back to 0 when badges fill the bottom!
+            if (_isElementInPriceBox(el)) {
+                const freeX = Math.max(24, Math.round(cellRect.width * 0.45));
+                const freeY = Math.max(24, Math.round(cellRect.height * 0.45));
+                minX = Math.min(minX, -freeX);
+                maxX = Math.max(maxX, freeX);
+                minY = Math.min(minY, -freeY);
+                maxY = Math.max(maxY, freeY);
+            }
+            return { minX, maxX, minY, maxY };
         }
 
         window.measureNudgeBoundsForCell = function (c, p, s, target, badgeKind) {
@@ -35072,7 +35113,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.00',
+                appVersion: 'v10.44.01',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35082,7 +35123,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35106,7 +35147,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.00',
+                appVersion: 'v10.44.01',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35115,7 +35156,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46469,7 +46510,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.00';
+            const APP_VERSION = 'v10.44.01';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -46779,7 +46820,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.00';
+            const APP_VERSION = 'v10.44.01';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -48911,7 +48952,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49580,7 +49621,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.00',
+                version: 'v10.44.01',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -49657,7 +49698,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.00';
+            const APP_VERSION = 'v10.44.01';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
