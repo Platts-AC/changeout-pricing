@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.05 · 2026-12-26 17:02 | Prompts no. 80 Main Cleanup Step 2/4: Clear Out Dead Code -->
+<!-- Changeout Lookup v10.44.06 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.05</title>
+    <title>Changeout Lookup v10.44.06</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2844,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.05</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.06</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3118,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.05</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.06</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11009,7 +11009,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.05',
+                appVersion: 'v10.44.06',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11203,7 +11203,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.05_${stamp}.json`;
+                `platts_config_v10.44.06_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -19360,6 +19360,8 @@
             if (kindsSet.has('seriesTier')) {
                 const serCfg = bs[dev].seriesTier;
                 grid.querySelectorAll('[data-badge-kind="seriesTier"]').forEach(el => {
+                    const b = el.closest('.grid-subcell-body');
+                    if (b && typeof window.resetPhoneBodyToBaseline === 'function') window.resetPhoneBodyToBaseline(b, true);
                     el.classList.toggle('series-badge-plain', !serCfg.show);
                     const nx = serCfg.nudge ? serCfg.nudge.x : 0;
                     const ny = serCfg.nudge ? serCfg.nudge.y : 0;
@@ -19379,6 +19381,10 @@
                 const shells = grid.querySelectorAll('[data-price-shell="1"]');
                 for (let si = 0; si < shells.length; si++) {
                     const shell = shells[si];
+                    const shellBody = shell.closest('.grid-subcell-body');
+                    if (shellBody && !(opts && opts.nudgeOnly) && typeof window.resetPhoneBodyToBaseline === 'function') {
+                        window.resetPhoneBodyToBaseline(shellBody, true);
+                    }
                     const midRow = shell.querySelector('.price-middle-row');
                     if (midRow) midRow.classList.remove('is-side-wrapped');
                     shell.querySelectorAll('.price-zone-above, .price-zone-below').forEach(z => z.classList.remove('is-row-wrap'));
@@ -22115,15 +22121,49 @@
 
         // Prompts no. 72 Stage 1 (I-172): Shared debounced + max-wait logo layout scheduler
         // Replaces 294 per-logo fitGridCellsToBoxes/positionCardFilterButtons storms with ONE pass (80ms quiet, 350ms max-wait).
-        window.__gridPerfStats = window.__gridPerfStats || { renderCalls: 0, fitCalls: 0, filterPosCalls: 0, singleRowUpdates: 0 };
+        window.__gridPerfStats = window.__gridPerfStats || {
+            renderCalls: 0, fitCalls: 0, filterPosCalls: 0, singleRowUpdates: 0,
+            boxesTotal: 0, boxesUnique: 0, boxesWorked: 0, boxesTouched: 0, lastFitMs: 0,
+            filterBarDraws: 0
+        };
         let _logoFitDebounceTimer = null;
         let _logoFitMaxTimer = null;
         let _logoFitRenderSeq = 0;
+        let _fontReadyBoundSeq = -1;
 
         window.cancelPendingGridLogoFit = function (bumpSeq) {
             if (_logoFitDebounceTimer) { clearTimeout(_logoFitDebounceTimer); _logoFitDebounceTimer = null; }
             if (_logoFitMaxTimer) { clearTimeout(_logoFitMaxTimer); _logoFitMaxTimer = null; }
             if (bumpSeq) _logoFitRenderSeq++;
+        };
+
+        window.scheduleGridDeferredFit = function () {
+            const seq = _logoFitRenderSeq;
+            const runPass = () => {
+                window.cancelPendingGridLogoFit(false);
+                if (seq !== _logoFitRenderSeq) return;
+                if (typeof window.fitGridCellsToBoxes === 'function') {
+                    window.fitGridCellsToBoxes();
+                }
+            };
+            if (_logoFitDebounceTimer) clearTimeout(_logoFitDebounceTimer);
+            _logoFitDebounceTimer = setTimeout(runPass, 80);
+            if (!_logoFitMaxTimer) {
+                _logoFitMaxTimer = setTimeout(runPass, 350);
+            }
+        };
+
+        window.bindGridFontReadyRefit = function () {
+            if (!document.fonts || document.fonts.status === 'loaded' || !document.fonts.ready) return;
+            const seq = _logoFitRenderSeq;
+            if (_fontReadyBoundSeq === seq) return;
+            _fontReadyBoundSeq = seq;
+            document.fonts.ready.then(() => {
+                if (seq !== _logoFitRenderSeq) return;
+                if (typeof window.scheduleGridDeferredFit === 'function') {
+                    window.scheduleGridDeferredFit();
+                }
+            }).catch(() => {});
         };
 
         window.scheduleGridLogoFit = function (imgEl, isError) {
@@ -22140,19 +22180,7 @@
             if (imgEl.dataset && imgEl.dataset.logoFittedNat === natKey) {
                 return;
             }
-            const seq = _logoFitRenderSeq;
-            const runPass = () => {
-                window.cancelPendingGridLogoFit(false);
-                if (seq !== _logoFitRenderSeq) return;
-                if (typeof window.fitGridCellsToBoxes === 'function') {
-                    window.fitGridCellsToBoxes();
-                }
-            };
-            if (_logoFitDebounceTimer) clearTimeout(_logoFitDebounceTimer);
-            _logoFitDebounceTimer = setTimeout(runPass, 80);
-            if (!_logoFitMaxTimer) {
-                _logoFitMaxTimer = setTimeout(runPass, 350);
-            }
+            window.scheduleGridDeferredFit();
         };
 
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
@@ -23361,12 +23389,23 @@
             return rects;
         }
 
-        // Prompts no. 63 Point 2 + no. 72 Stage 2 Item 6: Place each card filter icon in a free corner without EVER moving or shrinking text (batched read/write).
-        window.positionCardFilterButtons = function () {
+        // Prompts no. 63 Point 2 + no. 72 Stage 2 Item 6 + no. 82 Stage 1 (I-175):
+        // Place each card filter icon in a free corner without EVER moving or shrinking text (batched + equal-box dedup).
+        window.positionCardFilterButtons = function (posOpts) {
             if (window.__gridPerfStats) window.__gridPerfStats.filterPosCalls++;
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
-            const btns = Array.from(grid.querySelectorAll('.card-filter-btn'));
+            const onlyCellSet = (posOpts && posOpts.onlyCellKeys)
+                ? (posOpts.onlyCellKeys instanceof Set ? posOpts.onlyCellKeys : new Set(posOpts.onlyCellKeys))
+                : null;
+            const allBtns = Array.from(grid.querySelectorAll('.card-filter-btn'));
+            if (!allBtns.length) return;
+            const btns = onlyCellSet
+                ? allBtns.filter(btn => {
+                    const c = btn.parentElement;
+                    return c && onlyCellSet.has(c.getAttribute('data-edit-cell'));
+                })
+                : allBtns;
             if (!btns.length) return;
 
             const isPhone = window.innerWidth <= 767;
@@ -23386,7 +23425,7 @@
                 return total;
             };
 
-            // Pass 1 (WRITE): reset all filter buttons & bind unloaded logo listeners in one batch
+            // Pass 1 (WRITE): reset filter buttons & bind unloaded logo listeners in one batch
             const items = [];
             for (let bi = 0; bi < btns.length; bi++) {
                 const btn = btns[bi];
@@ -23400,29 +23439,86 @@
                 const body = cell.querySelector('.grid-subcell-body');
                 if (!body) continue;
                 const imgs = body.querySelectorAll('img');
+                let hasUnloadedImg = false;
+                let imgSig = '';
                 for (let ii = 0; ii < imgs.length; ii++) {
                     const img = imgs[ii];
-                    if (!img.complete && !img.dataset.cfLoadBound && img.dataset.logoFailed !== '1') {
-                        img.dataset.cfLoadBound = '1';
-                        img.addEventListener('load', () => {
-                            if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, false);
-                        }, { once: true });
-                        img.addEventListener('error', () => {
-                            if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, true);
-                        }, { once: true });
+                    if (!img.complete || !img.naturalWidth) {
+                        hasUnloadedImg = true;
+                        if (!img.complete && !img.dataset.cfLoadBound && img.dataset.logoFailed !== '1') {
+                            img.dataset.cfLoadBound = '1';
+                            img.addEventListener('load', () => {
+                                if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, false);
+                            }, { once: true });
+                            img.addEventListener('error', () => {
+                                if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, true);
+                            }, { once: true });
+                        }
+                    } else {
+                        imgSig += (img.getAttribute('data-brand-key') || '') + ':' + img.naturalWidth + 'x' + img.naturalHeight + ':' + img.style.height + ';';
                     }
                 }
-                items.push({ btn, cell, body });
+                items.push({ btn, cell, body, hasUnloadedImg, imgSig });
             }
 
-            // Pass 2 (READ): measure all cells & rendered glyph rects in one read-only pass (1 layout total!)
+            // Pass 2 (READ): measure cells; deduplicate _collectRenderedGlyphRects across equal boxes!
             const ops = [];
+            const posCache = new Map();
+            const themeBit = document.body.classList.contains('light-theme') ? 'L' : 'D';
+            const gridHasNudges = !!grid.querySelector('[data-nudge-x], [data-nudge-y]');
             for (let i = 0; i < items.length; i++) {
-                const { btn, cell, body } = items[i];
+                const { btn, cell, body, hasUnloadedImg, imgSig } = items[i];
                 const cellRect = cell.getBoundingClientRect();
                 if (cellRect.width <= 12 || cellRect.height <= 12) continue;
+
+                const cellKey = cell.getAttribute('data-edit-cell') || '';
+                let cacheKey = '';
+                if (cellKey && !hasUnloadedImg) {
+                    const rowEl = cell.closest('[data-source-row]');
+                    const selBit = (rowEl && rowEl.classList.contains('ring-2')) ? '1' : '0';
+                    const ls = body.querySelector('.grid-label-slot');
+                    const ds = body.querySelector('.grid-data-slot');
+                    const pr = ds ? ds.querySelector('.grid-price-value') : null;
+                    let bdgSig = '';
+                    if (pr || (ds && ds.querySelector('[data-badge-kind]'))) {
+                        const bdgs = body.querySelectorAll('[data-badge-kind]');
+                        for (let k = 0; k < bdgs.length; k++) {
+                            const b = bdgs[k];
+                            bdgSig += b.getAttribute('data-badge-kind') + (b.classList.contains('cew-badge-hidden') ? 'H' : 'V')
+                                + ':' + b.textContent + ':' + b.style.fontSize + ':' + b.style.transform + ';';
+                        }
+                    }
+                    let ndgSig = '';
+                    if (gridHasNudges) {
+                        const ndgs = body.querySelectorAll('[data-nudge-x],[data-nudge-y]');
+                        for (let k = 0; k < ndgs.length; k++) {
+                            ndgSig += (ndgs[k].getAttribute('data-nudge-x') || '0') + ',' + (ndgs[k].getAttribute('data-nudge-y') || '0') + ',' + ndgs[k].style.transform + ';';
+                        }
+                    }
+                    cacheKey = themeBit + '|' + selBit + '|' + cellKey + '|'
+                        + Math.round(cellRect.width * 2) + 'x' + Math.round(cellRect.height * 2) + '|'
+                        + (btn.classList.contains('is-active') ? '1' : '0') + '|'
+                        + (body.getAttribute('data-stacked-fallback') || '') + '|'
+                        + (body.getAttribute('data-inline-center') || '') + '|'
+                        + (body.dataset.narrowSideInset || '') + '|'
+                        + body.style.cssText + '|'
+                        + (ls ? ls.textContent + '#' + ls.style.cssText : '') + '|'
+                        + (ds ? ds.textContent + '#' + ds.style.cssText : '') + '|'
+                        + (pr ? pr.textContent + '#' + pr.style.fontSize : '') + '|'
+                        + imgSig + '|' + bdgSig + '|' + ndgSig;
+                }
+
+                if (cacheKey && posCache.has(cacheKey)) {
+                    const cached = posCache.get(cacheKey);
+                    if (cached) ops.push({ btn, hide: cached.hide, corner: cached.corner, cls: cached.cls });
+                    continue;
+                }
+
                 const contentRects = _collectRenderedGlyphRects(body);
-                if (!contentRects.length) continue;
+                if (!contentRects.length) {
+                    if (cacheKey) posCache.set(cacheKey, null);
+                    continue;
+                }
 
                 const bl = cell.clientLeft || 0;
                 const bt = cell.clientTop || 0;
@@ -23457,14 +23553,17 @@
                 }
                 // Prompts no. 70 Stage 3 + no. 71 Stage 2 Item 7b (I-164): Filter signs must never crowd or cover text in narrow phone boxes
                 const isNarrowPhoneCell = isPhone && (cellRect.width < 68 || (body.getAttribute('data-stacked-fallback') === '1' && cellRect.width < 76));
+                let result = null;
                 if (isPhone && !btn.classList.contains('is-active') && (isNarrowPhoneCell || (!chosen && bestArea > 0))) {
-                    ops.push({ btn, hide: true, corner: 'tr', cls: '' });
+                    result = { hide: true, corner: 'tr', cls: '' };
                 } else {
                     const pick = chosen || bestFallback;
                     if (pick.corner !== 'tr' || pick.cls) {
-                        ops.push({ btn, hide: false, corner: pick.corner, cls: pick.cls });
+                        result = { hide: false, corner: pick.corner, cls: pick.cls };
                     }
                 }
+                if (cacheKey) posCache.set(cacheKey, result);
+                if (result) ops.push({ btn, hide: result.hide, corner: result.corner, cls: result.cls });
             }
 
             // Pass 3 (WRITE): apply computed placements in one write-only batch
@@ -23479,33 +23578,157 @@
             }
         };
 
-        // Prompts no. 57 Part 6 + Prompts no. 63 Points 2 & 3 + Prompts no. 66 Part A1-A5 & F1:
+        // Prompts no. 82 Stage 1 Item 3 (I-179): Capture & restore clean pre-fit baseline for phone subcell bodies
+        // so every fitGridCellsToBoxes pass (open, logo load, font load, redraw, +1/-1, rotate & back) starts from the exact same point!
+        function _collectPhoneBaselineNodes(body, preInner) {
+            const seen = new Set();
+            const list = [];
+            const add = (el) => {
+                if (!el || seen.has(el)) return;
+                seen.add(el);
+                list.push([el, el.style.cssText]);
+            };
+            add(body.querySelector('.grid-label-slot'));
+            add(body.querySelector('.grid-data-slot'));
+            add(body.querySelector('[data-price-shell="1"]'));
+            const inner = preInner || body.querySelectorAll('span, a, button, .mt-1, .mt-0\\.5, .pt-0\\.5');
+            for (let i = 0; i < inner.length; i++) add(inner[i]);
+            return list;
+        }
+
+        function _capturePhoneBodyBaseline(body, preInner) {
+            if (!body || body.__phoneFitBaseline) return;
+            body.__phoneFitBaseline = {
+                bodyCss: body.style.cssText,
+                bodyCls: body.className,
+                hadInlineCenter: body.getAttribute('data-inline-center'),
+                hadStackedTop: body.getAttribute('data-stacked-top'),
+                nodes: _collectPhoneBaselineNodes(body, preInner)
+            };
+        }
+
+        window.resetPhoneBodyToBaseline = function (body, clearAfter) {
+            if (!body) return;
+            const bl = body.__phoneFitBaseline;
+            if (bl) {
+                if (body.style.cssText !== bl.bodyCss) body.style.cssText = bl.bodyCss;
+                if (body.className !== bl.bodyCls) body.className = bl.bodyCls;
+                if (bl.hadInlineCenter !== null) body.setAttribute('data-inline-center', bl.hadInlineCenter);
+                else body.removeAttribute('data-inline-center');
+                if (bl.hadStackedTop !== null) body.setAttribute('data-stacked-top', bl.hadStackedTop);
+                else body.removeAttribute('data-stacked-top');
+                if (body.hasAttribute('data-stacked-fallback')) body.removeAttribute('data-stacked-fallback');
+                if (body.hasAttribute('data-phone-horiz-fitted')) body.removeAttribute('data-phone-horiz-fitted');
+                if (body.dataset.narrowSideInset !== undefined) {
+                    delete body.dataset.narrowSideInset;
+                    const sc = body.closest('[data-edit-cell]');
+                    if (sc) delete sc.dataset.narrowSideInset;
+                }
+                const nodes = bl.nodes;
+                for (let i = 0; i < nodes.length; i++) {
+                    if (nodes[i][0].style.cssText !== nodes[i][1]) nodes[i][0].style.cssText = nodes[i][1];
+                }
+                const midRow = body.querySelector('.price-middle-row');
+                if (midRow && midRow.classList.contains('is-side-wrapped')) midRow.classList.remove('is-side-wrapped');
+                if (midRow) {
+                    const zones = body.querySelectorAll('.price-zone-above.is-row-wrap, .price-zone-below.is-row-wrap');
+                    for (let i = 0; i < zones.length; i++) zones[i].classList.remove('is-row-wrap');
+                }
+                delete body.dataset.phoneFitDirty;
+            }
+            if (clearAfter) {
+                delete body.__phoneFitBaseline;
+                delete body.dataset.phoneFitDirty;
+            }
+        };
+
+        // Prompts no. 57 Part 6 + Prompts no. 63 Points 2 & 3 + Prompts no. 66 Part A1-A5 & F1 + Prompts no. 82 Stage 1 (I-175, I-179):
         //  - Centers inline-left values directly under header words; shifts right JUST enough if touching left label.
         //  - Part F1: caps wide left labels (e.g. STYLE / COASTAL) on narrow phones so the value never gets pushed off-screen.
         //  - Part A1/A2: On desktop, value, label and price ALWAYS render at their exact saved font size (never shrunk, never altering line height).
         //                Only un-sized badges (issue badge, Coastal +$, NEW PRICE) may shrink to fit on desktop.
-        //  - Part A3/D5: On phone, automatic shrinking stays (never mutating saved numbers) and records data-rendered-fs for 'Set X, shows Y'.
+        //  - Part A3/D5 + no. 82 Stage 1: On phone, automatic shrinking stays (never mutating saved numbers), equal boxes are worked out once
+        //                in batched read-then-write waves, every pass resets cleanly to baseline so first draw === redraw === refit, and
+        //                records data-rendered-fs for 'Set X, shows Y'.
         window.fitGridCellsToBoxes = function (fitOpts) {
+            const _tFitStart = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
             if (window.__gridPerfStats) window.__gridPerfStats.fitCalls++;
             if (typeof window.cancelPendingGridLogoFit === 'function') window.cancelPendingGridLogoFit(false);
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
             const forceLegacyFit = !!(fitOpts && fitOpts.forceLegacyFit);
             const onlyPriceCells = !!(fitOpts && fitOpts.onlyPriceCells);
+            const onlyCellSet = (fitOpts && fitOpts.onlyCellKeys)
+                ? (fitOpts.onlyCellKeys instanceof Set ? fitOpts.onlyCellKeys : new Set(fitOpts.onlyCellKeys))
+                : null;
             const dev = (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
             const isDesktopExact = (dev === 'desktop') && !forceLegacyFit;
             document.body.classList.toggle('desktop-exact-cards', isDesktopExact);
+            const gridHasNudges = !!grid.querySelector('[data-nudge-x], [data-nudge-y]');
 
-            const applyInlineCenterPush = () => {
-                // Part F1: protect non-centered inline-left flex-row cells on narrow viewports (batched reset -> read -> write)
-                const flexRowList = [];
-                grid.querySelectorAll('.grid-subcell-body.flex-row:not([data-inline-center="1"]):not([data-stacked-fallback="1"])').forEach(body => {
-                    const labelSlot = body.querySelector('.grid-label-slot');
-                    const dataSlot = body.querySelector('.grid-data-slot');
-                    if (!labelSlot || !dataSlot) return;
-                    if (labelSlot.style.maxWidth) labelSlot.style.maxWidth = '';
-                    flexRowList.push({ body, labelSlot });
+            const _filterBodiesByScope = (bodies) => {
+                if (!onlyCellSet) return bodies;
+                return bodies.filter(b => {
+                    const sc = b.closest('[data-edit-cell]');
+                    return sc && onlyCellSet.has(sc.getAttribute('data-edit-cell'));
                 });
+            };
+
+            const applyInlineCenterPush = (scopeBodies) => {
+                const bodyPool = scopeBodies || _filterBodiesByScope(Array.from(grid.querySelectorAll('.grid-subcell-body')));
+                const flexRowList = [];
+                const inlineList = [];
+                const spotList = [];
+                const _hasManualNudgeInBox = (bodyEl) => {
+                    if (!gridHasNudges || !bodyEl) return false;
+                    const els = bodyEl.querySelectorAll('[data-nudge-x], [data-nudge-y]');
+                    for (let ni = 0; ni < els.length; ni++) {
+                        const nx = Number(els[ni].getAttribute('data-nudge-x')) || 0;
+                        const ny = Number(els[ni].getAttribute('data-nudge-y')) || 0;
+                        if (nx !== 0 || ny !== 0) return true;
+                    }
+                    return false;
+                };
+
+                for (let i = 0; i < bodyPool.length; i++) {
+                    const body = bodyPool[i];
+                    if (body.classList.contains('flex-row') && body.getAttribute('data-inline-center') !== '1' && body.getAttribute('data-stacked-fallback') !== '1') {
+                        const labelSlot = body.querySelector('.grid-label-slot');
+                        const dataSlot = body.querySelector('.grid-data-slot');
+                        if (labelSlot && dataSlot) {
+                            if (labelSlot.style.maxWidth) labelSlot.style.maxWidth = '';
+                            flexRowList.push({ body, labelSlot });
+                        }
+                    }
+                    if (body.getAttribute('data-inline-center') === '1' && body.getAttribute('data-phone-horiz-fitted') !== '1') {
+                        body.classList.remove('is-inline-pushed');
+                        const labelSlot = body.querySelector('.grid-label-slot');
+                        const dataSlot = body.querySelector('.grid-data-slot');
+                        if (labelSlot && dataSlot) {
+                            if (labelSlot.style.maxWidth) labelSlot.style.maxWidth = '';
+                            if (dataSlot.style.paddingLeft) dataSlot.style.paddingLeft = '';
+                            if (dataSlot.style.paddingRight) dataSlot.style.paddingRight = '';
+                            inlineList.push({ body, labelSlot, dataSlot, bodyRect: null, lblRects: null, wrapped: false });
+                        }
+                    }
+                    if (body.getAttribute('data-spot-layout') === '1') {
+                        const labelSlot = body.querySelector('.grid-label-slot');
+                        const dataSlot = body.querySelector('.grid-data-slot');
+                        if (labelSlot && dataSlot) {
+                            if (dataSlot.style.paddingLeft) dataSlot.style.paddingLeft = '';
+                            if (dataSlot.style.paddingRight) dataSlot.style.paddingRight = '';
+                            if (dataSlot.style.paddingTop) dataSlot.style.paddingTop = '';
+                            if (dataSlot.style.paddingBottom) dataSlot.style.paddingBottom = '';
+                            if (dataSlot.style.justifyContent) dataSlot.style.justifyContent = '';
+                            if (dataSlot.style.alignItems) dataSlot.style.alignItems = '';
+                            if (!(body.querySelector('[data-price-shell="1"]') && _hasManualNudgeInBox(body))) {
+                                spotList.push({ body, labelSlot, dataSlot });
+                            }
+                        }
+                    }
+                }
+
+                // Flex-row READ -> WRITE
                 const flexRowWrites = [];
                 for (let i = 0; i < flexRowList.length; i++) {
                     const { body, labelSlot } = flexRowList[i];
@@ -23515,26 +23738,19 @@
                         const rawLblRects = _collectRenderedGlyphRects(labelSlot);
                         if (rawLblRects.length) {
                             const rawLblW = Math.max(...rawLblRects.map(r => r.right)) - Math.min(...rawLblRects.map(r => r.left));
-                            if (rawLblW > maxLblW) flexRowWrites.push({ labelSlot, maxLblW });
+                            if (rawLblW > maxLblW) flexRowWrites.push({ body, labelSlot, maxLblW });
                         }
                     }
                 }
                 for (let i = 0; i < flexRowWrites.length; i++) {
+                    if (!isDesktopExact) {
+                        _capturePhoneBodyBaseline(flexRowWrites[i].body);
+                        flexRowWrites[i].body.dataset.phoneFitDirty = '1';
+                    }
                     flexRowWrites[i].labelSlot.style.maxWidth = flexRowWrites[i].maxLblW + 'px';
                 }
 
-                // Inline-center cells (batched reset -> read long labels -> write wrap -> read overlap -> write push)
-                const inlineList = [];
-                grid.querySelectorAll('.grid-subcell-body[data-inline-center="1"]:not([data-phone-horiz-fitted="1"])').forEach(body => {
-                    body.classList.remove('is-inline-pushed');
-                    const labelSlot = body.querySelector('.grid-label-slot');
-                    const dataSlot = body.querySelector('.grid-data-slot');
-                    if (!labelSlot || !dataSlot) return;
-                    if (labelSlot.style.maxWidth) labelSlot.style.maxWidth = '';
-                    if (dataSlot.style.paddingLeft) dataSlot.style.paddingLeft = '';
-                    if (dataSlot.style.paddingRight) dataSlot.style.paddingRight = '';
-                    inlineList.push({ body, labelSlot, dataSlot, bodyRect: null, lblRects: null, valRects: null, wrapped: false });
-                });
+                // Inline-center READ long labels -> WRITE wrap -> READ overlap -> WRITE push
                 const longLabelWraps = [];
                 for (let i = 0; i < inlineList.length; i++) {
                     const it = inlineList[i];
@@ -23551,6 +23767,10 @@
                     }
                 }
                 for (let i = 0; i < longLabelWraps.length; i++) {
+                    if (!isDesktopExact) {
+                        _capturePhoneBodyBaseline(longLabelWraps[i].it.body);
+                        longLabelWraps[i].it.body.dataset.phoneFitDirty = '1';
+                    }
                     longLabelWraps[i].it.labelSlot.style.maxWidth = longLabelWraps[i].maxW + 'px';
                 }
                 const inlinePushes = [];
@@ -23568,37 +23788,16 @@
                 }
                 for (let i = 0; i < inlinePushes.length; i++) {
                     const p = inlinePushes[i];
+                    if (!isDesktopExact) {
+                        _capturePhoneBodyBaseline(p.body);
+                        p.body.dataset.phoneFitDirty = '1';
+                    }
                     p.body.classList.add('is-inline-pushed');
                     p.dataSlot.style.paddingLeft = p.padL + 'px';
                     p.dataSlot.style.paddingRight = '6px';
                 }
 
-                const _hasManualNudgeInBox = (bodyEl) => {
-                    if (!bodyEl) return false;
-                    const els = bodyEl.querySelectorAll('[data-nudge-x], [data-nudge-y]');
-                    for (let ni = 0; ni < els.length; ni++) {
-                        const nx = Number(els[ni].getAttribute('data-nudge-x')) || 0;
-                        const ny = Number(els[ni].getAttribute('data-nudge-y')) || 0;
-                        if (nx !== 0 || ny !== 0) return true;
-                    }
-                    return false;
-                };
-
-                // Prompts no. 68 Item 2b + no. 70 Item 1 (I-160) + no. 73 L74: 9-spot overlay collision avoidance (skipped if price box has a manual nudge!)
-                const spotList = [];
-                grid.querySelectorAll('.grid-subcell-body[data-spot-layout="1"]').forEach(body => {
-                    const labelSlot = body.querySelector('.grid-label-slot');
-                    const dataSlot = body.querySelector('.grid-data-slot');
-                    if (!labelSlot || !dataSlot) return;
-                    if (dataSlot.style.paddingLeft) dataSlot.style.paddingLeft = '';
-                    if (dataSlot.style.paddingRight) dataSlot.style.paddingRight = '';
-                    if (dataSlot.style.paddingTop) dataSlot.style.paddingTop = '';
-                    if (dataSlot.style.paddingBottom) dataSlot.style.paddingBottom = '';
-                    if (dataSlot.style.justifyContent) dataSlot.style.justifyContent = '';
-                    if (dataSlot.style.alignItems) dataSlot.style.alignItems = '';
-                    if (body.querySelector('[data-price-shell="1"]') && _hasManualNudgeInBox(body)) return;
-                    spotList.push({ body, labelSlot, dataSlot });
-                });
+                // 9-spot overlay collision avoidance READ -> WRITE
                 const spotWrites = [];
                 for (let i = 0; i < spotList.length; i++) {
                     const { body, labelSlot, dataSlot } = spotList[i];
@@ -23623,7 +23822,7 @@
                     const valV = dataSlot.getAttribute('data-spot-v') || 'middle';
                     const lblH = labelSlot.getAttribute('data-spot-h') || 'left';
                     const valH = dataSlot.getAttribute('data-spot-h') || 'center';
-                    const w = { dataSlot };
+                    const w = { body, dataSlot };
                     if (lblV === valV) {
                         if (lblH === 'left' || (lblH === 'center' && valH === 'right')) {
                             w.paddingLeft = Math.max(8, Math.ceil(lR - bodyRect.left + 6)) + 'px';
@@ -23642,6 +23841,10 @@
                 }
                 for (let i = 0; i < spotWrites.length; i++) {
                     const w = spotWrites[i];
+                    if (!isDesktopExact) {
+                        _capturePhoneBodyBaseline(w.body);
+                        w.body.dataset.phoneFitDirty = '1';
+                    }
                     if (w.paddingLeft) w.dataSlot.style.paddingLeft = w.paddingLeft;
                     if (w.paddingRight) w.dataSlot.style.paddingRight = w.paddingRight;
                     if (w.paddingTop) w.dataSlot.style.paddingTop = w.paddingTop;
@@ -23708,10 +23911,17 @@
             };
             const fitBrandLogos = () => {
                 let convertedAny = false;
-                const logoImgs = Array.from(grid.querySelectorAll('img.grid-brand-logo'));
+                let logoImgs = Array.from(grid.querySelectorAll('img.grid-brand-logo'));
+                if (onlyCellSet) {
+                    logoImgs = logoImgs.filter(img => {
+                        const sc = img.closest('[data-edit-cell]');
+                        return sc && onlyCellSet.has(sc.getAttribute('data-edit-cell'));
+                    });
+                }
                 if (!logoImgs.length) return;
-                // Pass 1 (READ): measure all brand cells & optional labels without mutating styles
+                // Pass 1 (READ): measure brand cells & cache identical label glyph measurements across duplicate cards
                 const measured = [];
+                const logoAvailCache = new Map();
                 for (let i = 0; i < logoImgs.length; i++) {
                     const img = logoImgs[i];
                     const body = img.closest('.grid-subcell-body');
@@ -23720,43 +23930,53 @@
                     const cw = body.clientWidth;
                     if (ch <= 6 || cw <= 10) continue;
 
+                    const cell = body.closest('[data-edit-cell]');
+                    const cellKey = cell ? (cell.getAttribute('data-edit-cell') || '') : '';
                     let availH = ch;
                     let availW = Math.max(16, cw);
                     const lbl = body.querySelector('.grid-label-slot');
                     if (lbl) {
-                        const bodyRect = body.getBoundingClientRect();
-                        const gRects = _collectRenderedGlyphRects(lbl);
-                        if (gRects.length) {
-                            const lL = Math.min(...gRects.map(r => r.left));
-                            const lR = Math.max(...gRects.map(r => r.right));
-                            const lT = Math.min(...gRects.map(r => r.top));
-                            const lB = Math.max(...gRects.map(r => r.bottom));
-                            const glyphW = Math.max(0, lR - lL);
-                            const glyphH = Math.max(0, lB - lT);
-                            if (body.getAttribute('data-stacked-top') === '1') {
-                                availH = Math.max(8, ch - glyphH - 2);
-                            } else if (body.getAttribute('data-inline-center') === '1' || body.classList.contains('flex-row') || body.classList.contains('flex-row-reverse')) {
-                                availW = Math.max(16, cw - glyphW - 10);
-                            } else if (body.getAttribute('data-spot-layout') === '1') {
-                                const ds = body.querySelector('.grid-data-slot');
-                                const lv = lbl.getAttribute('data-spot-v') || 'middle';
-                                const lh = lbl.getAttribute('data-spot-h') || 'left';
-                                const vv = ds ? (ds.getAttribute('data-spot-v') || 'middle') : 'middle';
-                                const vh = ds ? (ds.getAttribute('data-spot-h') || 'center') : 'center';
-                                if (lv === vv) {
-                                    if (lh === 'left') availW = Math.max(16, bodyRect.right - lR - 6);
-                                    else if (lh === 'right') availW = Math.max(16, lL - bodyRect.left - 6);
-                                    else if (vh === 'left') availW = Math.max(16, lL - bodyRect.left - 6);
-                                    else if (vh === 'right') availW = Math.max(16, bodyRect.right - lR - 6);
-                                    else availW = Math.max(16, cw - glyphW - 8);
-                                } else {
-                                    if (lv === 'top') availH = Math.max(8, bodyRect.bottom - lB - 2);
-                                    else if (lv === 'bottom') availH = Math.max(8, lT - bodyRect.top - 2);
-                                    else if (vv === 'top') availH = Math.max(8, lT - bodyRect.top - 2);
-                                    else if (vv === 'bottom') availH = Math.max(8, bodyRect.bottom - lB - 2);
-                                    else availH = Math.max(8, ch - glyphH - 2);
+                        const lKey = cellKey ? (cellKey + '|' + cw + 'x' + ch + '|' + lbl.textContent + '|' + lbl.style.cssText + '|' + body.className) : '';
+                        if (lKey && logoAvailCache.has(lKey)) {
+                            const ca = logoAvailCache.get(lKey);
+                            availH = ca[0];
+                            availW = ca[1];
+                        } else {
+                            const bodyRect = body.getBoundingClientRect();
+                            const gRects = _collectRenderedGlyphRects(lbl);
+                            if (gRects.length) {
+                                const lL = Math.min(...gRects.map(r => r.left));
+                                const lR = Math.max(...gRects.map(r => r.right));
+                                const lT = Math.min(...gRects.map(r => r.top));
+                                const lB = Math.max(...gRects.map(r => r.bottom));
+                                const glyphW = Math.max(0, lR - lL);
+                                const glyphH = Math.max(0, lB - lT);
+                                if (body.getAttribute('data-stacked-top') === '1') {
+                                    availH = Math.max(8, ch - glyphH - 2);
+                                } else if (body.getAttribute('data-inline-center') === '1' || body.classList.contains('flex-row') || body.classList.contains('flex-row-reverse')) {
+                                    availW = Math.max(16, cw - glyphW - 10);
+                                } else if (body.getAttribute('data-spot-layout') === '1') {
+                                    const ds = body.querySelector('.grid-data-slot');
+                                    const lv = lbl.getAttribute('data-spot-v') || 'middle';
+                                    const lh = lbl.getAttribute('data-spot-h') || 'left';
+                                    const vv = ds ? (ds.getAttribute('data-spot-v') || 'middle') : 'middle';
+                                    const vh = ds ? (ds.getAttribute('data-spot-h') || 'center') : 'center';
+                                    if (lv === vv) {
+                                        if (lh === 'left') availW = Math.max(16, bodyRect.right - lR - 6);
+                                        else if (lh === 'right') availW = Math.max(16, lL - bodyRect.left - 6);
+                                        else if (vh === 'left') availW = Math.max(16, lL - bodyRect.left - 6);
+                                        else if (vh === 'right') availW = Math.max(16, bodyRect.right - lR - 6);
+                                        else availW = Math.max(16, cw - glyphW - 8);
+                                    } else {
+                                        if (lv === 'top') availH = Math.max(8, bodyRect.bottom - lB - 2);
+                                        else if (lv === 'bottom') availH = Math.max(8, lT - bodyRect.top - 2);
+                                        else if (vv === 'top') availH = Math.max(8, lT - bodyRect.top - 2);
+                                        else if (vv === 'bottom') availH = Math.max(8, bodyRect.bottom - lB - 2);
+                                        else availH = Math.max(8, ch - glyphH - 2);
+                                    }
                                 }
                             }
+                            if (lKey) logoAvailCache.set(lKey, [availH, availW]);
                         }
                     }
                     const bk = String(img.getAttribute('data-brand-key') || '').toUpperCase();
@@ -23765,10 +23985,9 @@
                         ? (img.naturalWidth / img.naturalHeight)
                         : (bk === 'CARRIER' ? 2.41 : (bk === 'COMFORTMAKER' ? 3.87 : 4.41));
                     const maxFitH = Math.max(6, Math.min(availH, availW / ar));
-                    const cell = body.closest('[data-edit-cell]');
                     let sub = null, cIdx = -1, pIdx = -1, sIdx = -1;
-                    if (cell) {
-                        const parts = String(cell.getAttribute('data-edit-cell') || '').split(':').map(Number);
+                    if (cellKey) {
+                        const parts = cellKey.split(':').map(Number);
                         if (parts.length === 3 && parts.every(Number.isFinite)) {
                             [cIdx, pIdx, sIdx] = parts;
                             const col = appState && appState.columns && appState.columns[cIdx];
@@ -23836,12 +24055,6 @@
                 }
                 if (convertedAny && typeof saveAppState === 'function') saveAppState();
             };
-            if (!onlyPriceCells) {
-                fitBrandLogos();
-
-                // 0) Point 3 initial pass: apply push-right on narrow inline-left cells & 9-spot collision avoidance AFTER logo sizing
-                applyInlineCenterPush();
-            }
 
             let needRefitLogos = false;
             let needRefitInline = false;
@@ -23873,16 +24086,21 @@
             };
 
             if (isDesktopExact) {
-                // Prompts no. 66 Part A1/A2 + no. 67 Items 1-3 + no. 72 Stage 2 + no. 73 Item 7 + no. 74 Repair:
-                // - Untouched migrated layouts match v10.42.02 to 1px.
-                // - Any badge whose size Dan V set on computer (userSized) ALWAYS renders at that exact px size (never silently shrunk),
-                //   switches multi-badge vertical zones side-by-side only when height isn't enough and width IS enough (Item 3),
-                //   and flags data-badge-overflow="1" for the Edit Window warning if still too tight.
+                if (!onlyPriceCells) {
+                    fitBrandLogos();
+                    applyInlineCenterPush();
+                }
                 const deskBadgeMap = _getDevBadgeMap('desktop');
                 const deskUserEdited = _anyPriceBadgeUserEdited('desktop');
-                const allBodies = onlyPriceCells
-                    ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
-                    : Array.from(grid.querySelectorAll('.grid-subcell-body'));
+                const allBodies = _filterBodiesByScope(
+                    onlyPriceCells
+                        ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
+                        : Array.from(grid.querySelectorAll('.grid-subcell-body'))
+                );
+                if (window.__gridPerfStats) {
+                    window.__gridPerfStats.boxesTotal = allBodies.length;
+                    window.__gridPerfStats.boxesTouched = allBodies.length;
+                }
                 const stackedCheck = [];
                 const badgeCandidates = [];
                 for (let i = 0; i < allBodies.length; i++) {
@@ -23946,7 +24164,6 @@
                     const cstUserSized = !!(deskBadgeMap && deskBadgeMap.priceDiff && deskBadgeMap.priceDiff.userSized);
                     const newUserSized = !!(deskBadgeMap && deskBadgeMap.newPrice && deskBadgeMap.newPrice.userSized);
                     if (!deskUserEdited) {
-                        // Exact v10.42.02 desktop badge fit for untouched legacy layouts (same picture to 1px!)
                         if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
                             let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
                             while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
@@ -23991,7 +24208,6 @@
                             scale *= 0.88;
                         }
                     } else {
-                        // User explicitly edited badges on computer: NEVER silently shrink set px sizes!
                         body.style.gap = '0px';
                         body.querySelectorAll('.mt-1, .mt-0\\.5').forEach(el => {
                             el.style.marginTop = '0px';
@@ -24015,133 +24231,392 @@
                     }
                 }
             } else {
-                // Part A3 (Phone) or A4 legacy measurement pass: automatic shrinking stays, never mutating saved numbers!
-                // Prompts no. 74:
-                //  - Item 1c: Side badges (left/right of price) yield FIRST (shrink to 6.5px, then wrap under price) before price shrinks.
-                //  - Item 2: Non-price boxes run the EXACT v10.42.02 Step 2 fit (step < 9, label min 7, data min 7.5, measureScrollH only).
-                //  - Item 3: Several badges in same vertical zone stack vertically; switch side-by-side ONLY when height isn't enough and width IS enough.
-                //  - Item 4: Stamp data-rendered-fs accurately on all badges after every phone fit pass.
+                // Part A3 (Phone) or A4 legacy measurement pass — Prompts no. 82 Stage 1 (I-175, I-179):
                 const phoneBadgeMap = _getDevBadgeMap('phone');
                 const phoneUserEdited = _anyPriceBadgeUserEdited('phone');
-                const tightenNarrowSubCellPad = (bodyEl, minPad) => {
-                    if (forceLegacyFit || !bodyEl) return false;
-                    const sc = bodyEl.closest('[data-edit-cell]');
-                    if (!sc) return false;
-                    const cs = getComputedStyle(sc);
-                    const curL = parseFloat(cs.paddingLeft) || 0;
-                    const curR = parseFloat(cs.paddingRight) || 0;
-                    const target = Math.max(3, minPad || 3);
-                    const gainL = Math.max(0, Math.round((curL - target) * 10) / 10);
-                    const gainR = Math.max(0, Math.round((curR - target) * 10) / 10);
-                    if (gainL <= 0.25 && gainR <= 0.25) return false;
-                    if (bodyEl.dataset.narrowSideInset === String(target)) return false;
-                    bodyEl.style.marginLeft = (-gainL) + 'px';
-                    bodyEl.style.marginRight = (-gainR) + 'px';
-                    bodyEl.style.width = `calc(100% + ${gainL + gainR}px)`;
-                    bodyEl.style.maxWidth = 'none';
-                    bodyEl.dataset.narrowSideInset = String(target);
-                    sc.dataset.narrowSideInset = String(target);
-                    return true;
-                };
-                const revertNarrowSubCellPad = (bodyEl) => {
-                    if (!bodyEl) return;
-                    const sc = bodyEl.closest('[data-edit-cell]');
-                    bodyEl.style.marginLeft = '';
-                    bodyEl.style.marginRight = '';
-                    bodyEl.style.width = '';
-                    bodyEl.style.maxWidth = '';
-                    delete bodyEl.dataset.narrowSideInset;
-                    if (sc) delete sc.dataset.narrowSideInset;
+                const siteUserSizedPhone = !!(phoneBadgeMap && phoneBadgeMap.siteTag && phoneBadgeMap.siteTag.userSized);
+
+                const allPhoneBodies = _filterBodiesByScope(
+                    onlyPriceCells
+                        ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
+                        : Array.from(grid.querySelectorAll('.grid-subcell-body'))
+                );
+
+                // Bind one coalesced font-ready refit if web fonts are still loading on initial open
+                if (allPhoneBodies.length > 0 && document.fonts && document.fonts.status === 'loading' && typeof window.bindGridFontReadyRefit === 'function') {
+                    window.bindGridFontReadyRefit();
+                }
+
+                // 0a) Pure WRITE pass: reset any previously fitted phone bodies cleanly to their pre-fit baseline (0 reflows!)
+                for (let i = 0; i < allPhoneBodies.length; i++) {
+                    const b = allPhoneBodies[i];
+                    if (b.dataset.phoneFitDirty === '1') {
+                        window.resetPhoneBodyToBaseline(b, false);
+                    }
+                }
+
+                // 0b) Size brand logos before grouping so loaded natural dimensions are stamped
+                if (!onlyPriceCells) {
+                    fitBrandLogos();
+                }
+
+                // 0c) Single READ pass: collect dimensions & strict equivalence key for every phone box!
+                const themeBit = document.body.classList.contains('light-theme') ? 'L' : 'D';
+                const activeBookKey = String((typeof window.ACTIVE_PRICE_BOOK !== 'undefined' && window.ACTIVE_PRICE_BOOK) || (appState && appState.activePriceBook) || 'old');
+                const padCacheByCellKey = new Map();
+                const groupMap = new Map();
+                const groups = [];
+
+                const _boxHasManualNudge = (bodyEl) => {
+                    if (!gridHasNudges || !bodyEl) return false;
+                    const els = bodyEl.querySelectorAll('[data-nudge-x], [data-nudge-y]');
+                    for (let ni = 0; ni < els.length; ni++) {
+                        const nx = Number(els[ni].getAttribute('data-nudge-x')) || 0;
+                        const ny = Number(els[ni].getAttribute('data-nudge-y')) || 0;
+                        if (nx !== 0 || ny !== 0) return true;
+                    }
+                    return false;
                 };
 
-                // 1) Fit price spans horizontally inside their box (with Item 1c: side badges yield FIRST before price shrinks!)
-                const priceItems = [];
-                grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
-                    const cell = priceEl.closest('.grid-subcell-body');
-                    if (!cell) return;
-                    const availW = cell.clientWidth - 6;
-                    if (availW <= 12) return;
-                    if (!priceEl.dataset.baseFs) {
-                        priceEl.dataset.baseFs = String(parseFloat(getComputedStyle(priceEl).fontSize) || 16);
+                for (let i = 0; i < allPhoneBodies.length; i++) {
+                    const body = allPhoneBodies[i];
+                    const ch = body.clientHeight;
+                    const cw = body.clientWidth;
+                    if (ch <= 10 || cw <= 10) continue;
+
+                    const sc = body.parentElement && body.parentElement.hasAttribute('data-edit-cell')
+                        ? body.parentElement
+                        : body.closest('[data-edit-cell]');
+                    const cellKey = sc ? (sc.getAttribute('data-edit-cell') || '') : '';
+                    const rowEl = sc ? sc.closest('[data-source-row]') : null;
+                    const isSelected = !!(rowEl && rowEl.classList.contains('ring-2'));
+                    const isPricePending = !!(rowEl && rowEl.dataset.pricePending === '1');
+
+                    // Cache outer cell padding per (cellKey, isSelected, isPricePending)
+                    let scPadL = 0, scPadR = 0;
+                    if (sc) {
+                        const pk = cellKey ? (cellKey + '|' + (isSelected ? 1 : 0) + '|' + (isPricePending ? 1 : 0)) : '';
+                        if (pk && padCacheByCellKey.has(pk)) {
+                            const p = padCacheByCellKey.get(pk);
+                            scPadL = p[0];
+                            scPadR = p[1];
+                        } else {
+                            const cs = getComputedStyle(sc);
+                            scPadL = parseFloat(cs.paddingLeft) || 0;
+                            scPadR = parseFloat(cs.paddingRight) || 0;
+                            if (pk) padCacheByCellKey.set(pk, [scPadL, scPadR]);
+                        }
                     }
-                    const baseFs = parseFloat(priceEl.dataset.baseFs) || 16;
-                    const midRow = priceEl.closest('.price-middle-row');
-                    priceItems.push({ priceEl, cell, availW, baseFs, midRow });
-                });
-                for (let i = 0; i < priceItems.length; i++) {
-                    const it = priceItems[i];
+
+                    // Fast direct-child lookup for labelSlot & dataSlot (avoids ~6,000 querySelector calls!)
+                    let labelSlot = null, dataSlot = null;
+                    const bKids = body.children;
+                    for (let ci = 0; ci < bKids.length; ci++) {
+                        const kc = bKids[ci].classList;
+                        if (!labelSlot && kc.contains('grid-label-slot')) labelSlot = bKids[ci];
+                        else if (!dataSlot && kc.contains('grid-data-slot')) dataSlot = bKids[ci];
+                    }
+                    const priceShell = dataSlot && dataSlot.firstElementChild && dataSlot.firstElementChild.getAttribute('data-price-shell') === '1'
+                        ? dataSlot.firstElementChild
+                        : (dataSlot ? dataSlot.querySelector('[data-price-shell="1"]') : null);
+                    const priceEl = priceShell ? priceShell.querySelector('.grid-price-value') : (dataSlot ? dataSlot.querySelector('.grid-price-value') : null);
+                    const midRow = priceEl ? priceEl.closest('.price-middle-row') : null;
+                    const badgeBtn = priceShell ? priceShell.querySelector('button.issue-badge:not(.cew-badge-hidden)') : null;
+                    const coastalEl = priceShell ? priceShell.querySelector('.coastal-diff-badge:not(.cew-badge-hidden)') : null;
+                    const newPriceEl = priceShell ? priceShell.querySelector('.new-price-tag:not(.cew-badge-hidden)') : null;
+                    const siteTagEl = priceShell ? priceShell.querySelector('.site-tag-badge:not(.cew-badge-hidden)') : null;
+                    const logoImg = (!priceShell && dataSlot && dataSlot.firstElementChild && dataSlot.firstElementChild.tagName === 'IMG')
+                        ? dataSlot.firstElementChild
+                        : (!priceShell && dataSlot ? dataSlot.querySelector('img.grid-brand-logo') : null);
+                    const isInlineCenter = body.getAttribute('data-inline-center') === '1';
+                    const isSpotLayout = body.getAttribute('data-spot-layout') === '1';
+                    const hasManualNudge = !!(priceShell && _boxHasManualNudge(body));
+
+                    let basePriceFs = 0;
+                    if (priceEl) {
+                        if (!priceEl.dataset.baseFs) {
+                            priceEl.dataset.baseFs = String(parseFloat(getComputedStyle(priceEl).fontSize) || 16);
+                        }
+                        basePriceFs = parseFloat(priceEl.dataset.baseFs) || 16;
+                    }
+
+                    // Strict equivalence key: if ANYTHING is uncertain (missing cellKey, unloaded logo, missing priceEl in shell), compute SOLO!
+                    let eqKey = '';
+                    if (!cellKey || (logoImg && (!logoImg.complete || !logoImg.naturalWidth)) || (priceShell && !priceEl)) {
+                        eqKey = '__solo_' + i;
+                    } else {
+                        let bdgSig = '';
+                        const firstBadge = !priceShell && dataSlot && dataSlot.firstElementChild && dataSlot.firstElementChild.hasAttribute('data-badge-kind')
+                            ? dataSlot.firstElementChild
+                            : null;
+                        if (priceShell) {
+                            const allBdgs = priceShell.querySelectorAll('[data-badge-kind]');
+                            for (let bi = 0; bi < allBdgs.length; bi++) {
+                                const bEl = allBdgs[bi];
+                                const pZone = bEl.parentElement ? (bEl.parentElement.getAttribute('data-badge-zone') || bEl.parentElement.className) : '';
+                                bdgSig += bEl.getAttribute('data-badge-kind')
+                                    + (bEl.classList.contains('cew-badge-hidden') ? 'H' : 'V')
+                                    + '|' + pZone
+                                    + '|' + bEl.textContent
+                                    + '|' + bEl.style.fontSize
+                                    + '|' + bEl.className
+                                    + '|' + (bEl.getAttribute('data-nudge-x') || '0')
+                                    + ',' + (bEl.getAttribute('data-nudge-y') || '0') + ';';
+                            }
+                        } else if (firstBadge) {
+                            bdgSig = firstBadge.getAttribute('data-badge-kind')
+                                + (firstBadge.classList.contains('cew-badge-hidden') ? 'H' : 'V')
+                                + '|' + firstBadge.textContent + '|' + firstBadge.style.fontSize + '|' + firstBadge.className;
+                        }
+                        let ndgSig = '';
+                        if (gridHasNudges) {
+                            const ndgs = body.querySelectorAll('[data-nudge-x], [data-nudge-y]');
+                            for (let ni = 0; ni < ndgs.length; ni++) {
+                                const ne = ndgs[ni];
+                                ndgSig += (ne.getAttribute('data-nudge-target') || '') + ':'
+                                    + (ne.getAttribute('data-nudge-x') || '0') + ','
+                                    + (ne.getAttribute('data-nudge-y') || '0') + ';';
+                            }
+                        }
+                        const logoSig = logoImg
+                            ? ((logoImg.getAttribute('data-brand-key') || '') + ':' + logoImg.naturalWidth + 'x' + logoImg.naturalHeight + ':' + logoImg.style.height + ':' + logoImg.style.maxHeight)
+                            : '';
+
+                        eqKey = themeBit + '|' + activeBookKey + '|' + (isSelected ? 1 : 0) + '|' + (isPricePending ? 1 : 0)
+                            + '|' + cellKey + '|' + Math.round(cw * 2) + 'x' + Math.round(ch * 2)
+                            + '|' + Math.round(scPadL * 10) + ',' + Math.round(scPadR * 10)
+                            + '|' + body.className + '|' + (isInlineCenter ? 1 : 0) + '|' + (isSpotLayout ? 1 : 0)
+                            + '|' + (body.getAttribute('data-stacked-top') || '')
+                            + '|' + (labelSlot ? (labelSlot.textContent + '#' + labelSlot.style.cssText + '#' + labelSlot.className + '#' + (labelSlot.getAttribute('data-spot-v') || '') + '#' + (labelSlot.getAttribute('data-spot-h') || '') + '#' + labelSlot.childElementCount) : '')
+                            + '|' + (dataSlot ? (dataSlot.textContent + '#' + dataSlot.style.cssText + '#' + dataSlot.className + '#' + (dataSlot.getAttribute('data-spot-v') || '') + '#' + (dataSlot.getAttribute('data-spot-h') || '') + '#' + dataSlot.childElementCount) : '')
+                            + '|' + (priceEl ? (priceEl.textContent + '#' + basePriceFs + '#' + priceEl.className) : '')
+                            + '|' + (priceShell ? priceShell.style.cssText : '')
+                            + '|' + logoSig + '|' + bdgSig + '|' + ndgSig;
+                    }
+
+                    const meta = {
+                        body, sc, ch, cw, scPadL, scPadR,
+                        labelSlot, dataSlot, priceShell, priceEl, midRow,
+                        badgeBtn, coastalEl, newPriceEl, siteTagEl, logoImg,
+                        isInlineCenter, isSpotLayout, hasManualNudge,
+                        basePriceFs, priceAfterStep1: basePriceFs,
+                        mutated: false
+                    };
+                    let grp = groupMap.get(eqKey);
+                    if (!grp) {
+                        grp = { key: eqKey, rep: meta, members: [meta] };
+                        groupMap.set(eqKey, grp);
+                        groups.push(grp);
+                    } else {
+                        grp.members.push(meta);
+                    }
+                }
+
+                const reps = groups.map(g => g.rep);
+                const repBodies = reps.map(r => r.body);
+
+                if (window.__gridPerfStats) {
+                    window.__gridPerfStats.boxesTotal = allPhoneBodies.length;
+                    window.__gridPerfStats.boxesUnique = groups.length;
+                    window.__gridPerfStats.boxesWorked = reps.length;
+                    window.__gridPerfStats.boxesTouched = allPhoneBodies.length;
+                }
+
+                const markRepMutated = (rep) => {
+                    if (!rep.mutated) {
+                        _capturePhoneBodyBaseline(rep.body);
+                        rep.body.dataset.phoneFitDirty = '1';
+                        rep.mutated = true;
+                    }
+                };
+
+                const tightenNarrowSubCellPadMeta = (rep, minPad) => {
+                    if (forceLegacyFit || !rep || !rep.body || !rep.sc) return false;
+                    const target = Math.max(3, minPad || 3);
+                    const gainL = Math.max(0, Math.round((rep.scPadL - target) * 10) / 10);
+                    const gainR = Math.max(0, Math.round((rep.scPadR - target) * 10) / 10);
+                    if (gainL <= 0.25 && gainR <= 0.25) return false;
+                    if (rep.body.dataset.narrowSideInset === String(target)) return false;
+                    markRepMutated(rep);
+                    rep.body.style.marginLeft = (-gainL) + 'px';
+                    rep.body.style.marginRight = (-gainR) + 'px';
+                    rep.body.style.width = `calc(100% + ${gainL + gainR}px)`;
+                    rep.body.style.maxWidth = 'none';
+                    rep.body.dataset.narrowSideInset = String(target);
+                    rep.sc.dataset.narrowSideInset = String(target);
+                    return true;
+                };
+                const revertNarrowSubCellPadMeta = (rep) => {
+                    if (!rep || !rep.body) return;
+                    rep.body.style.marginLeft = '';
+                    rep.body.style.marginRight = '';
+                    rep.body.style.width = '';
+                    rep.body.style.maxWidth = '';
+                    delete rep.body.dataset.narrowSideInset;
+                    if (rep.sc) delete rep.sc.dataset.narrowSideInset;
+                };
+
+                // 0d) Initial push-right / 9-spot collision pass on unique reps ONLY!
+                if (!onlyPriceCells && repBodies.length > 0) {
+                    applyInlineCenterPush(repBodies);
+                    for (let i = 0; i < reps.length; i++) {
+                        if (reps[i].body.dataset.phoneFitDirty === '1') reps[i].mutated = true;
+                    }
+                }
+
+                // 1) Fit price spans horizontally inside their box (batched waves on unique price reps ONLY!)
+                const priceReps = [];
+                for (let i = 0; i < reps.length; i++) {
+                    const r = reps[i];
+                    if (!r.priceEl) continue;
+                    const availW = r.cw - 6;
+                    if (availW <= 12) continue;
+                    priceReps.push({ rep: r, priceEl: r.priceEl, cell: r.body, availW, baseFs: r.basePriceFs, midRow: r.midRow });
+                }
+                for (let i = 0; i < priceReps.length; i++) {
+                    const it = priceReps[i];
                     if (it.priceEl.style.fontSize !== it.baseFs + 'px') {
+                        markRepMutated(it.rep);
                         it.priceEl.style.fontSize = it.baseFs + 'px';
                     }
-                    if (it.midRow) {
+                    if (it.midRow && it.midRow.classList.contains('is-side-wrapped')) {
+                        markRepMutated(it.rep);
                         it.midRow.classList.remove('is-side-wrapped');
                     }
                 }
-                // 1a) Prompts no. 74 Item 1c: If a badge stands left/right of the price and there is no room on phone,
-                //     the side badge gives way FIRST (shrinks down to 6.5px, then drops under the price), and ONLY THEN does the price shrink!
-                for (let i = 0; i < priceItems.length; i++) {
-                    const it = priceItems[i];
+
+                // 1a) Prompts no. 74 Item 1c: Side badges yield FIRST (wave-by-wave READ -> WRITE!)
+                let sideActive = [];
+                for (let i = 0; i < priceReps.length; i++) {
+                    const it = priceReps[i];
                     if (!it.midRow) continue;
                     const sideBadges = Array.from(it.midRow.querySelectorAll('.price-zone-left [data-badge-kind]:not(.cew-badge-hidden), .price-zone-right [data-badge-kind]:not(.cew-badge-hidden)'));
                     if (!sideBadges.length) continue;
                     const maxRowW = Math.max(12, it.cell.clientWidth - 2);
-                    const rowOver = () => {
-                        if (it.midRow.scrollWidth > maxRowW + 0.5) return true;
-                        const prW = it.priceEl.scrollWidth;
-                        let sW = 0;
-                        for (let sb = 0; sb < sideBadges.length; sb++) {
-                            sW += Math.max(sideBadges[sb].scrollWidth, sideBadges[sb].getBoundingClientRect().width);
+                    const curSizes = sideBadges.map(bEl => parseFloat(getComputedStyle(bEl).fontSize) || 10);
+                    sideActive.push({ it, sideBadges, maxRowW, curSizes, everOver: false });
+                }
+                const _isSideRowOver = (sa) => {
+                    if (sa.it.midRow.scrollWidth > sa.maxRowW + 0.5) return true;
+                    const prW = sa.it.priceEl.scrollWidth;
+                    let sW = 0;
+                    for (let sb = 0; sb < sa.sideBadges.length; sb++) {
+                        sW += Math.max(sa.sideBadges[sb].scrollWidth, sa.sideBadges[sb].getBoundingClientRect().width);
+                    }
+                    return (prW + sW + 8) > sa.maxRowW;
+                };
+                if (sideActive.length > 0) {
+                    let waveList = sideActive;
+                    for (let guard = 0; guard < 16 && waveList.length > 0; guard++) {
+                        const toShrink = [];
+                        for (let i = 0; i < waveList.length; i++) {
+                            const sa = waveList[i];
+                            if (_isSideRowOver(sa)) {
+                                sa.everOver = true;
+                                if (sa.curSizes.some(sz => sz > 6.5)) toShrink.push(sa);
+                            }
                         }
-                        return (prW + sW + 8) > maxRowW;
-                    };
-                    if (rowOver()) {
-                        let guard = 0;
-                        while (rowOver() && guard < 16) {
-                            let shrunkAny = false;
-                            for (let sb = 0; sb < sideBadges.length; sb++) {
-                                const bEl = sideBadges[sb];
-                                const cur = parseFloat(getComputedStyle(bEl).fontSize) || 10;
-                                if (cur > 6.5) {
-                                    const next = Math.max(6.5, Math.round((cur * 0.88) * 10) / 10);
-                                    bEl.style.fontSize = next + 'px';
-                                    shrunkAny = true;
+                        if (!toShrink.length) break;
+                        for (let i = 0; i < toShrink.length; i++) {
+                            const sa = toShrink[i];
+                            markRepMutated(sa.it.rep);
+                            for (let sb = 0; sb < sa.sideBadges.length; sb++) {
+                                if (sa.curSizes[sb] > 6.5) {
+                                    sa.curSizes[sb] = Math.max(6.5, Math.round((sa.curSizes[sb] * 0.88) * 10) / 10);
+                                    sa.sideBadges[sb].style.fontSize = sa.curSizes[sb] + 'px';
                                 }
                             }
-                            if (!shrunkAny) break;
-                            guard++;
                         }
-                        if (rowOver()) {
-                            it.midRow.classList.add('is-side-wrapped');
-                        }
+                        waveList = toShrink;
                     }
-                }
-                // 1b) Now fit .grid-price-value horizontally only if the price itself still overflows!
-                const priceOverflow = [];
-                for (let i = 0; i < priceItems.length; i++) {
-                    const it = priceItems[i];
-                    const sw = it.priceEl.scrollWidth;
-                    if (sw > it.availW) priceOverflow.push({ ...it, sw });
-                }
-                for (let i = 0; i < priceOverflow.length; i++) {
-                    let { priceEl, cell, availW, baseFs, sw } = priceOverflow[i];
-                    if (!forceLegacyFit && tightenNarrowSubCellPad(cell, 3)) {
-                        cell.style.paddingLeft = '0px';
-                        cell.style.paddingRight = '0px';
-                        availW = Math.max(12, cell.clientWidth - 2);
-                        sw = priceEl.scrollWidth;
+                    const toWrap = [];
+                    for (let i = 0; i < sideActive.length; i++) {
+                        if (sideActive[i].everOver && _isSideRowOver(sideActive[i])) toWrap.push(sideActive[i]);
                     }
-                    if (sw > availW) {
-                        const fitted = Math.max(11, Math.floor((baseFs * (availW / sw)) * 0.96 * 10) / 10);
-                        priceEl.style.fontSize = fitted + 'px';
-                        let guard = 0;
-                        while (priceEl.scrollWidth > availW && parseFloat(priceEl.style.fontSize) > 10 && guard < 8) {
-                            priceEl.style.fontSize = (Math.round((parseFloat(priceEl.style.fontSize) - 0.5) * 10) / 10) + 'px';
-                            guard++;
-                        }
+                    for (let i = 0; i < toWrap.length; i++) {
+                        markRepMutated(toWrap[i].it.rep);
+                        toWrap[i].it.midRow.classList.add('is-side-wrapped');
                     }
                 }
 
-                // 2) Fit stacked text cells & price+badge+label cells vertically
+                // 1b) Fit .grid-price-value horizontally (wave-by-wave READ -> WRITE!)
+                const _measurePriceW = (pEl) => Math.max(pEl.scrollWidth, Math.ceil(pEl.getBoundingClientRect().width));
+                const priceOverflow = [];
+                for (let i = 0; i < priceReps.length; i++) {
+                    const it = priceReps[i];
+                    const sw = _measurePriceW(it.priceEl);
+                    if (sw > it.availW) {
+                        priceOverflow.push({ it, availW: it.availW, sw, tightened: false, curFs: it.baseFs, edgeCheck: false });
+                    } else {
+                        it.rep.priceAfterStep1 = it.baseFs;
+                    }
+                }
+                if (priceOverflow.length > 0) {
+                    let anyTightened = false;
+                    for (let i = 0; i < priceOverflow.length; i++) {
+                        const po = priceOverflow[i];
+                        if (!forceLegacyFit && tightenNarrowSubCellPadMeta(po.it.rep, 3)) {
+                            po.it.cell.style.paddingLeft = '0px';
+                            po.it.cell.style.paddingRight = '0px';
+                            po.tightened = true;
+                            anyTightened = true;
+                        }
+                    }
+                    if (anyTightened) {
+                        for (let i = 0; i < priceOverflow.length; i++) {
+                            const po = priceOverflow[i];
+                            if (po.tightened) {
+                                po.availW = Math.max(12, po.it.cell.clientWidth - 2);
+                                po.sw = _measurePriceW(po.it.priceEl);
+                            }
+                        }
+                    }
+                    let refineList = [];
+                    for (let i = 0; i < priceOverflow.length; i++) {
+                        const po = priceOverflow[i];
+                        if (po.sw > po.availW) {
+                            markRepMutated(po.it.rep);
+                            po.curFs = Math.max(11, Math.floor((po.it.baseFs * (po.availW / po.sw)) * 0.96 * 10) / 10);
+                            po.it.priceEl.style.fontSize = po.curFs + 'px';
+                            refineList.push(po);
+                        } else if (!forceLegacyFit && po.sw >= po.availW - 1) {
+                            // Guard against subpixel edge-clipping that would otherwise trigger a full 10% Step 3b knock-down!
+                            const pr = po.it.priceEl.getBoundingClientRect();
+                            const br = po.it.cell.getBoundingClientRect();
+                            if (po.it.priceEl.scrollWidth > po.it.priceEl.clientWidth + 0.5 || pr.right > br.right + 0.25 || pr.left < br.left - 0.25) {
+                                markRepMutated(po.it.rep);
+                                po.edgeCheck = true;
+                                refineList.push(po);
+                            }
+                        }
+                    }
+                    for (let guard = 0; guard < 8 && refineList.length > 0; guard++) {
+                        const nextList = [];
+                        for (let i = 0; i < refineList.length; i++) {
+                            const po = refineList[i];
+                            if (po.curFs <= 10) continue;
+                            let over = _measurePriceW(po.it.priceEl) > po.availW;
+                            if (!over && po.edgeCheck) {
+                                const pr = po.it.priceEl.getBoundingClientRect();
+                                const br = po.it.cell.getBoundingClientRect();
+                                over = (po.it.priceEl.scrollWidth > po.it.priceEl.clientWidth + 0.5 || pr.right > br.right + 0.25 || pr.left < br.left - 0.25);
+                            }
+                            if (over) nextList.push(po);
+                        }
+                        if (!nextList.length) break;
+                        for (let i = 0; i < nextList.length; i++) {
+                            const po = nextList[i];
+                            po.curFs = Math.round((po.curFs - 0.5) * 10) / 10;
+                            po.it.priceEl.style.fontSize = po.curFs + 'px';
+                        }
+                        refineList = nextList;
+                    }
+                    for (let i = 0; i < priceOverflow.length; i++) {
+                        priceOverflow[i].it.rep.priceAfterStep1 = priceOverflow[i].curFs;
+                    }
+                }
+
+                // 2) Fit stacked text cells & price+badge+label cells vertically (batched waves on unique reps ONLY!)
                 const _checkLabelContentOverlap = (labelSlot, priceShell) => {
                     if (!labelSlot || !priceShell) return false;
                     const lSpan = labelSlot.querySelector('span');
@@ -24158,243 +24633,364 @@
                     }
                     return false;
                 };
+                const _measureScrollH = (rep) => ((rep.isInlineCenter || rep.isSpotLayout) && rep.dataSlot)
+                    ? Math.max(rep.body.scrollHeight, rep.dataSlot.scrollHeight, rep.isSpotLayout && rep.labelSlot ? rep.labelSlot.scrollHeight : 0)
+                    : rep.body.scrollHeight;
+                const _priceNeedsShrink = (rep) => (_measureScrollH(rep) > rep.ch + 1)
+                    || !!(rep.labelSlot && !rep.isInlineCenter && !forceLegacyFit && !rep.hasManualNudge && _checkLabelContentOverlap(rep.labelSlot, rep.priceShell));
 
-                const _boxHasManualNudge = (bodyEl) => {
-                    if (!bodyEl) return false;
-                    const els = bodyEl.querySelectorAll('[data-nudge-x], [data-nudge-y]');
-                    for (let ni = 0; ni < els.length; ni++) {
-                        const nx = Number(els[ni].getAttribute('data-nudge-x')) || 0;
-                        const ny = Number(els[ni].getAttribute('data-nudge-y')) || 0;
-                        if (nx !== 0 || ny !== 0) return true;
-                    }
-                    return false;
-                };
-
-                const allPhoneBodies = onlyPriceCells
-                    ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
-                    : Array.from(grid.querySelectorAll('.grid-subcell-body'));
-                const bodyMeta = [];
-                const vertWork = [];
-                for (let i = 0; i < allPhoneBodies.length; i++) {
-                    const body = allPhoneBodies[i];
-                    const ch = body.clientHeight;
-                    const cw = body.clientWidth;
-                    if (ch <= 10 || cw <= 10) continue;
-                    const labelSlot = body.querySelector('.grid-label-slot');
-                    const dataSlot = body.querySelector('.grid-data-slot');
-                    const priceShell = body.querySelector('[data-price-shell="1"]');
-                    if (priceShell) {
-                        if (phoneUserEdited) {
-                            priceShell.style.gap = '';
-                            priceShell.style.paddingTop = '';
+                for (let i = 0; i < reps.length; i++) {
+                    const r = reps[i];
+                    if (r.priceShell) {
+                        if (phoneUserEdited && (r.priceShell.style.gap || r.priceShell.style.paddingTop)) {
+                            markRepMutated(r);
+                            r.priceShell.style.gap = '';
+                            r.priceShell.style.paddingTop = '';
                         }
-                        priceShell.querySelectorAll('.price-zone-above, .price-zone-below').forEach(z => z.classList.remove('is-row-wrap'));
-                    }
-                    const badgeBtn = body.querySelector('button.issue-badge:not(.cew-badge-hidden)');
-                    const priceEl = body.querySelector('.grid-price-value');
-                    const coastalEl = body.querySelector('.coastal-diff-badge:not(.cew-badge-hidden)');
-                    const newPriceEl = body.querySelector('.new-price-tag:not(.cew-badge-hidden)');
-                    const siteTagEl = body.querySelector('.site-tag-badge:not(.cew-badge-hidden)');
-                    const isInlineCenter = body.getAttribute('data-inline-center') === '1';
-                    const isSpotLayout = body.getAttribute('data-spot-layout') === '1';
-                    const hasManualNudge = !!(priceShell && _boxHasManualNudge(body));
-                    const scrollH = ((isInlineCenter || isSpotLayout) && dataSlot)
-                        ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
-                        : body.scrollHeight;
-                    const bdgOver = !!(badgeBtn && badgeBtn.scrollWidth > (cw - 6));
-                    // Prompts!L74 + no. 74 Item 2: Label-overlap check applies ONLY to non-inline priceShell (inline-left uses Step 3b stackedInlineFallback!) and only when nothing was nudged by hand
-                    const lblOv = !!(priceShell && labelSlot && !isInlineCenter && !forceLegacyFit && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
-                    const meta = { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout, hasManualNudge };
-                    bodyMeta.push(meta);
-                    if (bdgOver || scrollH > ch + 1 || lblOv) {
-                        vertWork.push({ ...meta, bdgOver, vOver: scrollH > ch + 1, lblOv });
+                        const zones = r.priceShell.querySelectorAll('.price-zone-above, .price-zone-below');
+                        for (let zi = 0; zi < zones.length; zi++) zones[zi].classList.remove('is-row-wrap');
                     }
                 }
-                const siteUserSizedPhone = !!(phoneBadgeMap && phoneBadgeMap.siteTag && phoneBadgeMap.siteTag.userSized);
-                for (let i = 0; i < vertWork.length; i++) {
-                    const { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout, hasManualNudge } = vertWork[i];
-                    const measureScrollH = () => ((isInlineCenter || isSpotLayout) && dataSlot)
-                        ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
-                        : body.scrollHeight;
 
-                    if (!priceShell) {
-                        // Prompts no. 74 Item 2: Every non-price box runs the EXACT v10.42.02 Step 2 logic!
-                        if (measureScrollH() > ch + 1) {
-                            if (!forceLegacyFit) {
-                                const hBeforePad = measureScrollH();
-                                if (tightenNarrowSubCellPad(body, 3)) {
-                                    if (measureScrollH() >= hBeforePad - 0.5) {
-                                        revertNarrowSubCellPad(body);
+                const nonPriceVert = [];
+                const priceVert = [];
+                for (let i = 0; i < reps.length; i++) {
+                    const r = reps[i];
+                    const scrollH = _measureScrollH(r);
+                    const bdgOver = !!(r.badgeBtn && r.badgeBtn.scrollWidth > (r.cw - 6));
+                    const lblOv = !!(r.priceShell && r.labelSlot && !r.isInlineCenter && !forceLegacyFit && !r.hasManualNudge && _checkLabelContentOverlap(r.labelSlot, r.priceShell));
+                    if (bdgOver || scrollH > r.ch + 1 || lblOv) {
+                        if (!r.priceShell) {
+                            if (scrollH > r.ch + 1) nonPriceVert.push({ rep: r, hBeforePad: scrollH, tightened: false });
+                        } else {
+                            priceVert.push({ rep: r, bdgOver, hBeforePad: scrollH, tightened: false });
+                        }
+                    }
+                }
+
+                // 2a) Non-price vertical fitting — exact v10.42.02 rules in wave-by-wave READ -> WRITE batches!
+                if (nonPriceVert.length > 0) {
+                    if (!forceLegacyFit) {
+                        let anyTight = false;
+                        for (let i = 0; i < nonPriceVert.length; i++) {
+                            const nv = nonPriceVert[i];
+                            if (tightenNarrowSubCellPadMeta(nv.rep, 3)) {
+                                nv.tightened = true;
+                                anyTight = true;
+                            }
+                        }
+                        if (anyTight) {
+                            const toRevert = [];
+                            for (let i = 0; i < nonPriceVert.length; i++) {
+                                const nv = nonPriceVert[i];
+                                if (nv.tightened && _measureScrollH(nv.rep) >= nv.hBeforePad - 0.5) {
+                                    toRevert.push(nv.rep);
+                                }
+                            }
+                            for (let i = 0; i < toRevert.length; i++) revertNarrowSubCellPadMeta(toRevert[i]);
+                        }
+                    }
+                    const activeNP = [];
+                    for (let i = 0; i < nonPriceVert.length; i++) {
+                        const r = nonPriceVert[i].rep;
+                        if (_measureScrollH(r) > r.ch + 1) {
+                            const baseLbl = r.labelSlot ? (parseFloat(getComputedStyle(r.labelSlot).fontSize) || 9) : 0;
+                            const baseDat = r.dataSlot ? (parseFloat(getComputedStyle(r.dataSlot).fontSize) || 12) : 0;
+                            activeNP.push({ rep: r, baseLbl, baseDat });
+                        }
+                    }
+                    for (let i = 0; i < activeNP.length; i++) {
+                        const r = activeNP[i].rep;
+                        markRepMutated(r);
+                        if (r.logoImg) needRefitLogos = true;
+                        r.body.style.gap = '0px';
+                        r.body.style.lineHeight = '1.02';
+                        r.body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                            el.style.marginTop = '1px';
+                            el.style.paddingTop = '0px';
+                        });
+                        if (r.labelSlot) {
+                            r.labelSlot.style.lineHeight = '1.0';
+                            const lSpan = r.labelSlot.querySelector('span');
+                            if (lSpan) lSpan.style.lineHeight = '1.0';
+                        }
+                        if (r.dataSlot) r.dataSlot.style.lineHeight = '1.02';
+                    }
+                    let scale = 0.90;
+                    let waveNP = activeNP;
+                    for (let step = 0; step < 9 && waveNP.length > 0; step++) {
+                        const still = [];
+                        for (let i = 0; i < waveNP.length; i++) {
+                            if (_measureScrollH(waveNP[i].rep) > waveNP[i].rep.ch + 1) still.push(waveNP[i]);
+                        }
+                        if (!still.length) break;
+                        for (let i = 0; i < still.length; i++) {
+                            const it = still[i];
+                            if (it.rep.labelSlot) it.rep.labelSlot.style.fontSize = Math.max(7, Math.round(it.baseLbl * scale * 10) / 10) + 'px';
+                            if (it.rep.dataSlot) it.rep.dataSlot.style.fontSize = Math.max(7.5, Math.round(it.baseDat * scale * 10) / 10) + 'px';
+                        }
+                        scale *= 0.88;
+                        waveNP = still;
+                    }
+                }
+
+                // 2b) Price boxes vertical + badge fitting — batched waves!
+                if (priceVert.length > 0) {
+                    let bdgHList = [];
+                    for (let i = 0; i < priceVert.length; i++) {
+                        const pv = priceVert[i];
+                        if (pv.bdgOver && pv.rep.badgeBtn) {
+                            if (!forceLegacyFit) tightenNarrowSubCellPadMeta(pv.rep, 3);
+                            bdgHList.push({ rep: pv.rep, cw2: 0, bfs: 0 });
+                        }
+                    }
+                    if (bdgHList.length > 0) {
+                        for (let i = 0; i < bdgHList.length; i++) {
+                            const b = bdgHList[i];
+                            b.cw2 = b.rep.body.clientWidth;
+                            b.bfs = parseFloat(getComputedStyle(b.rep.badgeBtn).fontSize) || 9.5;
+                        }
+                        for (let guard = 0; guard < 12 && bdgHList.length > 0; guard++) {
+                            const nextB = [];
+                            for (let i = 0; i < bdgHList.length; i++) {
+                                const b = bdgHList[i];
+                                if (b.rep.badgeBtn.scrollWidth > (b.cw2 - 4) && b.bfs > 7.5) nextB.push(b);
+                            }
+                            if (!nextB.length) break;
+                            for (let i = 0; i < nextB.length; i++) {
+                                const b = nextB[i];
+                                markRepMutated(b.rep);
+                                b.bfs = Math.round((b.bfs - 0.5) * 10) / 10;
+                                b.rep.badgeBtn.style.fontSize = b.bfs + 'px';
+                                b.rep.badgeBtn.style.paddingLeft = '3px';
+                                b.rep.badgeBtn.style.paddingRight = '3px';
+                            }
+                            bdgHList = nextB;
+                        }
+                    }
+
+                    let pvNeed = [];
+                    for (let i = 0; i < priceVert.length; i++) {
+                        const r = priceVert[i].rep;
+                        if (_priceNeedsShrink(r)) {
+                            pvNeed.push({ rep: r, hBeforePad: _measureScrollH(r), tightened: false });
+                        }
+                    }
+                    if (pvNeed.length > 0) {
+                        if (!forceLegacyFit) {
+                            let anyT = false;
+                            for (let i = 0; i < pvNeed.length; i++) {
+                                if (tightenNarrowSubCellPadMeta(pvNeed[i].rep, 3)) {
+                                    pvNeed[i].tightened = true;
+                                    anyT = true;
+                                }
+                            }
+                            if (anyT) {
+                                const toRev = [];
+                                for (let i = 0; i < pvNeed.length; i++) {
+                                    const r = pvNeed[i].rep;
+                                    if (pvNeed[i].tightened && _measureScrollH(r) >= pvNeed[i].hBeforePad - 0.5
+                                        && !(r.labelSlot && !r.isInlineCenter && !r.hasManualNudge && _checkLabelContentOverlap(r.labelSlot, r.priceShell))) {
+                                        toRev.push(r);
                                     }
                                 }
+                                for (let i = 0; i < toRev.length; i++) revertNarrowSubCellPadMeta(toRev[i]);
                             }
-                            if (measureScrollH() > ch + 1) {
-                                if (body.querySelector('img.grid-brand-logo')) needRefitLogos = true;
-                                body.style.gap = '0px';
-                                body.style.lineHeight = '1.02';
-                                body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
-                                    el.style.marginTop = '1px';
-                                    el.style.paddingTop = '0px';
+                        }
+
+                        const activePV = [];
+                        for (let i = 0; i < pvNeed.length; i++) {
+                            const r = pvNeed[i].rep;
+                            if (_priceNeedsShrink(r)) {
+                                let spotPadProp = '', spotPadVal = '';
+                                if (!forceLegacyFit && !r.hasManualNudge && r.isSpotLayout && r.labelSlot && r.dataSlot && _checkLabelContentOverlap(r.labelSlot, r.priceShell)) {
+                                    const br = r.body.getBoundingClientRect();
+                                    const lr = r.labelSlot.getBoundingClientRect();
+                                    const lv = r.labelSlot.getAttribute('data-spot-v') || 'top';
+                                    if (lv === 'top') { spotPadProp = 'paddingTop'; spotPadVal = Math.max(4, Math.ceil(lr.bottom - br.top + 2)) + 'px'; }
+                                    else if (lv === 'bottom') { spotPadProp = 'paddingBottom'; spotPadVal = Math.max(4, Math.ceil(br.bottom - lr.top + 2)) + 'px'; }
+                                }
+                                activePV.push({
+                                    rep: r, spotPadProp, spotPadVal,
+                                    baseLbl: r.labelSlot ? (parseFloat(getComputedStyle(r.labelSlot).fontSize) || 9) : 0,
+                                    baseDat: r.dataSlot ? (parseFloat(getComputedStyle(r.dataSlot).fontSize) || 12) : 0,
+                                    basePrc: r.priceEl ? (parseFloat(getComputedStyle(r.priceEl).fontSize) || 16) : 0,
+                                    baseBdg: r.badgeBtn ? (parseFloat(getComputedStyle(r.badgeBtn).fontSize) || 9.5) : 0,
+                                    baseCst: r.coastalEl ? (parseFloat(getComputedStyle(r.coastalEl).fontSize) || 9.5) : 0,
+                                    baseNew: r.newPriceEl ? (parseFloat(getComputedStyle(r.newPriceEl).fontSize) || 9) : 0,
+                                    baseSite: r.siteTagEl ? (parseFloat(getComputedStyle(r.siteTagEl).fontSize) || 9) : 0,
+                                    shrankSteps: 0,
+                                    finalScale: 0.90
                                 });
-                                if (labelSlot) {
-                                    labelSlot.style.lineHeight = '1.0';
-                                    const lSpan = labelSlot.querySelector('span');
-                                    if (lSpan) lSpan.style.lineHeight = '1.0';
-                                }
-                                if (dataSlot) dataSlot.style.lineHeight = '1.02';
-                                let scale = 0.90;
-                                const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
-                                const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
-                                for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
-                                    if (labelSlot) labelSlot.style.fontSize = Math.max(7, Math.round(baseLbl * scale * 10) / 10) + 'px';
-                                    if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
-                                    scale *= 0.88;
-                                }
                             }
                         }
-                        continue;
-                    }
 
-                    // Price box ONLY: exact v10.42.02 fit first, then Item 3 side-by-side / Item 8 overlap fallback only if still needed!
-                    const needsShrink = () => (measureScrollH() > ch + 1) || !!(labelSlot && !isInlineCenter && !forceLegacyFit && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
-
-                    if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
-                        if (!forceLegacyFit) tightenNarrowSubCellPad(body, 3);
-                        const cw2 = body.clientWidth;
-                        let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
-                        while (badgeBtn.scrollWidth > (cw2 - 4) && bfs > 7.5) {
-                            bfs = Math.round((bfs - 0.5) * 10) / 10;
-                            badgeBtn.style.fontSize = bfs + 'px';
-                            badgeBtn.style.paddingLeft = '3px';
-                            badgeBtn.style.paddingRight = '3px';
-                        }
-                    }
-
-                    if (needsShrink()) {
-                        if (!forceLegacyFit) {
-                            const hBeforePad = measureScrollH();
-                            if (tightenNarrowSubCellPad(body, 3)) {
-                                if (measureScrollH() >= hBeforePad - 0.5 && !(labelSlot && !isInlineCenter && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell))) {
-                                    revertNarrowSubCellPad(body);
-                                }
-                            }
-                        }
-                        if (needsShrink()) {
-                            body.style.gap = '0px';
-                            body.style.lineHeight = '1.02';
-                            body.querySelectorAll('.mt-1, .mt-0\\.5').forEach(el => {
-                                el.style.marginTop = '1px';
-                            });
-                            body.querySelectorAll('.pt-0\\.5').forEach(el => {
-                                el.style.marginTop = '1px';
-                                el.style.paddingTop = '0px';
-                            });
-                            if (labelSlot) {
-                                labelSlot.style.lineHeight = '1.0';
-                                const lSpan = labelSlot.querySelector('span');
+                        for (let i = 0; i < activePV.length; i++) {
+                            const it = activePV[i];
+                            const r = it.rep;
+                            markRepMutated(r);
+                            r.body.style.gap = '0px';
+                            r.body.style.lineHeight = '1.02';
+                            r.body.querySelectorAll('.mt-1, .mt-0\\.5').forEach(el => { el.style.marginTop = '1px'; });
+                            r.body.querySelectorAll('.pt-0\\.5').forEach(el => { el.style.marginTop = '1px'; el.style.paddingTop = '0px'; });
+                            if (r.labelSlot) {
+                                r.labelSlot.style.lineHeight = '1.0';
+                                const lSpan = r.labelSlot.querySelector('span');
                                 if (lSpan) lSpan.style.lineHeight = '1.0';
                             }
-                            if (dataSlot) dataSlot.style.lineHeight = '1.02';
-                            if (badgeBtn) {
-                                badgeBtn.style.lineHeight = '1.05';
-                                badgeBtn.style.paddingTop = '1px';
-                                badgeBtn.style.paddingBottom = '1px';
+                            if (r.dataSlot) r.dataSlot.style.lineHeight = '1.02';
+                            if (r.badgeBtn) {
+                                r.badgeBtn.style.lineHeight = '1.05';
+                                r.badgeBtn.style.paddingTop = '1px';
+                                r.badgeBtn.style.paddingBottom = '1px';
                             }
-                            if (coastalEl) {
-                                coastalEl.style.lineHeight = '1.05';
-                                coastalEl.style.paddingTop = '0px';
-                                coastalEl.style.paddingBottom = '0px';
+                            if (r.coastalEl) {
+                                r.coastalEl.style.lineHeight = '1.05';
+                                r.coastalEl.style.paddingTop = '0px';
+                                r.coastalEl.style.paddingBottom = '0px';
                             }
-                            // If 9-spot overlay label touches price shell on phone (and nothing was nudged), push dataSlot clear of the label first!
-                            if (!forceLegacyFit && !hasManualNudge && isSpotLayout && labelSlot && dataSlot && _checkLabelContentOverlap(labelSlot, priceShell)) {
-                                const br = body.getBoundingClientRect();
-                                const lr = labelSlot.getBoundingClientRect();
-                                const lv = labelSlot.getAttribute('data-spot-v') || 'top';
-                                if (lv === 'top') dataSlot.style.paddingTop = Math.max(4, Math.ceil(lr.bottom - br.top + 2)) + 'px';
-                                else if (lv === 'bottom') dataSlot.style.paddingBottom = Math.max(4, Math.ceil(br.bottom - lr.top + 2)) + 'px';
+                            if (it.spotPadProp && r.dataSlot) r.dataSlot.style[it.spotPadProp] = it.spotPadVal;
+                        }
+                        if (!forceLegacyFit && phoneUserEdited) {
+                            for (let i = 0; i < activePV.length; i++) {
+                                const r = activePV[i].rep;
+                                if (_measureScrollH(r) > r.ch + 1) _tryRowWrapIfFitsWidth(r.priceShell, r.body.clientWidth);
                             }
-                            // Item 3: On user-edited phone badge setups, if height isn't enough and width IS enough, try side-by-side before crushing text
-                            if (!forceLegacyFit && phoneUserEdited && measureScrollH() > ch + 1) {
-                                _tryRowWrapIfFitsWidth(priceShell, body.clientWidth);
+                        }
+
+                        let scale = 0.90;
+                        let wavePV = activePV;
+                        for (let step = 0; step < 9 && wavePV.length > 0; step++) {
+                            const still = [];
+                            for (let i = 0; i < wavePV.length; i++) {
+                                if (_priceNeedsShrink(wavePV[i].rep)) still.push(wavePV[i]);
                             }
-                            let scale = 0.90;
-                            const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
-                            const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
-                            const basePrc = priceEl ? (parseFloat(getComputedStyle(priceEl).fontSize) || 16) : 0;
-                            const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
-                            const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
-                            const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
-                            const baseSite = siteTagEl ? (parseFloat(getComputedStyle(siteTagEl).fontSize) || 9) : 0;
-                            for (let step = 0; step < 9 && needsShrink(); step++) {
-                                if (labelSlot) labelSlot.style.fontSize = Math.max(7, Math.round(baseLbl * scale * 10) / 10) + 'px';
-                                if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
-                                if (priceEl) priceEl.style.fontSize = Math.max(10, Math.round(basePrc * scale * 10) / 10) + 'px';
-                                if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
-                                if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
-                                if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
-                                if (siteTagEl && siteUserSizedPhone) siteTagEl.style.fontSize = Math.max(6.5, Math.round(baseSite * scale * 10) / 10) + 'px';
-                                scale *= 0.88;
+                            if (!still.length) break;
+                            for (let i = 0; i < still.length; i++) {
+                                const it = still[i];
+                                const r = it.rep;
+                                if (r.labelSlot) r.labelSlot.style.fontSize = Math.max(7, Math.round(it.baseLbl * scale * 10) / 10) + 'px';
+                                if (r.dataSlot) r.dataSlot.style.fontSize = Math.max(7.5, Math.round(it.baseDat * scale * 10) / 10) + 'px';
+                                if (r.priceEl) r.priceEl.style.fontSize = Math.max(10, Math.round(it.basePrc * scale * 10) / 10) + 'px';
+                                if (r.badgeBtn) r.badgeBtn.style.fontSize = Math.max(6.5, Math.round(it.baseBdg * scale * 10) / 10) + 'px';
+                                if (r.coastalEl) r.coastalEl.style.fontSize = Math.max(7, Math.round(it.baseCst * scale * 10) / 10) + 'px';
+                                if (r.newPriceEl) r.newPriceEl.style.fontSize = Math.max(6.5, Math.round(it.baseNew * scale * 10) / 10) + 'px';
+                                if (r.siteTagEl && siteUserSizedPhone) r.siteTagEl.style.fontSize = Math.max(6.5, Math.round(it.baseSite * scale * 10) / 10) + 'px';
+                                it.shrankSteps++;
+                                it.finalScale = scale * 0.88;
                             }
-                            // Only if price box STILL overflows after exact v10.42.02 9-step fit (e.g. giant user-set badge or tight phone label overlap):
-                            if (!forceLegacyFit && needsShrink()) {
-                                _tryRowWrapIfFitsWidth(priceShell, body.clientWidth);
-                                if (needsShrink()) {
-                                    priceShell.style.gap = '1px';
-                                    priceShell.style.paddingTop = '0px';
-                                    for (let step = 0; step < 4 && needsShrink(); step++) {
-                                        if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
-                                        if (priceEl) priceEl.style.fontSize = Math.max(9.5, Math.round(basePrc * scale * 10) / 10) + 'px';
-                                        if (coastalEl) coastalEl.style.fontSize = Math.max(6.5, Math.round(baseCst * scale * 10) / 10) + 'px';
-                                        if (siteTagEl) siteTagEl.style.fontSize = Math.max(6.5, Math.round(baseSite * scale * 10) / 10) + 'px';
-                                        scale *= 0.88;
+                            scale *= 0.88;
+                            wavePV = still;
+                        }
+
+                        // Prompts no. 82 Item 3 (I-179): Bigger valid price when nothing touches or clips!
+                        if (!forceLegacyFit) {
+                            const restoreList = [];
+                            for (let i = 0; i < activePV.length; i++) {
+                                const it = activePV[i];
+                                const r = it.rep;
+                                if (it.shrankSteps > 0 && r.priceEl && (r.badgeBtn || r.coastalEl || r.newPriceEl)) {
+                                    const targetPrc = r.priceAfterStep1 || it.basePrc;
+                                    const curPrc = parseFloat(r.priceEl.style.fontSize) || it.basePrc;
+                                    if (targetPrc > curPrc + 0.1) {
+                                        r.priceEl.style.fontSize = targetPrc + 'px';
+                                        restoreList.push({ it, targetPrc });
                                     }
+                                }
+                            }
+                            if (restoreList.length > 0) {
+                                const needReShrink = [];
+                                for (let i = 0; i < restoreList.length; i++) {
+                                    const { it, targetPrc } = restoreList[i];
+                                    const r = it.rep;
+                                    if (_priceNeedsShrink(r)) {
+                                        needReShrink.push({
+                                            it, rep: r,
+                                            baseLbl: r.labelSlot ? (parseFloat(getComputedStyle(r.labelSlot).fontSize) || 9) : 0,
+                                            baseDat: r.dataSlot ? (parseFloat(getComputedStyle(r.dataSlot).fontSize) || 12) : 0,
+                                            basePrc: targetPrc,
+                                            baseBdg: r.badgeBtn ? (parseFloat(getComputedStyle(r.badgeBtn).fontSize) || 9.5) : 0,
+                                            baseCst: r.coastalEl ? (parseFloat(getComputedStyle(r.coastalEl).fontSize) || 9.5) : 0,
+                                            baseNew: r.newPriceEl ? (parseFloat(getComputedStyle(r.newPriceEl).fontSize) || 9) : 0,
+                                            baseSite: r.siteTagEl ? (parseFloat(getComputedStyle(r.siteTagEl).fontSize) || 9) : 0
+                                        });
+                                    }
+                                }
+                                let rScale = 0.90;
+                                let rWave = needReShrink;
+                                for (let step = 0; step < 9 && rWave.length > 0; step++) {
+                                    const still = [];
+                                    for (let i = 0; i < rWave.length; i++) {
+                                        if (_priceNeedsShrink(rWave[i].rep)) still.push(rWave[i]);
+                                    }
+                                    if (!still.length) break;
+                                    for (let i = 0; i < still.length; i++) {
+                                        const st = still[i];
+                                        const r = st.rep;
+                                        if (r.labelSlot) r.labelSlot.style.fontSize = Math.max(7, Math.round(st.baseLbl * rScale * 10) / 10) + 'px';
+                                        if (r.dataSlot) r.dataSlot.style.fontSize = Math.max(7.5, Math.round(st.baseDat * rScale * 10) / 10) + 'px';
+                                        if (r.priceEl) r.priceEl.style.fontSize = Math.max(10, Math.round(st.basePrc * rScale * 10) / 10) + 'px';
+                                        if (r.badgeBtn) r.badgeBtn.style.fontSize = Math.max(6.5, Math.round(st.baseBdg * rScale * 10) / 10) + 'px';
+                                        if (r.coastalEl) r.coastalEl.style.fontSize = Math.max(7, Math.round(st.baseCst * rScale * 10) / 10) + 'px';
+                                        if (r.newPriceEl) r.newPriceEl.style.fontSize = Math.max(6.5, Math.round(st.baseNew * rScale * 10) / 10) + 'px';
+                                        if (r.siteTagEl && siteUserSizedPhone) r.siteTagEl.style.fontSize = Math.max(6.5, Math.round(st.baseSite * rScale * 10) / 10) + 'px';
+                                        st.it.finalScale = rScale * 0.88;
+                                    }
+                                    rScale *= 0.88;
+                                    rWave = still;
+                                }
+                            }
+                        }
+
+                        if (!forceLegacyFit) {
+                            const postStill = [];
+                            for (let i = 0; i < activePV.length; i++) {
+                                if (_priceNeedsShrink(activePV[i].rep)) postStill.push(activePV[i]);
+                            }
+                            if (postStill.length > 0) {
+                                for (let i = 0; i < postStill.length; i++) {
+                                    _tryRowWrapIfFitsWidth(postStill[i].rep.priceShell, postStill[i].rep.body.clientWidth);
+                                }
+                                let postWave = [];
+                                for (let i = 0; i < postStill.length; i++) {
+                                    if (_priceNeedsShrink(postStill[i].rep)) postWave.push(postStill[i]);
+                                }
+                                for (let i = 0; i < postWave.length; i++) {
+                                    postWave[i].rep.priceShell.style.gap = '1px';
+                                    postWave[i].rep.priceShell.style.paddingTop = '0px';
+                                }
+                                for (let step = 0; step < 4 && postWave.length > 0; step++) {
+                                    const still = [];
+                                    for (let i = 0; i < postWave.length; i++) {
+                                        if (_priceNeedsShrink(postWave[i].rep)) still.push(postWave[i]);
+                                    }
+                                    if (!still.length) break;
+                                    for (let i = 0; i < still.length; i++) {
+                                        const it = still[i];
+                                        const r = it.rep;
+                                        const scF = it.finalScale;
+                                        if (r.labelSlot) r.labelSlot.style.fontSize = Math.max(6.5, Math.round(it.baseLbl * scF * 10) / 10) + 'px';
+                                        if (r.priceEl) r.priceEl.style.fontSize = Math.max(9.5, Math.round(it.basePrc * scF * 10) / 10) + 'px';
+                                        if (r.coastalEl) r.coastalEl.style.fontSize = Math.max(6.5, Math.round(it.baseCst * scF * 10) / 10) + 'px';
+                                        if (r.siteTagEl) r.siteTagEl.style.fontSize = Math.max(6.5, Math.round(it.baseSite * scF * 10) / 10) + 'px';
+                                        it.finalScale *= 0.88;
+                                    }
+                                    postWave = still;
                                 }
                             }
                         }
                     }
                 }
-                // Part D5 + no. 73 Item 7 + no. 74 Item 4: Stamp rendered size on phone (text AND badges!) in a batched read -> write pass
-                if (!forceLegacyFit) {
-                    const fsStamps = [];
-                    const badgeStamps = [];
-                    for (let i = 0; i < bodyMeta.length; i++) {
-                        const { dataSlot, labelSlot, priceEl, badgeBtn, coastalEl, newPriceEl, siteTagEl } = bodyMeta[i];
-                        let dVal = null, lVal = null;
-                        if (dataSlot) {
-                            let shownDat = parseFloat(getComputedStyle(dataSlot).fontSize) || 12;
-                            if (priceEl) {
-                                const prcFs = parseFloat(getComputedStyle(priceEl).fontSize) || 16;
-                                shownDat = Math.min(shownDat, prcFs / 1.15);
-                            }
-                            dVal = String(Math.round(shownDat * 10) / 10);
-                        }
-                        if (labelSlot) {
-                            const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
-                            lVal = String(Math.round(shownLbl * 10) / 10);
-                        }
-                        fsStamps.push({ dataSlot, labelSlot, dVal, lVal });
-                        [badgeBtn, coastalEl, newPriceEl, siteTagEl].forEach(bEl => {
-                            if (!bEl) return;
-                            const bfs = parseFloat(getComputedStyle(bEl).fontSize);
-                            if (Number.isFinite(bfs)) badgeStamps.push({ el: bEl, val: String(Math.round(bfs * 10) / 10) });
-                        });
-                    }
-                    for (let i = 0; i < fsStamps.length; i++) {
-                        const s = fsStamps[i];
-                        if (s.dataSlot && s.dVal !== null) s.dataSlot.setAttribute('data-rendered-fs', s.dVal);
-                        if (s.labelSlot && s.lVal !== null) s.labelSlot.setAttribute('data-rendered-fs', s.lVal);
-                    }
-                    for (let i = 0; i < badgeStamps.length; i++) {
-                        badgeStamps[i].el.setAttribute('data-rendered-fs', badgeStamps[i].val);
+
+                // 3) Point 3 final pass on unique reps ONLY if vertical/price shrinking changed any cell
+                if (!onlyPriceCells && (nonPriceVert.length > 0 || priceVert.length > 0 || priceOverflow.length > 0)) {
+                    applyInlineCenterPush(repBodies);
+                    for (let i = 0; i < reps.length; i++) {
+                        if (reps[i].body.dataset.phoneFitDirty === '1') reps[i].mutated = true;
                     }
                 }
 
-                // 3) Point 3 final pass: only re-run push-right if vertical shrinking changed any cell
-                if (!onlyPriceCells && (vertWork.length > 0 || priceOverflow.length > 0)) {
-                    applyInlineCenterPush();
-                }
-
-                // 3b) Prompts no. 69 Item 3 (I-155) + Prompts no. 70 Stage 3 Items 7a/7b (I-157) + no. 72 Stage 2 Item 6 (batched read -> fix overflowing only):
+                // 3b) Horizontal overflow + stackedInlineFallback — wave-by-wave batched READ -> WRITE on unique reps ONLY!
                 if (!forceLegacyFit) {
                     const checkSlotHorizOver = (body, br, slotEl, tol) => {
                         if (!slotEl || br.width < 10) return false;
@@ -24410,197 +25006,328 @@
                         }
                         return false;
                     };
-                    // Pass A (READ ONLY across all cells -> 1 layout total!)
-                    const horizWork = [];
-                    for (let i = 0; i < bodyMeta.length; i++) {
-                        const m = bodyMeta[i];
-                        if (m.body.querySelector('img.grid-brand-logo')) continue;
-                        const br = m.body.getBoundingClientRect();
+                    const isRepHorizOver = (rep, tol) => {
+                        const t = (tol === undefined) ? 0.5 : tol;
+                        const br = rep.body.getBoundingClientRect();
+                        if (br.width < 10) return false;
+                        if (rep.body.scrollWidth > rep.body.clientWidth + 1.5) return true;
+                        return checkSlotHorizOver(rep.body, br, rep.labelSlot, t) || checkSlotHorizOver(rep.body, br, rep.dataSlot, t);
+                    };
+                    const measureRepScrollH3b = (rep) => (rep.isInlineCenter && rep.dataSlot)
+                        ? Math.max(rep.body.scrollHeight, rep.dataSlot.scrollHeight)
+                        : rep.body.scrollHeight;
+
+                    const horizReps = [];
+                    for (let i = 0; i < reps.length; i++) {
+                        const r = reps[i];
+                        if (r.logoImg) continue;
+                        const br = r.body.getBoundingClientRect();
                         if (br.width < 10) continue;
-                        const over = (m.body.scrollWidth > m.body.clientWidth + 1.5)
-                            || checkSlotHorizOver(m.body, br, m.labelSlot, 0.5)
-                            || checkSlotHorizOver(m.body, br, m.dataSlot, 0.5);
-                        if (over) horizWork.push(m);
+                        const over = (r.body.scrollWidth > r.body.clientWidth + 1.5)
+                            || checkSlotHorizOver(r.body, br, r.labelSlot, 0.5)
+                            || checkSlotHorizOver(r.body, br, r.dataSlot, 0.5);
+                        if (over) {
+                            horizReps.push({
+                                rep: r,
+                                stackedInlineFallback: false,
+                                initDatFs: 0, initLblFs: 0,
+                                curDat: 0, curLbl: 0, curPrc: 0, curBdg: 0, curCst: 0, curNew: 0, curSite: 0
+                            });
+                        }
                     }
-                    // Pass B (FIX ONLY OVERFLOWING CELLS)
-                    if (horizWork.length > 0) needRefitInline = true;
-                    for (let hi = 0; hi < horizWork.length; hi++) {
-                        const { body, ch, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter } = horizWork[hi];
-                        const measureScrollH = () => (isInlineCenter && dataSlot)
-                            ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
-                            : body.scrollHeight;
-                        const isSlotHorizOver = (slotEl, tol) => checkSlotHorizOver(body, body.getBoundingClientRect(), slotEl, tol);
-                        const isHorizOver = (tol) => {
-                            const t = (tol === undefined) ? 0.5 : tol;
-                            const br = body.getBoundingClientRect();
-                            if (br.width < 10) return false;
-                            if (body.scrollWidth > body.clientWidth + 1.5) return true;
-                            return checkSlotHorizOver(body, br, labelSlot, t) || checkSlotHorizOver(body, br, dataSlot, t);
-                        };
 
-                        body.setAttribute('data-phone-horiz-fitted', '1');
-                        body.style.paddingLeft = '1px';
-                        body.style.paddingRight = '1px';
-                        body.style.gap = '1px';
-                        if (labelSlot) {
-                            if (isInlineCenter) labelSlot.style.left = '2px';
-                            labelSlot.querySelectorAll('span').forEach(sp => {
-                                sp.style.letterSpacing = '0px';
-                                sp.style.maxWidth = '100%';
-                                sp.style.overflowWrap = 'normal';
-                                sp.style.wordBreak = 'normal';
-                                sp.style.hyphens = 'none';
-                            });
-                        }
-                        if (dataSlot) {
-                            dataSlot.querySelectorAll('span.truncate').forEach(sp => {
-                                sp.style.whiteSpace = 'normal';
-                                sp.style.overflowWrap = 'normal';
-                                sp.style.wordBreak = 'normal';
-                                sp.style.textOverflow = 'clip';
-                                sp.style.overflow = 'visible';
-                                sp.style.lineHeight = '1.05';
-                            });
-                            dataSlot.querySelectorAll('span.preserve-color.rounded.border').forEach(bdg => {
-                                bdg.style.paddingLeft = '3px';
-                                bdg.style.paddingRight = '3px';
-                            });
-                        }
-
-                        let stackedInlineFallback = false;
-                        const recalcInlinePad = () => {
-                            if (!isInlineCenter || stackedInlineFallback || !labelSlot || !dataSlot) return;
-                            const br = body.getBoundingClientRect();
-                            const lr = _collectRenderedGlyphRects(labelSlot);
-                            if (lr.length) {
-                                const lRight = Math.max(...lr.map(x => x.right));
-                                dataSlot.style.paddingLeft = Math.max(4, Math.ceil(lRight - br.left + 4)) + 'px';
-                                dataSlot.style.paddingRight = '2px';
+                    if (horizReps.length > 0) {
+                        needRefitInline = true;
+                        for (let hi = 0; hi < horizReps.length; hi++) {
+                            const r = horizReps[hi].rep;
+                            markRepMutated(r);
+                            r.body.setAttribute('data-phone-horiz-fitted', '1');
+                            r.body.style.paddingLeft = '1px';
+                            r.body.style.paddingRight = '1px';
+                            r.body.style.gap = '1px';
+                            if (r.labelSlot) {
+                                if (r.isInlineCenter) r.labelSlot.style.left = '2px';
+                                r.labelSlot.querySelectorAll('span').forEach(sp => {
+                                    sp.style.letterSpacing = '0px';
+                                    sp.style.maxWidth = '100%';
+                                    sp.style.overflowWrap = 'normal';
+                                    sp.style.wordBreak = 'normal';
+                                    sp.style.hyphens = 'none';
+                                });
                             }
-                        };
-                        recalcInlinePad();
-
-                        if (isHorizOver(0.5)) {
-                            if (tightenNarrowSubCellPad(body, 3)) {
-                                body.style.paddingLeft = '0px';
-                                body.style.paddingRight = '0px';
-                                if (labelSlot && isInlineCenter) labelSlot.style.left = '1px';
-                                recalcInlinePad();
+                            if (r.dataSlot) {
+                                r.dataSlot.querySelectorAll('span.truncate').forEach(sp => {
+                                    sp.style.whiteSpace = 'normal';
+                                    sp.style.overflowWrap = 'normal';
+                                    sp.style.wordBreak = 'normal';
+                                    sp.style.textOverflow = 'clip';
+                                    sp.style.overflow = 'visible';
+                                    sp.style.lineHeight = '1.05';
+                                });
+                                r.dataSlot.querySelectorAll('span.preserve-color.rounded.border').forEach(bdg => {
+                                    bdg.style.paddingLeft = '3px';
+                                    bdg.style.paddingRight = '3px';
+                                });
                             }
                         }
 
-                        const initDatFs = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
-                        const initLblFs = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
-                        if (isHorizOver(0.5) || measureScrollH() > ch + 1) {
-                            let curDat = initDatFs;
-                            let curLbl = initLblFs;
-                            let curPrc = priceEl ? (parseFloat(getComputedStyle(priceEl).fontSize) || 16) : 0;
-                            let curBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
-                            let curCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
-                            let curNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
-                            let curSite = siteTagEl ? (parseFloat(getComputedStyle(siteTagEl).fontSize) || 9) : 0;
+                        const batchRecalcInlinePad = (list) => {
+                            const pads = [];
+                            for (let i = 0; i < list.length; i++) {
+                                const h = list[i];
+                                const r = h.rep;
+                                if (!r.isInlineCenter || h.stackedInlineFallback || !r.labelSlot || !r.dataSlot) continue;
+                                const br = r.body.getBoundingClientRect();
+                                const lr = _collectRenderedGlyphRects(r.labelSlot);
+                                if (lr.length) {
+                                    const lRight = Math.max(...lr.map(x => x.right));
+                                    pads.push({ ds: r.dataSlot, padL: Math.max(4, Math.ceil(lRight - br.left + 4)) + 'px' });
+                                }
+                            }
+                            for (let i = 0; i < pads.length; i++) {
+                                pads[i].ds.style.paddingLeft = pads[i].padL;
+                                pads[i].ds.style.paddingRight = '2px';
+                            }
+                        };
+                        batchRecalcInlinePad(horizReps);
 
-                            for (let step = 0; step < 16 && (isHorizOver(-0.5) || measureScrollH() > ch + 1); step++) {
+                        const needTight = [];
+                        for (let i = 0; i < horizReps.length; i++) {
+                            if (isRepHorizOver(horizReps[i].rep, 0.5)) needTight.push(horizReps[i]);
+                        }
+                        const tightenedList = [];
+                        for (let i = 0; i < needTight.length; i++) {
+                            const r = needTight[i].rep;
+                            if (tightenNarrowSubCellPadMeta(r, 3)) {
+                                r.body.style.paddingLeft = '0px';
+                                r.body.style.paddingRight = '0px';
+                                if (r.labelSlot && r.isInlineCenter) r.labelSlot.style.left = '1px';
+                                tightenedList.push(needTight[i]);
+                            }
+                        }
+                        if (tightenedList.length > 0) batchRecalcInlinePad(tightenedList);
+
+                        let shrinkWave = [];
+                        for (let i = 0; i < horizReps.length; i++) {
+                            const h = horizReps[i];
+                            const r = h.rep;
+                            h.initDatFs = r.dataSlot ? (parseFloat(getComputedStyle(r.dataSlot).fontSize) || 12) : 0;
+                            h.initLblFs = r.labelSlot ? (parseFloat(getComputedStyle(r.labelSlot).fontSize) || 9) : 0;
+                            if (isRepHorizOver(r, 0.5) || measureRepScrollH3b(r) > r.ch + 1) {
+                                h.curDat = h.initDatFs;
+                                h.curLbl = h.initLblFs;
+                                h.curPrc = r.priceEl ? (parseFloat(getComputedStyle(r.priceEl).fontSize) || 16) : 0;
+                                h.curBdg = r.badgeBtn ? (parseFloat(getComputedStyle(r.badgeBtn).fontSize) || 9.5) : 0;
+                                h.curCst = r.coastalEl ? (parseFloat(getComputedStyle(r.coastalEl).fontSize) || 9.5) : 0;
+                                h.curNew = r.newPriceEl ? (parseFloat(getComputedStyle(r.newPriceEl).fontSize) || 9) : 0;
+                                h.curSite = r.siteTagEl ? (parseFloat(getComputedStyle(r.siteTagEl).fontSize) || 9) : 0;
+                                shrinkWave.push(h);
+                            }
+                        }
+
+                        for (let step = 0; step < 16 && shrinkWave.length > 0; step++) {
+                            const actions = [];
+                            for (let i = 0; i < shrinkWave.length; i++) {
+                                const h = shrinkWave[i];
+                                const r = h.rep;
+                                const br = r.body.getBoundingClientRect();
+                                const vOver = measureRepScrollH3b(r) > r.ch + 1;
+                                const lblOver = checkSlotHorizOver(r.body, br, r.labelSlot, -0.5);
+                                const bodyOver = r.body.scrollWidth > r.body.clientWidth + 1.5;
+                                const datSlotOver = checkSlotHorizOver(r.body, br, r.dataSlot, -0.5);
+                                const hOver = br.width >= 10 && (bodyOver || lblOver || datSlotOver);
+                                if (!hOver && !vOver) continue;
+                                const datOver = datSlotOver || (!lblOver && bodyOver);
+                                const prcWide = !!(r.priceEl && r.priceEl.scrollWidth > r.body.clientWidth);
+                                const siteWide = !!(r.siteTagEl && (siteUserSizedPhone || r.siteTagEl.scrollWidth > r.body.clientWidth - 2));
+                                actions.push({ h, vOver, lblOver, datOver, prcWide, siteWide });
+                            }
+                            if (!actions.length) break;
+                            const nextWave = [];
+                            const padRecalcWave = [];
+                            for (let i = 0; i < actions.length; i++) {
+                                const { h, vOver, lblOver, datOver, prcWide, siteWide } = actions[i];
+                                const r = h.rep;
                                 let moved = false;
-                                const vOver = measureScrollH() > ch + 1;
-                                const lblOver = isSlotHorizOver(labelSlot, -0.5);
-                                const datOver = isSlotHorizOver(dataSlot, -0.5) || (!lblOver && body.scrollWidth > body.clientWidth + 1.5);
-
-                                if (labelSlot && curLbl > 7 && (lblOver || vOver)) {
-                                    curLbl = Math.max(7, Math.round((curLbl * 0.90) * 10) / 10);
-                                    labelSlot.style.fontSize = curLbl + 'px';
-                                    labelSlot.style.lineHeight = '1.0';
+                                let lblMoved = false;
+                                if (r.labelSlot && h.curLbl > 7 && (lblOver || vOver)) {
+                                    h.curLbl = Math.max(7, Math.round((h.curLbl * 0.90) * 10) / 10);
+                                    r.labelSlot.style.fontSize = h.curLbl + 'px';
+                                    r.labelSlot.style.lineHeight = '1.0';
+                                    moved = true;
+                                    lblMoved = true;
+                                }
+                                if (r.dataSlot && h.curDat > 7 && (datOver || vOver)) {
+                                    h.curDat = Math.max(7, Math.round((h.curDat * 0.88) * 10) / 10);
+                                    r.dataSlot.style.fontSize = h.curDat + 'px';
+                                    r.dataSlot.style.lineHeight = '1.02';
                                     moved = true;
                                 }
-                                if (dataSlot && curDat > 7 && (datOver || vOver)) {
-                                    curDat = Math.max(7, Math.round((curDat * 0.88) * 10) / 10);
-                                    dataSlot.style.fontSize = curDat + 'px';
-                                    dataSlot.style.lineHeight = '1.02';
-                                    moved = true;
-                                }
-                                if (priceEl && curPrc > 7 && (datOver || vOver)) {
-                                    const prcMin = (priceEl.scrollWidth > body.clientWidth) ? 7 : 10;
-                                    if (curPrc > prcMin) {
-                                        curPrc = Math.max(prcMin, Math.round((curPrc * 0.90) * 10) / 10);
-                                        priceEl.style.fontSize = curPrc + 'px';
+                                if (r.priceEl && h.curPrc > 7 && (datOver || vOver)) {
+                                    const prcMin = prcWide ? 7 : 10;
+                                    if (h.curPrc > prcMin) {
+                                        h.curPrc = Math.max(prcMin, Math.round((h.curPrc * 0.90) * 10) / 10);
+                                        r.priceEl.style.fontSize = h.curPrc + 'px';
                                         moved = true;
                                     }
                                 }
-                                if (badgeBtn && curBdg > 7 && (datOver || vOver)) {
-                                    curBdg = Math.max(7, Math.round((curBdg * 0.90) * 10) / 10);
-                                    badgeBtn.style.fontSize = curBdg + 'px';
+                                if (r.badgeBtn && h.curBdg > 7 && (datOver || vOver)) {
+                                    h.curBdg = Math.max(7, Math.round((h.curBdg * 0.90) * 10) / 10);
+                                    r.badgeBtn.style.fontSize = h.curBdg + 'px';
                                     moved = true;
                                 }
-                                if (coastalEl && curCst > 7 && (datOver || vOver)) {
-                                    curCst = Math.max(7, Math.round((curCst * 0.90) * 10) / 10);
-                                    coastalEl.style.fontSize = curCst + 'px';
+                                if (r.coastalEl && h.curCst > 7 && (datOver || vOver)) {
+                                    h.curCst = Math.max(7, Math.round((h.curCst * 0.90) * 10) / 10);
+                                    r.coastalEl.style.fontSize = h.curCst + 'px';
                                     moved = true;
                                 }
-                                if (newPriceEl && curNew > 7 && (datOver || vOver)) {
-                                    curNew = Math.max(7, Math.round((curNew * 0.90) * 10) / 10);
-                                    newPriceEl.style.fontSize = curNew + 'px';
+                                if (r.newPriceEl && h.curNew > 7 && (datOver || vOver)) {
+                                    h.curNew = Math.max(7, Math.round((h.curNew * 0.90) * 10) / 10);
+                                    r.newPriceEl.style.fontSize = h.curNew + 'px';
                                     moved = true;
                                 }
-                                if (siteTagEl && curSite > 6.5 && (siteUserSizedPhone || siteTagEl.scrollWidth > body.clientWidth - 2) && (datOver || vOver)) {
-                                    curSite = Math.max(6.5, Math.round((curSite * 0.90) * 10) / 10);
-                                    siteTagEl.style.fontSize = curSite + 'px';
+                                if (r.siteTagEl && h.curSite > 6.5 && siteWide && (datOver || vOver)) {
+                                    h.curSite = Math.max(6.5, Math.round((h.curSite * 0.90) * 10) / 10);
+                                    r.siteTagEl.style.fontSize = h.curSite + 'px';
                                     moved = true;
                                 }
-                                recalcInlinePad();
-                                if (!moved) break;
+                                if (moved) nextWave.push(h);
+                                if (lblMoved) padRecalcWave.push(h);
+                            }
+                            if (padRecalcWave.length > 0) batchRecalcInlinePad(padRecalcWave);
+                            shrinkWave = nextWave;
+                        }
+
+                        // Item 3 (I-179): If Step 3b shrank priceEl alongside a wide badge (e.g. NEW PRICE on AC-906),
+                        // restore priceEl to its Step 1 fit when it now fits cleanly with the compacted badge!
+                        const hPriceRestore = [];
+                        for (let i = 0; i < horizReps.length; i++) {
+                            const h = horizReps[i];
+                            const r = h.rep;
+                            if (r.priceEl && !r.isInlineCenter && (r.badgeBtn || r.coastalEl || r.newPriceEl)) {
+                                const targetPrc = r.priceAfterStep1 || r.basePriceFs || 0;
+                                if (targetPrc > h.curPrc + 0.1 && h.curPrc > 0) {
+                                    hPriceRestore.push({ h, r, prevPrc: h.curPrc, targetPrc });
+                                    r.priceEl.style.fontSize = targetPrc + 'px';
+                                }
+                            }
+                        }
+                        if (hPriceRestore.length > 0) {
+                            const toRevert = [];
+                            for (let i = 0; i < hPriceRestore.length; i++) {
+                                const pr = hPriceRestore[i];
+                                if (isRepHorizOver(pr.r, 0.5) || measureRepScrollH3b(pr.r) > pr.r.ch + 1) {
+                                    toRevert.push(pr);
+                                } else {
+                                    pr.h.curPrc = pr.targetPrc;
+                                }
+                            }
+                            for (let i = 0; i < toRevert.length; i++) {
+                                toRevert[i].r.priceEl.style.fontSize = toRevert[i].prevPrc + 'px';
                             }
                         }
 
-                        const curDatAfterStep2 = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 12;
-                        const isInlineLayout = !!(labelSlot && dataSlot && (isInlineCenter || body.classList.contains('flex-row')));
-                        const shouldStackForSize = isInlineLayout && ch >= 24 && initDatFs >= 10 && curDatAfterStep2 < 10;
-                        if (isHorizOver() || shouldStackForSize) {
-                            if (isInlineLayout) {
-                                stackedInlineFallback = true;
-                                body.removeAttribute('data-inline-center');
-                                body.classList.remove('is-inline-pushed');
-                                body.setAttribute('data-stacked-fallback', '1');
-                                body.style.display = 'flex';
-                                body.style.flexDirection = 'column';
-                                body.style.alignItems = 'center';
-                                body.style.justifyContent = 'center';
-                                body.style.gap = '0px';
-                                labelSlot.style.position = 'static';
-                                labelSlot.style.transform = 'none';
-                                labelSlot.style.left = '';
-                                labelSlot.style.maxWidth = '100%';
-                                labelSlot.style.lineHeight = '1.0';
-                                dataSlot.style.position = 'static';
-                                dataSlot.style.height = 'auto';
-                                dataSlot.style.paddingLeft = '0px';
-                                dataSlot.style.paddingRight = '0px';
-                                dataSlot.style.justifyContent = 'center';
-                                dataSlot.style.lineHeight = '1.05';
-
-                                let sDat = initDatFs;
-                                let sLbl = initLblFs;
-                                dataSlot.style.fontSize = sDat + 'px';
-                                labelSlot.style.fontSize = sLbl + 'px';
-                                for (let step = 0; step < 16 && (isHorizOver(-0.5) || measureScrollH() > ch + 1); step++) {
-                                    let moved = false;
-                                    const vOver = measureScrollH() > ch + 1;
-                                    const lblOver = isSlotHorizOver(labelSlot, -0.5);
-                                    const datOver = isSlotHorizOver(dataSlot, -0.5);
-                                    if (sLbl > 7 && (lblOver || vOver)) {
-                                        sLbl = Math.max(7, Math.round((sLbl * 0.90) * 10) / 10);
-                                        labelSlot.style.fontSize = sLbl + 'px';
-                                        moved = true;
-                                    }
-                                    if (sDat > 7 && (datOver || (vOver && sLbl <= 7.5))) {
-                                        sDat = Math.max(7, Math.round((sDat * 0.90) * 10) / 10);
-                                        dataSlot.style.fontSize = sDat + 'px';
-                                        moved = true;
-                                    }
-                                    if (!moved) break;
-                                }
+                        const toStack = [];
+                        const wordBreakCheck = [];
+                        for (let i = 0; i < horizReps.length; i++) {
+                            const h = horizReps[i];
+                            const r = h.rep;
+                            const curDatAfterStep2 = r.dataSlot ? (parseFloat(getComputedStyle(r.dataSlot).fontSize) || 12) : 12;
+                            const isInlineLayout = !!(r.labelSlot && r.dataSlot && (r.isInlineCenter || r.body.classList.contains('flex-row')));
+                            const shouldStackForSize = isInlineLayout && r.ch >= 24 && h.initDatFs >= 10 && curDatAfterStep2 < 10;
+                            if (isRepHorizOver(r) || shouldStackForSize) {
+                                if (isInlineLayout) toStack.push(h);
+                                wordBreakCheck.push(h);
                             }
-                            if (isSlotHorizOver(dataSlot)) {
-                                body.querySelectorAll('.grid-data-slot span:not(.grid-price-value):not(.whitespace-nowrap), .grid-data-slot a').forEach(sp => {
+                        }
+
+                        if (toStack.length > 0) {
+                            let stackWave = [];
+                            for (let i = 0; i < toStack.length; i++) {
+                                const h = toStack[i];
+                                const r = h.rep;
+                                h.stackedInlineFallback = true;
+                                r.isInlineCenter = false;
+                                r.body.removeAttribute('data-inline-center');
+                                r.body.classList.remove('is-inline-pushed');
+                                r.body.setAttribute('data-stacked-fallback', '1');
+                                r.body.style.display = 'flex';
+                                r.body.style.flexDirection = 'column';
+                                r.body.style.alignItems = 'center';
+                                r.body.style.justifyContent = 'center';
+                                r.body.style.gap = '0px';
+                                r.labelSlot.style.position = 'static';
+                                r.labelSlot.style.transform = 'none';
+                                r.labelSlot.style.left = '';
+                                r.labelSlot.style.maxWidth = '100%';
+                                r.labelSlot.style.lineHeight = '1.0';
+                                r.dataSlot.style.position = 'static';
+                                r.dataSlot.style.height = 'auto';
+                                r.dataSlot.style.paddingLeft = '0px';
+                                r.dataSlot.style.paddingRight = '0px';
+                                r.dataSlot.style.justifyContent = 'center';
+                                r.dataSlot.style.lineHeight = '1.05';
+
+                                h.sDat = h.initDatFs;
+                                h.sLbl = h.initLblFs;
+                                r.dataSlot.style.fontSize = h.sDat + 'px';
+                                r.labelSlot.style.fontSize = h.sLbl + 'px';
+                                if (r.priceEl) {
+                                    h.sPrc = r.priceAfterStep1 || r.basePriceFs || 16;
+                                    r.priceEl.style.fontSize = h.sPrc + 'px';
+                                } else {
+                                    h.sPrc = 0;
+                                }
+                                stackWave.push(h);
+                            }
+                            for (let step = 0; step < 16 && stackWave.length > 0; step++) {
+                                const acts = [];
+                                for (let i = 0; i < stackWave.length; i++) {
+                                    const h = stackWave[i];
+                                    const r = h.rep;
+                                    const br = r.body.getBoundingClientRect();
+                                    const vOver = r.body.scrollHeight > r.ch + 1;
+                                    const lblOver = checkSlotHorizOver(r.body, br, r.labelSlot, -0.5);
+                                    const datOver = checkSlotHorizOver(r.body, br, r.dataSlot, -0.5);
+                                    const hOver = br.width >= 10 && (r.body.scrollWidth > r.body.clientWidth + 1.5 || lblOver || datOver);
+                                    if (hOver || vOver) acts.push({ h, vOver, lblOver, datOver });
+                                }
+                                if (!acts.length) break;
+                                const nextSW = [];
+                                for (let i = 0; i < acts.length; i++) {
+                                    const { h, vOver, lblOver, datOver } = acts[i];
+                                    const r = h.rep;
+                                    let moved = false;
+                                    if (h.sLbl > 7 && (lblOver || vOver)) {
+                                        h.sLbl = Math.max(7, Math.round((h.sLbl * 0.90) * 10) / 10);
+                                        r.labelSlot.style.fontSize = h.sLbl + 'px';
+                                        moved = true;
+                                    }
+                                    if (h.sDat > 7 && (datOver || (vOver && h.sLbl <= 7.5))) {
+                                        h.sDat = Math.max(7, Math.round((h.sDat * 0.90) * 10) / 10);
+                                        r.dataSlot.style.fontSize = h.sDat + 'px';
+                                        moved = true;
+                                    }
+                                    if (r.priceEl && h.sPrc > 10 && (datOver || vOver)) {
+                                        h.sPrc = Math.max(10, Math.round((h.sPrc * 0.90) * 10) / 10);
+                                        r.priceEl.style.fontSize = h.sPrc + 'px';
+                                        moved = true;
+                                    }
+                                    if (moved) nextSW.push(h);
+                                }
+                                stackWave = nextSW;
+                            }
+                        }
+
+                        if (wordBreakCheck.length > 0) {
+                            const wbTargets = [];
+                            for (let i = 0; i < wordBreakCheck.length; i++) {
+                                const r = wordBreakCheck[i].rep;
+                                const br = r.body.getBoundingClientRect();
+                                if (checkSlotHorizOver(r.body, br, r.dataSlot)) wbTargets.push(r);
+                            }
+                            for (let i = 0; i < wbTargets.length; i++) {
+                                wbTargets[i].body.querySelectorAll('.grid-data-slot span:not(.grid-price-value):not(.whitespace-nowrap), .grid-data-slot a').forEach(sp => {
                                     sp.style.whiteSpace = 'normal';
                                     sp.style.overflowWrap = 'anywhere';
                                     sp.style.wordBreak = 'break-word';
@@ -24609,40 +25336,196 @@
                                 });
                             }
                         }
+                    }
+                }
 
-                        if (dataSlot) {
-                            let shownDat = parseFloat(getComputedStyle(dataSlot).fontSize) || 12;
-                            if (priceEl) {
-                                const prcFs = parseFloat(getComputedStyle(priceEl).fontSize) || 16;
+                // 3d) Stamp data-rendered-fs on unique reps in ONE batched READ -> WRITE pass!
+                if (!forceLegacyFit) {
+                    const fsStamps = [];
+                    const badgeStamps = [];
+                    for (let i = 0; i < reps.length; i++) {
+                        const r = reps[i];
+                        let dVal = null, lVal = null;
+                        if (r.dataSlot) {
+                            let shownDat = parseFloat(getComputedStyle(r.dataSlot).fontSize) || 12;
+                            if (r.priceEl) {
+                                const prcFs = parseFloat(getComputedStyle(r.priceEl).fontSize) || 16;
                                 shownDat = Math.min(shownDat, prcFs / 1.15);
                             }
-                            dataSlot.setAttribute('data-rendered-fs', String(Math.round(shownDat * 10) / 10));
+                            dVal = String(Math.round(shownDat * 10) / 10);
                         }
-                        if (labelSlot) {
-                            const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
-                            labelSlot.setAttribute('data-rendered-fs', String(Math.round(shownLbl * 10) / 10));
+                        if (r.labelSlot) {
+                            const shownLbl = parseFloat(getComputedStyle(r.labelSlot).fontSize) || 9;
+                            lVal = String(Math.round(shownLbl * 10) / 10);
                         }
-                        [badgeBtn, coastalEl, newPriceEl, siteTagEl].forEach(bEl => {
-                            if (!bEl) return;
+                        r.renderedDatFs = dVal;
+                        r.renderedLblFs = lVal;
+                        fsStamps.push({ dataSlot: r.dataSlot, labelSlot: r.labelSlot, dVal, lVal });
+                        const bList = [r.badgeBtn, r.coastalEl, r.newPriceEl, r.siteTagEl];
+                        r.renderedBadgeFs = [];
+                        for (let bi = 0; bi < bList.length; bi++) {
+                            const bEl = bList[bi];
+                            if (!bEl) { r.renderedBadgeFs.push(null); continue; }
                             const bfs = parseFloat(getComputedStyle(bEl).fontSize);
-                            if (Number.isFinite(bfs)) bEl.setAttribute('data-rendered-fs', String(Math.round(bfs * 10) / 10));
-                        });
+                            const v = Number.isFinite(bfs) ? String(Math.round(bfs * 10) / 10) : null;
+                            r.renderedBadgeFs.push(v);
+                            if (v !== null) badgeStamps.push({ el: bEl, val: v });
+                        }
+                    }
+                    for (let i = 0; i < fsStamps.length; i++) {
+                        const s = fsStamps[i];
+                        if (s.dataSlot && s.dVal !== null) s.dataSlot.setAttribute('data-rendered-fs', s.dVal);
+                        if (s.labelSlot && s.lVal !== null) s.labelSlot.setAttribute('data-rendered-fs', s.lVal);
+                    }
+                    for (let i = 0; i < badgeStamps.length; i++) {
+                        badgeStamps[i].el.setAttribute('data-rendered-fs', badgeStamps[i].val);
+                    }
+                }
+
+                // 3e) Pure WRITE copy pass: copy ONLY what actually changed from each rep to its identical sibling boxes (0 reflows!)
+                for (let gi = 0; gi < groups.length; gi++) {
+                    const grp = groups[gi];
+                    if (grp.members.length <= 1) continue;
+                    const rep = grp.rep;
+                    if (!rep.mutated) {
+                        if (!forceLegacyFit) {
+                            for (let mi = 1; mi < grp.members.length; mi++) {
+                                const dup = grp.members[mi];
+                                if (dup.dataSlot && rep.renderedDatFs !== null) dup.dataSlot.setAttribute('data-rendered-fs', rep.renderedDatFs);
+                                if (dup.labelSlot && rep.renderedLblFs !== null) dup.labelSlot.setAttribute('data-rendered-fs', rep.renderedLblFs);
+                                if (rep.renderedBadgeFs) {
+                                    const dList = [dup.badgeBtn, dup.coastalEl, dup.newPriceEl, dup.siteTagEl];
+                                    for (let bi = 0; bi < dList.length; bi++) {
+                                        if (dList[bi] && rep.renderedBadgeFs[bi] !== null) {
+                                            dList[bi].setAttribute('data-rendered-fs', rep.renderedBadgeFs[bi]);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        continue;
+                    }
+
+                    const repBl = rep.body.__phoneFitBaseline;
+                    const repBodyCss = rep.body.style.cssText;
+                    const repBodyCls = rep.body.className;
+                    const bodyCssChanged = !repBl || repBodyCss !== repBl.bodyCss;
+                    const bodyClsChanged = !repBl || repBodyCls !== repBl.bodyCls;
+                    const repNarrow = rep.body.dataset.narrowSideInset || '';
+                    const repInlineC = rep.body.getAttribute('data-inline-center');
+                    const repStackedFb = rep.body.getAttribute('data-stacked-fallback');
+                    const repHorizFit = rep.body.getAttribute('data-phone-horiz-fitted');
+                    const repLblCss = rep.labelSlot ? rep.labelSlot.style.cssText : '';
+                    const repDatCss = rep.dataSlot ? rep.dataSlot.style.cssText : '';
+                    const repShCss = rep.priceShell ? rep.priceShell.style.cssText : '';
+                    const repMidCls = rep.midRow ? rep.midRow.className : '';
+                    const repZonesCls = rep.priceShell ? Array.from(rep.priceShell.querySelectorAll('.price-zone-above, .price-zone-below')).map(z => z.className) : null;
+
+                    // Determine which inner nodes actually changed cssText or data-rendered-fs on rep
+                    const repInner = Array.from(rep.body.querySelectorAll('span, a, button, .mt-1, .mt-0\\.5, .pt-0\\.5'));
+                    const repBaseCssMap = new Map();
+                    if (repBl) {
+                        for (let bi = 0; bi < repBl.nodes.length; bi++) repBaseCssMap.set(repBl.nodes[bi][0], repBl.nodes[bi][1]);
+                    }
+                    const changedInnerIdx = [];
+                    const changedInnerCss = [];
+                    const changedInnerRfs = [];
+                    for (let ni = 0; ni < repInner.length; ni++) {
+                        const el = repInner[ni];
+                        const curCss = el.style.cssText;
+                        const rfs = el.getAttribute('data-rendered-fs');
+                        const baseCss = repBaseCssMap.has(el) ? repBaseCssMap.get(el) : null;
+                        if (baseCss === null || curCss !== baseCss || rfs !== null) {
+                            changedInnerIdx.push(ni);
+                            changedInnerCss.push(curCss);
+                            changedInnerRfs.push(rfs);
+                        }
+                    }
+                    const needInnerCopy = changedInnerIdx.length > 0;
+                    const repInnerLen = repInner.length;
+
+                    for (let mi = 1; mi < grp.members.length; mi++) {
+                        const dup = grp.members[mi];
+                        const dupInner = needInnerCopy ? dup.body.querySelectorAll('span, a, button, .mt-1, .mt-0\\.5, .pt-0\\.5') : null;
+                        // Capture minimal baseline on dup (reusing dupInner so zero double querySelectorAll!)
+                        if (!dup.body.__phoneFitBaseline) {
+                            const blNodes = [];
+                            if (dup.labelSlot) blNodes.push([dup.labelSlot, dup.labelSlot.style.cssText]);
+                            if (dup.dataSlot) blNodes.push([dup.dataSlot, dup.dataSlot.style.cssText]);
+                            if (dup.priceShell) blNodes.push([dup.priceShell, dup.priceShell.style.cssText]);
+                            if (dupInner && dupInner.length === repInnerLen) {
+                                for (let ci = 0; ci < changedInnerIdx.length; ci++) {
+                                    const dEl = dupInner[changedInnerIdx[ci]];
+                                    blNodes.push([dEl, dEl.style.cssText]);
+                                }
+                            }
+                            dup.body.__phoneFitBaseline = {
+                                bodyCss: dup.body.style.cssText,
+                                bodyCls: dup.body.className,
+                                hadInlineCenter: dup.body.getAttribute('data-inline-center'),
+                                hadStackedTop: dup.body.getAttribute('data-stacked-top'),
+                                nodes: blNodes
+                            };
+                        }
+                        dup.body.dataset.phoneFitDirty = '1';
+                        if (bodyCssChanged) dup.body.style.cssText = repBodyCss;
+                        if (bodyClsChanged) dup.body.className = repBodyCls;
+                        if (repNarrow) {
+                            dup.body.dataset.narrowSideInset = repNarrow;
+                            if (dup.sc) dup.sc.dataset.narrowSideInset = repNarrow;
+                        } else if (dup.body.dataset.narrowSideInset !== undefined) {
+                            delete dup.body.dataset.narrowSideInset;
+                            if (dup.sc) delete dup.sc.dataset.narrowSideInset;
+                        }
+                        if (repInlineC !== null) dup.body.setAttribute('data-inline-center', repInlineC);
+                        else if (dup.body.hasAttribute('data-inline-center')) dup.body.removeAttribute('data-inline-center');
+                        if (repStackedFb !== null) dup.body.setAttribute('data-stacked-fallback', repStackedFb);
+                        else if (dup.body.hasAttribute('data-stacked-fallback')) dup.body.removeAttribute('data-stacked-fallback');
+                        if (repHorizFit !== null) dup.body.setAttribute('data-phone-horiz-fitted', repHorizFit);
+                        else if (dup.body.hasAttribute('data-phone-horiz-fitted')) dup.body.removeAttribute('data-phone-horiz-fitted');
+
+                        if (dup.labelSlot) {
+                            if (dup.labelSlot.style.cssText !== repLblCss) dup.labelSlot.style.cssText = repLblCss;
+                            if (!forceLegacyFit && rep.renderedLblFs !== null) dup.labelSlot.setAttribute('data-rendered-fs', rep.renderedLblFs);
+                        }
+                        if (dup.dataSlot) {
+                            if (dup.dataSlot.style.cssText !== repDatCss) dup.dataSlot.style.cssText = repDatCss;
+                            if (!forceLegacyFit && rep.renderedDatFs !== null) dup.dataSlot.setAttribute('data-rendered-fs', rep.renderedDatFs);
+                        }
+                        if (dup.priceShell) {
+                            if (dup.priceShell.style.cssText !== repShCss) dup.priceShell.style.cssText = repShCss;
+                            if (dup.midRow && dup.midRow.className !== repMidCls) dup.midRow.className = repMidCls;
+                            if (repZonesCls) {
+                                const dz = dup.priceShell.querySelectorAll('.price-zone-above, .price-zone-below');
+                                for (let zi = 0; zi < dz.length && zi < repZonesCls.length; zi++) dz[zi].className = repZonesCls[zi];
+                            }
+                        }
+                        if (dupInner && dupInner.length === repInnerLen) {
+                            for (let ci = 0; ci < changedInnerIdx.length; ci++) {
+                                const dEl = dupInner[changedInnerIdx[ci]];
+                                if (dEl.style.cssText !== changedInnerCss[ci]) dEl.style.cssText = changedInnerCss[ci];
+                                if (changedInnerRfs[ci] !== null) dEl.setAttribute('data-rendered-fs', changedInnerRfs[ci]);
+                            }
+                        }
                     }
                 }
             }
-            if (!onlyPriceCells) {
-                if (needRefitLogos) fitBrandLogos();
-                if (needRefitInline) applyInlineCenterPush();
+            if (!onlyPriceCells && needRefitLogos) {
+                fitBrandLogos();
             }
 
             // 4) Prompts no. 64 Part A: Apply edge-clamped card & header nudges (zero nudge = untouched; narrow screens clamp without mutating saved numbers)
             if (typeof window.applyCardNudges === 'function') {
-                window.applyCardNudges();
+                window.applyCardNudges(onlyCellSet ? { onlyCellKeys: onlyCellSet } : undefined);
             }
 
             // 5) Place each card filter icon in a free corner AFTER text layout & nudges so it never touches text
             if (!onlyPriceCells) {
-                window.positionCardFilterButtons();
+                window.positionCardFilterButtons(onlyCellSet ? { onlyCellKeys: onlyCellSet } : undefined);
+            }
+            if (window.__gridPerfStats) {
+                const _tFitEnd = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+                window.__gridPerfStats.lastFitMs = Math.round((_tFitEnd - _tFitStart) * 10) / 10;
             }
         };
 
@@ -25255,25 +26138,75 @@
             return _measureElementNudgeLimits(el);
         };
 
-        window.applyCardNudges = function () {
+        window.applyCardNudges = function (nudgeOpts) {
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
-            grid.querySelectorAll('[data-nudge-x], [data-nudge-y]').forEach(el => {
+            const onlyCellSet = (nudgeOpts && nudgeOpts.onlyCellKeys)
+                ? (nudgeOpts.onlyCellKeys instanceof Set ? nudgeOpts.onlyCellKeys : new Set(nudgeOpts.onlyCellKeys))
+                : null;
+            const allEls = grid.querySelectorAll('[data-nudge-x], [data-nudge-y]');
+            if (!allEls.length) return;
+            const stripH = (typeof appState === 'object' && appState && Number(appState.indicatorStripHeight)) ? Number(appState.indicatorStripHeight) : 6;
+            const pad = 2;
+
+            // Pass 1 (WRITE): clear transform on all non-zero nudged elements in scope so we measure un-transformed rects in 1 layout!
+            const active = [];
+            for (let i = 0; i < allEls.length; i++) {
+                const el = allEls[i];
+                if (onlyCellSet) {
+                    const nc = el.getAttribute('data-nudge-cell') || (el.closest('[data-edit-cell]') ? el.closest('[data-edit-cell]').getAttribute('data-edit-cell') : '');
+                    if (!nc || !onlyCellSet.has(nc)) continue;
+                }
                 const sx = Number(el.getAttribute('data-nudge-x')) || 0;
                 const sy = Number(el.getAttribute('data-nudge-y')) || 0;
                 if (sx === 0 && sy === 0) {
-                    el.style.transform = '';
-                    return;
+                    if (el.style.transform) el.style.transform = '';
+                    continue;
                 }
-                const lim = _measureElementNudgeLimits(el);
-                if (!lim) {
-                    el.style.transform = `translate(${sx}px, ${sy}px)`;
-                    return;
+                const cell = el.closest('.group\\/data, .group\\/sub') || el.parentElement;
+                if (el.style.transform) el.style.transform = '';
+                active.push({ el, cell, sx, sy, tr: '' });
+            }
+            if (!active.length) return;
+
+            // Pass 2 (READ): measure all limits in ONE read pass!
+            for (let i = 0; i < active.length; i++) {
+                const it = active[i];
+                const cellRect = it.cell ? it.cell.getBoundingClientRect() : null;
+                if (!cellRect || cellRect.width <= 8 || cellRect.height <= 8) {
+                    it.tr = `translate(${it.sx}px, ${it.sy}px)`;
+                    continue;
                 }
-                const effX = Math.max(lim.minX, Math.min(lim.maxX, sx));
-                const effY = Math.max(lim.minY, Math.min(lim.maxY, sy));
-                el.style.transform = (effX === 0 && effY === 0) ? '' : `translate(${effX}px, ${effY}px)`;
-            });
+                const rects = _collectRenderedGlyphRects(it.el);
+                if (!rects.length) {
+                    it.tr = `translate(${it.sx}px, ${it.sy}px)`;
+                    continue;
+                }
+                const gLeft = Math.min(...rects.map(r => r.left));
+                const gRight = Math.max(...rects.map(r => r.right));
+                const gTop = Math.min(...rects.map(r => r.top));
+                const gBottom = Math.max(...rects.map(r => r.bottom));
+                let minX = Math.min(0, Math.ceil((cellRect.left + pad) - gLeft));
+                let maxX = Math.max(0, Math.floor((cellRect.right - pad) - gRight));
+                let minY = Math.min(0, Math.ceil((cellRect.top + pad) - gTop));
+                let maxY = Math.max(0, Math.floor((cellRect.bottom - stripH - pad) - gBottom));
+                if (_isElementInPriceBox(it.el)) {
+                    const freeX = Math.max(24, Math.round(cellRect.width * 0.45));
+                    const freeY = Math.max(24, Math.round(cellRect.height * 0.45));
+                    minX = Math.min(minX, -freeX);
+                    maxX = Math.max(maxX, freeX);
+                    minY = Math.min(minY, -freeY);
+                    maxY = Math.max(maxY, freeY);
+                }
+                const effX = Math.max(minX, Math.min(maxX, it.sx));
+                const effY = Math.max(minY, Math.min(maxY, it.sy));
+                it.tr = (effX === 0 && effY === 0) ? '' : `translate(${effX}px, ${effY}px)`;
+            }
+
+            // Pass 3 (WRITE): apply clamped transforms in ONE write pass!
+            for (let i = 0; i < active.length; i++) {
+                active[i].el.style.transform = active[i].tr;
+            }
         };
 
         if (!window._gridFitResizeBound) {
@@ -33677,7 +34610,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.05',
+                appVersion: 'v10.44.06',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -33687,7 +34620,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.05.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.06.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -33711,7 +34644,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.05',
+                appVersion: 'v10.44.06',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -33720,7 +34653,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.05.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.06.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -45069,7 +46002,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.05';
+            const APP_VERSION = 'v10.44.06';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -45379,7 +46312,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.05';
+            const APP_VERSION = 'v10.44.06';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -47511,7 +48444,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.05 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.06 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -48180,7 +49113,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.05',
+                version: 'v10.44.06',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -48257,7 +49190,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.05';
+            const APP_VERSION = 'v10.44.06';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
