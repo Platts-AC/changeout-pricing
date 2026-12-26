@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.42.02 · 2026-12-26 10:25 | Prompts no. 72 Stage 2: Speed Fix — Single-Card Selection + Batched Grid Fit -->
+<!-- Changeout Lookup v10.43.00 · 2026-12-26 11:36 | Prompts no. 73 Stage 1: Every Badge Is Its Own Piece -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.42.02</title>
+    <title>Changeout Lookup v10.43.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2562,6 +2562,120 @@
             border-color: #075985 !important;
             color: #ffffff !important;
         }
+        /* ===== Prompts no. 73 Stage 1: Every Badge Is Its Own Piece ===== */
+        .price-box-shell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            gap: 3px;
+            padding-top: 2px;
+        }
+        .price-middle-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+        }
+        .price-val-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            max-width: 100%;
+            flex: 0 1 auto;
+            padding-bottom: 1px;
+        }
+        .price-badge-zone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            max-width: 100%;
+        }
+        .price-badge-zone:empty,
+        .price-badge-zone.is-empty {
+            display: none !important;
+        }
+        .price-zone-above,
+        .price-zone-below {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 2px 4px;
+            width: 100%;
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+        .price-zone-left,
+        .price-zone-right {
+            flex-direction: column;
+            gap: 2px;
+            flex: 0 1 auto;
+            max-width: 46%;
+        }
+        .cew-badge-hidden {
+            display: none !important;
+        }
+        [data-badge-kind].badge-lines-one {
+            white-space: nowrap !important;
+        }
+        [data-badge-kind].badge-lines-two,
+        [data-badge-kind].badge-lines-auto {
+            white-space: normal;
+        }
+        .series-badge-plain {
+            background: transparent !important;
+            background-color: transparent !important;
+            border-color: transparent !important;
+            border-width: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            color: #f1f5f9 !important;
+        }
+        body.light-theme .series-badge-plain {
+            color: #0f172a !important;
+        }
+        #card-edit-window .cew-badge-pill {
+            padding: 5px 8px;
+            min-height: 30px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1px solid #475569;
+            background: #1e293b;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: background 0.12s, border-color 0.12s, color 0.12s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        #card-edit-window .cew-badge-pill.is-active {
+            background: #0e7490 !important;
+            border-color: #22d3ee !important;
+            color: #ffffff !important;
+        }
+        #card-edit-window .cew-badge-pill.is-hidden-badge {
+            opacity: 0.72;
+            border-style: dashed;
+        }
+        body.light-theme #card-edit-window .cew-badge-pill {
+            background: #ffffff;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+        body.light-theme #card-edit-window .cew-badge-pill.is-active {
+            background: #0369a1 !important;
+            border-color: #075985 !important;
+            color: #ffffff !important;
+        }
 </style>
 </head>
 
@@ -2593,7 +2707,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.42.02</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.43.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2867,7 +2981,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.42.02</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.43.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4827,13 +4941,28 @@
             }
         };
         // the tag; ids are checked against the Price Book ID pattern before they go into the markup
-        window.newPriceTagHtml = function (ids) {
+        window.newPriceTagHtml = function (ids, badgeOpts) {
             const list = [].concat(ids || []).filter(id => PRICE_ID_RE.test(String(id)));
             const c = list.length ? window.recentPriceChange(list) : null;
             if (!c) return '';
-            return '<button type="button" class="new-price-tag inline-flex items-center px-1.5 py-[1px] rounded-full border border-amber-400/70 bg-amber-500/20 text-amber-300 font-extrabold tracking-wider leading-none whitespace-nowrap cursor-pointer"'
-                + ' style="font-size: 0.55em;" title="' + window.describePriceChange(c) + '" data-ids="' + list.join(',') + '"'
-                + ' onclick="event.preventDefault(); event.stopPropagation(); window.showPriceChange(this.dataset.ids.split(\',\'))">NEW PRICE</button>';
+            const opts = badgeOpts || {};
+            const isCard = !!opts.forCard;
+            const lines = opts.lines || 'one';
+            const sizeCss = Number.isFinite(Number(opts.sizePx)) ? `${Number(opts.sizePx)}px` : '0.55em';
+            const hideCls = opts.hidden ? ' cew-badge-hidden' : '';
+            const lineCls = lines === 'one' ? ' whitespace-nowrap badge-lines-one' : (lines === 'two' ? ' whitespace-normal badge-lines-two' : ' whitespace-normal badge-lines-auto');
+            const labelHtml = lines === 'two' ? 'NEW<br>PRICE' : 'NEW PRICE';
+            const nx = Number.isFinite(Number(opts.nudgeX)) ? Math.round(Number(opts.nudgeX)) : 0;
+            const ny = Number.isFinite(Number(opts.nudgeY)) ? Math.round(Number(opts.nudgeY)) : 0;
+            const nudgeAttrs = isCard
+                ? (' data-badge-kind="newPrice" data-badge-lines="' + lines + '" data-nudge-badge="newPrice"' + (nx || ny ? (' data-nudge-x="' + nx + '" data-nudge-y="' + ny + '"') : ''))
+                : '';
+            const clickJs = isCard
+                ? 'event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { const _c = this.closest(\'[data-edit-cell]\'); if (_c && typeof window.handleCardEditPick === \'function\') { const _p = _c.getAttribute(\'data-edit-cell\').split(\':\').map(Number); const _r = Number(_c.getAttribute(\'data-edit-row\')) || 0; window.handleCardEditPick(_p[0], _p[1], _p[2], _r, false, event); } return; } window.showPriceChange(this.dataset.ids.split(\',\'))'
+                : 'event.preventDefault(); event.stopPropagation(); window.showPriceChange(this.dataset.ids.split(\',\'))';
+            return '<button type="button" class="new-price-tag inline-flex items-center justify-center text-center px-1.5 py-[1px] rounded-full border border-amber-400/70 bg-amber-500/20 text-amber-300 font-extrabold tracking-wider leading-tight cursor-pointer max-w-full' + lineCls + hideCls + '"'
+                + ' style="font-size: ' + sizeCss + ';" title="' + window.describePriceChange(c) + '" data-ids="' + list.join(',') + '"' + nudgeAttrs
+                + ' onclick="' + clickJs + '">' + labelHtml + '</button>';
         };
         // Smart Scope / add-on labels -> their Price Book IDs (coatings: split and package rows)
         window.bookIdsForLabel = function (label) {
@@ -10776,7 +10905,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.42.02',
+                appVersion: 'v10.43.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10970,7 +11099,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.42.02_${stamp}.json`;
+                `platts_config_v10.43.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18407,6 +18536,9 @@
                 if (window.ColumnGridMerge && typeof window.ColumnGridMerge.repairAndCleanupState === 'function') {
                     window.ColumnGridMerge.repairAndCleanupState(stateObj, { backupKey: stateObj === appState ? 'active' : 'loaded' });
                 }
+                if (typeof window.ensureBadgeSettings === 'function') {
+                    window.ensureBadgeSettings(stateObj, { noBackup: stateObj !== appState });
+                }
                 stateObj.versionBadgeStyle = (stateObj.versionBadgeStyle === 'stacked') ? 'stacked' : 'oneline';
                 if (!stateObj.activeFilterModes || typeof stateObj.activeFilterModes !== 'object' || Array.isArray(stateObj.activeFilterModes)) {
                     stateObj.activeFilterModes = {};
@@ -19967,6 +20099,287 @@
             else if (ny > 0) parts.push('down ' + ny);
             const s = parts.join(', ');
             return s.charAt(0).toUpperCase() + s.slice(1);
+        };
+
+        // ===== Prompts no. 73 Stage 1: Every Badge Is Its Own Piece (Settings, Migration, Formatters & In-Place Updater) =====
+        window.BADGE_KINDS = ['priceDiff', 'issue', 'newPrice', 'siteTag', 'seriesTier'];
+        window.BADGE_META = {
+            priceDiff: {
+                kind: 'priceDiff', label: 'Price difference', shortLabel: 'Price diff',
+                hasSize: true, hasPlace: true, hasLines: true,
+                hideNote: 'Same switch as Coastal Price Difference in the filter bar.'
+            },
+            issue: {
+                kind: 'issue', label: 'Issue', shortLabel: 'Issue',
+                hasSize: true, hasPlace: true, hasLines: true,
+                hideNote: 'Hides on the card only — still in the bell, Issues only, and Details.'
+            },
+            newPrice: {
+                kind: 'newPrice', label: 'New price', shortLabel: 'New price',
+                hasSize: true, hasPlace: true, hasLines: true,
+                hideNote: 'Hides on the card only — still in the bell and Details.'
+            },
+            siteTag: {
+                kind: 'siteTag', label: 'Site tag', shortLabel: 'Site tag',
+                hasSize: true, hasPlace: true, hasLines: true,
+                hideNote: 'Hides the Oceana tag on the card only — site setup still works.'
+            },
+            seriesTier: {
+                kind: 'seriesTier', label: 'Series / Tier', shortLabel: 'Series badge',
+                hasSize: false, hasPlace: false, hasLines: false,
+                hideNote: 'Hides the colored frame only — keeps the word.'
+            }
+        };
+
+        window.getBoxBadgeKinds = function (mapping) {
+            if (mapping === 'price') return ['priceDiff', 'issue', 'newPrice', 'siteTag'];
+            if (mapping === 'seriesTier') return ['seriesTier'];
+            return [];
+        };
+
+        function _legacySitePosToPlace(pos) {
+            if (pos === 'inline-left') return 'left';
+            if (pos === 'stacked-top') return 'above';
+            if (pos === 'stacked-bottom') return 'below';
+            return 'right';
+        }
+        function _placeToLegacySitePos(place) {
+            if (place === 'left') return 'inline-left';
+            if (place === 'above') return 'stacked-top';
+            if (place === 'below') return 'stacked-bottom';
+            return 'inline-right';
+        }
+        function _findPriceSubInState(st) {
+            if (!st || !Array.isArray(st.columns)) return null;
+            for (let c = 0; c < st.columns.length; c++) {
+                const col = st.columns[c];
+                if (!col || !Array.isArray(col.pills)) continue;
+                for (let p = 0; p < col.pills.length; p++) {
+                    const pill = col.pills[p];
+                    if (!pill || !Array.isArray(pill.subdivisions)) continue;
+                    for (let s = 0; s < pill.subdivisions.length; s++) {
+                        const sub = pill.subdivisions[s];
+                        if (sub && sub.mapping === 'price') return sub;
+                    }
+                }
+            }
+            return null;
+        }
+        function _computeLegacyBadgeDefaults(st, dev) {
+            const pSub = _findPriceSubInState(st);
+            let baseValFs = 20;
+            if (pSub) {
+                if (dev === 'phone' && pSub.phoneFontSizes && Number.isFinite(Number(pSub.phoneFontSizes.value))) {
+                    baseValFs = Number(pSub.phoneFontSizes.value);
+                } else if (Number.isFinite(Number(pSub.dataFontSize))) {
+                    baseValFs = Number(pSub.dataFontSize);
+                }
+            }
+            let cScale = Number(st && st.coastalDiffBadgeScale);
+            if (!Number.isFinite(cScale)) cScale = 0.55;
+            cScale = Math.max(0.25, Math.min(0.80, cScale));
+            const r1 = (v) => Math.max(6, Math.min(36, Math.round(v * 10) / 10));
+            const showCoastal = !(st && st.showCoastalDiff === false);
+            const siteFs = Number.isFinite(Number(st && st.siteTagFont)) ? Math.max(6, Math.min(36, Number(st.siteTagFont))) : 10;
+            const sitePlace = _legacySitePosToPlace(st && st.siteTagPos);
+            return {
+                priceDiff: { sizePx: r1(baseValFs * cScale), show: showCoastal, place: 'below', lines: 'auto', nudge: { x: 0, y: 0 } },
+                issue:     { sizePx: r1(Math.max(9, Math.min(11, baseValFs * 0.44))), show: true, place: 'below', lines: 'auto', nudge: { x: 0, y: 0 } },
+                newPrice:  { sizePx: r1(baseValFs * 0.55), show: true, place: 'below', lines: 'one', nudge: { x: 0, y: 0 } },
+                siteTag:   { sizePx: r1(siteFs), show: true, place: sitePlace, lines: 'one', nudge: { x: 0, y: 0 } },
+                seriesTier:{ show: true, nudge: { x: 0, y: 0 } }
+            };
+        }
+
+        window.ensureBadgeSettings = function (stateObj, opts) {
+            const st = stateObj || (typeof appState !== 'undefined' ? appState : null);
+            if (!st || typeof st !== 'object') return null;
+            const isLive = (typeof appState !== 'undefined' && st === appState) && !(opts && opts.noBackup);
+            const hadNone = !st.badgeSettings || typeof st.badgeSettings !== 'object';
+            if (hadNone && isLive) {
+                try {
+                    if (!localStorage.getItem('changeout_pre_badge_migration_backup_v1')) {
+                        localStorage.setItem('changeout_pre_badge_migration_backup_v1', JSON.stringify(st));
+                    }
+                } catch (e) { }
+            }
+            if (!st.badgeSettings || typeof st.badgeSettings !== 'object') st.badgeSettings = {};
+            const validPlaces = new Set(['above', 'below', 'left', 'right']);
+            const validLines = new Set(['one', 'two', 'auto']);
+            ['desktop', 'phone'].forEach(dev => {
+                const defs = _computeLegacyBadgeDefaults(st, dev);
+                if (!st.badgeSettings[dev] || typeof st.badgeSettings[dev] !== 'object') {
+                    st.badgeSettings[dev] = defs;
+                    return;
+                }
+                const curDev = st.badgeSettings[dev];
+                window.BADGE_KINDS.forEach(k => {
+                    const d = defs[k];
+                    if (!curDev[k] || typeof curDev[k] !== 'object') {
+                        curDev[k] = JSON.parse(JSON.stringify(d));
+                        return;
+                    }
+                    const c = curDev[k];
+                    if (typeof c.show !== 'boolean') c.show = d.show;
+                    if (window.BADGE_META[k].hasSize) {
+                        const sz = Number(c.sizePx);
+                        c.sizePx = Number.isFinite(sz) ? Math.max(6, Math.min(36, Math.round(sz * 10) / 10)) : d.sizePx;
+                    }
+                    if (window.BADGE_META[k].hasPlace) {
+                        c.place = validPlaces.has(c.place) ? c.place : d.place;
+                    }
+                    if (window.BADGE_META[k].hasLines) {
+                        c.lines = validLines.has(c.lines) ? c.lines : d.lines;
+                    }
+                    if (!c.nudge || typeof c.nudge !== 'object') c.nudge = { x: 0, y: 0 };
+                    c.nudge.x = Number.isFinite(Number(c.nudge.x)) ? Math.max(-240, Math.min(240, Math.round(Number(c.nudge.x)))) : 0;
+                    c.nudge.y = Number.isFinite(Number(c.nudge.y)) ? Math.max(-240, Math.min(240, Math.round(Number(c.nudge.y)))) : 0;
+                });
+            });
+            return st.badgeSettings;
+        };
+
+        window.getBadgeCfg = function (kind, deviceKind, stateObj) {
+            const st = stateObj || (typeof appState !== 'undefined' ? appState : null);
+            const dev = deviceKind || (typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+            const bs = window.ensureBadgeSettings(st, { noBackup: st !== (typeof appState !== 'undefined' ? appState : null) });
+            const k = window.BADGE_META[kind] ? kind : 'priceDiff';
+            return (bs && bs[dev] && bs[dev][k]) ? bs[dev][k] : _computeLegacyBadgeDefaults(st, dev)[k];
+        };
+
+        window.formatPriceDiffBadgeHtml = function (targetLabel, delta, linesMode) {
+            const amtPart = delta > 0
+                ? `+$${delta.toLocaleString("en-US")}`
+                : (delta < 0 ? `-$${Math.abs(delta).toLocaleString("en-US")}` : 'Same Price');
+            if (linesMode === 'two') {
+                return `${targetLabel}<br><span class="whitespace-nowrap">${amtPart}</span>`;
+            }
+            return `${targetLabel} <span class="whitespace-nowrap">${amtPart}</span>`;
+        };
+
+        window.formatIssueBadgeInnerHtml = function (escText, linesMode) {
+            const raw = String(escText || '').trim();
+            if (linesMode !== 'two') return `&#9888; ${raw}`;
+            const words = raw.split(/\s+/);
+            if (words.length < 2) return `&#9888; ${raw}`;
+            const mid = Math.ceil(words.length / 2);
+            return `&#9888; ${words.slice(0, mid).join(' ')}<br>${words.slice(mid).join(' ')}`;
+        };
+
+        function _syncPriceZoneEmptiness(shellEl) {
+            if (!shellEl) return;
+            shellEl.querySelectorAll('[data-badge-zone]').forEach(zone => {
+                const hasVis = Array.from(zone.children).some(ch => !ch.classList.contains('cew-badge-hidden'));
+                zone.classList.toggle('is-empty', !hasVis);
+            });
+        }
+
+        // Prompts no. 73 Stage 1 Item 9: Update badge styling/visibility/zone/lines/nudge in place on existing cards (0 renderGrid rebuilds, <= 1 fit pass!)
+        window.applyBadgeSettingsInPlace = function (badgeKind, opts) {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return;
+            const dev = typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            const bs = window.ensureBadgeSettings(appState);
+            if (!bs || !bs[dev]) return;
+            const kinds = (!badgeKind || badgeKind === 'all') ? window.BADGE_KINDS : [badgeKind];
+            const kindsSet = new Set(kinds);
+
+            // Sync legacy compatibility fields when priceDiff/siteTag change
+            if (kindsSet.has('priceDiff') && bs[dev].priceDiff) {
+                appState.showCoastalDiff = !!bs[dev].priceDiff.show;
+            }
+            if (kindsSet.has('siteTag') && bs[dev].siteTag) {
+                appState.siteTagFont = bs[dev].siteTag.sizePx;
+                appState.siteTagPos = _placeToLegacySitePos(bs[dev].siteTag.place);
+            }
+
+            if (kindsSet.has('seriesTier')) {
+                const serCfg = bs[dev].seriesTier;
+                grid.querySelectorAll('[data-badge-kind="seriesTier"]').forEach(el => {
+                    el.classList.toggle('series-badge-plain', !serCfg.show);
+                    const nx = serCfg.nudge ? serCfg.nudge.x : 0;
+                    const ny = serCfg.nudge ? serCfg.nudge.y : 0;
+                    if (nx || ny) {
+                        el.setAttribute('data-nudge-x', String(nx));
+                        el.setAttribute('data-nudge-y', String(ny));
+                    } else {
+                        el.removeAttribute('data-nudge-x');
+                        el.removeAttribute('data-nudge-y');
+                        el.style.transform = '';
+                    }
+                });
+            }
+
+            const priceKinds = kinds.filter(k => k !== 'seriesTier');
+            if (priceKinds.length > 0) {
+                const shells = grid.querySelectorAll('[data-price-shell="1"]');
+                for (let si = 0; si < shells.length; si++) {
+                    const shell = shells[si];
+                    for (let ki = 0; ki < priceKinds.length; ki++) {
+                        const k = priceKinds[ki];
+                        const cfg = bs[dev][k];
+                        const el = shell.querySelector(`[data-badge-kind="${k}"]`);
+                        if (!el || !cfg) continue;
+
+                        // Size & reset stale fit overrides so fresh fit pass sees exact set size
+                        el.style.fontSize = `${cfg.sizePx}px`;
+                        el.removeAttribute('data-rendered-fs');
+                        el.removeAttribute('data-badge-overflow');
+
+                        // Visibility (note: permission-forbidden issue badges are never in DOM)
+                        el.classList.toggle('cew-badge-hidden', !cfg.show);
+
+                        // Line-break mode
+                        el.classList.remove('badge-lines-one', 'badge-lines-two', 'badge-lines-auto', 'whitespace-nowrap', 'whitespace-normal');
+                        if (cfg.lines === 'one') {
+                            el.classList.add('badge-lines-one', 'whitespace-nowrap');
+                        } else if (cfg.lines === 'two') {
+                            el.classList.add('badge-lines-two', 'whitespace-normal');
+                        } else {
+                            el.classList.add('badge-lines-auto', 'whitespace-normal');
+                        }
+                        el.setAttribute('data-badge-lines', cfg.lines);
+                        if (k === 'priceDiff') {
+                            const lbl = el.getAttribute('data-diff-label') || 'Coastal';
+                            const dlt = Number(el.getAttribute('data-diff-delta')) || 0;
+                            el.innerHTML = window.formatPriceDiffBadgeHtml(lbl, dlt, cfg.lines);
+                        } else if (k === 'issue') {
+                            const escTxt = el.getAttribute('data-issue-esc') || '';
+                            if (escTxt) el.innerHTML = window.formatIssueBadgeInnerHtml(escTxt, cfg.lines);
+                        } else if (k === 'newPrice') {
+                            el.innerHTML = cfg.lines === 'two' ? 'NEW<br>PRICE' : 'NEW PRICE';
+                        }
+
+                        // Move to configured zone if changed
+                        const targetZone = shell.querySelector(`[data-badge-zone="${cfg.place}"]`);
+                        if (targetZone && el.parentElement !== targetZone) {
+                            targetZone.appendChild(el);
+                        }
+
+                        // Nudge attributes
+                        const nx = cfg.nudge ? cfg.nudge.x : 0;
+                        const ny = cfg.nudge ? cfg.nudge.y : 0;
+                        if (nx || ny) {
+                            el.setAttribute('data-nudge-x', String(nx));
+                            el.setAttribute('data-nudge-y', String(ny));
+                        } else {
+                            el.removeAttribute('data-nudge-x');
+                            el.removeAttribute('data-nudge-y');
+                            el.style.transform = '';
+                        }
+                    }
+                    _syncPriceZoneEmptiness(shell);
+                }
+            }
+
+            if (opts && opts.nudgeOnly) {
+                if (typeof window.applyCardNudges === 'function') window.applyCardNudges();
+            } else if (!(opts && opts.skipFit) && typeof window.fitGridCellsToBoxes === 'function') {
+                window.fitGridCellsToBoxes({ onlyPriceCells: !kindsSet.has('seriesTier') });
+            }
+            if (typeof window.syncCardEditSelectionHighlights === 'function') {
+                window.syncCardEditSelectionHighlights();
+            }
         };
 
         function _stopSmartNudgeHold() {
@@ -23751,23 +24164,48 @@
                                     formattedValue = `<span class="font-bold cursor-pointer text-blue-400">${displayValue || "N/A"}</span>`;
                                 }
                             } else if (sub.mapping === "price") {
-                                // Dynamic Flex Layout for Oceana Tag
-                                const isOceana = item.site === 'Oceana' || selectedProposalRows.some(id => window.systemScratchpads[id] && window.systemScratchpads[id].absoluteIndex === absoluteIndex && window.systemScratchpads[id].site === 'Oceana');
-                                const stFont = appState.siteTagFont || 10;
-                                const oceanaTagHtml = isOceana ? `<span class="text-blue-400 font-bold tracking-widest shrink-0 leading-none" style="font-size: ${stFont}px;">(OCEANA)</span>` : '';
+                                if (typeof window.ensureBadgeSettings === 'function') window.ensureBadgeSettings(appState);
+                                const bDev = typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+                                const stCfg = window.getBadgeCfg('siteTag', bDev);
+                                const pdCfg = window.getBadgeCfg('priceDiff', bDev);
+                                const issCfg = window.getBadgeCfg('issue', bDev);
+                                const npCfg = window.getBadgeCfg('newPrice', bDev);
+                                const _mkLineCls = (lm) => lm === 'one' ? 'whitespace-nowrap badge-lines-one' : (lm === 'two' ? 'whitespace-normal badge-lines-two' : 'whitespace-normal badge-lines-auto');
+                                const _mkNudge = (kind, cfg) => {
+                                    const nx = cfg && cfg.nudge ? cfg.nudge.x : 0;
+                                    const ny = cfg && cfg.nudge ? cfg.nudge.y : 0;
+                                    return `data-nudge-badge="${kind}"${(nx || ny) ? ` data-nudge-x="${nx}" data-nudge-y="${ny}"` : ''}`;
+                                };
+                                const zones = { above: [], left: [], right: [], below: [] };
+                                const zoneHasVis = { above: false, left: false, right: false, below: false };
+                                const pushZone = (place, htmlStr, isVis) => {
+                                    const z = zones[place] ? place : 'below';
+                                    zones[z].push(htmlStr);
+                                    if (isVis) zoneHasVis[z] = true;
+                                };
 
-                                let stContainerClass = "flex flex-row items-center justify-center gap-1.5";
-                                if (appState.siteTagPos === 'inline-left') stContainerClass = "flex flex-row-reverse items-center justify-center gap-1.5";
-                                else if (appState.siteTagPos === 'stacked-top') stContainerClass = "flex flex-col items-center justify-center gap-0.5";
-                                else if (appState.siteTagPos === 'stacked-bottom') stContainerClass = "flex flex-col-reverse items-center justify-center gap-0.5";
+                                // Site tag (OCEANA)
+                                const isOceana = item.site === 'Oceana' || selectedProposalRows.some(id => window.systemScratchpads[id] && window.systemScratchpads[id].absoluteIndex === absoluteIndex && window.systemScratchpads[id].site === 'Oceana');
+                                if (isOceana) {
+                                    const stVis = !!stCfg.show;
+                                    const oceanaTagHtml = `<span class="site-tag-badge text-blue-400 font-bold tracking-widest shrink-0 leading-none ${_mkLineCls(stCfg.lines)}${stVis ? '' : ' cew-badge-hidden'}" style="font-size: ${stCfg.sizePx}px;" data-badge-kind="siteTag" data-badge-lines="${stCfg.lines}" ${_mkNudge('siteTag', stCfg)}>(OCEANA)</span>`;
+                                    pushZone(stCfg.place, oceanaTagHtml, stVis);
+                                }
 
                                 if (isPricePending) {
-                                    // Prompts no. 33 Part B: grayed PRICE PENDING badge + disabled button (never $0 / $NaN; cannot add to cart)
+                                    const zHtml = (z, cls) => `<div class="price-badge-zone ${cls}${zoneHasVis[z] ? '' : ' is-empty'}" data-badge-zone="${z}">${zones[z].join('')}</div>`;
                                     formattedValue = `
-              <div class="${stContainerClass} w-full flex flex-col items-center justify-center pt-0.5 gap-0.5">
-                ${oceanaTagHtml}
-                <button type="button" disabled class="price-pending-badge px-2 py-0.5 rounded border border-slate-600 bg-slate-800/90 text-slate-300 font-extrabold tracking-wider uppercase cursor-not-allowed leading-tight" style="font-size: 0.7em;" title="Price pending \u2014 cannot add to cart or proposal until priced">PRICE PENDING</button>
-                <span class="text-slate-500 font-medium leading-none" style="font-size: 0.52em;">Cannot add yet</span>
+              <div class="price-box-shell" data-price-shell="1">
+                ${zHtml('above', 'price-zone-above')}
+                <div class="price-middle-row">
+                  ${zHtml('left', 'price-zone-left')}
+                  <div class="price-val-wrap flex-col gap-0.5">
+                    <button type="button" disabled class="price-pending-badge px-2 py-0.5 rounded border border-slate-600 bg-slate-800/90 text-slate-300 font-extrabold tracking-wider uppercase cursor-not-allowed leading-tight" style="font-size: 0.7em;" title="Price pending \u2014 cannot add to cart or proposal until priced">PRICE PENDING</button>
+                    <span class="text-slate-500 font-medium leading-none" style="font-size: 0.52em;">Cannot add yet</span>
+                  </div>
+                  ${zHtml('right', 'price-zone-right')}
+                </div>
+                ${zHtml('below', 'price-zone-below')}
               </div>
               `;
                                 } else {
@@ -23799,46 +24237,59 @@
                                         }
                                     }
 
-                                    // Coastal Pricing Differential (Prompts no. 60 Part 1c: BOTH ways + Apartment pairs)
-                                    let coastalDiffHtml = '';
-                                    if (appState.showCoastalDiff === undefined || appState.showCoastalDiff) {
-                                        const twinInfo = typeof window.findCoastalTwin === 'function' ? window.findCoastalTwin(item) : null;
-                                        const twinItem = twinInfo ? twinInfo.twin : null;
-                                        if (twinItem && !(typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(twinItem))) {
-                                            const curBase = window.getSystemBasePriceResolution(item, null).databasePrice;
-                                            const twinBase = window.getSystemBasePriceResolution(twinItem, null).databasePrice;
-                                            const delta = twinBase - curBase;
-                                            const targetLabel = twinInfo.direction === 'toStandard' ? 'Standard' : 'Coastal';
-                                            let diffStr = delta > 0
-                                                ? `${targetLabel} +$${delta.toLocaleString("en-US")}`
-                                                : (delta < 0 ? `${targetLabel} -$${Math.abs(delta).toLocaleString("en-US")}` : `${targetLabel} Same Price`);
-                                            let badgeScale = Number(appState.coastalDiffBadgeScale);
-                                            if (!Number.isFinite(badgeScale)) {
-                                                badgeScale = 0.55;
-                                            }
-                                            badgeScale = Math.max(0.25, Math.min(0.80, badgeScale));
-                                            const diffBadgeColorCls = targetLabel === 'Standard'
-                                                ? 'coastal-diff-badge coastal-diff-badge-standard border border-slate-500/70 bg-slate-800/80 text-slate-100'
-                                                : 'coastal-diff-badge coastal-diff-badge-coastal border border-blue-500/60 bg-blue-900/30 text-blue-300';
-                                            coastalDiffHtml = `<div class="mt-1 flex items-center justify-center shrink-0 w-full px-1"><span class="${diffBadgeColorCls} px-1.5 py-[1px] rounded-full font-bold tracking-wide max-w-full whitespace-normal text-center leading-tight" style="font-size: ${badgeScale}em;">${diffStr}</span></div>`;
-                                        }
+                                    // 1. Price difference (Coastal +$ / Standard -$) — always rendered in DOM (with cew-badge-hidden when off) for instant 0-rebuild toggle!
+                                    const twinInfo = typeof window.findCoastalTwin === 'function' ? window.findCoastalTwin(item) : null;
+                                    const twinItem = twinInfo ? twinInfo.twin : null;
+                                    if (twinItem && !(typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(twinItem))) {
+                                        const curBase = window.getSystemBasePriceResolution(item, null).databasePrice;
+                                        const twinBase = window.getSystemBasePriceResolution(twinItem, null).databasePrice;
+                                        const delta = twinBase - curBase;
+                                        const targetLabel = twinInfo.direction === 'toStandard' ? 'Standard' : 'Coastal';
+                                        const pdVis = !!pdCfg.show && (appState.showCoastalDiff !== false);
+                                        const diffInner = window.formatPriceDiffBadgeHtml(targetLabel, delta, pdCfg.lines);
+                                        const diffBadgeColorCls = targetLabel === 'Standard'
+                                            ? 'coastal-diff-badge coastal-diff-badge-standard border border-slate-500/70 bg-slate-800/80 text-slate-100'
+                                            : 'coastal-diff-badge coastal-diff-badge-coastal border border-blue-500/60 bg-blue-900/30 text-blue-300';
+                                        const coastalDiffHtml = `<span class="${diffBadgeColorCls} px-1.5 py-[1px] rounded-full font-bold tracking-wide max-w-full text-center leading-tight ${_mkLineCls(pdCfg.lines)}${pdVis ? '' : ' cew-badge-hidden'}" style="font-size: ${pdCfg.sizePx}px;" data-badge-kind="priceDiff" data-badge-lines="${pdCfg.lines}" data-diff-label="${targetLabel}" data-diff-delta="${delta}" ${_mkNudge('priceDiff', pdCfg)}>${diffInner}</span>`;
+                                        pushZone(pdCfg.place, coastalDiffHtml, pdVis);
                                     }
 
-                                    // Prompts no. 33 Part C, no. 44 & no. 57 Part 6: screen-only cost-free checker Issue badge (wraps/shrinks to fit; never truncated or clipped; never enters proposal/PDF)
-                                    let issueBadgeHtml = '';
+                                    // 2. New price badge
+                                    if (typeof window.newPriceTagHtml === 'function') {
+                                        const npVis = !!npCfg.show;
+                                        const npHtml = window.newPriceTagHtml(item.sourceRow, {
+                                            forCard: true,
+                                            sizePx: npCfg.sizePx,
+                                            lines: npCfg.lines,
+                                            hidden: !npVis,
+                                            nudgeX: npCfg.nudge ? npCfg.nudge.x : 0,
+                                            nudgeY: npCfg.nudge ? npCfg.nudge.y : 0
+                                        });
+                                        if (npHtml) pushZone(npCfg.place, npHtml, npVis);
+                                    }
+
+                                    // 3. Issue badge (strictly gated by server permission badge_show!)
                                     if (sysIssue && (typeof window.hasPermission !== 'function' || window.hasPermission('badge_show'))) {
                                         const escIss = sysIssue.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
                                         const pbIdRaw = String((item && item.sourceRow) || '').trim();
                                         const safePbId = /^[A-Za-z0-9_-]{1,24}$/.test(pbIdRaw) ? pbIdRaw : '';
                                         const canTapBadge = typeof window.hasPermission !== 'function' || !window.HVAC_PERMISSIONS || window.HVAC_PERMISSIONS.badge_tap !== 'no';
-                                        issueBadgeHtml = `<div class="mt-0.5 flex items-center justify-center w-full px-1 min-w-0"><button type="button" class="issue-badge inline-flex items-center justify-center gap-0.5 px-1.5 py-[1px] rounded-md border border-amber-500/60 bg-amber-950/75 ${canTapBadge ? 'hover:bg-amber-900/90 cursor-pointer' : 'cursor-default'} text-amber-300 font-bold leading-tight whitespace-normal break-words text-center max-w-full transition-colors" style="font-size: clamp(9px, 0.44em, 11px);" title="${escIss}" data-issue-pbid="${safePbId}" onclick="event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(${c}, ${pIdx}, ${sIdx}, ${rIndex}, false, event); return; } if (typeof window.openIssueBadgePopup === 'function') window.openIssueBadgePopup(this.dataset.issuePbid, ${absoluteIndex}, { source: 'grid' });">&#9888; ${escIss}</button></div>`;
+                                        const issVis = !!issCfg.show;
+                                        const issInner = window.formatIssueBadgeInnerHtml(escIss, issCfg.lines);
+                                        const issueBadgeHtml = `<button type="button" class="issue-badge inline-flex items-center justify-center gap-0.5 px-1.5 py-[1px] rounded-md border border-amber-500/60 bg-amber-950/75 ${canTapBadge ? 'hover:bg-amber-900/90 cursor-pointer' : 'cursor-default'} text-amber-300 font-bold leading-tight break-words text-center max-w-full transition-colors ${_mkLineCls(issCfg.lines)}${issVis ? '' : ' cew-badge-hidden'}" style="font-size: ${issCfg.sizePx}px;" title="${escIss}" data-issue-pbid="${safePbId}" data-issue-esc="${escIss}" data-badge-kind="issue" data-badge-lines="${issCfg.lines}" ${_mkNudge('issue', issCfg)} onclick="event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(${c}, ${pIdx}, ${sIdx}, ${rIndex}, false, event); return; } if (typeof window.openIssueBadgePopup === 'function') window.openIssueBadgePopup(this.dataset.issuePbid, ${absoluteIndex}, { source: 'grid' });">${issInner}</button>`;
+                                        pushZone(issCfg.place, issueBadgeHtml, issVis);
                                     }
 
+                                    const zHtml = (z, cls) => `<div class="price-badge-zone ${cls}${zoneHasVis[z] ? '' : ' is-empty'}" data-badge-zone="${z}">${zones[z].join('')}</div>`;
                                     formattedValue = `
-              <div class="${stContainerClass} w-full min-w-0 flex flex-col pt-0.5">
-                ${oceanaTagHtml}
-                <div class="flex items-center justify-center w-full min-w-0 px-0.5"><span class="grid-price-value ${priceColorClass} font-bold tracking-tight leading-none whitespace-nowrap max-w-full" style="font-size: 1.15em;">$${Math.ceil(Number(displayValue)).toLocaleString()}</span></div>
-                ${coastalDiffHtml}${typeof window.newPriceTagHtml === 'function' && window.newPriceTagHtml(item.sourceRow) ? `<div class="mt-0.5 flex justify-center">${window.newPriceTagHtml(item.sourceRow)}</div>` : ''}${issueBadgeHtml}
+              <div class="price-box-shell" data-price-shell="1">
+                ${zHtml('above', 'price-zone-above')}
+                <div class="price-middle-row">
+                  ${zHtml('left', 'price-zone-left')}
+                  <div class="price-val-wrap px-0.5"><span class="grid-price-value ${priceColorClass} font-bold tracking-tight leading-none whitespace-nowrap max-w-full" style="font-size: 1.15em;">$${Math.ceil(Number(displayValue)).toLocaleString()}</span></div>
+                  ${zHtml('right', 'price-zone-right')}
+                </div>
+                ${zHtml('below', 'price-zone-below')}
               </div>
               `;
                                 }
@@ -23876,6 +24327,11 @@
                                 let stColor = window.getSystemTypeColorClass ? window.getSystemTypeColorClass(displayValue) : '';
                                 formattedValue = `<span class="font-bold ${stColor}">${displayValue}</span>`;
                             } else if (sub.mapping === "seriesTier") {
+                                if (typeof window.ensureBadgeSettings === 'function') window.ensureBadgeSettings(appState);
+                                const bDevSer = typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+                                const serCfg = window.getBadgeCfg('seriesTier', bDevSer);
+                                const serNx = serCfg && serCfg.nudge ? serCfg.nudge.x : 0;
+                                const serNy = serCfg && serCfg.nudge ? serCfg.nudge.y : 0;
                                 const valStr = String(displayValue || "").trim().toUpperCase();
                                 let badgeClass = "bg-slate-800 text-slate-300 border-slate-700 px-[0.6em] py-[0.15em] rounded border font-bold";
                                 if (valStr.includes("INFINITY") || valStr.includes("MAIN LINE") || valStr.includes("MAINLINE")) {
@@ -23888,7 +24344,7 @@
                                 let displaySeries = displayValue;
                                 if (valStr === "MAIN LINE") displaySeries = "MAINLINE";
                                 formattedValue = `
-                    <span class="tracking-wide uppercase preserve-color ${badgeClass}">${displaySeries}</span>
+                    <span class="tracking-wide uppercase preserve-color ${badgeClass}${serCfg.show ? '' : ' series-badge-plain'}" data-badge-kind="seriesTier" data-nudge-badge="seriesTier"${(serNx || serNy) ? ` data-nudge-x="${serNx}" data-nudge-y="${serNy}"` : ''}>${displaySeries}</span>
                   `;
                             } else if (sub.mapping === "ahri") {
                                 const auditState = window.getCurrentAuditStateForItem ? window.getCurrentAuditStateForItem(item) : { found: false };
@@ -24478,6 +24934,7 @@
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
             const forceLegacyFit = !!(fitOpts && fitOpts.forceLegacyFit);
+            const onlyPriceCells = !!(fitOpts && fitOpts.onlyPriceCells);
             const dev = (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
             const isDesktopExact = (dev === 'desktop') && !forceLegacyFit;
             document.body.classList.toggle('desktop-exact-cards', isDesktopExact);
@@ -24783,21 +25240,23 @@
                 }
                 if (convertedAny && typeof saveAppState === 'function') saveAppState();
             };
-            fitBrandLogos();
+            if (!onlyPriceCells) {
+                fitBrandLogos();
 
-            // 0) Point 3 initial pass: apply push-right on narrow inline-left cells & 9-spot collision avoidance AFTER logo sizing
-            applyInlineCenterPush();
+                // 0) Point 3 initial pass: apply push-right on narrow inline-left cells & 9-spot collision avoidance AFTER logo sizing
+                applyInlineCenterPush();
+            }
 
             let needRefitLogos = false;
             let needRefitInline = false;
 
             if (isDesktopExact) {
-                // Prompts no. 66 Part A1/A2 + Prompts no. 67 Items 1-3 + no. 72 Stage 2 Item 6 (batched read/write):
-                // Desktop ALWAYS keeps tight single-line spacing (via body.desktop-exact-cards), NEVER shrinks value, label, or price,
-                // shrinks inter-item gap/margin FIRST on stacked-top (WIDTH/HEIGHT) and price+badge cells as far as needed,
-                // and only shrinks un-sized badges (issue badge, Coastal +$, NEW PRICE) if still overflowing.
-                const allBodies = Array.from(grid.querySelectorAll('.grid-subcell-body'));
-                // Pass 1 (WRITE): clear stale phone attributes & reset stacked-top tight state
+                // Prompts no. 66 Part A1/A2 + no. 67 Items 1-3 + no. 72 Stage 2 + no. 73 Stage 1 Item 7:
+                // Desktop ALWAYS renders value, label, price, AND every badge at its EXACT set px size!
+                // Never silently shrink badges on desktop; if a box is too tight, flag data-badge-overflow="1" for the Edit Window warning.
+                const allBodies = onlyPriceCells
+                    ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
+                    : Array.from(grid.querySelectorAll('.grid-subcell-body'));
                 const stackedCheck = [];
                 const badgeCandidates = [];
                 for (let i = 0; i < allBodies.length; i++) {
@@ -24811,14 +25270,15 @@
                         if (body.style.gap) body.style.gap = '';
                         stackedCheck.push(body);
                     }
-                    const badgeBtn = body.querySelector('button.issue-badge');
-                    const coastalEl = body.querySelector('.coastal-diff-badge');
-                    const newPriceEl = body.querySelector('.new-price-tag');
-                    if (badgeBtn || coastalEl || newPriceEl) {
-                        badgeCandidates.push({ body, badgeBtn, coastalEl, newPriceEl });
+                    const badgeEls = Array.from(body.querySelectorAll('[data-badge-kind]')).filter(el => !el.classList.contains('cew-badge-hidden'));
+                    for (let bi = 0; bi < badgeEls.length; bi++) {
+                        badgeEls[bi].removeAttribute('data-rendered-fs');
+                        badgeEls[bi].removeAttribute('data-badge-overflow');
+                    }
+                    if (badgeEls.length) {
+                        badgeCandidates.push({ body, badgeEls });
                     }
                 }
-                // Pass 2 (READ): check stacked-top overflow in one read batch
                 const tightStacked = [];
                 for (let i = 0; i < stackedCheck.length; i++) {
                     const body = stackedCheck[i];
@@ -24826,69 +25286,37 @@
                     const cw = body.clientWidth;
                     if (ch > 10 && cw > 10 && body.scrollHeight > ch + 1) tightStacked.push(body);
                 }
-                // Pass 3 (WRITE): apply tight stacked-top
                 for (let i = 0; i < tightStacked.length; i++) {
                     tightStacked[i].style.gap = '0px';
                     tightStacked[i].classList.add('is-tight-stacked');
                 }
-                // Pass 4 (READ): filter badge cells that actually overflow
-                const badgeWork = [];
+                const badgeTight = [];
                 for (let i = 0; i < badgeCandidates.length; i++) {
                     const it = badgeCandidates[i];
                     const ch = it.body.clientHeight;
                     const cw = it.body.clientWidth;
                     if (ch <= 10 || cw <= 10) continue;
-                    const bdgOver = !!(it.badgeBtn && it.badgeBtn.scrollWidth > (cw - 6));
-                    const vOver = it.body.scrollHeight > ch + 1;
-                    if (bdgOver || vOver) badgeWork.push({ ...it, ch, cw, bdgOver, vOver });
+                    if (it.body.scrollHeight > ch + 1 || it.body.scrollWidth > cw + 1) {
+                        badgeTight.push({ ...it, ch, cw });
+                    }
                 }
-                // Pass 5 (FIX ONLY OVERFLOWING BADGE CELLS)
-                for (let i = 0; i < badgeWork.length; i++) {
-                    const { body, badgeBtn, coastalEl, newPriceEl, ch, cw } = badgeWork[i];
-                    if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
-                        let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
-                        while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
-                            bfs = Math.round((bfs - 0.5) * 10) / 10;
-                            badgeBtn.style.fontSize = bfs + 'px';
-                            badgeBtn.style.paddingLeft = '3px';
-                            badgeBtn.style.paddingRight = '3px';
-                        }
-                    }
-                    if (body.scrollHeight <= ch + 1) continue;
+                for (let i = 0; i < badgeTight.length; i++) {
+                    const { body, badgeEls, ch, cw } = badgeTight[i];
                     body.style.gap = '0px';
-                    body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
-                        el.style.marginTop = '1px';
-                        el.style.paddingTop = '0px';
-                    });
-                    if (body.scrollHeight > ch + 1) {
-                        body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
-                            el.style.marginTop = '0px';
-                        });
+                    const sh = body.querySelector('[data-price-shell="1"]');
+                    if (sh) {
+                        sh.style.gap = '1px';
+                        sh.style.paddingTop = '0px';
                     }
-                    if (badgeBtn) {
-                        badgeBtn.style.lineHeight = '1.05';
-                        badgeBtn.style.paddingTop = '1px';
-                        badgeBtn.style.paddingBottom = '1px';
-                    }
-                    if (coastalEl) {
-                        coastalEl.style.lineHeight = '1.05';
-                        coastalEl.style.paddingTop = '0px';
-                        coastalEl.style.paddingBottom = '0px';
-                    }
-                    let scale = 0.90;
-                    const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
-                    const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
-                    const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
-                    for (let step = 0; step < 9 && body.scrollHeight > ch + 1; step++) {
-                        if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
-                        if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
-                        if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
-                        scale *= 0.88;
+                    if (body.scrollHeight > ch + 1 || body.scrollWidth > cw + 1) {
+                        for (let bi = 0; bi < badgeEls.length; bi++) {
+                            badgeEls[bi].setAttribute('data-badge-overflow', '1');
+                        }
                     }
                 }
             } else {
                 // Part A3 (Phone) or A4 legacy measurement pass: automatic shrinking stays, never mutating saved numbers!
-                // Prompts no. 70 Stage 3 Item 7a & 7b (I-157) + no. 72 Stage 2 Item 6 (batched read/write):
+                // Prompts no. 70 Stage 3 + no. 72 Stage 2 + no. 73 Stage 1 Items 7 & 8 (label+price+badges non-overlap on phone):
                 const tightenNarrowSubCellPad = (bodyEl, minPad) => {
                     if (forceLegacyFit || !bodyEl) return false;
                     const sc = bodyEl.closest('[data-edit-cell]');
@@ -24964,8 +25392,27 @@
                     }
                 }
 
-                // 2) Fit stacked text cells & price+badge cells vertically (batched read -> fix overflowing only -> batched stamp!)
-                const allPhoneBodies = Array.from(grid.querySelectorAll('.grid-subcell-body'));
+                // 2) Fit stacked text cells & price+badge+label cells vertically (batched read -> fix overflowing/overlapping only -> batched stamp!)
+                const _checkLabelContentOverlap = (labelSlot, priceShell) => {
+                    if (!labelSlot || !priceShell) return false;
+                    const lSpan = labelSlot.querySelector('span');
+                    if (!lSpan || !(lSpan.textContent || '').trim()) return false;
+                    const lr = lSpan.getBoundingClientRect();
+                    if (lr.width < 1 || lr.height < 1) return false;
+                    const targets = priceShell.querySelectorAll('.grid-price-value, [data-badge-kind]:not(.cew-badge-hidden)');
+                    for (let ti = 0; ti < targets.length; ti++) {
+                        const tr = targets[ti].getBoundingClientRect();
+                        if (tr.width < 1 || tr.height < 1) continue;
+                        const ox = Math.min(lr.right, tr.right) - Math.max(lr.left, tr.left);
+                        const oy = Math.min(lr.bottom, tr.bottom) - Math.max(lr.top, tr.top);
+                        if (ox > 0.5 && oy > 0.5) return true;
+                    }
+                    return false;
+                };
+
+                const allPhoneBodies = onlyPriceCells
+                    ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
+                    : Array.from(grid.querySelectorAll('.grid-subcell-body'));
                 const bodyMeta = [];
                 const vertWork = [];
                 for (let i = 0; i < allPhoneBodies.length; i++) {
@@ -24975,27 +25422,31 @@
                     if (ch <= 10 || cw <= 10) continue;
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
-                    const badgeBtn = body.querySelector('button.issue-badge');
+                    const priceShell = body.querySelector('[data-price-shell="1"]');
+                    const badgeBtn = body.querySelector('button.issue-badge:not(.cew-badge-hidden)');
                     const priceEl = body.querySelector('.grid-price-value');
-                    const coastalEl = body.querySelector('.coastal-diff-badge');
-                    const newPriceEl = body.querySelector('.new-price-tag');
+                    const coastalEl = body.querySelector('.coastal-diff-badge:not(.cew-badge-hidden)');
+                    const newPriceEl = body.querySelector('.new-price-tag:not(.cew-badge-hidden)');
+                    const siteTagEl = body.querySelector('.site-tag-badge:not(.cew-badge-hidden)');
                     const isInlineCenter = body.getAttribute('data-inline-center') === '1';
                     const isSpotLayout = body.getAttribute('data-spot-layout') === '1';
                     const scrollH = ((isInlineCenter || isSpotLayout) && dataSlot)
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
                     const bdgOver = !!(badgeBtn && badgeBtn.scrollWidth > (cw - 6));
-                    const meta = { body, ch, cw, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, isInlineCenter, isSpotLayout };
+                    const lblOv = !!(priceShell && labelSlot && _checkLabelContentOverlap(labelSlot, priceShell));
+                    const meta = { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout };
                     bodyMeta.push(meta);
-                    if (bdgOver || scrollH > ch + 1) {
-                        vertWork.push({ ...meta, bdgOver, vOver: scrollH > ch + 1 });
+                    if (bdgOver || scrollH > ch + 1 || lblOv) {
+                        vertWork.push({ ...meta, bdgOver, vOver: scrollH > ch + 1, lblOv });
                     }
                 }
                 for (let i = 0; i < vertWork.length; i++) {
-                    const { body, ch, cw, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, isInlineCenter, isSpotLayout } = vertWork[i];
+                    const { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout } = vertWork[i];
                     const measureScrollH = () => ((isInlineCenter || isSpotLayout) && dataSlot)
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
+                    const needsShrink = () => (measureScrollH() > ch + 1) || !!(priceShell && labelSlot && _checkLabelContentOverlap(labelSlot, priceShell));
 
                     if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
                         if (!forceLegacyFit) tightenNarrowSubCellPad(body, 3);
@@ -25009,19 +25460,23 @@
                         }
                     }
 
-                    if (measureScrollH() > ch + 1) {
+                    if (needsShrink()) {
                         if (!forceLegacyFit) {
                             const hBeforePad = measureScrollH();
                             if (tightenNarrowSubCellPad(body, 3)) {
-                                if (measureScrollH() >= hBeforePad - 0.5) {
+                                if (measureScrollH() >= hBeforePad - 0.5 && !(priceShell && labelSlot && _checkLabelContentOverlap(labelSlot, priceShell))) {
                                     revertNarrowSubCellPad(body);
                                 }
                             }
                         }
-                        if (measureScrollH() > ch + 1) {
+                        if (needsShrink()) {
                             if (body.querySelector('img.grid-brand-logo')) needRefitLogos = true;
                             body.style.gap = '0px';
                             body.style.lineHeight = '1.02';
+                            if (priceShell) {
+                                priceShell.style.gap = '1px';
+                                priceShell.style.paddingTop = '0px';
+                            }
                             body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
                                 el.style.marginTop = '1px';
                                 el.style.paddingTop = '0px';
@@ -25042,6 +25497,14 @@
                                 coastalEl.style.paddingTop = '0px';
                                 coastalEl.style.paddingBottom = '0px';
                             }
+                            // If 9-spot overlay label touches price shell on phone, push dataSlot clear of the label first!
+                            if (isSpotLayout && labelSlot && dataSlot && priceShell && _checkLabelContentOverlap(labelSlot, priceShell)) {
+                                const br = body.getBoundingClientRect();
+                                const lr = labelSlot.getBoundingClientRect();
+                                const lv = labelSlot.getAttribute('data-spot-v') || 'top';
+                                if (lv === 'top') dataSlot.style.paddingTop = Math.max(4, Math.ceil(lr.bottom - br.top + 2)) + 'px';
+                                else if (lv === 'bottom') dataSlot.style.paddingBottom = Math.max(4, Math.ceil(br.bottom - lr.top + 2)) + 'px';
+                            }
                             let scale = 0.90;
                             const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
                             const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
@@ -25049,23 +25512,26 @@
                             const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
                             const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
                             const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
-                            for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
-                                if (labelSlot) labelSlot.style.fontSize = Math.max(7, Math.round(baseLbl * scale * 10) / 10) + 'px';
+                            const baseSite = siteTagEl ? (parseFloat(getComputedStyle(siteTagEl).fontSize) || 9) : 0;
+                            for (let step = 0; step < 12 && needsShrink(); step++) {
+                                if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
                                 if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
-                                if (priceEl) priceEl.style.fontSize = Math.max(10, Math.round(basePrc * scale * 10) / 10) + 'px';
+                                if (priceEl) priceEl.style.fontSize = Math.max(9.5, Math.round(basePrc * scale * 10) / 10) + 'px';
                                 if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
-                                if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
+                                if (coastalEl) coastalEl.style.fontSize = Math.max(6.5, Math.round(baseCst * scale * 10) / 10) + 'px';
                                 if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
+                                if (siteTagEl) siteTagEl.style.fontSize = Math.max(6.5, Math.round(baseSite * scale * 10) / 10) + 'px';
                                 scale *= 0.88;
                             }
                         }
                     }
                 }
-                // Part D5: Stamp rendered size on phone in a batched read -> write pass
+                // Part D5 + no. 73 Item 7: Stamp rendered size on phone (text AND badges!) in a batched read -> write pass
                 if (!forceLegacyFit) {
                     const fsStamps = [];
+                    const badgeStamps = [];
                     for (let i = 0; i < bodyMeta.length; i++) {
-                        const { dataSlot, labelSlot, priceEl } = bodyMeta[i];
+                        const { dataSlot, labelSlot, priceEl, badgeBtn, coastalEl, newPriceEl, siteTagEl } = bodyMeta[i];
                         let dVal = null, lVal = null;
                         if (dataSlot) {
                             let shownDat = parseFloat(getComputedStyle(dataSlot).fontSize) || 12;
@@ -25080,16 +25546,24 @@
                             lVal = String(Math.round(shownLbl * 10) / 10);
                         }
                         fsStamps.push({ dataSlot, labelSlot, dVal, lVal });
+                        [badgeBtn, coastalEl, newPriceEl, siteTagEl].forEach(bEl => {
+                            if (!bEl) return;
+                            const bfs = parseFloat(getComputedStyle(bEl).fontSize);
+                            if (Number.isFinite(bfs)) badgeStamps.push({ el: bEl, val: String(Math.round(bfs * 10) / 10) });
+                        });
                     }
                     for (let i = 0; i < fsStamps.length; i++) {
                         const s = fsStamps[i];
                         if (s.dataSlot && s.dVal !== null) s.dataSlot.setAttribute('data-rendered-fs', s.dVal);
                         if (s.labelSlot && s.lVal !== null) s.labelSlot.setAttribute('data-rendered-fs', s.lVal);
                     }
+                    for (let i = 0; i < badgeStamps.length; i++) {
+                        badgeStamps[i].el.setAttribute('data-rendered-fs', badgeStamps[i].val);
+                    }
                 }
 
                 // 3) Point 3 final pass: only re-run push-right if vertical shrinking changed any cell
-                if (vertWork.length > 0 || priceOverflow.length > 0) {
+                if (!onlyPriceCells && (vertWork.length > 0 || priceOverflow.length > 0)) {
                     applyInlineCenterPush();
                 }
 
@@ -25124,7 +25598,7 @@
                     // Pass B (FIX ONLY OVERFLOWING CELLS)
                     if (horizWork.length > 0) needRefitInline = true;
                     for (let hi = 0; hi < horizWork.length; hi++) {
-                        const { body, ch, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, isInlineCenter } = horizWork[hi];
+                        const { body, ch, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter } = horizWork[hi];
                         const measureScrollH = () => (isInlineCenter && dataSlot)
                             ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
                             : body.scrollHeight;
@@ -25197,6 +25671,7 @@
                             let curBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
                             let curCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
                             let curNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
+                            let curSite = siteTagEl ? (parseFloat(getComputedStyle(siteTagEl).fontSize) || 9) : 0;
 
                             for (let step = 0; step < 16 && (isHorizOver(-0.5) || measureScrollH() > ch + 1); step++) {
                                 let moved = false;
@@ -25224,19 +25699,24 @@
                                         moved = true;
                                     }
                                 }
-                                if (badgeBtn && curBdg > 7 && (datOver || vOver)) {
-                                    curBdg = Math.max(7, Math.round((curBdg * 0.90) * 10) / 10);
+                                if (badgeBtn && curBdg > 6.5 && (datOver || vOver)) {
+                                    curBdg = Math.max(6.5, Math.round((curBdg * 0.90) * 10) / 10);
                                     badgeBtn.style.fontSize = curBdg + 'px';
                                     moved = true;
                                 }
-                                if (coastalEl && curCst > 7 && (datOver || vOver)) {
-                                    curCst = Math.max(7, Math.round((curCst * 0.90) * 10) / 10);
+                                if (coastalEl && curCst > 6.5 && (datOver || vOver)) {
+                                    curCst = Math.max(6.5, Math.round((curCst * 0.90) * 10) / 10);
                                     coastalEl.style.fontSize = curCst + 'px';
                                     moved = true;
                                 }
-                                if (newPriceEl && curNew > 7 && (datOver || vOver)) {
-                                    curNew = Math.max(7, Math.round((curNew * 0.90) * 10) / 10);
+                                if (newPriceEl && curNew > 6.5 && (datOver || vOver)) {
+                                    curNew = Math.max(6.5, Math.round((curNew * 0.90) * 10) / 10);
                                     newPriceEl.style.fontSize = curNew + 'px';
+                                    moved = true;
+                                }
+                                if (siteTagEl && curSite > 6.5 && (datOver || vOver)) {
+                                    curSite = Math.max(6.5, Math.round((curSite * 0.90) * 10) / 10);
+                                    siteTagEl.style.fontSize = curSite + 'px';
                                     moved = true;
                                 }
                                 recalcInlinePad();
@@ -25293,7 +25773,7 @@
                                 }
                             }
                             if (isSlotHorizOver(dataSlot)) {
-                                body.querySelectorAll('.grid-data-slot span:not(.grid-price-value), .grid-data-slot a').forEach(sp => {
+                                body.querySelectorAll('.grid-data-slot span:not(.grid-price-value):not(.whitespace-nowrap), .grid-data-slot a').forEach(sp => {
                                     sp.style.whiteSpace = 'normal';
                                     sp.style.overflowWrap = 'anywhere';
                                     sp.style.wordBreak = 'break-word';
@@ -25315,11 +25795,18 @@
                             const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
                             labelSlot.setAttribute('data-rendered-fs', String(Math.round(shownLbl * 10) / 10));
                         }
+                        [badgeBtn, coastalEl, newPriceEl, siteTagEl].forEach(bEl => {
+                            if (!bEl) return;
+                            const bfs = parseFloat(getComputedStyle(bEl).fontSize);
+                            if (Number.isFinite(bfs)) bEl.setAttribute('data-rendered-fs', String(Math.round(bfs * 10) / 10));
+                        });
                     }
                 }
             }
-            if (needRefitLogos) fitBrandLogos();
-            if (needRefitInline) applyInlineCenterPush();
+            if (!onlyPriceCells) {
+                if (needRefitLogos) fitBrandLogos();
+                if (needRefitInline) applyInlineCenterPush();
+            }
 
             // 4) Prompts no. 64 Part A: Apply edge-clamped card & header nudges (zero nudge = untouched; narrow screens clamp without mutating saved numbers)
             if (typeof window.applyCardNudges === 'function') {
@@ -25327,7 +25814,9 @@
             }
 
             // 5) Place each card filter icon in a free corner AFTER text layout & nudges so it never touches text
-            window.positionCardFilterButtons();
+            if (!onlyPriceCells) {
+                window.positionCardFilterButtons();
+            }
         };
 
         // Prompts no. 66 Part A4 & A5 + Prompts no. 67 Item 4 + Prompts no. 68 Items 3, 4, 5b:
@@ -25848,9 +26337,15 @@
             };
         }
 
-        window.measureNudgeBoundsForCell = function (c, p, s, target) {
+        window.measureNudgeBoundsForCell = function (c, p, s, target, badgeKind) {
             const grid = document.getElementById('canvasGrid');
             if (!grid) return null;
+            if (target === 'badge' && badgeKind) {
+                const el = grid.querySelector(`[data-edit-cell="${c}:${p}:${s}"] [data-badge-kind="${badgeKind}"]:not(.cew-badge-hidden)`)
+                    || grid.querySelector(`[data-badge-kind="${badgeKind}"]:not(.cew-badge-hidden)`);
+                if (!el) return null;
+                return _measureElementNudgeLimits(el);
+            }
             const t = (target === 'label' || target === 'header') ? target : 'value';
             const el = grid.querySelector(`[data-nudge-cell="${c}:${p}:${s}"][data-nudge-target="${t}"]`);
             if (!el) return null;
@@ -27930,7 +28425,8 @@
                 multi: false,
                 picked: [],          // Array of { c, p, s, row }
                 half: 'contents',    // 'box' ('Size and shape') | 'contents' | 'arrange'
-                target: 'value',     // 'value' | 'label' | 'header'
+                target: 'value',     // 'value' | 'label' | 'header' | 'badge'
+                badgeKind: 'priceDiff', // 'priceDiff' | 'issue' | 'newPrice' | 'siteTag' | 'seriesTier'
                 mini: false,
                 sizeMode: 'normal',  // 'normal' | 'small' | 'big'
                 activeMiniKey: 'fontSize', // 'fontSize' | 'boxWidth' | 'colWidth' | 'lineHeight' | 'cardHeight' | 'colGap' | 'rowGap'
@@ -28121,6 +28617,8 @@
                     coastalDiffBadgeScale: appState.coastalDiffBadgeScale,
                     siteTagPos: appState.siteTagPos,
                     siteTagFont: appState.siteTagFont,
+                    showCoastalDiff: appState.showCoastalDiff,
+                    badgeSettings: appState.badgeSettings ? JSON.parse(JSON.stringify(appState.badgeSettings)) : null,
                     topBarLayout: appState.topBarLayout || null
                 });
             }
@@ -28248,17 +28746,18 @@
             function _getPhoneShrinkNote() {
                 if (_devKind() !== 'phone') return '';
                 if (cewState.target === 'header') return '';
+                const part = cewState.target === 'badge' ? 'value' : cewState.target;
                 const subs = _getTargetSubs();
                 if (subs.length !== 1) return '';
                 const { c, p, s, sub } = subs[0];
-                const setPx = Math.round(window.getSubFontSize(sub, cewState.target, 'phone'));
+                const setPx = Math.round(window.getSubFontSize(sub, part, 'phone'));
                 const grid = document.getElementById('canvasGrid');
                 if (!grid) return '';
                 const rowIdx = cewState.lastRow >= 0 ? cewState.lastRow : 0;
                 const cell = grid.querySelector(`[data-edit-cell="${c}:${p}:${s}"][data-edit-row="${rowIdx}"]`)
                     || grid.querySelector(`[data-edit-cell="${c}:${p}:${s}"]`);
                 if (!cell) return '';
-                const slot = cell.querySelector(cewState.target === 'label' ? '.grid-label-slot' : '.grid-data-slot');
+                const slot = cell.querySelector(part === 'label' ? '.grid-label-slot' : '.grid-data-slot');
                 if (!slot) return '';
                 const attr = slot.getAttribute('data-rendered-fs');
                 const rendered = attr ? parseFloat(attr) : parseFloat(getComputedStyle(slot).fontSize);
@@ -28268,6 +28767,28 @@
                     return `Set ${setPx}, shows ${shownPx}`;
                 }
                 return '';
+            }
+
+            function _getBadgeShrinkOrOverflowNote(bKind, cfg) {
+                if (!cfg || !bKind || bKind === 'seriesTier') return null;
+                const grid = document.getElementById('canvasGrid');
+                if (!grid) return null;
+                const rowIdx = cewState.lastRow >= 0 ? cewState.lastRow : 0;
+                const el = grid.querySelector(`[data-edit-row="${rowIdx}"] [data-badge-kind="${bKind}"]:not(.cew-badge-hidden)`)
+                    || grid.querySelector(`[data-badge-kind="${bKind}"]:not(.cew-badge-hidden)`);
+                if (!el) return null;
+                if (_devKind() === 'phone') {
+                    const attr = el.getAttribute('data-rendered-fs');
+                    const rendered = attr ? parseFloat(attr) : parseFloat(getComputedStyle(el).fontSize);
+                    if (Number.isFinite(rendered) && Math.round(rendered) < Math.round(cfg.sizePx)) {
+                        return { kind: 'shrink', text: `Set ${Math.round(cfg.sizePx)}, shows ${Math.round(rendered)}` };
+                    }
+                    return null;
+                }
+                if (el.getAttribute('data-badge-overflow') === '1') {
+                    return { kind: 'overflow', text: 'Box is too tight for this size — lower size or make the box taller.' };
+                }
+                return null;
             }
 
             function _applySizeModeClasses(win) {
@@ -28995,6 +29516,22 @@
                 const curTop = _normTopCfg(appState.topBarLayout && appState.topBarLayout[dev]);
                 const baseTop = _normTopCfg(baseSt.topBarLayout && baseSt.topBarLayout[dev]);
                 if (JSON.stringify(curTop) !== JSON.stringify(baseTop)) n++;
+                if (Array.isArray(window.BADGE_KINDS) && typeof window.getBadgeCfg === 'function') {
+                    window.BADGE_KINDS.forEach(k => {
+                        const meta = window.BADGE_META && window.BADGE_META[k];
+                        if (!meta) return;
+                        const cur = window.getBadgeCfg(k, dev, appState);
+                        const bas = window.getBadgeCfg(k, dev, baseSt);
+                        if (!cur || !bas) return;
+                        if (!!cur.show !== !!bas.show) n++;
+                        if (meta.hasSize && Math.abs((Number(cur.sizePx) || 0) - (Number(bas.sizePx) || 0)) > 0.05) n++;
+                        if (meta.hasPlace && cur.place !== bas.place) n++;
+                        if (meta.hasLines && cur.lines !== bas.lines) n++;
+                        const cn = cur.nudge || { x: 0, y: 0 };
+                        const bn = bas.nudge || { x: 0, y: 0 };
+                        if (cn.x !== bn.x || cn.y !== bn.y) n++;
+                    });
+                }
                 return n;
             }
 
@@ -29008,10 +29545,11 @@
             function _applyFontSizeDelta(delta) {
                 cewState.activeMiniKey = 'fontSize';
                 const dev = _devKind();
+                const part = cewState.target === 'badge' ? 'value' : cewState.target;
                 const subs = _getTargetSubs();
                 subs.forEach(({ sub }) => {
-                    const cur = window.getSubFontSize(sub, cewState.target, dev);
-                    window.setSubFontSize(sub, cewState.target, _stepFontValue(cur, delta), dev);
+                    const cur = window.getSubFontSize(sub, part, dev);
+                    window.setSubFontSize(sub, part, _stepFontValue(cur, delta), dev);
                 });
                 _commitLayoutChange();
             }
@@ -29021,8 +29559,9 @@
                 if (!Number.isFinite(num)) return;
                 const rounded = Math.max(4, Math.min(72, Math.round(num * 2) / 2));
                 const dev = _devKind();
+                const part = cewState.target === 'badge' ? 'value' : cewState.target;
                 _getTargetSubs().forEach(({ sub }) => {
-                    window.setSubFontSize(sub, cewState.target, rounded, dev);
+                    window.setSubFontSize(sub, part, rounded, dev);
                 });
                 _commitLayoutChange();
             }
@@ -29344,9 +29883,120 @@
                 appState.rowGap = Math.max(0, Math.min(32, num));
                 _commitLayoutChange();
             }
+            function _commitBadgeChangeInPlace(bKind, opts) {
+                if (typeof saveAppState === 'function') saveAppState();
+                if (typeof window.applyBadgeSettingsInPlace === 'function') {
+                    window.applyBadgeSettingsInPlace(bKind, opts);
+                }
+                if (bKind === 'priceDiff' || bKind === 'all') {
+                    const cb = document.getElementById('coastalDiffToggle');
+                    if (cb) cb.checked = appState.showCoastalDiff !== false;
+                    if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+                }
+                const win = document.getElementById('card-edit-window');
+                const body = win ? win.querySelector('#cew-body') : null;
+                window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+            }
+
+            function _applyBadgeSizeDelta(delta) {
+                cewState.activeMiniKey = 'badgeSize';
+                const dev = _devKind();
+                const bKind = cewState.badgeKind || 'priceDiff';
+                const meta = window.BADGE_META && window.BADGE_META[bKind];
+                if (!meta || !meta.hasSize) return;
+                const bs = window.ensureBadgeSettings(appState);
+                const cfg = bs && bs[dev] && bs[dev][bKind];
+                if (!cfg) return;
+                const cur = Number(cfg.sizePx) || 10;
+                cfg.sizePx = Math.max(6, Math.min(36, Math.round(cur + delta)));
+                _commitBadgeChangeInPlace(bKind);
+            }
+
+            function _applyBadgeSizeExact(px) {
+                cewState.activeMiniKey = 'badgeSize';
+                const num = parseFloat(px);
+                if (!Number.isFinite(num)) return;
+                const dev = _devKind();
+                const bKind = cewState.badgeKind || 'priceDiff';
+                const meta = window.BADGE_META && window.BADGE_META[bKind];
+                if (!meta || !meta.hasSize) return;
+                const bs = window.ensureBadgeSettings(appState);
+                const cfg = bs && bs[dev] && bs[dev][bKind];
+                if (!cfg) return;
+                cfg.sizePx = Math.max(6, Math.min(36, Math.round(num)));
+                _commitBadgeChangeInPlace(bKind);
+            }
+
+            function _applyBadgeShow(wantOn) {
+                const dev = _devKind();
+                const bKind = cewState.badgeKind || 'priceDiff';
+                const bs = window.ensureBadgeSettings(appState);
+                const cfg = bs && bs[dev] && bs[dev][bKind];
+                if (!cfg) return;
+                _pushUndoSnapshot();
+                cfg.show = !!wantOn;
+                if (bKind === 'priceDiff') appState.showCoastalDiff = !!wantOn;
+                _commitBadgeChangeInPlace(bKind);
+            }
+
+            function _applyBadgePlace(place) {
+                if (!['above', 'below', 'left', 'right'].includes(place)) return;
+                const dev = _devKind();
+                const bKind = cewState.badgeKind || 'priceDiff';
+                const meta = window.BADGE_META && window.BADGE_META[bKind];
+                if (!meta || !meta.hasPlace) return;
+                const bs = window.ensureBadgeSettings(appState);
+                const cfg = bs && bs[dev] && bs[dev][bKind];
+                if (!cfg) return;
+                _pushUndoSnapshot();
+                cfg.place = place;
+                _commitBadgeChangeInPlace(bKind);
+            }
+
+            function _applyBadgeLines(linesMode) {
+                if (!['one', 'two', 'auto'].includes(linesMode)) return;
+                const dev = _devKind();
+                const bKind = cewState.badgeKind || 'priceDiff';
+                const meta = window.BADGE_META && window.BADGE_META[bKind];
+                if (!meta || !meta.hasLines) return;
+                const bs = window.ensureBadgeSettings(appState);
+                const cfg = bs && bs[dev] && bs[dev][bKind];
+                if (!cfg) return;
+                _pushUndoSnapshot();
+                cfg.lines = linesMode;
+                _commitBadgeChangeInPlace(bKind);
+            }
+
             function _applyNudgeDir(dir, shiftKey) {
                 const dev = _devKind();
                 const step = shiftKey ? 5 : 1;
+                if (cewState.target === 'badge') {
+                    const bKind = cewState.badgeKind || 'priceDiff';
+                    const bs = window.ensureBadgeSettings(appState);
+                    const cfg = bs && bs[dev] && bs[dev][bKind];
+                    if (!cfg) return;
+                    if (!cfg.nudge) cfg.nudge = { x: 0, y: 0 };
+                    let nx = Number(cfg.nudge.x) || 0;
+                    let ny = Number(cfg.nudge.y) || 0;
+                    if (dir === 'center') { nx = 0; ny = 0; }
+                    else if (dir === 'left') nx -= step;
+                    else if (dir === 'right') nx += step;
+                    else if (dir === 'up') ny -= step;
+                    else if (dir === 'down') ny += step;
+                    else return;
+                    const subs = _getTargetSubs();
+                    const first = subs[0];
+                    if (dir !== 'center' && first && typeof window.measureNudgeBoundsForCell === 'function') {
+                        const bounds = window.measureNudgeBoundsForCell(first.c, first.p, first.s, 'badge', bKind);
+                        if (bounds) {
+                            nx = Math.max(bounds.minX, Math.min(bounds.maxX, nx));
+                            ny = Math.max(bounds.minY, Math.min(bounds.maxY, ny));
+                        }
+                    }
+                    cfg.nudge = { x: Math.round(nx), y: Math.round(ny) };
+                    _commitBadgeChangeInPlace(bKind, { nudgeOnly: true });
+                    return;
+                }
                 _getTargetSubs().forEach(({ c, p, s, sub }) => {
                     const cur = window.getSubNudge(sub, cewState.target, dev);
                     let nx = cur.x, ny = cur.y;
@@ -29381,9 +30031,10 @@
                 } else if (resetKey === 'rowGap') {
                     if (Number.isFinite(Number(bs.rowGap))) appState.rowGap = Number(bs.rowGap);
                 } else if (resetKey === 'font') {
+                    const fPart = cewState.target === 'badge' ? 'value' : cewState.target;
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
                         const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) window.setSubFontSize(sub, cewState.target, window.getSubFontSize(hit.sub, cewState.target, dev), dev);
+                        if (hit.sub) window.setSubFontSize(sub, fPart, window.getSubFontSize(hit.sub, fPart, dev), dev);
                     });
                 } else if (resetKey === 'spot') {
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
@@ -29543,6 +30194,22 @@
                         else if (dev === 'phone') delete sub[lk];
                         else sub[lk] = 100;
                     });
+                } else if (resetKey === 'badgeSize' || resetKey === 'badgeShow' || resetKey === 'badgePlace' || resetKey === 'badgeLines' || resetKey === 'badgeNudge') {
+                    const bKind = cewState.badgeKind || 'priceDiff';
+                    const curBs = window.ensureBadgeSettings(appState);
+                    const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
+                    const basCfg = window.getBadgeCfg(bKind, dev, bs);
+                    if (curCfg && basCfg) {
+                        if (resetKey === 'badgeSize') curCfg.sizePx = basCfg.sizePx;
+                        else if (resetKey === 'badgeShow') {
+                            curCfg.show = !!basCfg.show;
+                            if (bKind === 'priceDiff') appState.showCoastalDiff = !!basCfg.show;
+                        } else if (resetKey === 'badgePlace') curCfg.place = basCfg.place;
+                        else if (resetKey === 'badgeLines') curCfg.lines = basCfg.lines;
+                        else if (resetKey === 'badgeNudge') curCfg.nudge = { x: basCfg.nudge ? basCfg.nudge.x : 0, y: basCfg.nudge ? basCfg.nudge.y : 0 };
+                        _commitBadgeChangeInPlace(bKind, { nudgeOnly: resetKey === 'badgeNudge' });
+                        return;
+                    }
                 }
                 _commitLayoutChange();
             }
@@ -29562,11 +30229,14 @@
                 if (clone.coastalDiffBadgeScale !== undefined) appState.coastalDiffBadgeScale = clone.coastalDiffBadgeScale;
                 if (clone.siteTagPos) appState.siteTagPos = clone.siteTagPos;
                 if (Number.isFinite(Number(clone.siteTagFont))) appState.siteTagFont = Number(clone.siteTagFont);
+                if (clone.showCoastalDiff !== undefined) appState.showCoastalDiff = clone.showCoastalDiff;
+                appState.badgeSettings = clone.badgeSettings ? JSON.parse(JSON.stringify(clone.badgeSettings)) : null;
                 appState.topBarLayout = clone.topBarLayout ? JSON.parse(JSON.stringify(clone.topBarLayout)) : null;
                 cewState.arrangeMsg = '';
                 cewState.justAddedSubId = null;
                 if (typeof sanitizeAppState === 'function') sanitizeAppState();
                 _commitLayoutChange();
+                if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
                 if (typeof showToast === 'function') showToast(base.mode === 'saved' ? `Restored "${base.name}"` : 'Restored to before editing');
             }
 
@@ -31107,8 +31777,23 @@
                         onExact: (v) => _applyRowGapExact(v)
                     };
                 }
-                const tLbl = cewState.target === 'label' ? 'Label size' : (cewState.target === 'header' ? 'Header size' : 'Value size');
-                const uFs = _uniformOrMixed(subs.map(({ sub }) => Math.round(window.getSubFontSize(sub, cewState.target, dev) * 2) / 2));
+                if (cewState.target === 'badge') {
+                    const bKind = cewState.badgeKind || 'priceDiff';
+                    const bMeta = window.BADGE_META && window.BADGE_META[bKind];
+                    if (bMeta && bMeta.hasSize) {
+                        const bCfg = window.getBadgeCfg(bKind, dev, appState);
+                        return {
+                            label: bMeta.shortLabel + ' size', unit: 'px', step: 1,
+                            val: String(bCfg ? bCfg.sizePx : 10), mixed: false,
+                            onMinus: () => _applyBadgeSizeDelta(-1),
+                            onPlus: () => _applyBadgeSizeDelta(1),
+                            onExact: (v) => _applyBadgeSizeExact(v)
+                        };
+                    }
+                }
+                const fPart = cewState.target === 'badge' ? 'value' : cewState.target;
+                const tLbl = fPart === 'label' ? 'Label size' : (fPart === 'header' ? 'Header size' : 'Value size');
+                const uFs = _uniformOrMixed(subs.map(({ sub }) => Math.round(window.getSubFontSize(sub, fPart, dev) * 2) / 2));
                 return {
                     label: tLbl, unit: 'px', step: 0.5,
                     val: uFs.mixed ? '' : _fmtHalf(uFs.value), mixed: uFs.mixed,
@@ -31182,7 +31867,10 @@
                         if (Number(el.getAttribute('data-edit-row')) !== primaryRow) return;
                         // Item 4e: An empty picked box must NOT show a tiny dashed square around nothing!
                         if (el.getAttribute('data-is-empty-box') === '1') return;
-                        if (cewState.target === 'label') {
+                        if (cewState.target === 'badge') {
+                            const bEl = el.querySelector(`[data-badge-kind="${cewState.badgeKind}"]:not(.cew-badge-hidden)`);
+                            if (bEl) bEl.classList.add('edit-piece-picked');
+                        } else if (cewState.target === 'label') {
                             const lblSpan = el.querySelector('.grid-label-slot span');
                             if (lblSpan && (lblSpan.textContent || '').trim()) lblSpan.classList.add('edit-piece-picked');
                         } else {
@@ -31191,6 +31879,7 @@
                             const inner = ds.querySelector('img.grid-brand-logo')
                                 || ds.querySelector('.grid-price-value')
                                 || ds.querySelector('.furnace-listing-cell')
+                                || ds.querySelector('span:not(.cew-empty-placeholder):not([data-badge-kind])')
                                 || ds.querySelector('span:not(.cew-empty-placeholder)')
                                 || ds.querySelector('a');
                             if (inner) inner.classList.add('edit-piece-picked');
@@ -31272,6 +31961,19 @@
                 }
                 const cell = ev.target.closest('[data-edit-cell]');
                 if (!cell) return null;
+                // 0. Direct tap on any badge piece (Prompts no. 73 Stage 1)
+                const directBadge = ev.target.closest('[data-badge-kind]');
+                if (directBadge && cell.contains(directBadge) && !directBadge.classList.contains('cew-badge-hidden')) {
+                    return { piece: 'badge', badgeKind: directBadge.getAttribute('data-badge-kind') };
+                }
+                if (hasPt) {
+                    const allBadges = cell.querySelectorAll('[data-badge-kind]:not(.cew-badge-hidden)');
+                    for (let bi = 0; bi < allBadges.length; bi++) {
+                        if (ptInRect(allBadges[bi].getBoundingClientRect(), 2)) {
+                            return { piece: 'badge', badgeKind: allBadges[bi].getAttribute('data-badge-kind') };
+                        }
+                    }
+                }
                 // 1. Direct tap on label text
                 const lblSpan = ev.target.closest('.grid-label-slot span');
                 if (lblSpan && (lblSpan.textContent || '').trim()) return 'label';
@@ -31279,12 +31981,12 @@
                 if (anyLblSpan && (anyLblSpan.textContent || '').trim() && hasPt && ptInRect(anyLblSpan.getBoundingClientRect(), 3)) {
                     return 'label';
                 }
-                // 2. Direct tap on logo image or value text/badge inside .grid-data-slot (NOT empty cell padding)
+                // 2. Direct tap on logo image or value text inside .grid-data-slot (NOT empty cell padding)
                 const logoHit = ev.target.closest('img.grid-brand-logo');
                 if (logoHit) return 'value';
                 const ds = cell.querySelector('.grid-data-slot');
                 if (ds) {
-                    const innerTargets = ds.querySelectorAll('img.grid-brand-logo, .grid-price-value, .furnace-listing-cell, button, a, span:not(.cew-empty-placeholder)');
+                    const innerTargets = ds.querySelectorAll('img.grid-brand-logo, .grid-price-value, .furnace-listing-cell, button:not([data-badge-kind]), a, span:not(.cew-empty-placeholder):not([data-badge-kind])');
                     for (let i = 0; i < innerTargets.length; i++) {
                         const t = innerTargets[i];
                         if (t === ev.target || t.contains(ev.target)) {
@@ -31372,11 +32074,19 @@
                     cewState.half = 'contents';
                 }
 
-                // Item 1a / 1e / 1g: Pick the piece itself when not in Pick several
+                let pickedBadgeScrollReset = false;
+                // Item 1a / 1e / 1g + no. 73 Item 2: Pick the piece itself when not in Pick several
                 if (ev && !cewState.multi) {
-                    const hitPiece = _detectClickedPiece(ev, isHeader);
+                    const hitRaw = _detectClickedPiece(ev, isHeader);
+                    const hitPiece = (hitRaw && typeof hitRaw === 'object') ? hitRaw.piece : hitRaw;
+                    const hitBadgeKind = (hitRaw && typeof hitRaw === 'object') ? hitRaw.badgeKind : null;
                     if (isHeader) {
                         if (hitPiece === 'header') cewState.target = 'header';
+                    } else if (hitPiece === 'badge' && hitBadgeKind) {
+                        cewState.target = 'badge';
+                        cewState.badgeKind = hitBadgeKind;
+                        cewState.half = 'contents';
+                        pickedBadgeScrollReset = true;
                     } else if (sameBoxAlreadyPicked) {
                         const colObj = appState && appState.columns && appState.columns[c];
                         const subObj = _getSub(c, p, s);
@@ -31396,7 +32106,7 @@
                 }
 
                 window.syncCardEditSelectionHighlights();
-                window.refreshCardEditWindowUI({ preserveScrollTop: savedScroll });
+                window.refreshCardEditWindowUI({ preserveScrollTop: pickedBadgeScrollReset ? 0 : savedScroll });
                 _ensureActiveCardClearOfEditWindow();
             };
 
@@ -31414,6 +32124,8 @@
                         if (snap.coastalDiffBadgeScale !== undefined) appState.coastalDiffBadgeScale = snap.coastalDiffBadgeScale;
                         if (snap.siteTagPos) appState.siteTagPos = snap.siteTagPos;
                         if (Number.isFinite(Number(snap.siteTagFont))) appState.siteTagFont = Number(snap.siteTagFont);
+                        if (snap.showCoastalDiff !== undefined) appState.showCoastalDiff = snap.showCoastalDiff;
+                        if (snap.badgeSettings !== undefined) appState.badgeSettings = snap.badgeSettings ? JSON.parse(JSON.stringify(snap.badgeSettings)) : null;
                         appState.topBarLayout = snap.topBarLayout ? JSON.parse(JSON.stringify(snap.topBarLayout)) : null;
                         cewState.arrangeMsg = '';
                         cewState.pendingJoin = null;
@@ -31423,6 +32135,7 @@
                         if (typeof sanitizeAppState === 'function') sanitizeAppState();
                         _ensureValidPicked();
                         _commitLayoutChange();
+                        if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
                         window.syncCardEditSelectionHighlights();
                     }
                 } catch (e) { }
@@ -31864,6 +32577,24 @@
                     return;
                 }
 
+                const _getAvailableBadgeKinds = () => {
+                    if (cewState.scope === 'card') return (window.BADGE_KINDS || []).slice();
+                    const found = new Set();
+                    subs.forEach(({ sub }) => {
+                        if (sub && typeof window.getBoxBadgeKinds === 'function') {
+                            window.getBoxBadgeKinds(sub.mapping).forEach(k => found.add(k));
+                        }
+                    });
+                    return (window.BADGE_KINDS || []).filter(k => found.has(k));
+                };
+                const availBadges = _getAvailableBadgeKinds();
+                if (cewState.target === 'badge' && availBadges.length === 0) {
+                    cewState.target = 'value';
+                }
+                if (availBadges.length > 0 && !availBadges.includes(cewState.badgeKind)) {
+                    cewState.badgeKind = availBadges[0];
+                }
+
                 if (pickersEl) {
                     pickersEl.innerHTML = `
                         <div class="cew-seg" role="group" aria-label="Pick size">
@@ -31887,6 +32618,7 @@
                             <button type="button" class="cew-seg-btn ${cewState.target === 'value' ? 'is-active' : ''}" data-cew-target="value">Value</button>
                             <button type="button" class="cew-seg-btn ${cewState.target === 'label' ? 'is-active' : ''}" data-cew-target="label">Label</button>
                             <button type="button" class="cew-seg-btn ${cewState.target === 'header' ? 'is-active' : ''}" data-cew-target="header">Header</button>
+                            ${availBadges.length > 0 ? `<button type="button" class="cew-seg-btn ${cewState.target === 'badge' ? 'is-active' : ''}" data-cew-target="badge">Badges</button>` : ''}
                         </div>` : ''}
                     `;
                 }
@@ -32524,32 +33256,33 @@
                         </div>
                     `;
                 } else {
-                    const uFs = _uniformOrMixed(subs.map(({ sub }) => Math.round(window.getSubFontSize(sub, cewState.target, dev) * 2) / 2));
+                    const fPart = cewState.target === 'badge' ? 'value' : cewState.target;
+                    const uFs = _uniformOrMixed(subs.map(({ sub }) => Math.round(window.getSubFontSize(sub, fPart, dev) * 2) / 2));
                     const shrinkNote = _getPhoneShrinkNote();
-                    const bFs = (firstBaseHit.sub) ? Math.round(window.getSubFontSize(firstBaseHit.sub, cewState.target, dev) * 2) / 2 : null;
+                    const bFs = (firstBaseHit.sub) ? Math.round(window.getSubFontSize(firstBaseHit.sub, fPart, dev) * 2) / 2 : null;
                     const fsChanged = subs.some(({ c, p, s, sub }) => {
                         const bh = _findBaselineSub(baseSt, c, p, s, sub);
                         if (!bh || bh.isNew || !bh.sub) return false;
-                        const cur = Math.round(window.getSubFontSize(sub, cewState.target, dev) * 2) / 2;
-                        const bas = Math.round(window.getSubFontSize(bh.sub, cewState.target, dev) * 2) / 2;
+                        const cur = Math.round(window.getSubFontSize(sub, fPart, dev) * 2) / 2;
+                        const bas = Math.round(window.getSubFontSize(bh.sub, fPart, dev) * 2) / 2;
                         return Math.abs(cur - bas) > 0.05;
                     });
                     const fsAmberText = (!uFs.mixed && bFs !== null && !firstBaseHit.isNew && subs.length === 1) ? `${bWord} ${_fmtHalf(bFs)}` : 'changed';
 
-                    const curSpots = subs.map(({ col, sub }) => window.getSubSpot(col, sub, cewState.target));
+                    const curSpots = subs.map(({ col, sub }) => window.getSubSpot(col, sub, fPart));
                     const uSpot = _uniformOrMixed(curSpots);
-                    const otherPart = cewState.target === 'value' ? 'label' : (cewState.target === 'label' ? 'value' : null);
+                    const otherPart = fPart === 'value' ? 'label' : (fPart === 'label' ? 'value' : null);
                     const otherTag = otherPart === 'label' ? 'L' : (otherPart === 'value' ? 'V' : '');
                     const resolvedPositions = subs.map(({ col, sub }) => (typeof getResolvedLabelPosition === 'function' ? getResolvedLabelPosition(col, sub) : (sub.labelPosition || 'inline-left')));
                     const anyLblOn = resolvedPositions.some(p => p !== 'hidden');
                     const otherSpot = (otherPart && firstSub && firstCol && (otherPart === 'value' || anyLblOn))
                         ? window.getSubSpot(firstCol, firstSub, otherPart)
                         : null;
-                    const savedSpot = (firstBaseHit.sub && firstBaseHit.col) ? window.getSubSpot(firstBaseHit.col, firstBaseHit.sub, cewState.target) : null;
+                    const savedSpot = (firstBaseHit.sub && firstBaseHit.col) ? window.getSubSpot(firstBaseHit.col, firstBaseHit.sub, fPart) : null;
                     const spotChanged = subs.some(({ c, p, s, col, sub }) => {
                         const bh = _findBaselineSub(baseSt, c, p, s, sub);
                         if (!bh || bh.isNew || !bh.sub || !bh.col) return false;
-                        return window.getSubSpot(col, sub, cewState.target) !== window.getSubSpot(bh.col, bh.sub, cewState.target);
+                        return window.getSubSpot(col, sub, fPart) !== window.getSubSpot(bh.col, bh.sub, fPart);
                     });
                     const spotAmberText = (!uSpot.mixed && savedSpot !== null && !firstBaseHit.isNew && subs.length === 1) ? `${bWord} ${_getSpotLabelShort(savedSpot)}` : 'changed';
 
@@ -32564,17 +33297,17 @@
                         return `<button type="button" class="cew-spot-btn ${isAct ? 'is-active' : ''}" data-cew-spot="${sp}" ${isOther ? 'data-cew-other="1"' : ''} ${isSavedEdge ? 'data-cew-saved-spot="1"' : ''} title="${_esc(tip)}" aria-label="${_esc(tip)}">${dot}</button>`;
                     }).join('');
 
-                    const curNudge = firstSub ? window.getSubNudge(firstSub, cewState.target, dev) : { x: 0, y: 0 };
-                    const baseNudge = firstBaseHit.sub ? window.getSubNudge(firstBaseHit.sub, cewState.target, dev) : null;
+                    const curNudge = firstSub ? window.getSubNudge(firstSub, fPart, dev) : { x: 0, y: 0 };
+                    const baseNudge = firstBaseHit.sub ? window.getSubNudge(firstBaseHit.sub, fPart, dev) : null;
                     const nudgeChanged = subs.some(({ c, p, s, sub }) => {
                         const bh = _findBaselineSub(baseSt, c, p, s, sub);
                         if (!bh || bh.isNew || !bh.sub) return false;
-                        const cn = window.getSubNudge(sub, cewState.target, dev);
-                        const bn = window.getSubNudge(bh.sub, cewState.target, dev);
+                        const cn = window.getSubNudge(sub, fPart, dev);
+                        const bn = window.getSubNudge(bh.sub, fPart, dev);
                         return cn.x !== bn.x || cn.y !== bn.y;
                     });
                     const nudgeAmberText = (subs.length === 1 && baseNudge && !firstBaseHit.isNew) ? `${bWord} ${window.formatNudgePlain(baseNudge.x, baseNudge.y)}` : 'changed';
-                    const targetLabel = cewState.target === 'label' ? 'Label' : (cewState.target === 'header' ? 'Header' : 'Value');
+                    const targetLabel = fPart === 'label' ? 'Label' : (fPart === 'header' ? 'Header' : 'Value');
                     const nudgeReadout = subs.length > 1
                         ? (window.formatNudgePlain(curNudge.x, curNudge.y) + ' (first)')
                         : window.formatNudgePlain(curNudge.x, curNudge.y);
@@ -32618,7 +33351,7 @@
                         `<option value="unmapped" ${!uMap.mixed && uMap.value === 'unmapped' ? 'selected' : ''}>Custom / Empty</option>` +
                         allowedFields.map(f => `<option value="${_esc(f.key)}" ${!uMap.mixed && uMap.value === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
 
-                    const isLogoSizeMode = cewState.target === 'value' && subs.length > 0 && subs.every(({ sub }) => sub && sub.mapping === 'brand');
+                    const isLogoSizeMode = fPart === 'value' && subs.length > 0 && subs.every(({ sub }) => sub && sub.mapping === 'brand');
                     let sizeSectionHtml = '';
                     if (isLogoSizeMode) {
                         const uLogoPct = _uniformOrMixed(subs.map(({ c, p, s, sub }) => _getSubLogoPct(sub, dev, `${c}:${p}:${s}`)));
@@ -32678,9 +33411,136 @@
                         `;
                     }
 
+                    // Prompts no. 73 Stage 1: Per-badge settings panel (at the very top when a badge is picked!)
+                    let badgePanelHtml = '';
+                    if (cewState.target === 'badge' && availBadges.length > 0) {
+                        const bKind = availBadges.includes(cewState.badgeKind) ? cewState.badgeKind : availBadges[0];
+                        cewState.badgeKind = bKind;
+                        const bMeta = window.BADGE_META[bKind] || { label: bKind, shortLabel: bKind, hasSize: true, hasPlace: true, hasLines: true };
+                        const bCfg = window.getBadgeCfg(bKind, dev, appState);
+                        const basCfg = baseSt ? window.getBadgeCfg(bKind, dev, baseSt) : null;
+
+                        const bShowChanged = !!(basCfg && !!bCfg.show !== !!basCfg.show);
+                        const bSizeChanged = !!(bMeta.hasSize && basCfg && Math.abs((Number(bCfg.sizePx) || 0) - (Number(basCfg.sizePx) || 0)) > 0.05);
+                        const bPlaceChanged = !!(bMeta.hasPlace && basCfg && bCfg.place !== basCfg.place);
+                        const bLinesChanged = !!(bMeta.hasLines && basCfg && bCfg.lines !== basCfg.lines);
+                        const bCurN = bCfg.nudge || { x: 0, y: 0 };
+                        const bBasN = (basCfg && basCfg.nudge) ? basCfg.nudge : { x: 0, y: 0 };
+                        const bNudgeChanged = !!(basCfg && (bCurN.x !== bBasN.x || bCurN.y !== bBasN.y));
+
+                        const placeNames = { above: 'Above', below: 'Below', left: 'Left', right: 'Right' };
+                        const linesNames = { one: 'One line', two: 'Two lines', auto: 'Automatic' };
+                        const hideNoteText = (bKind === 'issue' || bKind === 'newPrice')
+                            ? "Hiding only hides it on the card — it stays in the bell, 'Issues only', and System Details."
+                            : (bKind === 'seriesTier'
+                                ? 'Hiding removes the colored frame only — the word always stays.'
+                                : (bKind === 'priceDiff'
+                                    ? "Same switch as 'Coastal Price Difference' in the filter bar."
+                                    : 'Hides (OCEANA) on the card only.'));
+
+                        const pillsHtml = availBadges.map(k => {
+                            const km = window.BADGE_META[k] || { shortLabel: k };
+                            const kc = window.getBadgeCfg(k, dev, appState);
+                            const isHid = !(kc && kc.show);
+                            return `<button type="button" class="cew-badge-pill ${k === bKind ? 'is-active' : ''} ${isHid ? 'is-hidden-badge' : ''}" data-cew-badge-pick="${k}">${_esc(km.shortLabel)}${isHid ? ' (hidden)' : ''}</button>`;
+                        }).join('');
+
+                        const bNote = _getBadgeShrinkOrOverflowNote(bKind, bCfg);
+                        const bNudgePadHtml = (typeof window.renderNudgePad === 'function')
+                            ? window.renderNudgePad({
+                                label: bMeta.shortLabel + ' nudge',
+                                x: bCurN.x, y: bCurN.y, unit: 'px', coarse: 5,
+                                readoutHtml: '<span data-cew-nudge-readout="1">' + _esc(window.formatNudgePlain(bCurN.x, bCurN.y)) + '</span>',
+                                attrs: dir => 'data-cew-nudge-dir="' + dir + '"'
+                            })
+                            : '';
+
+                        badgePanelHtml = `
+                            <div class="flex flex-col gap-2" data-cew-badge-panel="${bKind}">
+                                <div class="cew-card-sec">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="cew-sec-lbl">Badges in this box</span>
+                                        <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1">${pillsHtml}</div>
+                                </div>
+
+                                <div class="cew-card-sec">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <span class="cew-sec-lbl truncate">${_esc(bMeta.label)}${bKind === 'seriesTier' ? ' frame' : ''}</span>
+                                            ${bShowChanged ? _amberBadge('badgeShow', `${bWord} ${basCfg.show ? 'Show' : 'Hide'}`) : ''}
+                                            ${bShowChanged ? _dotBtn('badgeShow', true, `Back to ${bWord} ${basCfg.show ? 'Show' : 'Hide'}`) : ''}
+                                        </div>
+                                        <div class="cew-seg shrink-0" style="width: 118px;">
+                                            <button type="button" class="cew-seg-btn ${bCfg.show ? 'is-active' : ''}" data-cew-badge-show="1">Show</button>
+                                            <button type="button" class="cew-seg-btn ${!bCfg.show ? 'is-active' : ''}" data-cew-badge-show="0">Hide</button>
+                                        </div>
+                                    </div>
+                                    <div data-cew-badge-hide-note="1" class="text-[10px] text-slate-400 leading-snug">${_esc(hideNoteText)}</div>
+                                </div>
+
+                                ${bMeta.hasSize ? `
+                                <div class="cew-card-sec">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="cew-sec-lbl">Size (px)</span>
+                                        <div class="flex items-center gap-1.5">
+                                            ${bSizeChanged ? _amberBadge('badgeSize', `${bWord} ${basCfg.sizePx}`) : ''}
+                                            <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-center gap-1">
+                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="-5">-5</button>
+                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="-1">-1</button>
+                                        ${_dotBtn('badgeSize', bSizeChanged, `Back to ${bWord} ${basCfg ? basCfg.sizePx : bCfg.sizePx}`)}
+                                        <input type="number" step="1" min="6" max="36" id="cew-inp-badgeSize" class="cew-num-input" value="${bCfg.sizePx}" aria-label="Badge size in px">
+                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="1">+1</button>
+                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="5">+5</button>
+                                    </div>
+                                    ${bNote ? `<div data-cew-badge-note="${bNote.kind}" class="text-[11px] font-bold text-amber-400 text-center">${_esc(bNote.text)}</div>` : ''}
+                                </div>` : sizeSectionHtml}
+
+                                ${bMeta.hasPlace ? `
+                                <div class="cew-card-sec">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="cew-sec-lbl">Place</span>
+                                        <div class="flex items-center gap-1">
+                                            ${bPlaceChanged ? _amberBadge('badgePlace', `${bWord} ${placeNames[basCfg.place] || basCfg.place}`) : ''}
+                                            ${bPlaceChanged ? _dotBtn('badgePlace', true, `Back to ${bWord} ${placeNames[basCfg.place] || basCfg.place}`) : ''}
+                                        </div>
+                                    </div>
+                                    <div class="cew-seg" role="group" aria-label="Badge place">
+                                        ${['above', 'below', 'left', 'right'].map(pl => `<button type="button" class="cew-seg-btn ${bCfg.place === pl ? 'is-active' : ''}" data-cew-badge-place="${pl}">${placeNames[pl]}</button>`).join('')}
+                                    </div>
+                                </div>` : ''}
+
+                                ${bMeta.hasLines ? `
+                                <div class="cew-card-sec">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="cew-sec-lbl">Lines</span>
+                                        <div class="flex items-center gap-1">
+                                            ${bLinesChanged ? _amberBadge('badgeLines', `${bWord} ${linesNames[basCfg.lines] || basCfg.lines}`) : ''}
+                                            ${bLinesChanged ? _dotBtn('badgeLines', true, `Back to ${bWord} ${linesNames[basCfg.lines] || basCfg.lines}`) : ''}
+                                        </div>
+                                    </div>
+                                    <div class="cew-seg" role="group" aria-label="Badge lines">
+                                        ${['one', 'two', 'auto'].map(lm => `<button type="button" class="cew-seg-btn ${bCfg.lines === lm ? 'is-active' : ''}" data-cew-badge-lines="${lm}">${linesNames[lm]}</button>`).join('')}
+                                    </div>
+                                </div>` : ''}
+
+                                <div class="cew-card-sec" id="cew-badge-nudge-host">
+                                    ${bNudgeChanged ? `<div class="flex items-center justify-between mb-1">${_amberBadge('badgeNudge', `${bWord} ${window.formatNudgePlain(bBasN.x, bBasN.y)}`)}${_dotBtn('badgeNudge', true, 'Back to saved nudge')}</div>` : ''}
+                                    ${bNudgePadHtml}
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    const isBadgeTarget = cewState.target === 'badge' && !!badgePanelHtml;
                     html += `
                         <div class="flex flex-col gap-2" data-cew-panel="contents">
                             ${firstBaseHit.isNew ? `<div class="flex items-center justify-between px-1">${_amberBadge('newBox', 'new')}</div>` : ''}
+                            ${isBadgeTarget ? badgePanelHtml : `
                             ${sizeSectionHtml}
 
                             <div class="cew-card-sec">
@@ -32700,7 +33560,7 @@
                             <div class="cew-card-sec" id="cew-nudge-host">
                                 ${nudgeChanged ? `<div class="flex items-center justify-between mb-1">${_amberBadge('nudge', nudgeAmberText)}${_dotBtn('nudge', true, 'Back to saved nudge')}</div>` : ''}
                                 ${nudgePadHtml}
-                            </div>
+                            </div>`}
 
                             <div class="cew-card-sec">
                                 <div class="flex items-center justify-between gap-2">
@@ -32773,59 +33633,6 @@
                                     ${colorOptsHtml}
                                 </select>
                                 ${lowContrast ? `<div id="cew-color-contrast-warn" class="text-[11px] font-bold text-amber-400">Hard to read on this background (low contrast) — still saved.</div>` : ''}
-                            </div>
-                        `;
-                    }
-
-                    const hasPriceBox = subs.some(({ sub }) => sub && sub.mapping === 'price') || cewState.scope === 'card';
-                    if (hasPriceBox) {
-                        const curCScale = (Number(appState.coastalDiffBadgeScale) || 0.55).toFixed(2);
-                        const bCScale = (baseSt && baseSt.coastalDiffBadgeScale !== undefined) ? Number(baseSt.coastalDiffBadgeScale).toFixed(2) : null;
-                        const cScaleChanged = bCScale !== null && Math.abs(Number(curCScale) - Number(bCScale)) > 0.005;
-                        const curSitePos = appState.siteTagPos || 'inline-right';
-                        const bSitePos = baseSt ? (baseSt.siteTagPos || 'inline-right') : null;
-                        const sitePosChanged = bSitePos !== null && curSitePos !== bSitePos;
-                        const curSiteFs = Number(appState.siteTagFont) || 10;
-                        const bSiteFs = baseSt ? (Number(baseSt.siteTagFont) || 10) : null;
-                        const siteFsChanged = bSiteFs !== null && curSiteFs !== bSiteFs;
-
-                        html += `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Coastal +$ badge size</span>
-                                    ${cScaleChanged ? _amberBadge('coastalScale', `${bWord} ${bCScale}x`) : `<span class="text-[10px] text-slate-400">${curCScale}x</span>`}
-                                </div>
-                                <div class="flex items-center justify-center gap-1.5">
-                                    <button type="button" class="cew-step-btn" data-cew-act="coastalScale" data-cew-delta="-0.05">-0.05</button>
-                                    ${_dotBtn('coastalScale', cScaleChanged, `Back to ${bWord} ${bCScale}x`)}
-                                    <span id="cew-coastal-scale-val" class="text-xs font-extrabold px-2">${curCScale}x</span>
-                                    <button type="button" class="cew-step-btn" data-cew-act="coastalScale" data-cew-delta="0.05">+0.05</button>
-                                </div>
-                            </div>
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Site tag (OCEANA)</span>
-                                    <div class="flex items-center gap-1">
-                                        ${sitePosChanged ? _amberBadge('siteTagPos', `${bWord} ${bSitePos}`) : ''}
-                                        ${sitePosChanged ? _dotBtn('siteTagPos', true, `Back to ${bWord} ${bSitePos}`) : ''}
-                                    </div>
-                                </div>
-                                <select id="cew-sel-sitetag-pos" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100 cursor-pointer" aria-label="Site tag place">
-                                    <option value="inline-right" ${curSitePos === 'inline-right' ? 'selected' : ''}>Right of price</option>
-                                    <option value="inline-left" ${curSitePos === 'inline-left' ? 'selected' : ''}>Left of price</option>
-                                    <option value="stacked-top" ${curSitePos === 'stacked-top' ? 'selected' : ''}>Above price</option>
-                                    <option value="stacked-bottom" ${curSitePos === 'stacked-bottom' ? 'selected' : ''}>Below price</option>
-                                </select>
-                                <div class="flex items-center justify-between gap-1 pt-1">
-                                    <span class="text-[10px] font-bold text-slate-400">Tag size (px)</span>
-                                    <div class="flex items-center gap-1">
-                                        ${siteFsChanged ? _amberBadge('siteTagFont', `${bWord} ${bSiteFs}`) : ''}
-                                        <button type="button" class="cew-step-btn" data-cew-act="siteTagFont" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('siteTagFont', siteFsChanged, `Back to ${bWord} ${bSiteFs}`)}
-                                        <span class="text-xs font-extrabold px-1.5">${curSiteFs} px</span>
-                                        <button type="button" class="cew-step-btn" data-cew-act="siteTagFont" data-cew-delta="1">+1</button>
-                                    </div>
-                                </div>
                             </div>
                         `;
                     }
@@ -33153,6 +33960,7 @@
                     }
                     _bindRepeatableButton(btn, () => {
                         if (act === 'font') _applyFontSizeDelta(delta);
+                        else if (act === 'badgeSize') _applyBadgeSizeDelta(delta);
                         else if (act === 'logoPct') _applyLogoPctDelta(delta);
                         else if (act === 'boxPct') _applyBoxSharePct(delta, false);
                         else if (act === 'linePct') _applyLineSharePct(delta, false);
@@ -33183,6 +33991,7 @@
                     });
                 };
                 bindNumInp('cew-inp-font', _applyFontSizeExact);
+                bindNumInp('cew-inp-badgeSize', _applyBadgeSizeExact);
                 bindNumInp('cew-inp-logoPct', _applyLogoPctExact);
                 bindNumInp('cew-inp-boxPct', (v) => _applyBoxSharePct(parseFloat(v), true));
                 bindNumInp('cew-inp-linePct', (v) => _applyLineSharePct(parseFloat(v), true));
@@ -33192,6 +34001,32 @@
                 bindNumInp('cew-inp-colGap', _applyColGapExact);
                 bindNumInp('cew-inp-rowGap', _applyRowGapExact);
                 bindNumInp('cew-inp-stripH', (v) => _applyStripH(v, true));
+
+                body.querySelectorAll('[data-cew-badge-pick]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const k = btn.getAttribute('data-cew-badge-pick');
+                        if (!k || k === cewState.badgeKind) return;
+                        cewState.badgeKind = k;
+                        cewState.target = 'badge';
+                        window.syncCardEditSelectionHighlights();
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                    });
+                });
+                body.querySelectorAll('[data-cew-badge-show]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        _applyBadgeShow(btn.getAttribute('data-cew-badge-show') === '1');
+                    });
+                });
+                body.querySelectorAll('[data-cew-badge-place]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        _applyBadgePlace(btn.getAttribute('data-cew-badge-place'));
+                    });
+                });
+                body.querySelectorAll('[data-cew-badge-lines]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        _applyBadgeLines(btn.getAttribute('data-cew-badge-lines'));
+                    });
+                });
 
                 body.querySelectorAll('[data-cew-spot]').forEach(btn => {
                     btn.addEventListener('click', () => {
@@ -33304,6 +34139,7 @@
                 }
                 const win = want ? _ensureEditWindowEl() : document.getElementById('card-edit-window');
                 if (want && win) {
+                    if (typeof window.ensureBadgeSettings === 'function') window.ensureBadgeSettings(appState);
                     try { cewState.editStartBaseline = JSON.parse(JSON.stringify(appState)); } catch (e) { cewState.editStartBaseline = null; }
                     _ensureValidPicked();
                     win.classList.add('cew-open');
@@ -33891,7 +34727,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.42.02',
+                appVersion: 'v10.43.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -33901,7 +34737,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.42.02.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.43.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -33925,7 +34761,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.42.02',
+                appVersion: 'v10.43.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -33934,7 +34770,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.42.02.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.43.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -34067,9 +34903,25 @@
         };
 
         window.toggleCoastalDiff = function (val) {
-            appState.showCoastalDiff = val;
+            const nextOn = !!val;
+            appState.showCoastalDiff = nextOn;
+            if (typeof window.ensureBadgeSettings === 'function') {
+                window.ensureBadgeSettings(appState);
+                const dev = typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+                if (appState.badgeSettings && appState.badgeSettings[dev] && appState.badgeSettings[dev].priceDiff) {
+                    appState.badgeSettings[dev].priceDiff.show = nextOn;
+                }
+            }
             if (typeof saveAppState === 'function') saveAppState();
-            if (typeof renderGrid === 'function') renderGrid();
+            if (typeof window.applyBadgeSettingsInPlace === 'function') {
+                window.applyBadgeSettingsInPlace('priceDiff');
+            } else if (typeof renderGrid === 'function') {
+                renderGrid();
+            }
+            if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+            if (window.CARD_EDIT_MODE && typeof window.refreshCardEditWindowUI === 'function') {
+                window.refreshCardEditWindowUI();
+            }
         };
 
         const _coastalEqCache = new Map();
@@ -45272,7 +46124,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.42.02';
+            const APP_VERSION = 'v10.43.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -45582,7 +46434,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.42.02';
+            const APP_VERSION = 'v10.43.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -47714,7 +48566,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.42.02 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.43.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -48383,7 +49235,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.42.02',
+                version: 'v10.43.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -48460,7 +49312,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.42.02';
+            const APP_VERSION = 'v10.43.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
