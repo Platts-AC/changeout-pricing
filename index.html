@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.35.00 · 2026-12-25 19:33 | Edit Window Step 2 Stage 3 (no. 68): Top-of-Page-1 Editing, Sheet Colors, Fluorescent Safety Yellow Logo Glow & Box Color Picker -->
+<!-- Changeout Lookup v10.36.00 · 2026-12-25 21:20 | Prompts no. 69 Stage 1: Tap the Piece, Logo Size %, Phone Horizontal Fit, Empty Box & Daylight Contrast -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.35.00</title>
+    <title>Changeout Lookup v10.36.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1662,15 +1662,23 @@
             z-index: 15 !important;
         }
         .edit-pick-mirror {
-            outline: 1.5px dashed rgba(34, 211, 238, 0.55) !important;
-            outline-offset: -1.5px !important;
+            outline: 1px solid rgba(34, 211, 238, 0.36) !important;
+            outline-offset: -1px !important;
+        }
+        .edit-piece-picked {
+            outline: 2px dashed #38bdf8 !important;
+            outline-offset: 2px !important;
+            border-radius: 3px;
         }
         body.light-theme .edit-pick-primary {
             outline-color: #0284c7 !important;
             box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.5), 0 0 10px rgba(2, 132, 199, 0.3) !important;
         }
         body.light-theme .edit-pick-mirror {
-            outline-color: rgba(2, 132, 199, 0.5) !important;
+            outline-color: rgba(2, 132, 199, 0.34) !important;
+        }
+        body.light-theme .edit-piece-picked {
+            outline-color: #0284c7 !important;
         }
 
         /* Floating Card Edit Window */
@@ -2323,6 +2331,78 @@
             border-color: #0369a1 !important;
             color: #ffffff !important;
         }
+        /* Prompts no. 69 Item 4a: Empty box shows nothing with Edit OFF; faint '+ choose' with Edit ON */
+        .cew-empty-placeholder {
+            display: none;
+            user-select: none;
+            pointer-events: none;
+        }
+        body.card-edit-mode .cew-empty-placeholder {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: rgba(148, 163, 184, 0.55);
+        }
+        body.light-theme.card-edit-mode .cew-empty-placeholder {
+            color: rgba(71, 85, 105, 0.55);
+        }
+        /* Prompts no. 69 Item 4b: High-contrast Daylight text across every element of #card-edit-window */
+        body.light-theme #card-edit-window #cew-mylayouts-toggle {
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .text-slate-100,
+        body.light-theme #card-edit-window .text-slate-200,
+        body.light-theme #card-edit-window .text-slate-300 {
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .text-slate-400 {
+            color: #475569 !important;
+        }
+        body.light-theme #card-edit-window .text-cyan-400 {
+            color: #0369a1 !important;
+        }
+        body.light-theme #card-edit-window .text-amber-400,
+        body.light-theme #card-edit-window .text-amber-200 {
+            color: #92400e !important;
+        }
+        body.light-theme #card-edit-window #cew-arrange-msg {
+            background: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #78350f !important;
+        }
+        body.light-theme #card-edit-window #cew-multi-btn:not(.bg-cyan-600),
+        body.light-theme #card-edit-window #cew-top-all-btns:not(.bg-cyan-600) {
+            background-color: #ffffff !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.light-theme #card-edit-window .cew-spot-btn:not(.is-active) {
+            color: #334155 !important;
+        }
+        body.light-theme #card-edit-window .cew-reset-dot:not(:disabled):not(.is-changed) {
+            color: #334155 !important;
+        }
+        body:not(.light-theme) #card-edit-window .cew-seg-btn.is-active,
+        body:not(.light-theme) #card-edit-window .cew-spot-btn.is-active,
+        body:not(.light-theme) #card-edit-window .cew-foot-btn.is-primary,
+        body:not(.light-theme) #card-edit-window .cew-header button.cew-mode-active,
+        body:not(.light-theme) #card-edit-window #cew-multi-btn.bg-cyan-600,
+        body:not(.light-theme) #card-edit-window #cew-top-all-btns.bg-cyan-600 {
+            background-color: #0e7490 !important;
+            border-color: #22d3ee !important;
+            color: #ffffff !important;
+        }
+        body.light-theme #card-edit-window .cew-seg-btn.is-active,
+        body.light-theme #card-edit-window .cew-spot-btn.is-active,
+        body.light-theme #card-edit-window .cew-foot-btn.is-primary,
+        body.light-theme #card-edit-window .cew-header button.cew-mode-active,
+        body.light-theme #card-edit-window #cew-multi-btn.bg-cyan-600,
+        body.light-theme #card-edit-window #cew-top-all-btns.bg-cyan-600 {
+            background-color: #0369a1 !important;
+            border-color: #075985 !important;
+            color: #ffffff !important;
+        }
 </style>
 </head>
 
@@ -2354,7 +2434,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.35.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.36.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2628,7 +2708,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.35.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.36.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -10521,7 +10601,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.35.00',
+                appVersion: 'v10.36.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10715,7 +10795,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.35.00_${stamp}.json`;
+                `platts_config_v10.36.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -20705,7 +20785,7 @@
                         labelEl.className = "header-label-text font-display font-extrabold tracking-tight uppercase leading-snug break-words";
                         const hdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header') : (sub.labelFontSize || 11);
                         labelEl.style.fontSize = `${hdrFs}px`;
-                        labelEl.textContent = sub.label || "MAPPED FIELD";
+                        labelEl.textContent = sub.label || (sub.mapping === 'unmapped' ? '' : 'MAPPED FIELD');
                         labelEl.setAttribute("data-nudge-cell", `${c}:${pIdx}:${sIdx}`);
                         labelEl.setAttribute("data-nudge-target", "header");
                         const hdrNudge = (typeof window.getSubNudge === 'function') ? window.getSubNudge(sub, 'header') : { x: 0, y: 0 };
@@ -20950,11 +21030,11 @@
                             if (sub.mapping === "brand") {
                                 const brandVal = String(displayValue || "").trim().toUpperCase();
                                 if (brandVal === "CARRIER") {
-                                    formattedValue = `<img src="./carrier.png" alt="Carrier" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
+                                    formattedValue = `<img src="./carrier.png" alt="Carrier" data-brand-key="CARRIER" onload="if(window.fitGridCellsToBoxes)window.fitGridCellsToBoxes()" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
                                 } else if (brandVal === "COMFORTMAKER") {
-                                    formattedValue = `<img src="./comfortmaker.png" alt="Comfortmaker" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 2.0em; max-height: 100%; max-width: 100%;">`;
+                                    formattedValue = `<img src="./comfortmaker.png" alt="Comfortmaker" data-brand-key="COMFORTMAKER" onload="if(window.fitGridCellsToBoxes)window.fitGridCellsToBoxes()" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 2.0em; max-height: 100%; max-width: 100%;">`;
                                 } else if (brandVal === "DURASTAR") {
-                                    formattedValue = `<img src="./durastar.png" alt="Durastar" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
+                                    formattedValue = `<img src="./durastar.png" alt="Durastar" data-brand-key="DURASTAR" onload="if(window.fitGridCellsToBoxes)window.fitGridCellsToBoxes()" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
                                 } else {
                                     formattedValue = `<span class="font-bold cursor-pointer text-blue-400">${displayValue || "N/A"}</span>`;
                                 }
@@ -21133,9 +21213,11 @@
                                     }
                                 }
                                 formattedValue = `<span class="${bColorClass}">${displayValue}</span>`;
-                            } else if (sub.mapping === "unmapped" || displayValue === undefined) {
-                                // Custom label layout
-                                formattedValue = `<span class="text-slate-600 font-semibold uppercase font-mono" style="font-size: 0.85em;">${sub.label || 'Custom'}</span>`;
+                            } else if (sub.mapping === "unmapped") {
+                                // Prompts no. 69 Item 4a: empty box shows nothing with Edit OFF, faint '+ choose' with Edit ON
+                                formattedValue = `<span class="cew-empty-placeholder">+ choose</span>`;
+                            } else if (displayValue === undefined) {
+                                formattedValue = `<span class="text-slate-100 font-medium leading-tight text-center truncate max-w-full"></span>`;
                             } else {
                                 // Standard textual fallback with robust truncation
                                 formattedValue = `<span class="text-slate-100 font-medium leading-tight text-center truncate max-w-full">${displayValue}</span>`;
@@ -21472,11 +21554,17 @@
                     ? [[18, 18, '', 2, 4], [14, 14, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]]
                     : [[20, 20, '', 2, 4], [15, 15, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]];
                 const corners = ['tr', 'br', 'tl', 'bl'];
+                const bl = cell.clientLeft || 0;
+                const bt = cell.clientTop || 0;
+                const padL = cellRect.left + bl;
+                const padT = cellRect.top + bt;
+                const padR = padL + cell.clientWidth;
+                const padB = padT + cell.clientHeight;
                 const cornerBox = (c, w, h, edge, bot) => {
-                    if (c === 'tr') return { left: cellRect.right - edge - w, top: cellRect.top + edge, right: cellRect.right - edge, bottom: cellRect.top + edge + h };
-                    if (c === 'br') return { left: cellRect.right - edge - w, top: cellRect.bottom - bot - h, right: cellRect.right - edge, bottom: cellRect.bottom - bot };
-                    if (c === 'tl') return { left: cellRect.left + edge, top: cellRect.top + edge, right: cellRect.left + edge + w, bottom: cellRect.top + edge + h };
-                    return { left: cellRect.left + edge, top: cellRect.bottom - bot - h, right: cellRect.left + edge + w, bottom: cellRect.bottom - bot };
+                    if (c === 'tr') return { left: padR - edge - w - 1, top: padT + edge - 1, right: padR - edge + 1, bottom: padT + edge + h + 1 };
+                    if (c === 'br') return { left: padR - edge - w - 1, top: padB - bot - h - 1, right: padR - edge + 1, bottom: padB - bot + 1 };
+                    if (c === 'tl') return { left: padL + edge - 1, top: padT + edge - 1, right: padL + edge + w + 1, bottom: padT + edge + h + 1 };
+                    return { left: padL + edge - 1, top: padB - bot - h - 1, right: padL + edge + w + 1, bottom: padB - bot + 1 };
                 };
                 const overlapArea = (a, rects) => {
                     let total = 0;
@@ -21620,22 +21708,117 @@
                 });
             };
 
-            // Prompts no. 68 Item 3: Brand logo images use the set em size, capped to their line height/width without clipping or stretching
+            // Prompts no. 69 Item 2 (I-149): Brand logo images size in % of available room (10%-100%) so every brand responds on tap 1
+            const _syncConvertedLogoPctToActiveProfile = (cIdx, pIdx, sIdx, pct) => {
+                try {
+                    if (!window.LayoutStore) return;
+                    const meta = typeof window.LayoutStore.getActiveProfileMeta === 'function' ? window.LayoutStore.getActiveProfileMeta() : null;
+                    const activeName = meta && meta.name ? meta.name : '';
+                    if (!activeName) return;
+                    if (typeof window.LayoutStore.loadProfiles === 'function' && typeof window.LayoutStore.saveProfiles === 'function') {
+                        const profs = window.LayoutStore.loadProfiles();
+                        const pObj = profs && profs[activeName];
+                        const snap = pObj && (pObj.layoutState || pObj);
+                        const bSub = snap && snap.columns && snap.columns[cIdx] && snap.columns[cIdx].pills && snap.columns[cIdx].pills[pIdx] && snap.columns[cIdx].pills[pIdx].subdivisions && snap.columns[cIdx].pills[pIdx].subdivisions[sIdx];
+                        if (bSub && bSub.mapping === 'brand' && !Number.isFinite(Number(bSub.logoScalePct))) {
+                            bSub.logoScalePct = pct;
+                            window.LayoutStore.saveProfiles(profs);
+                        }
+                    }
+                    if (meta && meta.snapshot && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
+                        const parsed = JSON.parse(meta.snapshot);
+                        const snap = parsed && (parsed.layoutState || parsed);
+                        const bSub = snap && snap.columns && snap.columns[cIdx] && snap.columns[cIdx].pills && snap.columns[cIdx].pills[pIdx] && snap.columns[cIdx].pills[pIdx].subdivisions && snap.columns[cIdx].pills[pIdx].subdivisions[sIdx];
+                        if (bSub && bSub.mapping === 'brand' && !Number.isFinite(Number(bSub.logoScalePct))) {
+                            bSub.logoScalePct = pct;
+                            window.LayoutStore.setActiveProfileMeta({ name: activeName, snapshot: JSON.stringify(parsed) });
+                        }
+                    }
+                } catch (e) { }
+            };
             const fitBrandLogos = () => {
+                let convertedAny = false;
                 grid.querySelectorAll('.grid-subcell-body').forEach(body => {
                     const img = body.querySelector('img.grid-brand-logo');
                     if (!img) return;
                     const ch = body.clientHeight;
                     const cw = body.clientWidth;
                     if (ch <= 6 || cw <= 10) return;
+
                     let availH = ch;
-                    if (body.getAttribute('data-stacked-top') === '1') {
-                        const lbl = body.querySelector('.grid-label-slot');
-                        if (lbl) availH = Math.max(8, ch - lbl.getBoundingClientRect().height - 2);
+                    let availW = Math.max(16, cw);
+                    const lbl = body.querySelector('.grid-label-slot');
+                    if (lbl) {
+                        const lr = lbl.getBoundingClientRect();
+                        if (lr.width > 0 && lr.height > 0) {
+                            if (body.getAttribute('data-stacked-top') === '1') {
+                                availH = Math.max(8, ch - lr.height - 2);
+                            } else if (body.getAttribute('data-inline-center') === '1' || body.classList.contains('flex-row') || body.classList.contains('flex-row-reverse')) {
+                                availW = Math.max(16, cw - lr.width - 10);
+                            } else if (body.getAttribute('data-spot-layout') === '1') {
+                                const lv = lbl.getAttribute('data-spot-v') || 'middle';
+                                const vv = (body.querySelector('.grid-data-slot') || {}).getAttribute ? (body.querySelector('.grid-data-slot').getAttribute('data-spot-v') || 'middle') : 'middle';
+                                if (lv === vv) availW = Math.max(16, cw - lr.width - 10);
+                                else availH = Math.max(8, ch - lr.height - 2);
+                            }
+                        }
                     }
-                    img.style.maxHeight = Math.floor(availH) + 'px';
-                    img.style.maxWidth = Math.max(16, Math.floor(cw - 8)) + 'px';
+
+                    const bk = String(img.getAttribute('data-brand-key') || '').toUpperCase();
+                    const ar = (img.naturalWidth > 0 && img.naturalHeight > 0)
+                        ? (img.naturalWidth / img.naturalHeight)
+                        : (bk === 'CARRIER' ? 2.41 : (bk === 'COMFORTMAKER' ? 3.87 : 4.41));
+                    const maxFitH = Math.max(6, Math.min(availH, availW / ar));
+                    img.setAttribute('data-logo-max-h', maxFitH.toFixed(2));
+
+                    const cell = body.closest('[data-edit-cell]');
+                    let sub = null, cIdx = -1, pIdx = -1, sIdx = -1;
+                    if (cell) {
+                        const parts = String(cell.getAttribute('data-edit-cell') || '').split(':').map(Number);
+                        if (parts.length === 3 && parts.every(Number.isFinite)) {
+                            [cIdx, pIdx, sIdx] = parts;
+                            const col = appState && appState.columns && appState.columns[cIdx];
+                            const pill = col && col.pills && col.pills[pIdx];
+                            sub = (pill && pill.subdivisions && pill.subdivisions[sIdx]) || null;
+                        }
+                    }
+
+                    if (isDesktopExact && !forceLegacyFit && sub && sub.mapping === 'brand') {
+                        if (!Number.isFinite(Number(sub.logoScalePct))) {
+                            // One-time day-1 conversion (Item 2c): keep old dataFontSize saved!
+                            const oldFs = (typeof window.getSubFontSize === 'function')
+                                ? window.getSubFontSize(sub, 'value', 'desktop')
+                                : (Number(sub.dataFontSize) || 14);
+                            const carrierMaxH = Math.max(6, Math.min(availH, availW / 2.41));
+                            const carrierCurH = 1.5 * oldFs;
+                            const initPct = (carrierCurH >= carrierMaxH - 1)
+                                ? 100
+                                : Math.max(10, Math.min(100, Math.round((carrierCurH / carrierMaxH) * 100)));
+                            sub.logoScalePct = initPct;
+                            _syncConvertedLogoPctToActiveProfile(cIdx, pIdx, sIdx, initPct);
+                            convertedAny = true;
+                        }
+                        const pct = Math.max(10, Math.min(100, Number(sub.logoScalePct)));
+                        const targetH = Math.max(4, maxFitH * (pct / 100));
+                        img.style.height = targetH.toFixed(2) + 'px';
+                        img.style.width = 'auto';
+                        img.style.maxHeight = Math.floor(availH) + 'px';
+                        img.style.maxWidth = Math.floor(availW) + 'px';
+                        img.setAttribute('data-logo-pct', String(pct));
+                    } else if (!isDesktopExact && !forceLegacyFit && sub && sub.mapping === 'brand' && Number.isFinite(Number(sub.logoScalePctMobile))) {
+                        const pct = Math.max(10, Math.min(100, Number(sub.logoScalePctMobile)));
+                        const targetH = Math.max(4, maxFitH * (pct / 100));
+                        img.style.height = targetH.toFixed(2) + 'px';
+                        img.style.width = 'auto';
+                        img.style.maxHeight = Math.floor(availH) + 'px';
+                        img.style.maxWidth = Math.floor(availW) + 'px';
+                        img.setAttribute('data-logo-pct', String(pct));
+                    } else {
+                        img.style.maxHeight = Math.floor(availH) + 'px';
+                        img.style.maxWidth = Math.floor(availW) + 'px';
+                    }
                 });
+                if (convertedAny && typeof saveAppState === 'function') saveAppState();
             };
             fitBrandLogos();
 
@@ -21830,6 +22013,176 @@
 
                 // 3) Point 3 final pass: refine push-right padding using final fitted font sizes
                 applyInlineCenterPush();
+
+                // 3b) Prompts no. 69 Item 3 (I-155): Phone horizontal fit (wrap first where allowed, then shrink >= 7px; never touches cells that already fit!)
+                if (!forceLegacyFit) {
+                    grid.querySelectorAll('.grid-subcell-body').forEach(body => {
+                        if (body.querySelector('img.grid-brand-logo')) return;
+                        const ch = body.clientHeight;
+                        const cw = body.clientWidth;
+                        if (ch <= 10 || cw <= 10) return;
+                        const labelSlot = body.querySelector('.grid-label-slot');
+                        const dataSlot = body.querySelector('.grid-data-slot');
+                        const badgeBtn = body.querySelector('button.issue-badge');
+                        const priceEl = body.querySelector('.grid-price-value');
+                        const coastalEl = body.querySelector('.coastal-diff-badge');
+                        const newPriceEl = body.querySelector('.new-price-tag');
+                        const isInlineCenter = body.getAttribute('data-inline-center') === '1';
+
+                        const measureScrollH = () => (isInlineCenter && dataSlot)
+                            ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
+                            : body.scrollHeight;
+
+                        const isHorizOver = (tol) => {
+                            const t = (tol === undefined) ? 0.5 : tol;
+                            const br = body.getBoundingClientRect();
+                            if (br.width < 10) return false;
+                            if (body.scrollWidth > body.clientWidth + 1.5) return true;
+                            const els = body.querySelectorAll('.grid-data-slot span, .grid-data-slot a, .grid-label-slot span');
+                            for (let i = 0; i < els.length; i++) {
+                                const el = els[i];
+                                if (!(el.textContent || '').trim()) continue;
+                                if (el.scrollWidth > el.clientWidth + 1.5) return true;
+                                const r = el.getBoundingClientRect();
+                                if (r.width > 0 && (r.right > br.right + t || r.left < br.left - t)) return true;
+                            }
+                            return false;
+                        };
+
+                        if (!isHorizOver(0.5)) return; // Already fits cleanly: keep exact size and place!
+
+                        // Step 1: Tighten padding/gap & allow natural wrap on overflowing multi-word spans first
+                        body.style.paddingLeft = '1px';
+                        body.style.paddingRight = '1px';
+                        body.style.gap = '1px';
+                        if (labelSlot) {
+                            if (isInlineCenter) labelSlot.style.left = '2px';
+                            labelSlot.querySelectorAll('span').forEach(sp => {
+                                sp.style.letterSpacing = '0px';
+                                sp.style.maxWidth = '100%';
+                            });
+                        }
+                        if (dataSlot) {
+                            dataSlot.querySelectorAll('span.truncate').forEach(sp => {
+                                sp.style.whiteSpace = 'normal';
+                                sp.style.overflowWrap = 'normal';
+                                sp.style.wordBreak = 'normal';
+                                sp.style.textOverflow = 'clip';
+                                sp.style.lineHeight = '1.05';
+                            });
+                            dataSlot.querySelectorAll('span.preserve-color.rounded.border').forEach(bdg => {
+                                bdg.style.paddingLeft = '3px';
+                                bdg.style.paddingRight = '3px';
+                            });
+                        }
+
+                        let stackedInlineFallback = false;
+                        const recalcInlinePad = () => {
+                            if (!isInlineCenter || stackedInlineFallback || !labelSlot || !dataSlot) return;
+                            const br = body.getBoundingClientRect();
+                            const lr = _collectRenderedGlyphRects(labelSlot);
+                            if (lr.length) {
+                                const lRight = Math.max(...lr.map(x => x.right));
+                                dataSlot.style.paddingLeft = Math.max(4, Math.ceil(lRight - br.left + 4)) + 'px';
+                                dataSlot.style.paddingRight = '2px';
+                            }
+                        };
+                        recalcInlinePad();
+
+                        // Step 2: Iteratively shrink down to 7px floor until zero side overflow (with 1.5px cushion) and fits vertically
+                        let curDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
+                        let curLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
+                        let curPrc = priceEl ? (parseFloat(getComputedStyle(priceEl).fontSize) || 16) : 0;
+                        let curBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
+                        let curCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
+                        let curNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
+
+                        for (let step = 0; step < 16 && (isHorizOver(-1.5) || measureScrollH() > ch + 1); step++) {
+                            let moved = false;
+                            if (dataSlot && curDat > 7) {
+                                curDat = Math.max(7, Math.round((curDat * 0.88) * 10) / 10);
+                                dataSlot.style.fontSize = curDat + 'px';
+                                dataSlot.style.lineHeight = '1.02';
+                                moved = true;
+                            }
+                            if (labelSlot && curLbl > 7) {
+                                curLbl = Math.max(7, Math.round((curLbl * 0.90) * 10) / 10);
+                                labelSlot.style.fontSize = curLbl + 'px';
+                                labelSlot.style.lineHeight = '1.0';
+                                moved = true;
+                            }
+                            if (priceEl && curPrc > 7) {
+                                curPrc = Math.max(7, Math.round((curPrc * 0.88) * 10) / 10);
+                                priceEl.style.fontSize = curPrc + 'px';
+                                moved = true;
+                            }
+                            if (badgeBtn && curBdg > 7) {
+                                curBdg = Math.max(7, Math.round((curBdg * 0.90) * 10) / 10);
+                                badgeBtn.style.fontSize = curBdg + 'px';
+                                moved = true;
+                            }
+                            if (coastalEl && curCst > 7) {
+                                curCst = Math.max(7, Math.round((curCst * 0.90) * 10) / 10);
+                                coastalEl.style.fontSize = curCst + 'px';
+                                moved = true;
+                            }
+                            if (newPriceEl && curNew > 7) {
+                                curNew = Math.max(7, Math.round((curNew * 0.90) * 10) / 10);
+                                newPriceEl.style.fontSize = curNew + 'px';
+                                moved = true;
+                            }
+                            recalcInlinePad();
+                            if (!moved) break;
+                        }
+
+                        // Step 3: If an ultra-narrow phone cell STILL overflows at 7px (e.g. inline label+value in 48px or single word > cell width),
+                        // stack inline label above value and allow clean character wrap so ZERO text ever sticks out past the side!
+                        if (isHorizOver()) {
+                            if (isInlineCenter && labelSlot && dataSlot) {
+                                stackedInlineFallback = true;
+                                body.removeAttribute('data-inline-center');
+                                body.classList.remove('is-inline-pushed');
+                                body.setAttribute('data-stacked-fallback', '1');
+                                body.style.display = 'flex';
+                                body.style.flexDirection = 'column';
+                                body.style.alignItems = 'center';
+                                body.style.justifyContent = 'center';
+                                body.style.gap = '0px';
+                                labelSlot.style.position = 'static';
+                                labelSlot.style.transform = 'none';
+                                labelSlot.style.left = '';
+                                labelSlot.style.maxWidth = '100%';
+                                dataSlot.style.position = 'static';
+                                dataSlot.style.height = 'auto';
+                                dataSlot.style.paddingLeft = '0px';
+                                dataSlot.style.paddingRight = '0px';
+                                dataSlot.style.justifyContent = 'center';
+                            }
+                            if (isHorizOver()) {
+                                body.querySelectorAll('.grid-label-slot span, .grid-data-slot span, .grid-data-slot a').forEach(sp => {
+                                    sp.style.whiteSpace = 'normal';
+                                    sp.style.overflowWrap = 'anywhere';
+                                    sp.style.wordBreak = 'break-word';
+                                    sp.style.maxWidth = '100%';
+                                    sp.style.lineHeight = '1.0';
+                                });
+                            }
+                        }
+
+                        if (dataSlot) {
+                            let shownDat = parseFloat(getComputedStyle(dataSlot).fontSize) || 12;
+                            if (priceEl) {
+                                const prcFs = parseFloat(getComputedStyle(priceEl).fontSize) || 16;
+                                shownDat = Math.min(shownDat, prcFs / 1.15);
+                            }
+                            dataSlot.setAttribute('data-rendered-fs', String(Math.round(shownDat * 10) / 10));
+                        }
+                        if (labelSlot) {
+                            const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
+                            labelSlot.setAttribute('data-rendered-fs', String(Math.round(shownLbl * 10) / 10));
+                        }
+                    });
+                }
             }
             fitBrandLogos();
 
@@ -25354,6 +25707,12 @@
                             if (String(sub.mapping || 'unmapped') !== String(bs.mapping || 'unmapped')) n++;
                             if (String(sub.valueColor || '') !== String(bs.valueColor || '')) n++;
                             if (String(sub.labelColor || '') !== String(bs.labelColor || '')) n++;
+                            if (sub.mapping === 'brand') {
+                                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                                const cp = Number.isFinite(Number(sub[lk])) ? Number(sub[lk]) : 100;
+                                const bp = Number.isFinite(Number(bs[lk])) ? Number(bs[lk]) : 100;
+                                if (Math.abs(cp - bp) >= 0.5) n++;
+                            }
                         });
                     });
                 }
@@ -25388,6 +25747,46 @@
                 const dev = _devKind();
                 _getTargetSubs().forEach(({ sub }) => {
                     window.setSubFontSize(sub, cewState.target, rounded, dev);
+                });
+                _commitLayoutChange();
+            }
+            function _getSubLogoPct(sub, dev, cellKey) {
+                if (!sub) return 100;
+                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                if (Number.isFinite(Number(sub[lk]))) {
+                    return Math.max(10, Math.min(100, Math.round(Number(sub[lk]))));
+                }
+                if (dev === 'phone' && cellKey) {
+                    const img = document.querySelector(`#canvasGrid [data-edit-cell="${cellKey}"] img.grid-brand-logo`);
+                    if (img) {
+                        const maxH = parseFloat(img.getAttribute('data-logo-max-h')) || 0;
+                        const curH = img.getBoundingClientRect().height || 0;
+                        if (maxH > 0 && curH > 0) return Math.max(10, Math.min(100, Math.round((curH / maxH) * 100)));
+                    }
+                }
+                return 100;
+            }
+            function _applyLogoPctDelta(delta) {
+                cewState.activeMiniKey = 'logoPct';
+                const dev = _devKind();
+                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                    if (!sub || sub.mapping !== 'brand') return;
+                    const cur = _getSubLogoPct(sub, dev, `${c}:${p}:${s}`);
+                    sub[lk] = Math.max(10, Math.min(100, Math.round(cur + delta)));
+                });
+                _commitLayoutChange();
+            }
+            function _applyLogoPctExact(val) {
+                cewState.activeMiniKey = 'logoPct';
+                const num = parseFloat(val);
+                if (!Number.isFinite(num)) return;
+                const clamped = Math.max(10, Math.min(100, Math.round(num)));
+                const dev = _devKind();
+                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                _getTargetSubs().forEach(({ sub }) => {
+                    if (!sub || sub.mapping !== 'brand') return;
+                    sub[lk] = clamped;
                 });
                 _commitLayoutChange();
             }
@@ -25686,6 +26085,15 @@
                         const hit = _findBaselineSub(bs, c, p, s, sub);
                         if (hit.sub) sub[colorKey] = hit.sub[colorKey] || '';
                         else sub[colorKey] = '';
+                    });
+                } else if (resetKey === 'logoPct') {
+                    const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                        if (!sub || sub.mapping !== 'brand') return;
+                        const hit = _findBaselineSub(bs, c, p, s, sub);
+                        if (hit.sub && Number.isFinite(Number(hit.sub[lk]))) sub[lk] = Number(hit.sub[lk]);
+                        else if (dev === 'phone') delete sub[lk];
+                        else sub[lk] = 100;
                     });
                 }
                 _commitLayoutChange();
@@ -26432,8 +26840,8 @@
                 }
                 const grid = document.getElementById('canvasGrid');
                 if (grid) {
-                    grid.querySelectorAll('.edit-pick-primary, .edit-pick-mirror').forEach(el => {
-                        el.classList.remove('edit-pick-primary', 'edit-pick-mirror');
+                    grid.querySelectorAll('.edit-pick-primary, .edit-pick-mirror, .edit-piece-picked').forEach(el => {
+                        el.classList.remove('edit-pick-primary', 'edit-pick-mirror', 'edit-piece-picked');
                     });
                 }
                 if (!window.CARD_EDIT_MODE) return;
@@ -26450,11 +26858,44 @@
                 const picks = _ensureValidPicked();
                 const primaryRow = cewState.lastRow >= 0 ? cewState.lastRow : 0;
 
+                const markPickedPieces = () => {
+                    const targetSubs = _getTargetSubs();
+                    const keySet = new Set(targetSubs.map(({ c, p, s }) => `${c}:${p}:${s}`));
+                    if (cewState.target === 'header') {
+                        grid.querySelectorAll('[data-edit-header-cell]').forEach(el => {
+                            if (!keySet.has(el.getAttribute('data-edit-header-cell'))) return;
+                            const hWord = el.querySelector('.header-label-text') || el;
+                            hWord.classList.add('edit-piece-picked');
+                        });
+                        return;
+                    }
+                    grid.querySelectorAll('[data-edit-cell]').forEach(el => {
+                        if (!keySet.has(el.getAttribute('data-edit-cell'))) return;
+                        if (Number(el.getAttribute('data-edit-row')) !== primaryRow) return;
+                        if (cewState.target === 'label') {
+                            const lblSpan = el.querySelector('.grid-label-slot span') || el.querySelector('.grid-label-slot');
+                            if (lblSpan) lblSpan.classList.add('edit-piece-picked');
+                        } else {
+                            const ds = el.querySelector('.grid-data-slot');
+                            if (!ds) return;
+                            const inner = ds.querySelector('img.grid-brand-logo')
+                                || ds.querySelector('.grid-price-value')
+                                || ds.querySelector('.furnace-listing-cell')
+                                || ds.querySelector('span:not(.cew-empty-placeholder)')
+                                || ds.querySelector('a')
+                                || ds.querySelector('.cew-empty-placeholder')
+                                || ds;
+                            if (inner) inner.classList.add('edit-piece-picked');
+                        }
+                    });
+                };
+
                 if (cewState.scope === 'card') {
                     grid.querySelectorAll('[data-edit-card-row]').forEach(el => {
                         const r = Number(el.getAttribute('data-edit-card-row'));
                         el.classList.add(r === primaryRow ? 'edit-pick-primary' : 'edit-pick-mirror');
                     });
+                    markPickedPieces();
                     return;
                 }
                 if (cewState.scope === 'column') {
@@ -26466,6 +26907,7 @@
                         const isPrim = rAttr !== null ? (Number(rAttr) === primaryRow) : (cewState.lastRow === -1);
                         el.classList.add(isPrim ? 'edit-pick-primary' : 'edit-pick-mirror');
                     });
+                    markPickedPieces();
                     return;
                 }
                 if (cewState.scope === 'line') {
@@ -26477,6 +26919,7 @@
                         const isPrim = rAttr !== null ? (Number(rAttr) === primaryRow) : (cewState.lastRow === -1);
                         el.classList.add(isPrim ? 'edit-pick-primary' : 'edit-pick-mirror');
                     });
+                    markPickedPieces();
                     return;
                 }
                 const cellSet = new Set(picks.map(pk => `${pk.c}:${pk.p}:${pk.s}`));
@@ -26491,7 +26934,51 @@
                     if (!cellSet.has(k)) return;
                     el.classList.add(cewState.lastRow === -1 ? 'edit-pick-primary' : 'edit-pick-mirror');
                 });
+                markPickedPieces();
             };
+
+            function _detectClickedPiece(ev, isHeader) {
+                if (!ev || !ev.target) return null;
+                const hasPt = Number.isFinite(ev.clientX) && Number.isFinite(ev.clientY) && (ev.clientX !== 0 || ev.clientY !== 0);
+                const ptInRect = (rect, pad) => {
+                    if (!rect || rect.width <= 0 || rect.height <= 0) return false;
+                    return ev.clientX >= rect.left - pad && ev.clientX <= rect.right + pad && ev.clientY >= rect.top - pad && ev.clientY <= rect.bottom + pad;
+                };
+                if (isHeader) {
+                    const hdrWord = ev.target.closest('.header-label-text');
+                    if (hdrWord) return 'header';
+                    const cell = ev.target.closest('[data-edit-header-cell]');
+                    const hw = cell ? cell.querySelector('.header-label-text') : null;
+                    if (hw && hasPt && ptInRect(hw.getBoundingClientRect(), 4)) return 'header';
+                    return null;
+                }
+                const cell = ev.target.closest('[data-edit-cell]');
+                if (!cell) return null;
+                // 1. Direct tap on label text
+                const lblSpan = ev.target.closest('.grid-label-slot span');
+                if (lblSpan && (lblSpan.textContent || '').trim()) return 'label';
+                const anyLblSpan = cell.querySelector('.grid-label-slot span');
+                if (anyLblSpan && (anyLblSpan.textContent || '').trim() && hasPt && ptInRect(anyLblSpan.getBoundingClientRect(), 3)) {
+                    return 'label';
+                }
+                // 2. Direct tap on logo image or value text/badge inside .grid-data-slot (NOT empty cell padding)
+                const logoHit = ev.target.closest('img.grid-brand-logo');
+                if (logoHit) return 'value';
+                const ds = cell.querySelector('.grid-data-slot');
+                if (ds) {
+                    const innerTargets = ds.querySelectorAll('img.grid-brand-logo, .grid-price-value, .furnace-listing-cell, button, a, span:not(.cew-empty-placeholder)');
+                    for (let i = 0; i < innerTargets.length; i++) {
+                        const t = innerTargets[i];
+                        if (t === ev.target || t.contains(ev.target)) {
+                            if (!hasPt || ptInRect(t.getBoundingClientRect(), 4)) return 'value';
+                        } else if (hasPt && ptInRect(t.getBoundingClientRect(), 3)) {
+                            return 'value';
+                        }
+                    }
+                }
+                // 3. Empty spot of the box -> return null so caller keeps last chosen piece
+                return null;
+            }
 
             window.handleTopBarEditPick = function (itemId, ev) {
                 if (!window.CARD_EDIT_MODE) return;
@@ -26516,6 +27003,18 @@
 
             window.handleCardEditPick = function (c, p, s, rowIdx, isHeader, ev) {
                 if (!window.CARD_EDIT_MODE) return;
+                const wasCardArea = cewState.editArea === 'card';
+                const prevFirst = (wasCardArea && cewState.picked && cewState.picked.length === 1) ? cewState.picked[0] : null;
+                const sameBoxAlreadyPicked = !!(
+                    !cewState.multi &&
+                    cewState.scope === 'box' &&
+                    !isHeader &&
+                    prevFirst &&
+                    prevFirst.c === c &&
+                    prevFirst.p === p &&
+                    prevFirst.s === s
+                );
+
                 cewState.editArea = 'card';
                 const savedScroll = cewState.scrollTop;
                 const r = isHeader ? -1 : (Number.isFinite(Number(rowIdx)) ? Number(rowIdx) : 0);
@@ -26536,6 +27035,29 @@
                     }
                 } else {
                     cewState.picked = [{ c, p, s, row: r }];
+                }
+
+                // Item 1a / 1e / 1g: Pick the piece itself when not in Pick several
+                if (ev && !cewState.multi) {
+                    const hitPiece = _detectClickedPiece(ev, isHeader);
+                    if (isHeader) {
+                        if (hitPiece === 'header') cewState.target = 'header';
+                    } else if (sameBoxAlreadyPicked) {
+                        const colObj = appState && appState.columns && appState.columns[c];
+                        const subObj = _getSub(c, p, s);
+                        const hasVisLabel = !!(colObj && subObj && (typeof getResolvedLabelPosition === 'function' ? getResolvedLabelPosition(colObj, subObj) !== 'hidden' : subObj.labelPosition !== 'hidden'));
+                        if (hitPiece && hitPiece !== cewState.target) {
+                            cewState.target = hitPiece;
+                        } else if (hasVisLabel) {
+                            // Item 1e: 2nd tap on already-picked box switches between value and label
+                            cewState.target = (cewState.target === 'label') ? 'value' : 'label';
+                        } else if (hitPiece) {
+                            cewState.target = hitPiece;
+                        }
+                    } else if (hitPiece) {
+                        cewState.target = hitPiece;
+                    }
+                    // else: empty spot of a different box -> keep cewState.target as it was!
                 }
 
                 window.syncCardEditSelectionHighlights();
@@ -27370,9 +27892,36 @@
                         `<option value="unmapped" ${!uMap.mixed && uMap.value === 'unmapped' ? 'selected' : ''}>Custom / Empty</option>` +
                         allowedFields.map(f => `<option value="${_esc(f.key)}" ${!uMap.mixed && uMap.value === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
 
-                    html += `
-                        <div class="flex flex-col gap-2" data-cew-panel="contents">
-                            ${firstBaseHit.isNew ? `<div class="flex items-center justify-between px-1">${_amberBadge('newBox', 'new')}</div>` : ''}
+                    const isLogoSizeMode = cewState.target === 'value' && subs.length > 0 && subs.every(({ sub }) => sub && sub.mapping === 'brand');
+                    let sizeSectionHtml = '';
+                    if (isLogoSizeMode) {
+                        const uLogoPct = _uniformOrMixed(subs.map(({ c, p, s, sub }) => _getSubLogoPct(sub, dev, `${c}:${p}:${s}`)));
+                        const bLk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                        const bLogoPct = (firstBaseHit.sub && Number.isFinite(Number(firstBaseHit.sub[bLk])))
+                            ? Math.max(10, Math.min(100, Math.round(Number(firstBaseHit.sub[bLk]))))
+                            : ((dev === 'phone' && !Number.isFinite(Number(firstSub && firstSub[bLk])) && !uLogoPct.mixed) ? uLogoPct.value : 100);
+                        const logoPctChanged = !firstBaseHit.isNew && !uLogoPct.mixed && uLogoPct.value !== bLogoPct;
+                        sizeSectionHtml = `
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="cew-sec-lbl" data-cew-logo-size-lbl="1">Logo size (%)</span>
+                                    <div class="flex items-center gap-1.5">
+                                        ${logoPctChanged ? _amberBadge('logoPct', `${bWord} ${bLogoPct}%`) : ''}
+                                        <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="-5">-5</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="-1">-1</button>
+                                    ${_dotBtn('logoPct', logoPctChanged, `Back to ${bWord} ${bLogoPct}%`)}
+                                    <input type="number" step="1" min="10" max="100" id="cew-inp-logoPct" class="cew-num-input" value="${uLogoPct.mixed ? '' : uLogoPct.value}" placeholder="${uLogoPct.mixed ? '—' : ''}" aria-label="Logo size in percent">
+                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="1">+1</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="5">+5</button>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        sizeSectionHtml = `
                             <div class="cew-card-sec">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="cew-sec-lbl">Text size (px)</span>
@@ -27391,6 +27940,13 @@
                                 </div>
                                 ${shrinkNote ? `<div data-cew-phone-shrink="1" class="text-[11px] font-bold text-amber-400 text-center">${_esc(shrinkNote)}</div>` : ''}
                             </div>
+                        `;
+                    }
+
+                    html += `
+                        <div class="flex flex-col gap-2" data-cew-panel="contents">
+                            ${firstBaseHit.isNew ? `<div class="flex items-center justify-between px-1">${_amberBadge('newBox', 'new')}</div>` : ''}
+                            ${sizeSectionHtml}
 
                             <div class="cew-card-sec">
                                 <div class="flex items-center justify-between gap-2">
@@ -27604,6 +28160,7 @@
                             if (!next || next === cewState.target) return;
                             cewState.target = next;
                             cewState.activeMiniKey = 'fontSize';
+                            window.syncCardEditSelectionHighlights();
                             window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
                         });
                     });
@@ -27725,6 +28282,7 @@
                     }
                     _bindRepeatableButton(btn, () => {
                         if (act === 'font') _applyFontSizeDelta(delta);
+                        else if (act === 'logoPct') _applyLogoPctDelta(delta);
                         else if (act === 'boxPct') _applyBoxSharePct(delta, false);
                         else if (act === 'linePct') _applyLineSharePct(delta, false);
                         else if (act === 'colPct') _applyColSharePct(delta, false);
@@ -27747,6 +28305,7 @@
                     });
                 };
                 bindNumInp('cew-inp-font', _applyFontSizeExact);
+                bindNumInp('cew-inp-logoPct', _applyLogoPctExact);
                 bindNumInp('cew-inp-boxPct', (v) => _applyBoxSharePct(parseFloat(v), true));
                 bindNumInp('cew-inp-linePct', (v) => _applyLineSharePct(parseFloat(v), true));
                 bindNumInp('cew-inp-colPct', (v) => _applyColSharePct(parseFloat(v), true));
@@ -27905,6 +28464,32 @@
                         ev.preventDefault();
                         window.undoCardEditChange();
                     }
+                    return;
+                }
+                // Prompts no. 69 Item 1f: Arrow keys on computer nudge picked piece 1px (Shift 5px); 1 hold = 1 Undo
+                const arrowMap = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+                const arrowDir = arrowMap[ev.key];
+                if (arrowDir && cewState.editArea === 'card' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+                    const ae = document.activeElement;
+                    const tag = ae ? ae.tagName : '';
+                    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ae && ae.isContentEditable)) return;
+                    const blockingOpen = ['headerFilterModal', 'issue-detail-modal', 'audit-modal', 'systemDetailsModal']
+                        .some(id => {
+                            const el = document.getElementById(id);
+                            return el && !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none';
+                        });
+                    if (blockingOpen) return;
+                    ev.preventDefault();
+                    if (!ev.repeat && !cewState._arrowHeld) {
+                        _pushUndoSnapshot();
+                        cewState._arrowHeld = true;
+                    }
+                    _applyNudgeDir(arrowDir, !!ev.shiftKey);
+                }
+            });
+            document.addEventListener('keyup', (ev) => {
+                if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+                    cewState._arrowHeld = false;
                 }
             });
 
@@ -28384,7 +28969,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.35.00',
+                appVersion: 'v10.36.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -28394,7 +28979,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.35.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.36.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -28418,7 +29003,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.35.00',
+                appVersion: 'v10.36.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -28427,7 +29012,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.35.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.36.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -39761,7 +40346,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.35.00';
+            const APP_VERSION = 'v10.36.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -40071,7 +40656,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.35.00';
+            const APP_VERSION = 'v10.36.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -42203,7 +42788,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.35.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.36.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -42872,7 +43457,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.35.00',
+                version: 'v10.36.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -42949,7 +43534,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.35.00';
+            const APP_VERSION = 'v10.36.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
