@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.38.00 · 2026-12-25 22:10 | Prompts no. 69 Stage 2: Join Boxes Like Merged Cells (Reusable Column Grid Merge) -->
+<!-- Changeout Lookup v10.39.00 · 2026-12-25 22:10 | Prompts no. 69 Stage 2: Join Boxes Like Merged Cells (Reusable Column Grid Merge) -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.38.00</title>
+    <title>Changeout Lookup v10.39.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2331,23 +2331,138 @@
             border-color: #0369a1 !important;
             color: #ffffff !important;
         }
-        /* Prompts no. 69 Item 4a: Empty box shows nothing with Edit OFF; faint '+ choose' with Edit ON */
+        /* Prompts no. 69 Item 4a + no. 70 Item 4c: Empty box shows nothing with Edit OFF; clear '+' / '+ choose' with Edit ON (clear on active card, paler on mirrors) */
         .cew-empty-placeholder {
             display: none;
             user-select: none;
             pointer-events: none;
+            line-height: 1.1;
+            white-space: nowrap;
         }
         body.card-edit-mode .cew-empty-placeholder {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.02em;
-            color: rgba(148, 163, 184, 0.55);
+            color: rgba(148, 163, 184, 0.42);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        body.card-edit-mode [data-edit-active-card="1"] .cew-empty-placeholder {
+            color: rgba(226, 232, 240, 0.92);
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px dashed rgba(251, 191, 36, 0.55);
         }
         body.light-theme.card-edit-mode .cew-empty-placeholder {
-            color: rgba(71, 85, 105, 0.55);
+            color: rgba(71, 85, 105, 0.42);
+        }
+        body.light-theme.card-edit-mode [data-edit-active-card="1"] .cew-empty-placeholder {
+            color: rgba(15, 23, 42, 0.9);
+            background: rgba(254, 243, 199, 0.72);
+            border: 1px dashed rgba(217, 119, 6, 0.65);
+        }
+        body.card-edit-mode [data-small-empty-box="1"] .cew-empty-word {
+            display: none !important;
+        }
+        body.card-edit-mode [data-small-empty-box="1"] .cew-empty-placeholder {
+            padding: 1px 4px;
+            font-size: 12px;
+        }
+
+        /* Prompts no. 70 Stage 2 Item 4a/4b (I-163): Dashed edit grid overlays (model: pmi-inspection-source 10-base.css)
+           Lines lie strictly on top via ::after / outline with pointer-events:none -> 0px layout shift! */
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-col-box]::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1.5px dashed rgba(56, 189, 248, 0.46);
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 4;
+        }
+        body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-col-box]::after {
+            border-color: rgba(2, 132, 199, 0.50);
+        }
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-line] {
+            position: relative;
+        }
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-line]::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border: 1px dashed rgba(192, 132, 252, 0.44);
+            pointer-events: none;
+            z-index: 5;
+        }
+        body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-line]::after {
+            border-color: rgba(126, 34, 206, 0.46);
+        }
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid .cew-stack-band-overlay {
+            display: block !important;
+            position: absolute;
+            left: 1px;
+            right: 1px;
+            border: 1px dashed rgba(192, 132, 252, 0.44);
+            pointer-events: none;
+            z-index: 5;
+            box-sizing: border-box;
+        }
+        body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid .cew-stack-band-overlay {
+            border-color: rgba(126, 34, 206, 0.46);
+        }
+        .cew-stack-band-overlay {
+            display: none;
+        }
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-cell]::after,
+        body.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-header-cell]::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 1px dashed rgba(251, 191, 36, 0.42);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 6;
+        }
+        body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-cell]::after,
+        body.light-theme.card-edit-mode.cew-grid-lines-on #canvasGrid [data-edit-header-cell]::after {
+            border-color: rgba(217, 119, 6, 0.48);
+        }
+
+        /* Prompts no. 70 Stage 2 Item 4d: Move to ... mode highlights empty boxes brightly & lets filled boxes swap on tap */
+        body.card-edit-mode.cew-moveto-active #canvasGrid [data-edit-cell][data-is-empty-box="1"]::after {
+            border: 2px dashed #34d399 !important;
+            background: rgba(16, 185, 129, 0.16) !important;
+            z-index: 12 !important;
+        }
+        body.light-theme.card-edit-mode.cew-moveto-active #canvasGrid [data-edit-cell][data-is-empty-box="1"]::after {
+            border-color: #059669 !important;
+            background: rgba(16, 185, 129, 0.14) !important;
+        }
+        body.card-edit-mode.cew-moveto-active #canvasGrid [data-edit-cell]:hover::after {
+            border: 2px solid #22d3ee !important;
+            background: rgba(34, 211, 238, 0.14) !important;
+            z-index: 13 !important;
+        }
+        body.card-edit-mode.cew-moveto-active #canvasGrid .cew-moveto-src {
+            outline: 2.5px solid #f59e0b !important;
+            outline-offset: -2px !important;
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.5) !important;
+            z-index: 16 !important;
         }
         /* Prompts no. 69 Item 4b: High-contrast Daylight text across every element of #card-edit-window */
+        body.light-theme #card-edit-window #cew-grid-lines-btn[aria-pressed="true"] {
+            background: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #92400e !important;
+        }
+        body.light-theme #card-edit-window #cew-grid-lines-btn[aria-pressed="false"] {
+            background: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
+            color: #334155 !important;
+        }
         body.light-theme #card-edit-window #cew-mylayouts-toggle {
             color: #0f172a !important;
         }
@@ -2441,7 +2556,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.38.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.39.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2715,7 +2830,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.38.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.39.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -10608,7 +10723,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.38.00',
+                appVersion: 'v10.39.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10802,7 +10917,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.38.00_${stamp}.json`;
+                `platts_config_v10.39.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18105,8 +18220,117 @@
             }
         }
 
+        // Prompts no. 70 Stage 2 Item 6 (I-162): Cleanly strip retired fields (Tax credit) once when a layout opens,
+        // keeping a backup copy of the pre-cleanup layout in localStorage so nothing is ever lost.
+        window.stripRetiredLayoutFields = function (stateObj, opts) {
+            if (!stateObj || !Array.isArray(stateObj.columns)) return false;
+            const isRetiredSub = (sub) => !!(sub && sub.mapping === 'taxCreditable');
+            let foundRetired = false;
+            for (let c = 0; c < stateObj.columns.length && !foundRetired; c++) {
+                const col = stateObj.columns[c];
+                if (!col || !Array.isArray(col.pills)) continue;
+                for (let p = 0; p < col.pills.length && !foundRetired; p++) {
+                    const subs = col.pills[p] && col.pills[p].subdivisions;
+                    if (Array.isArray(subs) && subs.some(isRetiredSub)) foundRetired = true;
+                }
+            }
+            if (!foundRetired) return false;
+
+            // Keep a backup copy of the old layout before stripping (never overwrite existing backup for same key)
+            try {
+                const bKey = (opts && opts.backupKey) ? String(opts.backupKey) : 'active';
+                const storeKey = 'changeout_retired_cleanup_backup_v1';
+                let map = {};
+                try { map = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { map = {}; }
+                if (!map[bKey]) {
+                    map[bKey] = {
+                        savedAt: new Date().toISOString(),
+                        reason: 'Removed retired Tax credit field (I-162)',
+                        state: JSON.parse(JSON.stringify(stateObj))
+                    };
+                    localStorage.setItem(storeKey, JSON.stringify(map));
+                }
+            } catch (e) { }
+
+            const origColCount = Math.min(stateObj.colCount || stateObj.columns.length, stateObj.columns.length);
+            const keptCols = [];
+            let removedWithinActiveCount = 0;
+
+            for (let c = 0; c < stateObj.columns.length; c++) {
+                const col = stateObj.columns[c];
+                if (!col || !Array.isArray(col.pills)) continue;
+                const oldPills = col.pills;
+                const retiredPillSet = new Set();
+                oldPills.forEach((pl, pIdx) => {
+                    if (!pl || !Array.isArray(pl.subdivisions)) { retiredPillSet.add(pIdx); return; }
+                    if (pl.subdivisions.length > 0 && pl.subdivisions.every(isRetiredSub)) {
+                        retiredPillSet.add(pIdx);
+                    }
+                });
+                // Adjust rowSpan on anchors crossing any removed retired pill
+                oldPills.forEach((pl, pIdx) => {
+                    if (retiredPillSet.has(pIdx) || !pl || !Array.isArray(pl.subdivisions)) return;
+                    pl.subdivisions.forEach(sb => {
+                        if (!sb) return;
+                        const rs = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
+                        if (rs > 1) {
+                            let newRs = 0;
+                            for (let rr = 0; rr < rs && (pIdx + rr) < oldPills.length; rr++) {
+                                if (!retiredPillSet.has(pIdx + rr)) newRs++;
+                            }
+                            if (newRs <= 1) delete sb.rowSpan;
+                            else sb.rowSpan = newRs;
+                        }
+                    });
+                });
+                // Filter out retired pills and retired subdivisions within mixed pills
+                const nextPills = [];
+                oldPills.forEach((pl, pIdx) => {
+                    if (retiredPillSet.has(pIdx)) return;
+                    const oldSubs = pl.subdivisions || [];
+                    const keptSubs = [];
+                    oldSubs.forEach((sb, sIdx) => {
+                        if (isRetiredSub(sb)) return;
+                        const cs = Math.max(1, Math.round(Number(sb.colSpan) || 1));
+                        if (cs > 1) {
+                            let newCs = 0;
+                            for (let cc = 0; cc < cs && (sIdx + cc) < oldSubs.length; cc++) {
+                                if (!isRetiredSub(oldSubs[sIdx + cc])) newCs++;
+                            }
+                            if (newCs <= 1) delete sb.colSpan;
+                            else sb.colSpan = newCs;
+                        }
+                        keptSubs.push(sb);
+                    });
+                    if (keptSubs.length > 0) {
+                        pl.subdivisions = keptSubs;
+                        nextPills.push(pl);
+                    }
+                });
+                if (nextPills.length > 0) {
+                    col.pills = nextPills;
+                    if (window.ColumnGridMerge && typeof window.ColumnGridMerge.syncRefs === 'function') {
+                        window.ColumnGridMerge.syncRefs(col);
+                    }
+                    keptCols.push(col);
+                } else if (c < origColCount) {
+                    removedWithinActiveCount++;
+                }
+            }
+
+            if (keptCols.length > 0) {
+                stateObj.columns = keptCols;
+                stateObj.colCount = Math.max(1, Math.min(keptCols.length, origColCount - removedWithinActiveCount));
+                stateObj.columns.forEach((col, idx) => { col.tag = `COL ${idx + 1}`; });
+            }
+            return true;
+        };
+
         function sanitizeAppState(stateObj = appState) {
             if (stateObj && typeof stateObj === 'object') {
+                if (typeof window.stripRetiredLayoutFields === 'function') {
+                    window.stripRetiredLayoutFields(stateObj, { backupKey: stateObj === appState ? 'active' : 'loaded' });
+                }
                 stateObj.versionBadgeStyle = (stateObj.versionBadgeStyle === 'stacked') ? 'stacked' : 'oneline';
                 if (!stateObj.activeFilterModes || typeof stateObj.activeFilterModes !== 'object' || Array.isArray(stateObj.activeFilterModes)) {
                     stateObj.activeFilterModes = {};
@@ -20737,7 +20961,489 @@
                 }
             }
 
-            return { syncRefs, hasMerges, compute, applyGridContainer, placeCell };
+            function _normArrWeights(arr, key) {
+                if (!Array.isArray(arr) || !arr.length) return;
+                const n = arr.length;
+                const sum = arr.reduce((acc, x) => acc + (Number(x && x[key]) > 0 ? Number(x[key]) : 1), 0);
+                if (sum > 0) {
+                    arr.forEach(x => {
+                        if (!x) return;
+                        const w = Number(x[key]) > 0 ? Number(x[key]) : 1;
+                        x[key] = Math.round(((w / sum) * n) * 10000) / 10000;
+                    });
+                }
+            }
+
+            function _cloneFreshSub(makeFreshSub) {
+                if (typeof makeFreshSub === 'function') return makeFreshSub();
+                return {
+                    id: 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7),
+                    mapping: 'unmapped',
+                    label: '',
+                    labelPosition: 'hidden',
+                    flexWeight: 1,
+                    labelFontSize: 11,
+                    dataFontSize: 16,
+                    inlineLabelFontSize: 9,
+                    headerAlign: 'center',
+                    headerValign: 'middle',
+                    dataAlign: 'center',
+                    dataValign: 'middle',
+                    inlineLabelAlign: 'center',
+                    inlineLabelValign: 'middle'
+                };
+            }
+
+            function _rowXIntervals(subs) {
+                const ws = (subs || []).map(x => (Number(x && x.flexWeight) > 0 ? Number(x.flexWeight) : 1));
+                const sum = ws.reduce((a, b) => a + b, 0) || 1;
+                let acc = 0;
+                return (subs || []).map((sb, idx) => {
+                    const x0 = acc;
+                    acc = (idx === subs.length - 1) ? 100 : (acc + (ws[idx] / sum) * 100);
+                    return { idx, sb, x0, x1: acc };
+                });
+            }
+
+            // Align X-cuts across rows [rStart..rEnd] so every row has identical column track boundaries (0.0px shift)
+            function _alignBandXCuts(col, rStart, rEnd, makeFreshSub) {
+                const rawCuts = [0, 100];
+                const perRow = new Map();
+                for (let rp = rStart; rp <= rEnd; rp++) {
+                    const pl = col.pills[rp];
+                    if (!pl || !Array.isArray(pl.subdivisions)) continue;
+                    const ints = _rowXIntervals(pl.subdivisions);
+                    ints.forEach(it => { rawCuts.push(it.x0, it.x1); });
+                    perRow.set(rp, ints);
+                }
+                rawCuts.sort((a, b) => a - b);
+                const cuts = [0];
+                for (let i = 0; i < rawCuts.length; i++) {
+                    if (rawCuts[i] - cuts[cuts.length - 1] > 0.35) cuts.push(rawCuts[i]);
+                }
+                if (100 - cuts[cuts.length - 1] <= 0.35) cuts[cuts.length - 1] = 100;
+                else cuts.push(100);
+                const trackW = [];
+                for (let i = 0; i < cuts.length - 1; i++) trackW.push(Math.max(0.5, cuts[i + 1] - cuts[i]));
+                const nearCut = (x) => {
+                    let bi = 0, bd = Infinity;
+                    for (let i = 0; i < cuts.length; i++) {
+                        const d = Math.abs(cuts[i] - x);
+                        if (d < bd) { bd = d; bi = i; }
+                    }
+                    return bi;
+                };
+                // Map each row's subdivisions onto the unified cuts
+                const oldToNewCol = new Map();
+                for (let rp = rStart; rp <= rEnd; rp++) {
+                    const ints = perRow.get(rp);
+                    if (!ints) continue;
+                    const newSubs = [];
+                    for (let ti = 0; ti < trackW.length; ti++) {
+                        const mid = (cuts[ti] + cuts[ti + 1]) / 2;
+                        const hit = ints.find(it => mid >= it.x0 - 0.05 && mid <= it.x1 + 0.05);
+                        if (hit && hit.sb && !hit.sb.mergedInto && Math.abs(cuts[ti] - hit.x0) <= 0.45) {
+                            const cloned = JSON.parse(JSON.stringify(hit.sb));
+                            const origCs = Math.max(1, Math.round(Number(hit.sb.colSpan) || 1));
+                            const endHit = ints[Math.min(ints.length - 1, hit.idx + origCs - 1)] || hit;
+                            const endTi = Math.max(ti + 1, nearCut(endHit.x1));
+                            cloned.flexWeight = trackW[ti];
+                            if (endTi - ti > 1) cloned.colSpan = endTi - ti;
+                            else delete cloned.colSpan;
+                            delete cloned.mergedInto;
+                            delete cloned.mergedIntoId;
+                            newSubs.push(cloned);
+                            oldToNewCol.set(`${rp}:${hit.idx}`, { s: ti, cs: endTi - ti });
+                        } else {
+                            const blank = _cloneFreshSub(makeFreshSub);
+                            blank.flexWeight = trackW[ti];
+                            newSubs.push(blank);
+                        }
+                    }
+                    col.pills[rp].subdivisions = newSubs;
+                    _normArrWeights(col.pills[rp].subdivisions, 'flexWeight');
+                }
+                syncRefs(col);
+                return { cuts, trackW, oldToNewCol };
+            }
+
+            // Prompts no. 70 Stage 2 Item 3 (I-159): Reusable Split (side by side) & Stack (top/bottom) inside any box.
+            // Preserves exact row height & every neighbor's pixel rectangle to 0.0px!
+            function divideBox(col, pIdx, sIdx, mode, count, opts) {
+                const n = Math.max(2, Math.min(4, Math.round(Number(count) || 2)));
+                if (!col || !Array.isArray(col.pills) || !col.pills[pIdx]) return null;
+                syncRefs(col);
+                const origPill = col.pills[pIdx];
+                const sub = origPill.subdivisions && origPill.subdivisions[sIdx];
+                if (!sub || sub.mergedInto) return null;
+
+                const makeFreshSub = opts && opts.makeFreshSub;
+                const rs = Math.max(1, Math.round(Number(sub.rowSpan) || 1));
+                const cs = Math.max(1, Math.round(Number(sub.colSpan) || 1));
+                const origSnap = JSON.parse(JSON.stringify(sub));
+
+                // Find the connected vertical band of rows linked by rowSpan > 1 touching [pIdx .. pIdx+rs-1]
+                let bandStart = pIdx;
+                let bandEnd = Math.min(col.pills.length - 1, pIdx + rs - 1);
+                let expanded = true;
+                while (expanded) {
+                    expanded = false;
+                    for (let rp = 0; rp < col.pills.length; rp++) {
+                        const sArr = col.pills[rp] && col.pills[rp].subdivisions;
+                        if (!Array.isArray(sArr)) continue;
+                        for (let ss = 0; ss < sArr.length; ss++) {
+                            const sb = sArr[ss];
+                            if (!sb || sb.mergedInto) continue;
+                            const rSpan = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
+                            if (rSpan <= 1) continue;
+                            const rEnd = Math.min(col.pills.length - 1, rp + rSpan - 1);
+                            if (rp <= bandEnd && rEnd >= bandStart) {
+                                if (rp < bandStart) { bandStart = rp; expanded = true; }
+                                if (rEnd > bandEnd) { bandEnd = rEnd; expanded = true; }
+                            }
+                        }
+                    }
+                }
+
+                if (mode === 'split') {
+                    // Easy path: single row, no vertical merge anywhere in this row
+                    if (bandStart === bandEnd && rs === 1) {
+                        const subs = origPill.subdivisions;
+                        let totalW = 0;
+                        for (let cc = 0; cc < cs && (sIdx + cc) < subs.length; cc++) {
+                            totalW += (Number(subs[sIdx + cc].flexWeight) > 0 ? Number(subs[sIdx + cc].flexWeight) : 1);
+                        }
+                        const partW = totalW / n;
+                        const created = [];
+                        for (let i = 0; i < n; i++) {
+                            if (i === 0) {
+                                const first = JSON.parse(JSON.stringify(origSnap));
+                                first.flexWeight = partW;
+                                delete first.rowSpan;
+                                delete first.colSpan;
+                                delete first.mergedInto;
+                                delete first.mergedIntoId;
+                                created.push(first);
+                            } else {
+                                const emp = _cloneFreshSub(makeFreshSub);
+                                emp.flexWeight = partW;
+                                created.push(emp);
+                            }
+                        }
+                        subs.splice(sIdx, cs, ...created);
+                        _normArrWeights(subs, 'flexWeight');
+                        syncRefs(col);
+                        return { p: pIdx, s: sIdx, count: n, mode: 'split' };
+                    }
+
+                    // General path (vertical merges exist in band, or box itself has rowSpan > 1):
+                    // Align band X-cuts first so all rows in [bandStart..bandEnd] share identical column tracks
+                    const aligned = _alignBandXCuts(col, bandStart, bandEnd, makeFreshSub);
+                    const mapped = aligned.oldToNewCol.get(`${pIdx}:${sIdx}`);
+                    const tStart = mapped ? mapped.s : sIdx;
+                    const tCs = mapped ? mapped.cs : cs;
+                    const baseRowSubs = col.pills[pIdx].subdivisions;
+                    let totalW = 0;
+                    for (let cc = 0; cc < tCs && (tStart + cc) < baseRowSubs.length; cc++) {
+                        totalW += (Number(baseRowSubs[tStart + cc].flexWeight) > 0 ? Number(baseRowSubs[tStart + cc].flexWeight) : 1);
+                    }
+                    const partW = totalW / n;
+                    const deltaTracks = n - tCs;
+
+                    for (let rp = bandStart; rp <= bandEnd; rp++) {
+                        const rSubs = col.pills[rp].subdivisions;
+                        const insideTargetRows = (rp >= pIdx && rp < pIdx + rs);
+                        // For rows OUTSIDE target rows: adjust colSpan of any anchor that overlaps [tStart .. tStart+tCs-1]
+                        if (!insideTargetRows) {
+                            for (let ss = 0; ss < rSubs.length; ss++) {
+                                const sb = rSubs[ss];
+                                if (!sb || sb.mergedInto) continue;
+                                const sCs = Math.max(1, Math.round(Number(sb.colSpan) || 1));
+                                const sEnd = ss + sCs - 1;
+                                if (ss <= tStart && sEnd >= tStart + tCs - 1) {
+                                    // Anchor fully spans our replaced tracks -> extend/shrink its colSpan by deltaTracks
+                                    const nextCs = sCs + deltaTracks;
+                                    if (nextCs > 1) sb.colSpan = nextCs;
+                                    else delete sb.colSpan;
+                                }
+                            }
+                        }
+                        // Build replacement tracks for [tStart .. tStart+tCs-1] on row rp
+                        const repl = [];
+                        for (let i = 0; i < n; i++) {
+                            if (rp === pIdx) {
+                                if (i === 0) {
+                                    const first = JSON.parse(JSON.stringify(origSnap));
+                                    first.flexWeight = partW;
+                                    if (rs > 1) first.rowSpan = rs; else delete first.rowSpan;
+                                    delete first.colSpan;
+                                    delete first.mergedInto;
+                                    delete first.mergedIntoId;
+                                    repl.push(first);
+                                } else {
+                                    const emp = _cloneFreshSub(makeFreshSub);
+                                    emp.flexWeight = partW;
+                                    if (rs > 1) emp.rowSpan = rs;
+                                    repl.push(emp);
+                                }
+                            } else if (insideTargetRows) {
+                                const cov = _cloneFreshSub(makeFreshSub);
+                                cov.flexWeight = partW;
+                                repl.push(cov);
+                            } else {
+                                // Outside target rows: keep existing anchor if it started strictly inside [tStart]
+                                if (i === 0 && rSubs[tStart] && !rSubs[tStart].mergedInto) {
+                                    const keep = JSON.parse(JSON.stringify(rSubs[tStart]));
+                                    keep.flexWeight = partW;
+                                    const kCs = Math.max(1, Math.round(Number(keep.colSpan) || 1));
+                                    // If original box only covered [tStart..tStart+tCs-1], it now spans n tracks
+                                    if (kCs === tCs && n > 1) keep.colSpan = n;
+                                    repl.push(keep);
+                                } else {
+                                    const cov = _cloneFreshSub(makeFreshSub);
+                                    cov.flexWeight = partW;
+                                    repl.push(cov);
+                                }
+                            }
+                        }
+                        rSubs.splice(tStart, tCs, ...repl);
+                        _normArrWeights(rSubs, 'flexWeight');
+                    }
+                    syncRefs(col);
+                    return { p: pIdx, s: tStart, count: n, mode: 'split' };
+                }
+
+                if (mode === 'stack') {
+                    // Sub-case A: Box spans the ENTIRE width of its stack(s) & no vertical merges cross into/out of [pIdx..pIdx+rs-1]
+                    const spansFullWidth = (sIdx === 0 && cs >= origPill.subdivisions.length && bandStart === pIdx && bandEnd === pIdx + rs - 1);
+                    if (spansFullWidth) {
+                        let totalH = 0;
+                        for (let rr = 0; rr < rs; rr++) {
+                            totalH += (Number(col.pills[pIdx + rr].heightWeight) > 0 ? Number(col.pills[pIdx + rr].heightWeight) : 1);
+                        }
+                        const partH = totalH / n;
+                        const newPills = [];
+                        for (let i = 0; i < n; i++) {
+                            const sb = (i === 0) ? JSON.parse(JSON.stringify(origSnap)) : _cloneFreshSub(makeFreshSub);
+                            sb.flexWeight = 1;
+                            delete sb.rowSpan;
+                            delete sb.colSpan;
+                            delete sb.mergedInto;
+                            delete sb.mergedIntoId;
+                            newPills.push({ heightWeight: partH, subdivisions: [sb] });
+                        }
+                        col.pills.splice(pIdx, rs, ...newPills);
+                        _normArrWeights(col.pills, 'heightWeight');
+                        syncRefs(col);
+                        return { p: pIdx, s: 0, count: n, mode: 'stack' };
+                    }
+
+                    // Sub-case B (General): Box shares its row(s) with side neighbors (e.g. empty 29% | price 71%, or 3-box line, or joined box)!
+                    // If this column was previously rendered in Flexbox (no merges yet) and caller measured exact DOM box widths,
+                    // lock those exact visual ratios before entering CSS Grid so neighbors stay identical to 0.0px!
+                    const wasMergedBefore = hasMerges(col);
+                    if (!wasMergedBefore && opts && Array.isArray(opts.actualRowWidths) && opts.actualRowWidths.length === origPill.subdivisions.length) {
+                        const validW = opts.actualRowWidths.every(w => Number.isFinite(w) && w > 0);
+                        if (validW) {
+                            origPill.subdivisions.forEach((sb, idx) => { sb.flexWeight = opts.actualRowWidths[idx]; });
+                            _normArrWeights(origPill.subdivisions, 'flexWeight');
+                        }
+                    }
+                    // Align X-cuts across [bandStart..bandEnd] first so every row in the band shares the exact same column tracks.
+                    const aligned = _alignBandXCuts(col, bandStart, bandEnd, makeFreshSub);
+                    const mapped = aligned.oldToNewCol.get(`${pIdx}:${sIdx}`);
+                    const tStart = mapped ? mapped.s : sIdx;
+                    const tCs = mapped ? mapped.cs : cs;
+
+                    // Compute exact Y-intervals of existing rows [pIdx .. pIdx+rs-1] normalized to [0..100],
+                    // then union with new target cuts [0, 100/n, ..., 100] so EVERY neighbor keeps its exact pixel height!
+                    let totalH = 0;
+                    const rowHs = [];
+                    for (let rr = 0; rr < rs; rr++) {
+                        const hw = Number(col.pills[pIdx + rr].heightWeight) > 0 ? Number(col.pills[pIdx + rr].heightWeight) : 1;
+                        rowHs.push(hw);
+                        totalH += hw;
+                    }
+                    const oldYCuts = [0];
+                    let yAcc = 0;
+                    for (let rr = 0; rr < rs; rr++) {
+                        yAcc = (rr === rs - 1) ? 100 : (yAcc + (rowHs[rr] / totalH) * 100);
+                        oldYCuts.push(yAcc);
+                    }
+                    const targetYCuts = [0];
+                    for (let i = 1; i < n; i++) targetYCuts.push((i / n) * 100);
+                    targetYCuts.push(100);
+
+                    const rawYCuts = oldYCuts.concat(targetYCuts).sort((a, b) => a - b);
+                    const yCuts = [0];
+                    for (let i = 0; i < rawYCuts.length; i++) {
+                        if (rawYCuts[i] - yCuts[yCuts.length - 1] > 0.35) yCuts.push(rawYCuts[i]);
+                    }
+                    if (100 - yCuts[yCuts.length - 1] <= 0.35) yCuts[yCuts.length - 1] = 100;
+                    else yCuts.push(100);
+
+                    const newRowCount = yCuts.length - 1;
+                    const deltaRows = newRowCount - rs;
+                    const nearYCut = (y) => {
+                        let bi = 0, bd = Infinity;
+                        for (let i = 0; i < yCuts.length; i++) {
+                            const d = Math.abs(yCuts[i] - y);
+                            if (d < bd) { bd = d; bi = i; }
+                        }
+                        return bi;
+                    };
+
+                    // Snapshot existing anchors starting in [pIdx .. pIdx+rs-1] outside [tStart .. tStart+tCs-1]
+                    const existingOutsideAnchors = [];
+                    for (let rr = 0; rr < rs; rr++) {
+                        const rSubs = col.pills[pIdx + rr].subdivisions;
+                        for (let ss = 0; ss < rSubs.length; ss++) {
+                            if (ss >= tStart && ss < tStart + tCs) continue;
+                            const sb = rSubs[ss];
+                            if (!sb || sb.mergedInto) continue;
+                            const aRs = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
+                            const aCs = Math.max(1, Math.round(Number(sb.colSpan) || 1));
+                            const y0 = oldYCuts[rr];
+                            const endsInside = (rr + aRs <= rs);
+                            const newStartIdx = nearYCut(y0);
+                            const newEndIdx = endsInside ? nearYCut(oldYCuts[rr + aRs]) : newRowCount;
+                            const extraBelow = endsInside ? 0 : (rr + aRs - rs);
+                            existingOutsideAnchors.push({
+                                ss,
+                                newStartIdx,
+                                newRs: Math.max(1, (newEndIdx - newStartIdx) + extraBelow),
+                                aCs,
+                                snap: JSON.parse(JSON.stringify(sb))
+                            });
+                        }
+                    }
+
+                    // Adjust rowSpan of any anchor ABOVE pIdx that crosses into [pIdx .. pIdx+rs-1]
+                    for (let rp = bandStart; rp < pIdx; rp++) {
+                        const rSubs = col.pills[rp].subdivisions;
+                        for (let ss = 0; ss < rSubs.length; ss++) {
+                            const sb = rSubs[ss];
+                            if (!sb || sb.mergedInto) continue;
+                            const aRs = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
+                            if (rp + aRs > pIdx) {
+                                const overlapEnd = Math.min(rs, rp + aRs - pIdx);
+                                const mappedEnd = nearYCut(oldYCuts[overlapEnd]);
+                                const abovePart = pIdx - rp;
+                                const belowPart = Math.max(0, (rp + aRs) - (pIdx + rs));
+                                sb.rowSpan = Math.max(1, abovePart + mappedEnd + belowPart);
+                            }
+                        }
+                    }
+
+                    // Build the newRowCount pills replacing [pIdx .. pIdx+rs-1]
+                    const trackWeights = col.pills[pIdx].subdivisions.map(x => (Number(x.flexWeight) > 0 ? Number(x.flexWeight) : 1));
+                    const newPills = [];
+                    for (let nr = 0; nr < newRowCount; nr++) {
+                        const hw = totalH * ((yCuts[nr + 1] - yCuts[nr]) / 100);
+                        const subs = trackWeights.map(w => {
+                            const blank = _cloneFreshSub(makeFreshSub);
+                            blank.flexWeight = w;
+                            return blank;
+                        });
+                        newPills.push({ heightWeight: hw, subdivisions: subs });
+                    }
+
+                    // Place all outside neighbor anchors onto the new rows with exact height preserved!
+                    existingOutsideAnchors.forEach(a => {
+                        const dest = newPills[a.newStartIdx].subdivisions[a.ss];
+                        const keepW = dest.flexWeight;
+                        const cloned = JSON.parse(JSON.stringify(a.snap));
+                        cloned.flexWeight = keepW;
+                        if (a.newRs > 1) cloned.rowSpan = a.newRs; else delete cloned.rowSpan;
+                        if (a.aCs > 1) cloned.colSpan = a.aCs; else delete cloned.colSpan;
+                        delete cloned.mergedInto;
+                        delete cloned.mergedIntoId;
+                        newPills[a.newStartIdx].subdivisions[a.ss] = cloned;
+                    });
+
+                    // Place our N equal stacked target boxes in columns [tStart .. tStart+tCs-1]
+                    for (let i = 0; i < n; i++) {
+                        const r0 = nearYCut(targetYCuts[i]);
+                        const r1 = nearYCut(targetYCuts[i + 1]);
+                        const partRs = Math.max(1, r1 - r0);
+                        const partSub = (i === 0) ? JSON.parse(JSON.stringify(origSnap)) : _cloneFreshSub(makeFreshSub);
+                        partSub.flexWeight = trackWeights[tStart];
+                        if (partRs > 1) partSub.rowSpan = partRs; else delete partSub.rowSpan;
+                        if (tCs > 1) partSub.colSpan = tCs; else delete partSub.colSpan;
+                        delete partSub.mergedInto;
+                        delete partSub.mergedIntoId;
+                        newPills[r0].subdivisions[tStart] = partSub;
+                    }
+
+                    col.pills.splice(pIdx, rs, ...newPills);
+                    _normArrWeights(col.pills, 'heightWeight');
+                    syncRefs(col);
+                    return { p: pIdx, s: tStart, count: n, mode: 'stack', deltaRows };
+                }
+                return null;
+            }
+
+            // Reusable Move-to / Swap primitive (Prompts no. 70 Stage 2 Item 4d + future no. 71):
+            // Moves contents & settings from src into an empty dst, OR swaps two filled boxes while preserving exact grid geometry!
+            function moveOrSwapBox(columns, src, dst, opts) {
+                if (!Array.isArray(columns) || !src || !dst) return { ok: false, reason: 'Invalid target' };
+                if (src.c === dst.c && src.p === dst.p && src.s === dst.s) return { ok: false, reason: 'Same box' };
+                const srcSub = columns[src.c] && columns[src.c].pills[src.p] && columns[src.c].pills[src.p].subdivisions[src.s];
+                const dstSub = columns[dst.c] && columns[dst.c].pills[dst.p] && columns[dst.c].pills[dst.p].subdivisions[dst.s];
+                if (!srcSub || !dstSub || srcSub.mergedInto || dstSub.mergedInto) return { ok: false, reason: 'Box unavailable' };
+
+                const makeFreshSub = opts && opts.makeFreshSub;
+                const copyVisual = (target, from) => {
+                    const keepFw = target.flexWeight;
+                    const keepRs = target.rowSpan;
+                    const keepCs = target.colSpan;
+                    const keepId = target.id;
+                    Object.keys(target).forEach(k => delete target[k]);
+                    Object.keys(from).forEach(k => {
+                        if (k === 'flexWeight' || k === 'rowSpan' || k === 'colSpan' || k === 'mergedInto' || k === 'mergedIntoId') return;
+                        const v = from[k];
+                        target[k] = (v && typeof v === 'object') ? JSON.parse(JSON.stringify(v)) : v;
+                    });
+                    target.flexWeight = keepFw;
+                    if (!target.id) target.id = keepId;
+                    if (keepRs && keepRs > 1) target.rowSpan = keepRs;
+                    if (keepCs && keepCs > 1) target.colSpan = keepCs;
+                };
+
+                const srcSnap = JSON.parse(JSON.stringify(srcSub));
+                const dstIsEmpty = !dstSub.mapping || dstSub.mapping === 'unmapped';
+                if (dstIsEmpty) {
+                    const emptyReplacement = _cloneFreshSub(makeFreshSub);
+                    copyVisual(dstSub, srcSnap);
+                    copyVisual(srcSub, emptyReplacement);
+                    return { ok: true, swapped: false };
+                } else {
+                    const dstSnap = JSON.parse(JSON.stringify(dstSub));
+                    copyVisual(dstSub, srcSnap);
+                    copyVisual(srcSub, dstSnap);
+                    return { ok: true, swapped: true };
+                }
+            }
+
+            // Reusable Stack-band dashed overlay renderer for CSS Grid merged columns (Item 4a/4b: 0px layout shift)
+            function renderStackOverlays(colEl, layout) {
+                if (!colEl || !layout || !layout.hasMerges || !Array.isArray(layout.rowTracks)) return;
+                const sum = layout.rowTracks.reduce((a, b) => a + b, 0) || 1;
+                let acc = 0;
+                layout.rowTracks.forEach((rw, idx) => {
+                    const topPct = (acc / sum) * 100;
+                    const hPct = (rw / sum) * 100;
+                    acc += rw;
+                    const band = document.createElement('div');
+                    band.className = 'cew-stack-band-overlay';
+                    band.setAttribute('data-stack-band', String(idx));
+                    band.style.top = `calc(${topPct.toFixed(4)}% + 1px)`;
+                    band.style.height = `calc(${hPct.toFixed(4)}% - 2px)`;
+                    colEl.appendChild(band);
+                });
+            }
+
+            return { syncRefs, hasMerges, compute, applyGridContainer, placeCell, divideBox, moveOrSwapBox, renderStackOverlays };
         })();
 
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
@@ -21055,6 +21761,7 @@
                     hdrMerge.cells.forEach(cellSpec => {
                         appendHeaderSubCell(headerCell, cellSpec.pIdx, cellSpec.sIdx, cellSpec.sub, cellSpec.hasLeftBorder, cellSpec.hasTopBorder, cellSpec);
                     });
+                    window.ColumnGridMerge.renderStackOverlays(headerCell, hdrMerge);
                 } else {
                     // Generate dynamic vertical stacked Pills (unchanged flex path when no merged boxes exist)
                     let visibleHeaderPillCount = 0;
@@ -21447,8 +22154,9 @@
                                 }
                                 formattedValue = `<span class="${bColorClass}">${displayValue}</span>`;
                             } else if (sub.mapping === "unmapped") {
-                                // Prompts no. 69 Item 4a: empty box shows nothing with Edit OFF, faint '+ choose' with Edit ON
-                                formattedValue = `<span class="cew-empty-placeholder">+ choose</span>`;
+                                // Prompts no. 69 Item 4a + no. 70 Item 4c: empty box shows nothing with Edit OFF, clear '+' / '+ choose' with Edit ON
+                                subCell.setAttribute('data-is-empty-box', '1');
+                                formattedValue = `<span class="cew-empty-placeholder"><span class="cew-empty-plus">+</span><span class="cew-empty-word"> choose</span></span>`;
                             } else if (displayValue === undefined) {
                                 formattedValue = `<span class="text-slate-100 font-medium leading-tight text-center truncate max-w-full"></span>`;
                             } else {
@@ -21717,6 +22425,7 @@
                         dataMerge.cells.forEach(cellSpec => {
                             appendDataSubCell(dataCell, cellSpec.pIdx, cellSpec.sIdx, cellSpec.sub, cellSpec.hasLeftBorder, cellSpec.hasTopBorder, cellSpec);
                         });
+                        window.ColumnGridMerge.renderStackOverlays(dataCell, dataMerge);
                     } else {
                         // Stack Pills vertically (unchanged flex path when no merged boxes exist)
                         let visibleDataPillCount = 0;
@@ -25089,6 +25798,12 @@
 
         (function () {
             const UNDO_LIMIT = 60;
+            const GRID_LINES_STORAGE_KEY = 'changeout_edit_grid_lines_v1';
+            let _initGridLines = true;
+            try {
+                const rawGl = localStorage.getItem(GRID_LINES_STORAGE_KEY);
+                if (rawGl === '0' || rawGl === 'false') _initGridLines = false;
+            } catch (e) { }
             const cewState = {
                 editArea: 'card',    // 'card' | 'top'
                 topPicked: ['btn_bell'],
@@ -25109,7 +25824,10 @@
                 textUndoTimer: null,
                 textUndoPending: false,
                 geomLoadedDev: null,
-                editStartBaseline: null
+                editStartBaseline: null,
+                divideCount: 2,      // 2 | 3 | 4 (Prompts no. 70 Item 3b)
+                gridLinesOn: _initGridLines, // ON by default, remembered (Item 4f)
+                moveToSource: null   // { c, p, s } when 'Move to ...' tap mode is active (Item 4d)
             };
             window._cardEditState = cewState;
 
@@ -25371,14 +26089,14 @@
                     return `Top bar · ${m ? m.label : 'Item'}`;
                 }
                 const picks = _ensureValidPicked();
-                if (cewState.scope === 'card') return 'Whole card';
+                if (cewState.scope === 'card') return 'Whole row';
                 if (cewState.scope === 'column') {
                     if (picks.length > 1) return `${picks.length} columns`;
                     return `Column ${picks[0].c + 1}`;
                 }
                 if (cewState.scope === 'line') {
-                    if (picks.length > 1) return `${picks.length} lines`;
-                    return `Column ${picks[0].c + 1} \u00b7 Line ${picks[0].p + 1}`;
+                    if (picks.length > 1) return `${picks.length} stacks`;
+                    return `Column ${picks[0].c + 1} \u00b7 Stack ${picks[0].p + 1}`;
                 }
                 if (picks.length > 1) return `${picks.length} boxes`;
                 const p0 = picks[0];
@@ -25609,6 +26327,7 @@
                             <span id="cew-picked-title" class="text-xs font-extrabold tracking-wide truncate">Box</span>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" id="cew-grid-lines-btn" data-cew-grid-lines="1" class="px-1.5 py-0.5 rounded text-[11px] font-bold border cursor-pointer transition-colors shrink-0" aria-pressed="true" title="Show or hide dashed edit grid lines">Grid lines</button>
                             <button type="button" id="cew-undo-btn" class="px-1.5 py-0.5 rounded text-[11px] font-bold border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 disabled:opacity-35 cursor-pointer" title="Undo">&#8630; Undo</button>
                             <button type="button" id="cew-mini-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-extrabold cursor-pointer" title="Small" aria-label="Small">&minus;</button>
                             <button type="button" id="cew-big-btn" class="w-6 h-6 rounded flex items-center justify-center border border-slate-600/70 bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-extrabold cursor-pointer" title="Big" aria-label="Big">&#9633;</button>
@@ -25739,6 +26458,15 @@
                 resizer.addEventListener('pointerup', endResize);
                 resizer.addEventListener('pointercancel', endResize);
 
+                win.querySelector('#cew-grid-lines-btn').addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    cewState.gridLinesOn = !cewState.gridLinesOn;
+                    try { localStorage.setItem(GRID_LINES_STORAGE_KEY, cewState.gridLinesOn ? '1' : '0'); } catch (e) { }
+                    window.syncCardEditSelectionHighlights();
+                    const bEl = win.querySelector('#cew-body');
+                    window.refreshCardEditWindowUI({ preserveScrollTop: bEl ? bEl.scrollTop : 0 });
+                });
                 win.querySelector('#cew-undo-btn').addEventListener('click', (ev) => {
                     ev.preventDefault();
                     ev.stopPropagation();
@@ -26968,6 +27696,137 @@
                 window.syncCardEditSelectionHighlights();
             }
 
+            // === Prompts no. 70 Stage 2 Item 3 (I-159): Split (side by side) & Stack (top/bottom) inside a box ===
+            function _evaluateDivideBox(mode, count) {
+                const n = Math.max(2, Math.min(4, Math.round(Number(count) || cewState.divideCount || 2)));
+                if (cewState.scope !== 'box') {
+                    return { ok: false, reason: 'Switch to Box to divide a box' };
+                }
+                const picks = _ensureValidPicked();
+                if (picks.length !== 1) {
+                    return { ok: false, reason: 'Pick one box to divide' };
+                }
+                const pk = picks[0];
+                const col = appState.columns[pk.c];
+                const sub = _getSub(pk.c, pk.p, pk.s);
+                if (!col || !sub || sub.mergedInto) {
+                    return { ok: false, reason: 'Pick one box to divide' };
+                }
+                // Measure rendered pixel dimensions of this box on the current screen (Item 3f: >= 24px wide, >= 14px high)
+                const grid = document.getElementById('canvasGrid');
+                const rowIdx = cewState.lastRow >= 0 ? cewState.lastRow : 0;
+                const cellEl = grid
+                    ? (grid.querySelector(`[data-edit-cell="${pk.c}:${pk.p}:${pk.s}"][data-edit-row="${rowIdx}"]`)
+                        || grid.querySelector(`[data-edit-cell="${pk.c}:${pk.p}:${pk.s}"]`))
+                    : null;
+                if (cellEl) {
+                    const rect = cellEl.getBoundingClientRect();
+                    if (mode === 'split' && rect.width > 0 && (rect.width / n) < 24) {
+                        return { ok: false, reason: `Too narrow to split into ${n} (${Math.floor(rect.width / n)} px each)` };
+                    }
+                    if (mode === 'stack' && rect.height > 0 && (rect.height / n) < 14) {
+                        return { ok: false, reason: `Too short to stack into ${n} (${Math.floor(rect.height / n)} px each)` };
+                    }
+                }
+                return { ok: true, c: pk.c, p: pk.p, s: pk.s, n, mode };
+            }
+
+            function _arrangeDivideBox(mode) {
+                const n = Math.max(2, Math.min(4, Math.round(Number(cewState.divideCount) || 2)));
+                const ev = _evaluateDivideBox(mode, n);
+                if (!ev.ok) {
+                    cewState.arrangeMsg = ev.reason;
+                    window.refreshCardEditWindowUI();
+                    return;
+                }
+                const col = appState.columns[ev.c];
+                if (!col || !window.ColumnGridMerge || typeof window.ColumnGridMerge.divideBox !== 'function') return;
+                _pushUndoSnapshot();
+                cewState.arrangeMsg = '';
+                cewState.pendingJoin = null;
+                cewState.moveToSource = null;
+                cewState.justAddedSubId = null;
+                const actualRowWidths = _measureDomBoxWidths(ev.c, ev.p);
+                const res = window.ColumnGridMerge.divideBox(col, ev.p, ev.s, mode, n, {
+                    actualRowWidths,
+                    makeFreshSub: () => {
+                        const fresh = _makeFreshSub();
+                        delete fresh._isNew;
+                        return fresh;
+                    }
+                });
+                if (res) {
+                    _pickSingleSub(ev.c, res.p, res.s);
+                }
+                _commitLayoutChange();
+                window.syncCardEditSelectionHighlights();
+            }
+
+            // === Prompts no. 70 Stage 2 Item 4d (I-163): Move to ... tap-to-move / tap-to-swap ===
+            function _startMoveToMode() {
+                if (cewState.moveToSource) {
+                    _cancelMoveToMode();
+                    return;
+                }
+                const picks = _ensureValidPicked();
+                const pk = picks[0];
+                const sub = pk ? _getSub(pk.c, pk.p, pk.s) : null;
+                if (!pk || !sub || !_subHasContents(sub)) {
+                    cewState.arrangeMsg = 'Pick a box with contents first';
+                    window.refreshCardEditWindowUI();
+                    return;
+                }
+                cewState.scope = 'box';
+                cewState.multi = false;
+                cewState.pendingJoin = null;
+                cewState.moveToSource = { c: pk.c, p: pk.p, s: pk.s };
+                cewState.arrangeMsg = '';
+                window.syncCardEditSelectionHighlights();
+                window.refreshCardEditWindowUI();
+            }
+
+            function _cancelMoveToMode() {
+                if (!cewState.moveToSource) return;
+                cewState.moveToSource = null;
+                window.syncCardEditSelectionHighlights();
+                window.refreshCardEditWindowUI();
+            }
+
+            function _executeMoveToTarget(c, p, s, rowIdx) {
+                const src = cewState.moveToSource;
+                if (!src) return false;
+                if (src.c === c && src.p === p && src.s === s) {
+                    _cancelMoveToMode();
+                    return true;
+                }
+                if (!window.ColumnGridMerge || typeof window.ColumnGridMerge.moveOrSwapBox !== 'function') {
+                    _cancelMoveToMode();
+                    return false;
+                }
+                _pushUndoSnapshot();
+                const res = window.ColumnGridMerge.moveOrSwapBox(appState.columns, src, { c, p, s }, {
+                    makeFreshSub: () => {
+                        const fresh = _makeFreshSub();
+                        delete fresh._isNew;
+                        return fresh;
+                    }
+                });
+                cewState.moveToSource = null;
+                if (res && res.ok) {
+                    cewState.lastRow = Number.isFinite(Number(rowIdx)) ? Number(rowIdx) : (cewState.lastRow || 0);
+                    _pickSingleSub(c, p, s);
+                    _commitLayoutChange();
+                    window.syncCardEditSelectionHighlights();
+                    if (typeof showToast === 'function') {
+                        showToast(res.swapped ? 'Swapped boxes' : 'Moved box contents');
+                    }
+                    return true;
+                }
+                window.syncCardEditSelectionHighlights();
+                window.refreshCardEditWindowUI();
+                return false;
+            }
+
             function _getArrangeGuardInfo() {
                 const picks = _ensureValidPicked();
                 const pk = picks[0];
@@ -26987,10 +27846,10 @@
                 let addBesideReason = '';
                 if (isJoined && rs > 1) {
                     addBesideOk = false;
-                    addBesideReason = 'Split this joined box first to add beside it';
+                    addBesideReason = 'Undo join on this box first to add beside it';
                 } else if (lineHasVertMerge) {
                     addBesideOk = false;
-                    addBesideReason = 'Split the joined box in these lines first';
+                    addBesideReason = 'Undo join on the joined box in these stacks first';
                 }
 
                 let addBelowOk = !isCardScope && !isColScope;
@@ -26998,7 +27857,7 @@
                 const belowBoundary = pk ? (pk.p + (isJoined ? rs : 1)) : 1;
                 if (col && _hasMergeCrossingBoundary(col, belowBoundary)) {
                     addBelowOk = false;
-                    addBelowReason = 'Split the joined box first to add a line here';
+                    addBelowReason = 'Undo join on the joined box first to add a stack here';
                 }
 
                 let canLeft = !isCardScope && (isColScope ? pk.c > 0 : (isLineScope ? pk.c > 0 : (pk.s > 0 || pk.c > 0)));
@@ -27009,39 +27868,39 @@
 
                 if (isLineScope && lineHasVertMerge) {
                     canUp = canDown = canLeft = canRight = false;
-                    moveReason = 'Split the joined box first to move this line';
+                    moveReason = 'Undo join on the joined box first to move this stack';
                 } else if (isLineScope && col) {
                     if (canUp && _lineTouchesVerticalMerge(col, pk.p - 1)) {
                         canUp = false;
-                        moveReason = 'Split the joined box first to move past it';
+                        moveReason = 'Undo join on the joined box first to move past it';
                     }
                     if (canDown && _lineTouchesVerticalMerge(col, pk.p + 1)) {
                         canDown = false;
-                        moveReason = 'Split the joined box first to move past it';
+                        moveReason = 'Undo join on the joined box first to move past it';
                     }
                 } else if (!isCardScope && !isColScope && !isLineScope) {
                     if (isJoined) {
                         canUp = canDown = canLeft = canRight = false;
-                        moveReason = 'Split this joined box first to move it';
+                        moveReason = 'Undo join on this box first to move it';
                     } else if (lineHasVertMerge) {
                         canUp = canDown = false;
-                        moveReason = 'Split the joined box first to move out of these lines';
+                        moveReason = 'Undo join on the joined box first to move out of these stacks';
                         if (pk.s === 0) canLeft = false;
                         else if (pill && pill.subdivisions[pk.s - 1] && (_isSubJoined(pill.subdivisions[pk.s - 1]) || pill.subdivisions[pk.s - 1].mergedInto)) canLeft = false;
                         if (pill && pk.s >= pill.subdivisions.length - 1) canRight = false;
                         else if (pill && pill.subdivisions[pk.s + 1] && (_isSubJoined(pill.subdivisions[pk.s + 1]) || pill.subdivisions[pk.s + 1].mergedInto)) canRight = false;
                     } else if (pill) {
                         if (pk.s > 0 && pill.subdivisions[pk.s - 1] && (_isSubJoined(pill.subdivisions[pk.s - 1]) || pill.subdivisions[pk.s - 1].mergedInto)) {
-                            canLeft = false; moveReason = 'Split the joined box first';
+                            canLeft = false; moveReason = 'Undo join on the joined box first';
                         }
                         if (pk.s < pill.subdivisions.length - 1 && pill.subdivisions[pk.s + 1] && (_isSubJoined(pill.subdivisions[pk.s + 1]) || pill.subdivisions[pk.s + 1].mergedInto)) {
-                            canRight = false; moveReason = 'Split the joined box first';
+                            canRight = false; moveReason = 'Undo join on the joined box first';
                         }
                         if (pill.subdivisions.length === 1 && pk.p > 0 && _lineTouchesVerticalMerge(col, pk.p - 1)) {
-                            canUp = false; moveReason = 'Split the joined box first';
+                            canUp = false; moveReason = 'Undo join on the joined box first';
                         }
                         if (pill.subdivisions.length === 1 && pk.p < col.pills.length - 1 && _lineTouchesVerticalMerge(col, pk.p + 1)) {
-                            canDown = false; moveReason = 'Split the joined box first';
+                            canDown = false; moveReason = 'Undo join on the joined box first';
                         }
                     }
                 }
@@ -27050,17 +27909,17 @@
                 let joinAboveReason = '';
                 if (canJoinAbove && (isJoined || lineHasVertMerge || (col && _lineTouchesVerticalMerge(col, pk.p - 1)))) {
                     canJoinAbove = false;
-                    joinAboveReason = 'Split the joined box first';
+                    joinAboveReason = 'Undo join on the joined box first';
                 }
 
                 let removeOk = true;
                 let removeReason = '';
                 if (isLineScope && lineHasVertMerge) {
                     removeOk = false;
-                    removeReason = 'Split the joined box first to remove this line';
+                    removeReason = 'Undo join on the joined box first to remove this stack';
                 } else if (cewState.scope === 'box') {
                     if (isJoined && rs > 1 && col) {
-                        // Allow removing a full-width multi-line joined box (no boxes beside it on its lines); block if neighbors sit beside it
+                        // Allow removing a full-width multi-stack joined box (no boxes beside it on its stacks); block if neighbors sit beside it
                         let hasSideNeighbor = false;
                         for (let rr = 0; rr < rs; rr++) {
                             const rSubs = col.pills[pk.p + rr] && col.pills[pk.p + rr].subdivisions;
@@ -27068,7 +27927,7 @@
                         }
                         if (hasSideNeighbor) {
                             removeOk = false;
-                            removeReason = 'Split this joined box first to remove it';
+                            removeReason = 'Undo join on this box first to remove it';
                         }
                     } else if (!isJoined && lineHasVertMerge) {
                         removeOk = false;
@@ -27781,7 +28640,7 @@
                 const k = cewState.activeMiniKey || 'fontSize';
                 if (k === 'cardHeight') {
                     return {
-                        label: 'Card height', unit: 'px', step: 5,
+                        label: 'Row height', unit: 'px', step: 5,
                         val: String(appState.universalHeight || 160),
                         onMinus: () => _applyCardHeightDelta(-5),
                         onPlus: () => _applyCardHeightDelta(5),
@@ -27834,7 +28693,7 @@
                     });
                     const u = _uniformOrMixed(vals);
                     return {
-                        label: 'Line height %', unit: '%', step: 1,
+                        label: 'Stack height %', unit: '%', step: 1,
                         val: u.mixed ? '' : _fmtPctNum(u.value), mixed: u.mixed,
                         onMinus: () => _applyLineSharePct(-1, false),
                         onPlus: () => _applyLineSharePct(1, false),
@@ -27852,7 +28711,7 @@
                 }
                 if (k === 'rowGap') {
                     return {
-                        label: 'Card gap', unit: 'px', step: 1,
+                        label: 'Row gap', unit: 'px', step: 1,
                         val: String(appState.rowGap || 0),
                         onMinus: () => _applyRowGapDelta(-1),
                         onPlus: () => _applyRowGapDelta(1),
@@ -27877,10 +28736,13 @@
                 }
                 const grid = document.getElementById('canvasGrid');
                 if (grid) {
-                    grid.querySelectorAll('.edit-pick-primary, .edit-pick-mirror, .edit-piece-picked').forEach(el => {
-                        el.classList.remove('edit-pick-primary', 'edit-pick-mirror', 'edit-piece-picked');
+                    grid.querySelectorAll('.edit-pick-primary, .edit-pick-mirror, .edit-piece-picked, .cew-moveto-src').forEach(el => {
+                        el.classList.remove('edit-pick-primary', 'edit-pick-mirror', 'edit-piece-picked', 'cew-moveto-src');
                     });
+                    grid.querySelectorAll('[data-edit-active-card="1"]').forEach(el => el.removeAttribute('data-edit-active-card'));
                 }
+                document.body.classList.toggle('cew-grid-lines-on', !!(window.CARD_EDIT_MODE && cewState.gridLinesOn));
+                document.body.classList.toggle('cew-moveto-active', !!(window.CARD_EDIT_MODE && cewState.moveToSource));
                 if (!window.CARD_EDIT_MODE) return;
                 if (cewState.editArea === 'top') {
                     const topIds = _ensureTopPickedValid();
@@ -27895,23 +28757,45 @@
                 const picks = _ensureValidPicked();
                 const primaryRow = cewState.lastRow >= 0 ? cewState.lastRow : 0;
 
+                // Mark active card (4c: empty '+' clear on working card, paler on mirrors) & compact '+' on small boxes
+                const activeCardEl = grid.querySelector(`[data-edit-card-row="${primaryRow}"]`);
+                if (activeCardEl) activeCardEl.setAttribute('data-edit-active-card', '1');
+                grid.querySelectorAll('[data-edit-cell][data-is-empty-box="1"]').forEach(el => {
+                    const r = el.getBoundingClientRect();
+                    if (r.width > 0 && (r.width < 72 || r.height < 26)) {
+                        el.setAttribute('data-small-empty-box', '1');
+                    } else {
+                        el.removeAttribute('data-small-empty-box');
+                    }
+                });
+
+                // Highlight Move-to source box if active (4d)
+                if (cewState.moveToSource) {
+                    const sk = `${cewState.moveToSource.c}:${cewState.moveToSource.p}:${cewState.moveToSource.s}`;
+                    grid.querySelectorAll(`[data-edit-cell="${sk}"]`).forEach(el => {
+                        if (Number(el.getAttribute('data-edit-row')) === primaryRow) el.classList.add('cew-moveto-src');
+                    });
+                }
+
                 const markPickedPieces = () => {
                     const targetSubs = _getTargetSubs();
                     const keySet = new Set(targetSubs.map(({ c, p, s }) => `${c}:${p}:${s}`));
                     if (cewState.target === 'header') {
                         grid.querySelectorAll('[data-edit-header-cell]').forEach(el => {
                             if (!keySet.has(el.getAttribute('data-edit-header-cell'))) return;
-                            const hWord = el.querySelector('.header-label-text') || el;
-                            hWord.classList.add('edit-piece-picked');
+                            const hWord = el.querySelector('.header-label-text');
+                            if (hWord && (hWord.textContent || '').trim()) hWord.classList.add('edit-piece-picked');
                         });
                         return;
                     }
                     grid.querySelectorAll('[data-edit-cell]').forEach(el => {
                         if (!keySet.has(el.getAttribute('data-edit-cell'))) return;
                         if (Number(el.getAttribute('data-edit-row')) !== primaryRow) return;
+                        // Item 4e: An empty picked box must NOT show a tiny dashed square around nothing!
+                        if (el.getAttribute('data-is-empty-box') === '1') return;
                         if (cewState.target === 'label') {
-                            const lblSpan = el.querySelector('.grid-label-slot span') || el.querySelector('.grid-label-slot');
-                            if (lblSpan) lblSpan.classList.add('edit-piece-picked');
+                            const lblSpan = el.querySelector('.grid-label-slot span');
+                            if (lblSpan && (lblSpan.textContent || '').trim()) lblSpan.classList.add('edit-piece-picked');
                         } else {
                             const ds = el.querySelector('.grid-data-slot');
                             if (!ds) return;
@@ -27919,9 +28803,7 @@
                                 || ds.querySelector('.grid-price-value')
                                 || ds.querySelector('.furnace-listing-cell')
                                 || ds.querySelector('span:not(.cew-empty-placeholder)')
-                                || ds.querySelector('a')
-                                || ds.querySelector('.cew-empty-placeholder')
-                                || ds;
+                                || ds.querySelector('a');
                             if (inner) inner.classList.add('edit-piece-picked');
                         }
                     });
@@ -28051,6 +28933,14 @@
 
             window.handleCardEditPick = function (c, p, s, rowIdx, isHeader, ev) {
                 if (!window.CARD_EDIT_MODE) return;
+                // Prompts no. 70 Item 4d: If 'Move to ...' tap mode is active, tapping any box moves (empty) or swaps (filled)!
+                if (cewState.moveToSource) {
+                    if (!isHeader) {
+                        _executeMoveToTarget(c, p, s, rowIdx);
+                        return;
+                    }
+                    _cancelMoveToMode();
+                }
                 cewState.pendingJoin = null;
                 const wasCardArea = cewState.editArea === 'card';
                 const prevFirst = (wasCardArea && cewState.picked && cewState.picked.length === 1) ? cewState.picked[0] : null;
@@ -28086,6 +28976,13 @@
                     cewState.picked = [{ c, p, s, row: r }];
                 }
 
+                // Item 4c: Tapping an empty box (single-box pick, not Pick several, and not deliberately in Arrange) opens Contents so Dan V can choose what it shows
+                const tappedSub = _getSub(c, p, s);
+                const tappedIsEmpty = !!(tappedSub && (!tappedSub.mapping || tappedSub.mapping === 'unmapped'));
+                if (!cewState.multi && !isHeader && cewState.scope === 'box' && tappedIsEmpty && !sameBoxAlreadyPicked && cewState.half !== 'arrange') {
+                    cewState.half = 'contents';
+                }
+
                 // Item 1a / 1e / 1g: Pick the piece itself when not in Pick several
                 if (ev && !cewState.multi) {
                     const hitPiece = _detectClickedPiece(ev, isHeader);
@@ -28116,6 +29013,7 @@
             window.undoCardEditChange = function () {
                 if (!cewState.undoStack.length) return;
                 cewState.pendingJoin = null;
+                cewState.moveToSource = null;
                 cewState.arrangeMsg = '';
                 const raw = cewState.undoStack.pop();
                 try {
@@ -28162,6 +29060,11 @@
                 const titleEl = win.querySelector('#cew-picked-title');
                 if (titleEl) titleEl.textContent = _getSelectionTitle();
 
+                const gridLinesBtnHdr = win.querySelector('#cew-grid-lines-btn');
+                if (gridLinesBtnHdr) {
+                    gridLinesBtnHdr.setAttribute('aria-pressed', cewState.gridLinesOn ? 'true' : 'false');
+                    gridLinesBtnHdr.className = `px-1.5 py-0.5 rounded text-[11px] font-bold border cursor-pointer transition-colors shrink-0 ${cewState.gridLinesOn ? 'bg-amber-600/30 border-amber-400/70 text-amber-200' : 'bg-slate-800/80 border-slate-600/70 text-slate-400 hover:bg-slate-700'}`;
+                }
                 const undoBtn = win.querySelector('#cew-undo-btn');
                 if (undoBtn) {
                     undoBtn.disabled = cewState.undoStack.length === 0;
@@ -28547,9 +29450,9 @@
                     pickersEl.innerHTML = `
                         <div class="cew-seg" role="group" aria-label="Pick size">
                             <button type="button" class="cew-seg-btn ${cewState.scope === 'box' ? 'is-active' : ''}" data-cew-scope="box">Box</button>
-                            <button type="button" class="cew-seg-btn ${cewState.scope === 'line' ? 'is-active' : ''}" data-cew-scope="line">Line</button>
+                            <button type="button" class="cew-seg-btn ${cewState.scope === 'line' ? 'is-active' : ''}" data-cew-scope="line">Stack</button>
                             <button type="button" class="cew-seg-btn ${cewState.scope === 'column' ? 'is-active' : ''}" data-cew-scope="column">Column</button>
-                            <button type="button" class="cew-seg-btn ${cewState.scope === 'card' ? 'is-active' : ''}" data-cew-scope="card">Whole card</button>
+                            <button type="button" class="cew-seg-btn ${cewState.scope === 'card' ? 'is-active' : ''}" data-cew-scope="card">Whole row</button>
                         </div>
                         <div class="flex items-center justify-between gap-2">
                             <button type="button" id="cew-multi-btn" class="px-2 py-1 rounded-md text-[11px] font-extrabold border cursor-pointer transition-colors shrink-0 ${cewState.multi ? 'bg-cyan-600 border-cyan-400 text-white' : 'bg-slate-800 border-slate-600 text-slate-300'}" aria-pressed="${cewState.multi ? 'true' : 'false'}">
@@ -28572,174 +29475,36 @@
 
                 let html = '';
                 if (cewState.half === 'box') {
+                    // Prompts no. 70 Item 5 (I-162): Order from big to small:
+                    // 1) Row height (px), 2) Column width (% of row / px), 3) Stack height (% of row), 4) Box width (% of stack), then Gaps & Column style.
                     html += `<div class="flex flex-col gap-2" data-cew-panel="box">`;
 
-                    if (cewState.scope === 'box' && firstCol && firstCol.pills[firstPick.p]) {
-                        const curPill = firstCol.pills[firstPick.p];
-                        const sList = curPill.subdivisions || [];
-                        const boxPcts = _formatPctsSum100(_weightsToRawPcts(sList.map(x => x.flexWeight)));
-                        const boxPxs = _measureDomBoxWidths(firstPick.c, firstPick.p);
-                        const pickedBoxSet = new Set(subs.filter(x => x.c === firstPick.c && x.p === firstPick.p).map(x => x.s));
-                        const uBoxPct = _uniformOrMixed(subs.map(({ c, p, s, sub }) => {
-                            const pl = appState.columns[c] && appState.columns[c].pills[p];
-                            if (!pl) return 100;
-                            const pcts = _formatPctsSum100(_weightsToRawPcts(pl.subdivisions.map(x => x.flexWeight)));
-                            const cs = Math.max(1, Math.round(Number(sub && sub.colSpan) || 1));
-                            let sum = 0;
-                            for (let cc = 0; cc < cs && (s + cc) < pcts.length; cc++) sum += pcts[s + cc];
-                            return Math.round(sum * 10) / 10;
-                        }));
-                        const bPill = baseSt && baseSt.columns[firstPick.c] && baseSt.columns[firstPick.c].pills[firstPick.p];
-                        const bBoxPct = (bPill && bPill.subdivisions && bPill.subdivisions[firstPick.s])
-                            ? _formatPctsSum100(_weightsToRawPcts(bPill.subdivisions.map(x => x.flexWeight)))[firstPick.s]
-                            : null;
-                        const boxPctChanged = subs.some(({ c, p, s, sub }) => {
-                            const pl = appState.columns[c] && appState.columns[c].pills[p];
-                            const bp = baseSt && baseSt.columns[c] && baseSt.columns[c].pills[p];
-                            if (!pl || !bp || !pl.subdivisions || !bp.subdivisions || pl.subdivisions.length !== bp.subdivisions.length) return false;
-                            const curPcts = _formatPctsSum100(_weightsToRawPcts(pl.subdivisions.map(x => x.flexWeight)));
-                            const basPcts = _formatPctsSum100(_weightsToRawPcts(bp.subdivisions.map(x => x.flexWeight)));
-                            const cs = Math.max(1, Math.round(Number(sub && sub.colSpan) || 1));
-                            let cSum = 0, bSum = 0;
-                            for (let cc = 0; cc < cs && (s + cc) < curPcts.length; cc++) {
-                                cSum += curPcts[s + cc];
-                                bSum += basPcts[s + cc];
-                            }
-                            return Math.abs(cSum - bSum) > 0.25;
-                        });
-                        const canStepBoxPct = subs.some(({ c, p }) => {
-                            const pl = appState.columns[c] && appState.columns[c].pills[p];
-                            if (!pl || !pl.subdivisions) return false;
-                            const visCount = pl.subdivisions.filter(sb => !sb.mergedInto).length;
-                            if (visCount <= 1) return false;
-                            const pickedInLine = new Set(subs.filter(x => x.c === c && x.p === p).map(x => x.s));
-                            return pickedInLine.size < visCount;
-                        });
-                        const boxChips = [];
-                        for (let idx = 0; idx < sList.length; idx++) {
-                            const sb = sList[idx];
-                            if (!sb) continue;
-                            if (sb.mergedInto && sb.mergedInto.p === firstPick.p) continue; // Covered horizontally on this same line
-                            let chipSub = sb, chipP = firstPick.p, chipS = idx, spanC = Math.max(1, Math.round(Number(sb.colSpan) || 1));
-                            if (sb.mergedInto && sb.mergedInto.p < firstPick.p) {
-                                // Covered vertically by a joined box from an upper line: show its anchor once across its colSpan
-                                const anc = _getSub(firstPick.c, sb.mergedInto.p, sb.mergedInto.s);
-                                if (anc && sb.mergedInto.s === idx) {
-                                    chipSub = anc;
-                                    chipP = sb.mergedInto.p;
-                                    chipS = sb.mergedInto.s;
-                                    spanC = Math.max(1, Math.round(Number(anc.colSpan) || 1));
-                                } else {
-                                    continue;
-                                }
-                            }
-                            let pctSum = 0, pxSum = 0;
-                            for (let cc = 0; cc < spanC && (idx + cc) < boxPcts.length; cc++) {
-                                pctSum += boxPcts[idx + cc];
-                                pxSum += (boxPxs[idx + cc] || 0);
-                            }
-                            pctSum = Math.round(pctSum * 10) / 10;
-                            const lbl = chipSub.label || _subPlainName(chipSub, idx + 1);
-                            const pxStr = pxSum ? ` · ${pxSum} px` : '';
-                            const isPickedChip = (chipP === firstPick.p && pickedBoxSet.has(chipS));
-                            boxChips.push(`<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${chipS}" data-cew-share-p="${chipP}" data-cew-share-pct="${pctSum}" data-cew-share-px="${pxSum}">${_esc(lbl.slice(0, 10))} ${_fmtPctNum(pctSum)}%${pxStr}</button>`);
-                        }
-                        const boxStripHtml = boxChips.join('');
-                        const boxPctAmberText = (!uBoxPct.mixed && bBoxPct !== null) ? `${bWord} ${_fmtPctNum(bBoxPct)}%` : 'changed';
+                    const bCardH = baseSt ? Number(baseSt.universalHeight) : null;
+                    const cardHChanged = bCardH !== null && Number.isFinite(bCardH) && Number(appState.universalHeight) !== bCardH;
+                    const bColGap = baseSt ? Number(baseSt.colGap) : null;
+                    const colGapChanged = bColGap !== null && Number.isFinite(bColGap) && Number(appState.colGap) !== bColGap;
+                    const bRowGap = baseSt ? Number(baseSt.rowGap) : null;
+                    const rowGapChanged = bRowGap !== null && Number.isFinite(bRowGap) && Number(appState.rowGap) !== bRowGap;
 
-                        html += `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Box width (% of line)</span>
-                                    <div class="flex items-center gap-1">
-                                        ${boxPctChanged ? _amberBadge('boxPct', boxPctAmberText) : ''}
-                                        ${!canStepBoxPct && boxPctChanged ? _dotBtn('boxPct', true, `Back to ${bWord}`) : ''}
-                                        ${sList.length > 1 && canStepBoxPct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="box">Even</button>` : ''}
-                                    </div>
-                                </div>
-                                <div class="cew-share-strip">${boxStripHtml}</div>
-                                ${canStepBoxPct ? `
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-5">-5%</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-1">-1%</button>
-                                    ${_dotBtn('boxPct', boxPctChanged, `Back to ${bWord} ${(!uBoxPct.mixed && bBoxPct !== null) ? _fmtPctNum(bBoxPct) + '%' : ''}`)}
-                                    <input type="number" step="1" min="5" max="95" id="cew-inp-boxPct" class="cew-num-input" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" placeholder="${uBoxPct.mixed ? '—' : ''}" aria-label="Box width percent">
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="1">+1%</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="5">+5%</button>
-                                </div>` : ''}
+                    // 1) Row height (px)
+                    html += `
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="cew-sec-lbl">Row height (px)</span>
+                                ${cardHChanged ? _amberBadge('cardH', `${bWord} ${bCardH}`) : `<span class="text-[10px] text-slate-400">${appState.universalHeight} px</span>`}
                             </div>
-                        `;
-                    }
-
-                    if ((cewState.scope === 'box' || cewState.scope === 'line') && firstCol) {
-                        const pList = firstCol.pills || [];
-                        const linePcts = _formatPctsSum100(_weightsToRawPcts(pList.map(x => x.heightWeight)));
-                        const linePxs = _measureDomLineHeights(firstPick.c);
-                        const pickedLineSet = new Set(lines.filter(x => x.c === firstPick.c).map(x => x.p));
-                        const uLinePct = _uniformOrMixed(lines.map(({ c, p }) => {
-                            const cl = appState.columns[c];
-                            return cl ? _formatPctsSum100(_weightsToRawPcts(cl.pills.map(x => x.heightWeight)))[p] : 100;
-                        }));
-                        const bCol = baseSt && baseSt.columns[firstPick.c];
-                        const bLinePct = (bCol && bCol.pills && bCol.pills[firstPick.p])
-                            ? _formatPctsSum100(_weightsToRawPcts(bCol.pills.map(x => x.heightWeight)))[firstPick.p]
-                            : null;
-                        const linePctChanged = lines.some(({ c, p }) => {
-                            const cl = appState.columns[c];
-                            const bc = baseSt && baseSt.columns[c];
-                            if (!cl || !bc || !cl.pills || !bc.pills || cl.pills.length !== bc.pills.length) return false;
-                            const curP = _formatPctsSum100(_weightsToRawPcts(cl.pills.map(x => x.heightWeight)))[p];
-                            const basP = _formatPctsSum100(_weightsToRawPcts(bc.pills.map(x => x.heightWeight)))[p];
-                            return Math.abs(curP - basP) > 0.25;
-                        });
-                        const canStepLinePct = lines.some(({ c }) => {
-                            const cl = appState.columns[c];
-                            if (!cl || !cl.pills || cl.pills.length <= 1) return false;
-                            const pickedInCol = new Set(lines.filter(x => x.c === c).map(x => x.p));
-                            return pickedInCol.size < cl.pills.length;
-                        });
-                        const joinedRowSpan = (cewState.scope === 'box' && firstSub && (Number(firstSub.rowSpan) || 1) > 1)
-                            ? Math.round(Number(firstSub.rowSpan))
-                            : 1;
-                        let joinedSpanPct = 0;
-                        if (joinedRowSpan > 1) {
-                            for (let rr = 0; rr < joinedRowSpan && (firstPick.p + rr) < linePcts.length; rr++) {
-                                joinedSpanPct += linePcts[firstPick.p + rr];
-                            }
-                            joinedSpanPct = Math.round(joinedSpanPct * 10) / 10;
-                        }
-                        const lineStripHtml = pList.map((pl, idx) => {
-                            const firstLbl = (pl.subdivisions && pl.subdivisions[0] && pl.subdivisions[0].label) ? pl.subdivisions[0].label : `Line ${idx + 1}`;
-                            const pxStr = linePxs[idx] ? ` · ${linePxs[idx]} px` : '';
-                            return `<button type="button" class="cew-share-chip ${pickedLineSet.has(idx) ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${idx}" data-cew-share-pct="${linePcts[idx]}" data-cew-share-px="${linePxs[idx] || 0}">${_esc(firstLbl.slice(0, 10))} ${_fmtPctNum(linePcts[idx])}%${pxStr}</button>`;
-                        }).join('');
-                        const linePctAmberText = (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
-
-                        html += `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Line height (% of card)</span>
-                                    <div class="flex items-center gap-1">
-                                        ${linePctChanged ? _amberBadge('linePct', linePctAmberText) : ''}
-                                        ${!canStepLinePct && linePctChanged ? _dotBtn('linePct', true, `Back to ${bWord}`) : ''}
-                                        ${pList.length > 1 && canStepLinePct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="line">Even</button>` : ''}
-                                    </div>
-                                </div>
-                                <div class="cew-share-strip">${lineStripHtml}</div>
-                                ${joinedRowSpan > 1 ? `<div data-cew-joined-height-note="1" class="text-[10px] text-slate-400 leading-snug">Joined box spans lines ${firstPick.p + 1}\u2013${firstPick.p + joinedRowSpan} (${_fmtPctNum(joinedSpanPct)}% of card). Tap a line above to change its height.</div>` : ''}
-                                ${canStepLinePct ? `
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-5">-5%</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-1">-1%</button>
-                                    ${_dotBtn('linePct', linePctChanged, `Back to ${bWord} ${(!uLinePct.mixed && bLinePct !== null) ? _fmtPctNum(bLinePct) + '%' : ''}`)}
-                                    <input type="number" step="1" min="5" max="95" id="cew-inp-linePct" class="cew-num-input" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" placeholder="${uLinePct.mixed ? '—' : ''}" aria-label="Line height percent">
-                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="1">+1%</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="5">+5%</button>
-                                </div>` : ''}
+                            <div class="flex items-center justify-center gap-1">
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-10">-10</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-5">-5</button>
+                                ${_dotBtn('cardH', cardHChanged, `Back to ${bWord} ${bCardH}`)}
+                                <input type="number" step="1" id="cew-inp-cardH" class="cew-num-input" value="${appState.universalHeight}" aria-label="Row height">
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="5">+5</button>
+                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="10">+10</button>
                             </div>
-                        `;
-                    }
+                        </div>
+                    `;
 
+                    // 2) Column width (% of row / px)
                     if (cewState.scope !== 'card') {
                         if (_isCardHorizScroll()) {
                             const uColW = _uniformOrMixed(cols.map(({ col }) => Math.max(80, (Number(appState.universalWidth) || 260) + (Number(col.offset) || 0))));
@@ -28790,7 +29555,7 @@
                             html += `
                                 <div class="cew-card-sec">
                                     <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Column width (% of card)</span>
+                                        <span class="cew-sec-lbl">Column width (% of row)</span>
                                         <div class="flex items-center gap-1">
                                             ${colPctChanged ? _amberBadge('colPct', colPctAmberText) : ''}
                                             ${!canStepColPct && colPctChanged ? _dotBtn('colPct', true, `Back to ${bWord}`) : ''}
@@ -28812,28 +29577,175 @@
                         }
                     }
 
-                    const bCardH = baseSt ? Number(baseSt.universalHeight) : null;
-                    const cardHChanged = bCardH !== null && Number.isFinite(bCardH) && Number(appState.universalHeight) !== bCardH;
-                    const bColGap = baseSt ? Number(baseSt.colGap) : null;
-                    const colGapChanged = bColGap !== null && Number.isFinite(bColGap) && Number(appState.colGap) !== bColGap;
-                    const bRowGap = baseSt ? Number(baseSt.rowGap) : null;
-                    const rowGapChanged = bRowGap !== null && Number.isFinite(bRowGap) && Number(appState.rowGap) !== bRowGap;
+                    // 3) Stack height (% of row) — plus joined box's own spanned height!
+                    if ((cewState.scope === 'box' || cewState.scope === 'line') && firstCol) {
+                        const pList = firstCol.pills || [];
+                        const linePcts = _formatPctsSum100(_weightsToRawPcts(pList.map(x => x.heightWeight)));
+                        const linePxs = _measureDomLineHeights(firstPick.c);
+                        const pickedLineSet = new Set(lines.filter(x => x.c === firstPick.c).map(x => x.p));
+                        const uLinePct = _uniformOrMixed(lines.map(({ c, p }) => {
+                            const cl = appState.columns[c];
+                            return cl ? _formatPctsSum100(_weightsToRawPcts(cl.pills.map(x => x.heightWeight)))[p] : 100;
+                        }));
+                        const bCol = baseSt && baseSt.columns[firstPick.c];
+                        const bLinePct = (bCol && bCol.pills && bCol.pills[firstPick.p])
+                            ? _formatPctsSum100(_weightsToRawPcts(bCol.pills.map(x => x.heightWeight)))[firstPick.p]
+                            : null;
+                        const linePctChanged = lines.some(({ c, p }) => {
+                            const cl = appState.columns[c];
+                            const bc = baseSt && baseSt.columns[c];
+                            if (!cl || !bc || !cl.pills || !bc.pills || cl.pills.length !== bc.pills.length) return false;
+                            const curP = _formatPctsSum100(_weightsToRawPcts(cl.pills.map(x => x.heightWeight)))[p];
+                            const basP = _formatPctsSum100(_weightsToRawPcts(bc.pills.map(x => x.heightWeight)))[p];
+                            return Math.abs(curP - basP) > 0.25;
+                        });
+                        const canStepLinePct = lines.some(({ c }) => {
+                            const cl = appState.columns[c];
+                            if (!cl || !cl.pills || cl.pills.length <= 1) return false;
+                            const pickedInCol = new Set(lines.filter(x => x.c === c).map(x => x.p));
+                            return pickedInCol.size < cl.pills.length;
+                        });
+                        const joinedRowSpan = (cewState.scope === 'box' && firstSub && (Number(firstSub.rowSpan) || 1) > 1)
+                            ? Math.round(Number(firstSub.rowSpan))
+                            : 1;
+                        let joinedSpanPct = 0, joinedSpanPx = 0;
+                        if (joinedRowSpan > 1) {
+                            for (let rr = 0; rr < joinedRowSpan && (firstPick.p + rr) < linePcts.length; rr++) {
+                                joinedSpanPct += linePcts[firstPick.p + rr];
+                                joinedSpanPx += (linePxs[firstPick.p + rr] || 0);
+                            }
+                            joinedSpanPct = Math.round(joinedSpanPct * 10) / 10;
+                        }
+                        const lineStripHtml = pList.map((pl, idx) => {
+                            const firstLbl = (pl.subdivisions && pl.subdivisions[0] && pl.subdivisions[0].label) ? pl.subdivisions[0].label : `Stack ${idx + 1}`;
+                            const pxStr = linePxs[idx] ? ` · ${linePxs[idx]} px` : '';
+                            return `<button type="button" class="cew-share-chip ${pickedLineSet.has(idx) ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${idx}" data-cew-share-pct="${linePcts[idx]}" data-cew-share-px="${linePxs[idx] || 0}">${_esc(firstLbl.slice(0, 10))} ${_fmtPctNum(linePcts[idx])}%${pxStr}</button>`;
+                        }).join('');
+                        const linePctAmberText = (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
+
+                        html += `
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="cew-sec-lbl">Stack height (% of row)</span>
+                                    <div class="flex items-center gap-1">
+                                        ${linePctChanged ? _amberBadge('linePct', linePctAmberText) : ''}
+                                        ${!canStepLinePct && linePctChanged ? _dotBtn('linePct', true, `Back to ${bWord}`) : ''}
+                                        ${pList.length > 1 && canStepLinePct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="line">Even</button>` : ''}
+                                    </div>
+                                </div>
+                                <div class="cew-share-strip">${lineStripHtml}</div>
+                                ${joinedRowSpan > 1 ? `<div data-cew-joined-height-note="1" class="text-[10px] text-cyan-300 font-bold leading-snug">This box: ${_fmtPctNum(joinedSpanPct)}%${joinedSpanPx ? ` · ${joinedSpanPx} px` : ''} (stacks ${firstPick.p + 1}\u2013${firstPick.p + joinedRowSpan}). Tap a stack above to adjust its height.</div>` : ''}
+                                ${canStepLinePct ? `
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-5">-5%</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-1">-1%</button>
+                                    ${_dotBtn('linePct', linePctChanged, `Back to ${bWord} ${(!uLinePct.mixed && bLinePct !== null) ? _fmtPctNum(bLinePct) + '%' : ''}`)}
+                                    <input type="number" step="1" min="5" max="95" id="cew-inp-linePct" class="cew-num-input" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" placeholder="${uLinePct.mixed ? '—' : ''}" aria-label="Stack height percent">
+                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="1">+1%</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="5">+5%</button>
+                                </div>` : ''}
+                            </div>
+                        `;
+                    }
+
+                    // 4) Box width (% of stack)
+                    if (cewState.scope === 'box' && firstCol && firstCol.pills[firstPick.p]) {
+                        const curPill = firstCol.pills[firstPick.p];
+                        const sList = curPill.subdivisions || [];
+                        const boxPcts = _formatPctsSum100(_weightsToRawPcts(sList.map(x => x.flexWeight)));
+                        const boxPxs = _measureDomBoxWidths(firstPick.c, firstPick.p);
+                        const pickedBoxSet = new Set(subs.filter(x => x.c === firstPick.c && x.p === firstPick.p).map(x => x.s));
+                        const uBoxPct = _uniformOrMixed(subs.map(({ c, p, s, sub }) => {
+                            const pl = appState.columns[c] && appState.columns[c].pills[p];
+                            if (!pl) return 100;
+                            const pcts = _formatPctsSum100(_weightsToRawPcts(pl.subdivisions.map(x => x.flexWeight)));
+                            const cs = Math.max(1, Math.round(Number(sub && sub.colSpan) || 1));
+                            let sum = 0;
+                            for (let cc = 0; cc < cs && (s + cc) < pcts.length; cc++) sum += pcts[s + cc];
+                            return Math.round(sum * 10) / 10;
+                        }));
+                        const bPill = baseSt && baseSt.columns[firstPick.c] && baseSt.columns[firstPick.c].pills[firstPick.p];
+                        const bBoxPct = (bPill && bPill.subdivisions && bPill.subdivisions[firstPick.s])
+                            ? _formatPctsSum100(_weightsToRawPcts(bPill.subdivisions.map(x => x.flexWeight)))[firstPick.s]
+                            : null;
+                        const boxPctChanged = subs.some(({ c, p, s, sub }) => {
+                            const pl = appState.columns[c] && appState.columns[c].pills[p];
+                            const bp = baseSt && baseSt.columns[c] && baseSt.columns[c].pills[p];
+                            if (!pl || !bp || !pl.subdivisions || !bp.subdivisions || pl.subdivisions.length !== bp.subdivisions.length) return false;
+                            const curPcts = _formatPctsSum100(_weightsToRawPcts(pl.subdivisions.map(x => x.flexWeight)));
+                            const basPcts = _formatPctsSum100(_weightsToRawPcts(bp.subdivisions.map(x => x.flexWeight)));
+                            const cs = Math.max(1, Math.round(Number(sub && sub.colSpan) || 1));
+                            let cSum = 0, bSum = 0;
+                            for (let cc = 0; cc < cs && (s + cc) < curPcts.length; cc++) {
+                                cSum += curPcts[s + cc];
+                                bSum += basPcts[s + cc];
+                            }
+                            return Math.abs(cSum - bSum) > 0.25;
+                        });
+                        const canStepBoxPct = subs.some(({ c, p }) => {
+                            const pl = appState.columns[c] && appState.columns[c].pills[p];
+                            if (!pl || !pl.subdivisions) return false;
+                            const visCount = pl.subdivisions.filter(sb => !sb.mergedInto).length;
+                            if (visCount <= 1) return false;
+                            const pickedInLine = new Set(subs.filter(x => x.c === c && x.p === p).map(x => x.s));
+                            return pickedInLine.size < visCount;
+                        });
+                        const boxChips = [];
+                        for (let idx = 0; idx < sList.length; idx++) {
+                            const sb = sList[idx];
+                            if (!sb) continue;
+                            if (sb.mergedInto && sb.mergedInto.p === firstPick.p) continue;
+                            let chipSub = sb, chipP = firstPick.p, chipS = idx, spanC = Math.max(1, Math.round(Number(sb.colSpan) || 1));
+                            if (sb.mergedInto && sb.mergedInto.p < firstPick.p) {
+                                const anc = _getSub(firstPick.c, sb.mergedInto.p, sb.mergedInto.s);
+                                if (anc && sb.mergedInto.s === idx) {
+                                    chipSub = anc;
+                                    chipP = sb.mergedInto.p;
+                                    chipS = sb.mergedInto.s;
+                                    spanC = Math.max(1, Math.round(Number(anc.colSpan) || 1));
+                                } else {
+                                    continue;
+                                }
+                            }
+                            let pctSum = 0, pxSum = 0;
+                            for (let cc = 0; cc < spanC && (idx + cc) < boxPcts.length; cc++) {
+                                pctSum += boxPcts[idx + cc];
+                                pxSum += (boxPxs[idx + cc] || 0);
+                            }
+                            pctSum = Math.round(pctSum * 10) / 10;
+                            const lbl = chipSub.label || _subPlainName(chipSub, idx + 1);
+                            const pxStr = pxSum ? ` · ${pxSum} px` : '';
+                            const isPickedChip = (chipP === firstPick.p && pickedBoxSet.has(chipS));
+                            boxChips.push(`<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${chipS}" data-cew-share-p="${chipP}" data-cew-share-pct="${pctSum}" data-cew-share-px="${pxSum}">${_esc(lbl.slice(0, 10))} ${_fmtPctNum(pctSum)}%${pxStr}</button>`);
+                        }
+                        const boxStripHtml = boxChips.join('');
+                        const boxPctAmberText = (!uBoxPct.mixed && bBoxPct !== null) ? `${bWord} ${_fmtPctNum(bBoxPct)}%` : 'changed';
+
+                        html += `
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="cew-sec-lbl">Box width (% of stack)</span>
+                                    <div class="flex items-center gap-1">
+                                        ${boxPctChanged ? _amberBadge('boxPct', boxPctAmberText) : ''}
+                                        ${!canStepBoxPct && boxPctChanged ? _dotBtn('boxPct', true, `Back to ${bWord}`) : ''}
+                                        ${sList.length > 1 && canStepBoxPct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="box">Even</button>` : ''}
+                                    </div>
+                                </div>
+                                <div class="cew-share-strip">${boxStripHtml}</div>
+                                ${canStepBoxPct ? `
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-5">-5%</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-1">-1%</button>
+                                    ${_dotBtn('boxPct', boxPctChanged, `Back to ${bWord} ${(!uBoxPct.mixed && bBoxPct !== null) ? _fmtPctNum(bBoxPct) + '%' : ''}`)}
+                                    <input type="number" step="1" min="5" max="95" id="cew-inp-boxPct" class="cew-num-input" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" placeholder="${uBoxPct.mixed ? '—' : ''}" aria-label="Box width percent">
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="1">+1%</button>
+                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="5">+5%</button>
+                                </div>` : ''}
+                            </div>
+                        `;
+                    }
 
                     html += `
-                        <div class="cew-card-sec">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="cew-sec-lbl">Card height (px)</span>
-                                ${cardHChanged ? _amberBadge('cardH', `${bWord} ${bCardH}`) : `<span class="text-[10px] text-slate-400">${appState.universalHeight} px</span>`}
-                            </div>
-                            <div class="flex items-center justify-center gap-1">
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-10">-10</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-5">-5</button>
-                                ${_dotBtn('cardH', cardHChanged, `Back to ${bWord} ${bCardH}`)}
-                                <input type="number" step="1" id="cew-inp-cardH" class="cew-num-input" value="${appState.universalHeight}" aria-label="Card height">
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="5">+5</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="10">+10</button>
-                            </div>
-                        </div>
                         <div class="cew-card-sec">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="cew-sec-lbl">Gap between columns (px)</span>
@@ -28850,14 +29762,14 @@
                         </div>
                         <div class="cew-card-sec">
                             <div class="flex items-center justify-between gap-1">
-                                <span class="cew-sec-lbl">Gap between cards (px)</span>
+                                <span class="cew-sec-lbl">Gap between rows (px)</span>
                                 ${rowGapChanged ? _amberBadge('rowGap', `${bWord} ${bRowGap}`) : `<span class="text-[10px] text-slate-400">${appState.rowGap} px</span>`}
                             </div>
                             <div class="flex items-center justify-center gap-1">
                                 <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="-5">-5</button>
                                 <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="-1">-1</button>
                                 ${_dotBtn('rowGap', rowGapChanged, `Back to ${bWord} ${bRowGap}`)}
-                                <input type="number" step="1" id="cew-inp-rowGap" class="cew-num-input" value="${appState.rowGap}" aria-label="Gap between cards">
+                                <input type="number" step="1" id="cew-inp-rowGap" class="cew-num-input" value="${appState.rowGap}" aria-label="Gap between rows">
                                 <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="1">+1</button>
                                 <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="5">+5</button>
                             </div>
@@ -28951,10 +29863,19 @@
                     const isCardScope = cewState.scope === 'card';
                     const isColScope = cewState.scope === 'column';
                     const isLineScope = cewState.scope === 'line';
+                    const divN = Math.max(2, Math.min(4, Math.round(Number(cewState.divideCount) || 2)));
+                    const splitEval = _evaluateDivideBox('split', divN);
+                    const stackEval = _evaluateDivideBox('stack', divN);
+                    const divReason = (!splitEval.ok ? splitEval.reason : '') || (!stackEval.ok ? stackEval.reason : '');
                     const joinEval = _evaluateJoinSelection(picks);
-                    const canSplit = (cewState.scope === 'box' && picks.length === 1 && _isSubJoined(firstSub));
+                    const canUndoJoin = (cewState.scope === 'box' && picks.length === 1 && _isSubJoined(firstSub));
+                    const canMoveTo = !!(cewState.scope === 'box' && picks.length === 1 && _subHasContents(firstSub));
+                    const moveToOn = !!cewState.moveToSource;
                     const guard = _getArrangeGuardInfo();
                     const pj = cewState.pendingJoin;
+
+                    const svgSplit = `<svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="12" height="10" rx="1.5"/><line x1="7" y1="1" x2="7" y2="11"/></svg>`;
+                    const svgStack = `<svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="12" height="10" rx="1.5"/><line x1="1" y1="6" x2="13" y2="6"/></svg>`;
 
                     html += `
                         <div class="flex flex-col gap-2" data-cew-panel="arrange">
@@ -28968,38 +29889,60 @@
                             ${cewState.arrangeMsg ? `<div id="cew-arrange-msg" class="px-2.5 py-1.5 rounded-lg border border-amber-500/60 bg-amber-950/50 text-amber-200 text-[11px] font-bold">${_esc(cewState.arrangeMsg)}</div>` : ''}
 
                             <div class="cew-card-sec">
-                                <span class="cew-sec-lbl">Join boxes</span>
-                                <div class="grid grid-cols-2 gap-1.5">
-                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="joinBoxes" ${joinEval.ok ? '' : 'disabled'} title="${_esc(joinEval.ok ? 'Join picked boxes into one' : joinEval.reason)}">Join</button>
-                                    <button type="button" class="cew-arrange-btn" data-cew-arrange="splitBox" ${canSplit ? '' : 'disabled'} title="${canSplit ? 'Split back into separate boxes' : 'Pick a joined box to split'}">Split again</button>
-                                </div>
-                                ${!joinEval.ok && !canSplit ? `<div data-cew-join-reason="1" class="text-[10px] text-slate-400 leading-snug">${_esc(joinEval.reason)}</div>` : ''}
-                                ${joinEval.ok && joinEval.adoptUpperWidths ? `<div class="text-[10px] text-cyan-300 leading-snug">Joined lines will take the widths of the upper line.</div>` : ''}
-                                ${pj && pj.choices && pj.choices.length ? `
-                                <div class="mt-1 p-2 rounded-lg border border-cyan-500/60 bg-cyan-950/35 flex flex-col gap-1.5" data-cew-join-chooser="1">
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-200">Which box stays?</span>
-                                    <div class="flex flex-wrap gap-1">
-                                        ${pj.choices.map(ch => `<button type="button" class="cew-arrange-btn is-add" data-cew-join-keep="${_esc(ch.key)}" ${ch.disabled ? 'disabled' : ''} title="${ch.disabled ? 'Price must stay — it is the last Price box on the card' : 'Keep ' + _esc(ch.name)}">${_esc(ch.name)}</button>`).join('')}
-                                        <button type="button" class="cew-arrange-btn" data-cew-join-cancel="1">Cancel</button>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="cew-sec-lbl">Divide this box</span>
+                                    <div class="cew-seg" style="width: 96px;" role="group" aria-label="Divide into parts">
+                                        <button type="button" class="cew-seg-btn ${divN === 2 ? 'is-active' : ''}" data-cew-div-n="2">2</button>
+                                        <button type="button" class="cew-seg-btn ${divN === 3 ? 'is-active' : ''}" data-cew-div-n="3">3</button>
+                                        <button type="button" class="cew-seg-btn ${divN === 4 ? 'is-active' : ''}" data-cew-div-n="4">4</button>
                                     </div>
-                                    ${pj.mustKeepPrice ? `<div class="text-[10px] text-amber-300 font-bold leading-snug">Price must stay — it's the last Price box on the card.</div>` : ''}
-                                </div>` : ''}
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-divide="split" ${splitEval.ok ? '' : 'disabled'} title="${_esc(splitEval.ok ? `Split width into ${divN} side by side` : splitEval.reason)}">${svgSplit}<span>Split</span></button>
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-divide="stack" ${stackEval.ok ? '' : 'disabled'} title="${_esc(stackEval.ok ? `Stack height into ${divN} top to bottom` : stackEval.reason)}">${svgStack}<span>Stack</span></button>
+                                </div>
+                                ${divReason ? `<div data-cew-divide-reason="1" class="text-[10px] text-slate-400 leading-snug">${_esc(divReason)}</div>` : ''}
                             </div>
 
                             <div class="cew-card-sec">
-                                <span class="cew-sec-lbl">Add</span>
+                                <span class="cew-sec-lbl">Add a new one</span>
                                 <div class="grid grid-cols-3 gap-1.5">
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addBeside" ${guard.addBesideOk ? '' : 'disabled'} title="${_esc(guard.addBesideReason || 'Add box beside')}">+ Beside</button>
-                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addBelow" ${guard.addBelowOk ? '' : 'disabled'} title="${_esc(guard.addBelowReason || 'Add line below')}">+ Below</button>
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addBelow" ${guard.addBelowOk ? '' : 'disabled'} title="${_esc(guard.addBelowReason || 'Add stack below')}">+ Below</button>
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addCol" ${cnt >= 8 ? 'disabled' : ''}>+ Column</button>
                                 </div>
                             </div>
 
                             <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Move ${isColScope ? 'column' : (isLineScope ? 'line' : (isCardScope ? '' : 'box'))}</span>
-                                    ${isCardScope ? `<span class="text-[10px] text-slate-400">Pick Box, Line, or Column</span>` : ''}
+                                <span class="cew-sec-lbl">Join boxes</span>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="joinBoxes" ${joinEval.ok ? '' : 'disabled'} title="${_esc(joinEval.ok ? 'Join picked boxes into one' : joinEval.reason)}">Join</button>
+                                    <button type="button" class="cew-arrange-btn" data-cew-arrange="splitBox" ${canUndoJoin ? '' : 'disabled'} title="${canUndoJoin ? 'Undo join back into separate boxes' : 'Pick a joined box to undo join'}">Undo join</button>
                                 </div>
+                                ${!joinEval.ok && !canUndoJoin ? `<div data-cew-join-reason="1" class="text-[10px] text-slate-400 leading-snug">${_esc(joinEval.reason)}</div>` : ''}
+                                ${joinEval.ok && joinEval.adoptUpperWidths ? `<div class="text-[10px] text-cyan-300 leading-snug">Joined stacks will take the widths of the upper stack.</div>` : ''}
+                                ${pj && pj.choices && pj.choices.length ? `
+                                <div class="mt-1 p-2 rounded-lg border border-cyan-500/60 bg-cyan-950/35 flex flex-col gap-1.5" data-cew-join-chooser="1">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-200">Which box stays?</span>
+                                    <div class="flex flex-wrap gap-1">
+                                        ${pj.choices.map(ch => `<button type="button" class="cew-arrange-btn is-add" data-cew-join-keep="${_esc(ch.key)}" ${ch.disabled ? 'disabled' : ''} title="${ch.disabled ? 'Price must stay — it is the last Price box on the row' : 'Keep ' + _esc(ch.name)}">${_esc(ch.name)}</button>`).join('')}
+                                        <button type="button" class="cew-arrange-btn" data-cew-join-cancel="1">Cancel</button>
+                                    </div>
+                                    ${pj.mustKeepPrice ? `<div class="text-[10px] text-amber-300 font-bold leading-snug">Price must stay — it's the last Price box on the row.</div>` : ''}
+                                </div>` : ''}
+                            </div>
+
+                            <div class="cew-card-sec">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="cew-sec-lbl">Move ${isColScope ? 'column' : (isLineScope ? 'stack' : (isCardScope ? '' : 'box'))}</span>
+                                    ${isCardScope ? `<span class="text-[10px] text-slate-400">Pick Box, Stack, or Column</span>` : ''}
+                                </div>
+                                ${!isCardScope && !isColScope && !isLineScope ? `
+                                <button type="button" class="cew-arrange-btn w-full ${moveToOn ? 'is-danger' : 'is-add'}" data-cew-arrange="moveTo" ${canMoveTo || moveToOn ? '' : 'disabled'} title="${canMoveTo ? 'Tap any empty box to move there, or a filled box to swap' : 'Pick a box with contents to move'}">
+                                    ${moveToOn ? 'Cancel move (tap a box or press Esc)' : 'Move to ...'}
+                                </button>
+                                ${moveToOn ? `<div class="text-[10px] text-emerald-300 font-bold leading-snug">Tap an empty box to move there, or tap a filled box to swap.</div>` : ''}
+                                ` : ''}
                                 <div class="grid grid-cols-3 gap-1.5 max-w-[210px] mx-auto w-full">
                                     <span></span>
                                     <button type="button" class="cew-arrange-btn" data-cew-move="up" ${guard.canUp ? '' : 'disabled'} title="${_esc(guard.moveReason || 'Move up')}">&uarr; Up</button>
@@ -29009,7 +29952,7 @@
                                     <button type="button" class="cew-arrange-btn" data-cew-move="right" ${guard.canRight ? '' : 'disabled'} title="${_esc(guard.moveReason || 'Move right')}">Right &rarr;</button>
                                 </div>
                                 <div class="flex items-center gap-1.5 pt-1">
-                                    <button type="button" class="cew-arrange-btn flex-1" data-cew-arrange="joinAbove" ${guard.canJoinAbove ? '' : 'disabled'} title="${_esc(guard.joinAboveReason || 'Move box onto line above')}">Join line above</button>
+                                    <button type="button" class="cew-arrange-btn flex-1" data-cew-arrange="joinAbove" ${guard.canJoinAbove ? '' : 'disabled'} title="${_esc(guard.joinAboveReason || 'Move box onto stack above')}">Join stack above</button>
                                     <button type="button" class="cew-arrange-btn is-danger" data-cew-arrange="remove" ${guard.removeOk ? '' : 'disabled'} title="${_esc(guard.removeReason || 'Remove')}">Remove</button>
                                 </div>
                                 ${guard.summaryReason ? `<div data-cew-join-guard-note="1" class="text-[10px] text-slate-400 leading-snug">${_esc(guard.summaryReason)}</div>` : ''}
@@ -29017,7 +29960,7 @@
 
                             <div class="cew-card-sec">
                                 <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Columns on card (1–8)</span>
+                                    <span class="cew-sec-lbl">Columns on row (1–8)</span>
                                     <span class="text-[10px] text-slate-400 font-bold">${cnt} ${cnt === 1 ? 'column' : 'columns'}</span>
                                 </div>
                                 <div class="flex items-center justify-center gap-2">
@@ -29389,6 +30332,7 @@
                     if (multiBtn) {
                         multiBtn.addEventListener('click', () => {
                             cewState.multi = !cewState.multi;
+                            cewState.moveToSource = null;
                             if (!cewState.multi && cewState.picked.length > 1) {
                                 cewState.picked = [cewState.picked[cewState.picked.length - 1]];
                             }
@@ -29401,7 +30345,9 @@
                             const next = btn.getAttribute('data-cew-half');
                             if (!next || next === cewState.half) return;
                             cewState.half = next;
+                            cewState.moveToSource = null;
                             cewState.scrollTop = 0;
+                            window.syncCardEditSelectionHighlights();
                             window.refreshCardEditWindowUI({ preserveScrollTop: 0 });
                         });
                     });
@@ -29494,11 +30440,23 @@
                 if (sitePosSel) {
                     sitePosSel.addEventListener('change', () => { if (sitePosSel.value) _applySiteTagPos(sitePosSel.value); });
                 }
+                body.querySelectorAll('[data-cew-div-n]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const n = Math.max(2, Math.min(4, Math.round(Number(btn.getAttribute('data-cew-div-n')) || 2)));
+                        if (n === cewState.divideCount) return;
+                        cewState.divideCount = n;
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                    });
+                });
+                body.querySelectorAll('[data-cew-divide]').forEach(btn => {
+                    btn.addEventListener('click', () => _arrangeDivideBox(btn.getAttribute('data-cew-divide')));
+                });
                 body.querySelectorAll('[data-cew-arrange]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const a = btn.getAttribute('data-cew-arrange');
                         if (a === 'joinBoxes') _arrangeJoinBoxes();
                         else if (a === 'splitBox') _arrangeSplitBox();
+                        else if (a === 'moveTo') _startMoveToMode();
                         else if (a === 'addBeside') _arrangeAddBeside();
                         else if (a === 'addBelow') _arrangeAddBelow();
                         else if (a === 'addCol') _arrangeAddColumn();
@@ -29707,6 +30665,7 @@
                     window.refreshCardEditWindowUI({ preserveScrollTop: cewState.scrollTop });
                 } else {
                     _stopHold();
+                    cewState.moveToSource = null;
                     if (win) win.classList.remove('cew-open');
                     window.syncCardEditSelectionHighlights();
                 }
@@ -29716,10 +30675,22 @@
                 window.setCardEditMode(!window.CARD_EDIT_MODE);
             };
 
-            // Esc turns Edit OFF (unless a higher-priority popup is open); Ctrl/Cmd+Z undoes while Edit ON
+            // Prompts no. 70 Item 4d: Tap outside grid boxes or Move-to button cancels Move to ... mode cleanly
+            document.addEventListener('click', (ev) => {
+                if (!window.CARD_EDIT_MODE || !cewState.moveToSource) return;
+                if (ev.target && (ev.target.closest('[data-edit-cell]') || ev.target.closest('[data-cew-arrange="moveTo"]'))) return;
+                _cancelMoveToMode();
+            }, false);
+
+            // Esc cancels Move to ... first, or turns Edit OFF (unless a higher-priority popup is open); Ctrl/Cmd+Z undoes while Edit ON
             document.addEventListener('keydown', (ev) => {
                 if (!window.CARD_EDIT_MODE) return;
                 if (ev.key === 'Escape') {
+                    if (cewState.moveToSource) {
+                        ev.preventDefault();
+                        _cancelMoveToMode();
+                        return;
+                    }
                     const blockingOpen = ['headerFilterModal', 'issue-detail-modal', 'audit-modal', 'systemDetailsModal']
                         .some(id => {
                             const el = document.getElementById(id);
@@ -29839,10 +30810,27 @@
         ];
 
         function _loadUserProfiles() {
+            let profiles = {};
             if (window.LayoutStore && typeof window.LayoutStore.loadProfiles === 'function') {
-                return window.LayoutStore.loadProfiles();
+                profiles = window.LayoutStore.loadProfiles() || {};
+            } else {
+                try { profiles = JSON.parse(localStorage.getItem('changeout_profiles_v1') || '{}') || {}; } catch (e) { profiles = {}; }
             }
-            try { return JSON.parse(localStorage.getItem('changeout_profiles_v1') || '{}') || {}; } catch (e) { return {}; }
+            if (typeof window.stripRetiredLayoutFields === 'function' && profiles && typeof profiles === 'object') {
+                let anyChanged = false;
+                Object.keys(profiles).forEach(name => {
+                    const entry = profiles[name];
+                    const st = (entry && entry.layoutState && Array.isArray(entry.layoutState.columns))
+                        ? entry.layoutState
+                        : ((entry && Array.isArray(entry.columns)) ? entry : null);
+                    if (st && window.stripRetiredLayoutFields(st, { backupKey: 'profile:' + name })) {
+                        if (typeof sanitizeAppState === 'function') sanitizeAppState(st);
+                        anyChanged = true;
+                    }
+                });
+                if (anyChanged) _saveUserProfiles(profiles);
+            }
+            return profiles;
         }
         function _saveUserProfiles(profiles) {
             if (window.LayoutStore && typeof window.LayoutStore.saveProfiles === 'function') {
@@ -30243,7 +31231,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.38.00',
+                appVersion: 'v10.39.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -30253,7 +31241,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.38.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.39.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -30277,7 +31265,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.38.00',
+                appVersion: 'v10.39.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -30286,7 +31274,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.38.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.39.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41620,7 +42608,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.38.00';
+            const APP_VERSION = 'v10.39.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -41930,7 +42918,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.38.00';
+            const APP_VERSION = 'v10.39.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -44062,7 +45050,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.38.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.39.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -44731,7 +45719,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.38.00',
+                version: 'v10.39.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -44808,7 +45796,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.38.00';
+            const APP_VERSION = 'v10.39.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
