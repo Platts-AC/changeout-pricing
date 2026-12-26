@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.04 · 2026-12-26 14:08 | Prompts no. 78 Cleanup Round 1: Safe Saved Layouts, Columns +/-, Phone Rotation Redraw -->
+<!-- Changeout Lookup v10.44.05 · 2026-12-26 17:02 | Prompts no. 80 Main Cleanup Step 2/4: Clear Out Dead Code -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.04</title>
+    <title>Changeout Lookup v10.44.05</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,8 +341,7 @@
         }
 
         /* Fix the active tab button in light mode */
-        body.light-theme #sidebarContent button.bg-blue-600\/20,
-        body.light-theme #settingsDrawer #tabsHeader button.bg-blue-600\/20 {
+        body.light-theme #sidebarContent button.bg-blue-600\/20 {
             background-color: #dbeafe !important;
             /* blue 100 */
             border-color: #bfdbfe !important;
@@ -936,83 +935,6 @@
             gap: 0.5rem;
         }
 
-        /* ===== Prompts no. 64 Stage 1 Part A7: Smart Modal Dark Mode (all 3 tabs + Nudge Pad) & Daylight ===== */
-        body:not(.light-theme) #smartModal {
-            background-color: #0f172a !important;
-            border-color: #334155 !important;
-            color: #e2e8f0 !important;
-        }
-        body:not(.light-theme) #smartModalHeader {
-            background-color: #020617 !important;
-            border-bottom: 1px solid #1e293b;
-        }
-        body:not(.light-theme) #smartModal .bg-slate-100 {
-            background-color: #1e293b !important;
-            border-color: #334155 !important;
-        }
-        body:not(.light-theme) #smartModal .bg-slate-50 {
-            background-color: #172033 !important;
-            border-color: #334155 !important;
-        }
-        body:not(.light-theme) #smartModal .bg-white {
-            background-color: #1e293b !important;
-            border-color: #475569 !important;
-            color: #f1f5f9 !important;
-        }
-        body:not(.light-theme) #smartModal .border-slate-100,
-        body:not(.light-theme) #smartModal .border-slate-200,
-        body:not(.light-theme) #smartModal .border-slate-200\/70,
-        body:not(.light-theme) #smartModal .border-slate-200\/50 {
-            border-color: #334155 !important;
-        }
-        body:not(.light-theme) #smartModal .text-slate-800,
-        body:not(.light-theme) #smartModal .text-slate-700,
-        body:not(.light-theme) #smartModal .text-slate-600 {
-            color: #e2e8f0 !important;
-        }
-        body:not(.light-theme) #smartModal .text-slate-500,
-        body:not(.light-theme) #smartModal .text-slate-400 {
-            color: #94a3b8 !important;
-        }
-        body:not(.light-theme) #smartModal .text-blue-600,
-        body:not(.light-theme) #smartModal .text-blue-700 {
-            color: #60a5fa !important;
-        }
-        body:not(.light-theme) #smartModal .bg-blue-50 {
-            background-color: rgba(37, 99, 235, 0.22) !important;
-            border-color: #3b82f6 !important;
-            color: #93c5fd !important;
-        }
-        body:not(.light-theme) #smartModal button:hover.hover\:bg-slate-100,
-        body:not(.light-theme) #smartModal button:hover.hover\:bg-white {
-            background-color: #334155 !important;
-            color: #ffffff !important;
-        }
-        body:not(.light-theme) #smartModal input,
-        body:not(.light-theme) #smartModal select {
-            background-color: #0b1220 !important;
-            border-color: #475569 !important;
-            color: #f8fafc !important;
-        }
-        body:not(.light-theme) #smartModal #smartModalNudgeDeviceTag {
-            background-color: #1e293b !important;
-            color: #cbd5e1 !important;
-        }
-        body.light-theme #smartModal #smartModalNudgePadHost .pbe-label { color: #475569 !important; }
-        body.light-theme #smartModal #smartModalNudgePadHost .pbe-readout { color: #0f172a !important; }
-        body.light-theme #smartModal #smartModalNudgePadHost .pbe-btn {
-            background-color: #e2e8f0 !important;
-            color: #0f172a !important;
-            border: 1px solid #cbd5e1;
-        }
-        body.light-theme #smartModal #smartModalNudgePadHost .pbe-btn:hover {
-            background-color: #cbd5e1 !important;
-        }
-        body.light-theme #smartModal #smartModalNudgePadHost span.pbe-btn {
-            background-color: transparent !important;
-            border-color: transparent !important;
-        }
-
         /* ===== Prompts no. 64 Stage 1 Part B: Platt's Logo Connection Glow (Page 1 header ONLY) ===== */
         /* === PROMPTS NO. 68 STAGE 3: BUILT-IN FLUORESCENT SAFETY YELLOW #dfff00 LOGO GLOW & PAGE 1 COLORS === */
         :root {
@@ -1586,24 +1508,6 @@
         body.light-theme #settingsDrawer #page1-settings-header span,
         body.light-theme #settingsDrawer #page1-settings-header button {
             color: #0f172a !important;
-        }
-        body.light-theme #settingsDrawer #tabsHeader {
-            background-color: #e2e8f0 !important;
-            border-bottom-color: #cbd5e1 !important;
-        }
-        body.light-theme #settingsDrawer #tabsHeader button {
-            color: #334155 !important;
-            background-color: #f8fafc !important;
-            border: 1px solid #cbd5e1 !important;
-        }
-        body.light-theme #settingsDrawer #tabsHeader button:hover {
-            background-color: #ffffff !important;
-            color: #0f172a !important;
-        }
-        body.light-theme #settingsDrawer #tabsHeader button.bg-blue-600\/20 {
-            background-color: #dbeafe !important;
-            border-color: #3b82f6 !important;
-            color: #1e40af !important;
         }
         body.light-theme #settingsDrawer #btnToggleAppFullscreen {
             background-color: #1e293b !important;
@@ -2940,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.04</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.05</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3214,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.04</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.05</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4957,41 +4861,6 @@
                     class="hfm-clear-btn text-[11px] font-bold cursor-pointer">Clear</button>
                 <button type="button" id="headerFilterDoneBtn" onclick="closeHeaderFilterModal()"
                     class="hfm-done-btn px-3 py-1 text-[11px] font-bold rounded-md cursor-pointer">Done</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CODE EXPORT BLUEPRINT MODAL -->
-    <div id="codeModal"
-        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
-        <div
-            class="bg-white border border-slate-200 rounded-xl shadow-2xl max-w-2xl w-full mx-4 overflow-hidden flex flex-col max-h-[85vh]">
-            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="file-code" class="w-5 h-5 text-blue-400"></i>
-                    <h3 class="text-base font-bold font-display tracking-wide">Generated Spreadsheet Blueprint Code</h3>
-                </div>
-                <button onclick="toggleCodeModal(false)" class="text-slate-400 hover:text-white cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-6 overflow-y-auto space-y-4">
-                <p class="text-xs text-slate-500">Copy the exact JSON layout specifications generated from your matrix
-                    configurations. You can use this to restore your exact column dimensions, custom filters, and
-                    fine-tuners!</p>
-                <div class="relative">
-                    <pre class="bg-slate-950 text-emerald-400 p-4 rounded-lg overflow-x-auto text-xs font-mono select-all border border-slate-800 max-h-80"
-                        id="codeBlock">{}</pre>
-                    <button onclick="copyBlueprintCode()"
-                        class="absolute top-3 right-3 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-slate-300 hover:text-white px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-700">
-                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        Copy Code
-                    </button>
-                </div>
-            </div>
-            <div class="bg-slate-50 px-6 py-4 flex justify-end border-t border-slate-100">
-                <button onclick="toggleCodeModal(false)"
-                    class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg cursor-pointer">Close</button>
             </div>
         </div>
     </div>
@@ -11140,7 +11009,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.04',
+                appVersion: 'v10.44.05',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11334,7 +11203,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.04_${stamp}.json`;
+                `platts_config_v10.44.05_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18648,13 +18517,9 @@
             sanitizeAppState();
             saveAppState();
             if (typeof syncCoastalDiffToggleFromState === 'function') syncCoastalDiffToggleFromState();
-            if (typeof updatePrefLayoutUI === 'function') updatePrefLayoutUI();
-            if (typeof updateDensityUI === 'function') updateDensityUI();
             if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
             if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
             if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
-            if (typeof renderSidebarSelectors === 'function') renderSidebarSelectors();
-            if (typeof selectColumnForInspector === 'function') selectColumnForInspector(0);
             if (typeof renderGrid === 'function') renderGrid();
             if (typeof showToast === 'function') showToast('Grid layout reset to standard.');
         };
@@ -19029,22 +18894,16 @@
 
                     const chkHide = document.getElementById('chkHideFiltered');
                     if (chkHide && appState.hideFiltered !== undefined) chkHide.checked = !!appState.hideFiltered;
-                    updatePrefLayoutUI();
-                    updateDensityUI();
                     if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
                     if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
-                    selectColumnForInspector(appState.selectedColIndex || 0);
                 } else {
                     appState.versionBadgeStyle = 'oneline';
                     sanitizeAppState();
                     syncCoastalDiffToggleFromState();
                     const chkHide = document.getElementById('chkHideFiltered');
                     if (chkHide && appState.hideFiltered !== undefined) chkHide.checked = !!appState.hideFiltered;
-                    if (typeof updatePrefLayoutUI === 'function') updatePrefLayoutUI();
-                    if (typeof updateDensityUI === 'function') updateDensityUI();
                     if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
                     if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
-                    if (typeof selectColumnForInspector === 'function') selectColumnForInspector(0);
                 }
             } catch (e) {
                 console.error("Failed to load appState from localStorage:", e);
@@ -19060,20 +18919,6 @@
             }
             return col.labelPosition || "stacked-top";
         }
-
-        // Modal/Drag context state
-        let dragContext = {
-            isDragging: false,
-            startX: 0,
-            startY: 0,
-            initialLeft: 0,
-            initialTop: 0,
-
-            // Modal targeted segment coordinate keys:
-            currentColIndex: null,
-            currentPillIndex: null,
-            currentSubIndex: null
-        };
 
         // â”€â”€ PAGE 1 FLOATING SETTINGS CONTROLS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function openSettingsDrawer() {
@@ -19132,545 +18977,8 @@
         window.addEventListener("DOMContentLoaded", () => {
             // Init Lucide
             lucide.createIcons();
-
-            window.populateInspectorMappingOptions = function () {
-                const dbMappingSelect = document.getElementById("selectDbMapping");
-                if (!dbMappingSelect) return;
-                const prev = dbMappingSelect.value;
-                dbMappingSelect.innerHTML = "";
-                const optUnmapped = document.createElement("option");
-                optUnmapped.value = "unmapped";
-                optUnmapped.textContent = "Unmapped / Custom Label";
-                dbMappingSelect.appendChild(optUnmapped);
-                const fields = typeof window.getAllowedGridFields === 'function'
-                    ? window.getAllowedGridFields()
-                    : Object.entries(FIELD_DEFINITIONS).map(([k, l]) => ({ key: k, label: l }));
-                fields.forEach(f => {
-                    const opt = document.createElement("option");
-                    opt.value = f.key;
-                    opt.textContent = f.label;
-                    dbMappingSelect.appendChild(opt);
-                });
-                if (prev) dbMappingSelect.value = prev;
-            };
-            window.populateInspectorMappingOptions();
-
-            // Initialize UI panels
-            setupDraggableModal();
-            renderSidebarSelectors();
-            selectColumnForInspector(0); // Col A initially
             renderGrid();
         });
-
-        // RENDER SIDEBAR CONTROLS & SELECTORS (legacy Inspector removed in v10.34.00)
-        function renderSidebarSelectors() {
-            const colSelectorContainer = document.getElementById("inspectorColSelector");
-            if (!colSelectorContainer) return;
-            colSelectorContainer.innerHTML = "";
-
-            const selCnt = Math.min(Number(appState.colCount) || 1, Array.isArray(appState.columns) ? appState.columns.length : 0);
-            for (let c = 0; c < selCnt; c++) {
-                const col = appState.columns[c];
-                if (!col) continue;
-                const btn = document.createElement("button");
-
-                btn.className = `px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${appState.selectedColIndex === c
-                    ? "bg-blue-600 border-blue-600 text-white shadow-sm"
-                    : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
-                    }`;
-                btn.textContent = col.tag;
-                btn.onclick = () => selectColumnForInspector(c);
-                colSelectorContainer.appendChild(btn);
-            }
-        }
-
-        function selectColumnForInspector(colIndex) {
-            appState.selectedColIndex = colIndex;
-
-            const col = appState.columns[colIndex];
-            if (!col || !col.pills || !col.pills.length) return;
-            if (appState.activePillIndex >= col.pills.length) {
-                appState.activePillIndex = 0;
-            }
-
-            const pill = col.pills[appState.activePillIndex];
-            if (pill && pill.subdivisions && appState.activeSubIndex >= pill.subdivisions.length) {
-                appState.activeSubIndex = 0;
-            }
-
-            renderSidebarSelectors();
-            updateInspectorPanelUI();
-        }
-
-        function updateInspectorPanelUI() {
-            const hdrLbl = document.getElementById("inspectorHeaderLabel");
-            if (!hdrLbl) return;
-            const colIndex = appState.selectedColIndex;
-            const col = appState.columns[colIndex];
-            if (!col || !col.pills) return;
-            const pIndex = appState.activePillIndex;
-            const pill = col.pills[pIndex];
-            if (!pill || !pill.subdivisions) return;
-            const sIndex = appState.activeSubIndex;
-            const sub = pill.subdivisions[sIndex];
-            if (!sub) return;
-
-            // 1. Update Title Header
-            hdrLbl.textContent = `INSPECTOR: ${col.tag}`;
-
-            // 2. Highlighting active theme button
-            ["dark", "sky", "mint", "amber", "rose", "indigo"].forEach(theme => {
-                const btn = document.getElementById(`themeBtn-${theme}`);
-                if (col.theme === theme) {
-                    btn.className = "px-2 py-1.5 text-xs font-bold border-2 border-blue-600 bg-blue-50/20 text-blue-700 rounded-md flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs";
-                } else {
-                    btn.className = "px-2 py-1.5 text-xs font-medium border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-md flex items-center justify-center gap-1.5 cursor-pointer";
-                }
-            });
-
-            // 3. Update Column-Level Offset Fine-Tuner UI
-
-            document.getElementById("inspectorOffsetVal").textContent = `${col.offset >= 0 ? '+' : ''}${col.offset}px`;
-
-            // 4. Update Pills Count Row
-            document.getElementById("pillCountBadge").textContent = `${col.pills.length} vertical stacks`;
-            document.getElementById("pillCountValue").textContent = `${col.pills.length} stacked ${col.pills.length === 1 ? 'pill' : 'pills'}`;
-
-            // 5. Populate Pill Selector Buttons
-            const pillSelectorContainer = document.getElementById("inspectorPillSelector");
-            pillSelectorContainer.innerHTML = "";
-            col.pills.forEach((p, idx) => {
-                const btn = document.createElement("button");
-                btn.className = `px-3 py-1 text-xs font-semibold rounded-md border cursor-pointer transition-all ${idx === pIndex
-                    ? "bg-slate-800 border-slate-800 text-white shadow-2xs"
-                    : "bg-white hover:bg-slate-50 text-slate-600 border-slate-200"
-                    }`;
-                btn.textContent = `Pill ${idx + 1}`;
-                btn.onclick = () => {
-                    appState.activePillIndex = idx;
-                    appState.activeSubIndex = 0; // reset sub select
-                    updateInspectorPanelUI();
-                };
-                pillSelectorContainer.appendChild(btn);
-            });
-
-            // 6. Active Pill height weight
-            document.getElementById("valPillHeightWeight").textContent = pill.heightWeight.toFixed(1);
-
-
-            // 7. Update Subdivision Count Row
-            document.getElementById("subdivisionCountBadge").textContent = `${pill.subdivisions.length} horizontal splits`;
-            document.getElementById("subdivisionCountValue").textContent = `${pill.subdivisions.length} ${pill.subdivisions.length === 1 ? 'division' : 'divisions'}`;
-
-            // 8. Populate Subdivision Buttons
-            const subSelectorContainer = document.getElementById("inspectorSubdivisionSelector");
-            subSelectorContainer.innerHTML = "";
-            pill.subdivisions.forEach((s, idx) => {
-                const btn = document.createElement("button");
-                btn.className = `px-3 py-1 text-xs font-semibold rounded-md border cursor-pointer transition-all ${idx === sIndex
-                    ? "bg-blue-600 border-blue-600 text-white shadow-2xs"
-                    : "bg-white hover:bg-slate-50 text-slate-600 border-slate-200"
-                    }`;
-                btn.textContent = `Col ${idx + 1}`;
-                btn.onclick = () => {
-                    appState.activeSubIndex = idx;
-                    updateInspectorPanelUI();
-                };
-                subSelectorContainer.appendChild(btn);
-            });
-
-            // 9. Update Subdivision Attributes
-            document.getElementById("activeSubLabel").textContent = `PILL ${pIndex + 1} &bull; COL ${sIndex + 1} ATTRIBUTES`;
-            const mappingSelect = document.getElementById("selectDbMapping");
-            if (mappingSelect) mappingSelect.value = sub.mapping;
-            const customLabelInput = document.getElementById("inputCustomLabel");
-            if (customLabelInput) customLabelInput.value = sub.label || "";
-
-            document.getElementById("valFlexWeight").textContent = sub.flexWeight.toFixed(1);
-
-            const _valFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'value') : (sub.dataFontSize || 12);
-            const _lblFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'label') : (sub.inlineLabelFontSize || 9);
-            const _hdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header') : (sub.labelFontSize || 11);
-
-            document.getElementById("valLabelFontSize").textContent = `${_hdrFs}px`;
-            document.getElementById("labelFontSizeDisplay").textContent = `${_hdrFs}px`;
-            document.getElementById("valDataFontSize").textContent = `${_valFs}px`;
-            document.getElementById("dataFontSizeDisplay").textContent = `${_valFs}px`;
-
-            const valInlineLabelFontSize = document.getElementById("valInlineLabelFontSize");
-            if (valInlineLabelFontSize) valInlineLabelFontSize.textContent = `${_lblFs}px`;
-            const inlineLabelFontSizeDisplay = document.getElementById("inlineLabelFontSizeDisplay");
-            if (inlineLabelFontSizeDisplay) inlineLabelFontSizeDisplay.textContent = `${_lblFs}px`;
-
-            // Alignment presets buttons (Decoupled Header)
-            ["left", "center", "right"].forEach(align => {
-                const btn = document.getElementById(`headerAlignBtn-${align}`);
-                if (sub.headerAlign === align) {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-md flex justify-center items-center cursor-pointer shadow-3xs";
-                } else {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-semibold text-slate-400 hover:text-slate-600 flex justify-center items-center cursor-pointer rounded-md";
-                }
-            });
-
-            ["top", "middle", "bottom"].forEach(valign => {
-                const btn = document.getElementById(`headerValignBtn-${valign}`);
-                if (sub.headerValign === valign) {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-md flex justify-center items-center cursor-pointer shadow-3xs";
-                } else {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-semibold text-slate-400 hover:text-slate-600 flex justify-center items-center cursor-pointer rounded-md";
-                }
-            });
-
-            // Alignment presets buttons (Decoupled Data)
-            ["left", "center", "right"].forEach(align => {
-                const btn = document.getElementById(`dataAlignBtn-${align}`);
-                if (sub.dataAlign === align) {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-md flex justify-center items-center cursor-pointer shadow-3xs";
-                } else {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-semibold text-slate-400 hover:text-slate-600 flex justify-center items-center cursor-pointer rounded-md";
-                }
-            });
-
-            ["top", "middle", "bottom"].forEach(valign => {
-                const btn = document.getElementById(`dataValignBtn-${valign}`);
-                if (sub.dataValign === valign) {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-md flex justify-center items-center cursor-pointer shadow-3xs";
-                } else {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-semibold text-slate-400 hover:text-slate-600 flex justify-center items-center cursor-pointer rounded-md";
-                }
-            });
-
-            // Alignment presets buttons (Decoupled Inline Label)
-            ["left", "center", "right"].forEach(align => {
-                const btn = document.getElementById(`inlineLabelAlignBtn-${align}`);
-                if (sub.inlineLabelAlign === align) {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-md flex justify-center items-center cursor-pointer shadow-3xs";
-                } else {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-semibold text-slate-400 hover:text-slate-600 flex justify-center items-center cursor-pointer rounded-md";
-                }
-            });
-
-            ["top", "middle", "bottom"].forEach(valign => {
-                const btn = document.getElementById(`inlineLabelValignBtn-${valign}`);
-                if (sub.inlineLabelValign === valign) {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-bold bg-white text-blue-700 rounded-md flex justify-center items-center cursor-pointer shadow-3xs";
-                } else {
-                    btn.className = "flex-1 py-1 px-1.5 text-xs font-semibold text-slate-400 hover:text-slate-600 flex justify-center items-center cursor-pointer rounded-md";
-                }
-            });
-
-            const colLabelPosSelect = document.getElementById("selectColLabelPosition");
-            if (colLabelPosSelect) colLabelPosSelect.value = col.labelPosition || "stacked-top";
-
-            const subLabelPosSelect = document.getElementById("selectSubLabelPosition");
-            if (subLabelPosSelect) subLabelPosSelect.value = sub.labelPosition || "inherit";
-        }
-
-        function updateColLabelPosition(val) {
-            const col = appState.columns[appState.selectedColIndex];
-            col.labelPosition = val;
-            saveAppState(); renderGrid();
-        }
-
-        function updateSubLabelPosition(val) {
-            const col = appState.columns[appState.selectedColIndex];
-            const pill = col.pills[appState.activePillIndex];
-            const sub = pill.subdivisions[appState.activeSubIndex];
-            sub.labelPosition = val;
-            saveAppState(); renderGrid();
-
-            if (dragContext.currentColIndex === appState.selectedColIndex &&
-                dragContext.currentPillIndex === appState.activePillIndex &&
-                dragContext.currentSubIndex === appState.activeSubIndex) {
-                updateSmartModalFields();
-            }
-        }
-
-        function handleModalSubLabelPosition(val) {
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            sub.labelPosition = val;
-
-            if (appState.selectedColIndex === dragContext.currentColIndex &&
-                appState.activePillIndex === dragContext.currentPillIndex &&
-                appState.activeSubIndex === dragContext.currentSubIndex) {
-                const subLabelPosSelect = document.getElementById("selectSubLabelPosition");
-                if (subLabelPosSelect) subLabelPosSelect.value = val;
-            }
-
-            saveAppState();
-            renderGrid();
-            updateSmartModalFields();
-        }
-
-        // STATE CONTROLLERS & ACTIONS
-        function setColTheme(themeName) {
-            appState.columns[appState.selectedColIndex].theme = themeName;
-            selectColumnForInspector(appState.selectedColIndex);
-            saveAppState(); renderGrid();
-        }
-
-        function updateColOffset(val) {
-            const intVal = parseInt(val);
-            appState.columns[appState.selectedColIndex].offset = intVal;
-
-            document.getElementById("inspectorOffsetVal").textContent = `${intVal >= 0 ? '+' : ''}${intVal}px`;
-            renderGrid();
-
-            // If modal targets this column, keep synced
-            if (dragContext.currentColIndex === appState.selectedColIndex) {
-                updateSmartModalFields();
-            }
-            saveAppState();
-        }
-
-        function changePillCount(step) {
-            const col = appState.columns[appState.selectedColIndex];
-            const nextCount = col.pills.length + step;
-            if (nextCount >= 1 && nextCount <= 6) {
-                if (step > 0) {
-                    // Add a clean stacked pill
-                    col.pills.push({
-                        heightWeight: 1.0,
-                        subdivisions: [
-                            {
-                                mapping: "unmapped",
-                                label: `COL ${col.tag.split(" ").pop()}${col.pills.length + 1} S1`,
-                                flexWeight: 1.0,
-                                fontSize: 12,
-                                align: "center",
-                                valign: "middle"
-                            }
-                        ]
-                    });
-                } else {
-                    // Pop last
-                    col.pills.pop();
-                }
-                appState.activePillIndex = col.pills.length - 1;
-                appState.activeSubIndex = 0;
-                updateInspectorPanelUI();
-                saveAppState();
-                renderGrid();
-            }
-        }
-
-        function updateActivePillHeightWeight(val) {
-            const floatVal = parseFloat(val);
-            const col = appState.columns[appState.selectedColIndex];
-            col.pills[appState.activePillIndex].heightWeight = floatVal;
-            document.getElementById("valPillHeightWeight").textContent = floatVal.toFixed(1);
-            saveAppState(); renderGrid();
-        }
-
-        function changeSubdivisionCount(step) {
-            const col = appState.columns[appState.selectedColIndex];
-            const pill = col.pills[appState.activePillIndex];
-            const nextCount = pill.subdivisions.length + step;
-            if (nextCount >= 1 && nextCount <= 6) {
-                if (step > 0) {
-                    pill.subdivisions.push({
-                        mapping: "unmapped",
-                        label: `${col.tag.split(" ").pop()}${appState.activePillIndex + 1} P${pill.subdivisions.length + 1}`,
-                        flexWeight: 1.0,
-                        fontSize: 11,
-                        align: "center",
-                        valign: "middle"
-                    });
-                } else {
-                    pill.subdivisions.pop();
-                }
-                appState.activeSubIndex = pill.subdivisions.length - 1;
-                updateInspectorPanelUI();
-                saveAppState();
-                renderGrid();
-            }
-        }
-
-        function updateSubMapping(val) {
-            const col = appState.columns[appState.selectedColIndex];
-            const pill = col.pills[appState.activePillIndex];
-            const sub = pill.subdivisions[appState.activeSubIndex];
-
-            sub.mapping = val;
-
-            if (val !== "unmapped") {
-                const niceLabel = FIELD_DEFINITIONS[val].toUpperCase();
-                sub.label = niceLabel;
-                document.getElementById("inputCustomLabel").value = niceLabel;
-            } else {
-                sub.label = "CUSTOM LABEL";
-                document.getElementById("inputCustomLabel").value = "CUSTOM LABEL";
-            }
-
-            saveAppState();
-            renderGrid();
-            if (dragContext.currentColIndex === appState.selectedColIndex &&
-                dragContext.currentPillIndex === appState.activePillIndex &&
-                dragContext.currentSubIndex === appState.activeSubIndex) {
-                updateSmartModalFields();
-            }
-        }
-
-        function updateSubLabel(val) {
-            const col = appState.columns[appState.selectedColIndex];
-            const pill = col.pills[appState.activePillIndex];
-            const sub = pill.subdivisions[appState.activeSubIndex];
-            sub.label = val;
-            saveAppState(); renderGrid();
-
-            if (dragContext.currentColIndex === appState.selectedColIndex &&
-                dragContext.currentPillIndex === appState.activePillIndex &&
-                dragContext.currentSubIndex === appState.activeSubIndex) {
-                updateSmartModalFields();
-            }
-        }
-
-        function updateSubFlexWeight(val) {
-            const floatVal = parseFloat(val);
-            const col = appState.columns[appState.selectedColIndex];
-            const pill = col.pills[appState.activePillIndex];
-            const sub = pill.subdivisions[appState.activeSubIndex];
-
-            sub.flexWeight = floatVal;
-            document.getElementById("valFlexWeight").textContent = floatVal.toFixed(1);
-            saveAppState();
-            renderGrid();
-
-            if (dragContext.currentColIndex === appState.selectedColIndex &&
-                dragContext.currentPillIndex === appState.activePillIndex &&
-                dragContext.currentSubIndex === appState.activeSubIndex) {
-                updateSmartModalFields();
-            }
-        }
-
-        function stepFlexWeight(step) {
-            const input = document.getElementById("inputFlexWeight");
-            let nextVal = parseFloat(input.value) + step;
-            nextVal = Math.max(0.5, Math.min(5.0, nextVal));
-            input.value = nextVal;
-            updateSubFlexWeight(nextVal);
-        }
-
-        function adjustSubFontSize(type, step) {
-            if (appState.selectedColIndex === null || appState.activePillIndex === null || appState.activeSubIndex === null) return;
-            const sub = appState.columns[appState.selectedColIndex].pills[appState.activePillIndex].subdivisions[appState.activeSubIndex];
-
-            const target = type === 'label' ? 'header' : (type === 'inlineLabel' ? 'label' : 'value');
-            if (typeof window.getSubFontSize === 'function' && typeof window.setSubFontSize === 'function') {
-                const cur = window.getSubFontSize(sub, target);
-                window.setSubFontSize(sub, target, Math.round(cur + step));
-            } else if (type === 'label') {
-                sub.labelFontSize = Math.max(4, Math.min(72, (sub.labelFontSize || 11) + step));
-            } else if (type === 'inlineLabel') {
-                sub.inlineLabelFontSize = Math.max(4, Math.min(72, (sub.inlineLabelFontSize || 9) + step));
-            } else {
-                sub.dataFontSize = Math.max(4, Math.min(72, (sub.dataFontSize || 12) + step));
-            }
-
-            updateInspectorPanelUI();
-            saveAppState();
-            renderGrid();
-
-            if (dragContext.currentColIndex === appState.selectedColIndex &&
-                dragContext.currentPillIndex === appState.activePillIndex &&
-                dragContext.currentSubIndex === appState.activeSubIndex) {
-                updateSmartModalFields();
-            }
-            if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
-        }
-
-        function setSubAlign(target, align) {
-            if (appState.selectedColIndex === null || appState.activePillIndex === null || appState.activeSubIndex === null) return;
-            const sub = appState.columns[appState.selectedColIndex].pills[appState.activePillIndex].subdivisions[appState.activeSubIndex];
-
-            if (target === 'header') {
-                sub.headerAlign = align;
-            } else if (target === 'inlineLabel') {
-                sub.inlineLabelAlign = align;
-            } else {
-                sub.dataAlign = align;
-            }
-
-            saveAppState();
-            updateInspectorPanelUI();
-            renderGrid();
-
-            if (dragContext.currentColIndex === appState.selectedColIndex &&
-                dragContext.currentPillIndex === appState.activePillIndex &&
-                dragContext.currentSubIndex === appState.activeSubIndex) {
-                updateSmartModalFields();
-            }
-        }
-
-        function setSubVAlign(target, valign) {
-            if (appState.selectedColIndex === null || appState.activePillIndex === null || appState.activeSubIndex === null) return;
-            const sub = appState.columns[appState.selectedColIndex].pills[appState.activePillIndex].subdivisions[appState.activeSubIndex];
-
-            if (target === 'header') {
-                sub.headerValign = valign;
-            } else if (target === 'inlineLabel') {
-                sub.inlineLabelValign = valign;
-            } else {
-                sub.dataValign = valign;
-            }
-
-            saveAppState();
-            updateInspectorPanelUI();
-            renderGrid();
-        }
-
-        // Universal dimensions updates
-        function updateUniversalWidth(val) {
-            appState.universalWidth = parseInt(val);
-            document.getElementById("valCellWidth").textContent = `${val}px`;
-            saveAppState();
-            renderGrid();
-            updateSmartModalFields();
-        }
-
-        function updateUniversalHeight(val) {
-            appState.universalHeight = parseInt(val);
-            document.getElementById("valCellHeight").textContent = `${val}px`;
-            saveAppState();
-            renderGrid();
-        }
-
-        function updateColGap(val) {
-            appState.colGap = parseInt(val);
-            const disp1 = document.getElementById("valColGap");
-            if (disp1) disp1.textContent = `${val}px`;
-            const disp2 = document.getElementById("colGapValueInline");
-            if (disp2) disp2.textContent = `${val}px`;
-
-            // Forcefully apply to the DOM to override any bypass
-            const gridContainer = document.getElementById("canvasGrid");
-            if (gridContainer) {
-                Array.from(gridContainer.children).forEach(row => {
-                    row.style.gap = `${val}px`;
-                });
-            }
-
-            saveAppState();
-            renderGrid();
-        }
-
-        function stepColGap(step) {
-            let newVal = appState.colGap + step;
-            newVal = Math.max(0, Math.min(24, newVal));
-            updateColGap(newVal);
-        }
-
-        function updateRowGap(val) {
-            appState.rowGap = parseInt(val);
-            const rg = document.getElementById("valRowGap");
-            if (rg) rg.textContent = `${val}px`;
-            saveAppState();
-            renderGrid();
-        }
 
         // Cols & Rows count modifications (Prompts no. 78 2a: share Edit Window safe column-count logic!)
         function changeColCount(step) {
@@ -19697,231 +19005,10 @@
             if (cc) cc.textContent = `${nextCols} cols`;
             const topCounter = document.getElementById('topColCount');
             if (topCounter) topCounter.textContent = nextCols + ' Cols';
-            renderSidebarSelectors();
             saveAppState();
             renderGrid();
         }
 
-        function changeRowCount(step) {
-            const nextRows = appState.rowCount + step;
-            if (nextRows >= 1 && nextRows <= 10) {
-                appState.rowCount = nextRows;
-                const rc = document.getElementById("rowCountValue");
-                if (rc) rc.textContent = `${nextRows} rows`;
-                renderGrid();
-                saveAppState();
-            }
-        }
-
-        function resetDimensions() {
-            appState.universalWidth = 230;
-            appState.universalHeight = 185;
-            appState.colGap = 6;
-            appState.rowGap = 14;
-
-            const cw = document.getElementById("valCellWidth"); if (cw) cw.textContent = "230px";
-            const ch = document.getElementById("valCellHeight"); if (ch) ch.textContent = "185px";
-            const cg = document.getElementById("valColGap"); if (cg) cg.textContent = "6px";
-            const cgi = document.getElementById("colGapValueInline"); if (cgi) cgi.textContent = "6px";
-            const rg = document.getElementById("valRowGap"); if (rg) rg.textContent = "14px";
-
-            saveAppState();
-            renderGrid();
-        }
-
-        // PREFS PANEL CONTROLS (Gear is a plain list without tabs from v10.34.00)
-        function setPrefLayout(layout) {
-            appState.layoutArrangement = layout;
-            updatePrefLayoutUI();
-            saveAppState();
-        }
-
-        function updatePrefLayoutUI() {
-            const panelPrefs = document.getElementById("panelPrefs");
-            if (panelPrefs) panelPrefs.classList.remove("hidden");
-        }
-
-        function switchTab(tab) {
-            // Legacy Dims/Inspect/Prefs tabs removed in v10.34.00
-        }
-
-        function setUiDensity(density) {
-            appState.uiDensity = density;
-            saveAppState();
-            updateDensityUI();
-            renderGrid();
-        }
-
-        window.changeCoastalBadgeScale = function (delta) {
-            let scale = Number(appState.coastalDiffBadgeScale) || 0.55;
-            scale += delta;
-            if (scale < 0.25) scale = 0.25;
-            if (scale > 0.80) scale = 0.80;
-            appState.coastalDiffBadgeScale = scale.toFixed(2);
-            const disp = document.getElementById('coastalBadgeScaleValue');
-            if (disp) disp.textContent = appState.coastalDiffBadgeScale + 'x';
-            if (typeof saveAppState === 'function') saveAppState();
-            if (typeof renderGrid === 'function') renderGrid();
-        };
-
-        function updateDensityUI() {
-            // Visual UI density removed from Gear in v10.34.00 (was not connected to rendering)
-        }
-
-        // UNIFIED DRAGGABLE SYSTEM FOR MULTIPLE MODALS
-        // UNIFIED DRAGGABLE SYSTEM FOR MULTIPLE MODALS (TOUCH AND DESKTOP COMPATIBLE)
-        function makeElementDraggable(elementId, headerId) {
-            const modal = document.getElementById(elementId);
-            const header = document.getElementById(headerId);
-            if (!modal || !header) return;
-
-            let dragInfo = {
-                isDragging: false,
-                startX: 0,
-                startY: 0,
-                initialLeft: 0,
-                initialTop: 0
-            };
-
-            const dragStart = (e) => {
-                if (e.target.closest("button") || e.target.closest("input") || e.target.closest("select")) return;
-
-                dragInfo.isDragging = true;
-                const clientX = e.type.includes('mouse') ? e.clientX : (e.touches && e.touches ? e.touches.clientX : 0);
-                const clientY = e.type.includes('mouse') ? e.clientY : (e.touches && e.touches ? e.touches.clientY : 0);
-
-                dragInfo.startX = clientX;
-                dragInfo.startY = clientY;
-
-                const rect = modal.getBoundingClientRect();
-                // Force absolute viewport coordinates and nuke CSS transforms so dragging is smooth
-                modal.style.top = `${rect.top}px`;
-                modal.style.left = `${rect.left}px`;
-                modal.style.transform = "none";
-                modal.style.right = "auto";
-                modal.style.bottom = "auto";
-
-                dragInfo.initialLeft = rect.left;
-                dragInfo.initialTop = rect.top;
-
-                if (header) header.style.cursor = 'grabbing';
-            };
-
-            const dragMove = (e) => {
-                if (!dragInfo.isDragging) return;
-                const clientX = e.type.includes('mouse') ? e.clientX : (e.touches && e.touches ? e.touches.clientX : 0);
-                const clientY = e.type.includes('mouse') ? e.clientY : (e.touches && e.touches ? e.touches.clientY : 0);
-
-                const dx = clientX - dragInfo.startX;
-                const dy = clientY - dragInfo.startY;
-
-                modal.style.left = `${dragInfo.initialLeft + dx}px`;
-                modal.style.top = `${dragInfo.initialTop + dy}px`;
-            };
-
-            const dragEnd = () => {
-                dragInfo.isDragging = false;
-                if (header) header.style.cursor = 'grab';
-            };
-
-            header.addEventListener("mousedown", dragStart);
-            header.addEventListener("touchstart", dragStart, { passive: true });
-
-            document.addEventListener("mousemove", dragMove);
-            document.addEventListener("touchmove", dragMove, { passive: false });
-
-            document.addEventListener("mouseup", dragEnd);
-            document.addEventListener("touchend", dragEnd);
-        }
-
-        function setupDraggableModal() {
-            // Removed legacy drag system calls for smartModal and headerFilterModal.
-            // They are now initialized dynamically using window.initDraggableModal when opened.
-        }
-
-        // SMART MODAL ACTION CONTROLLERS & TABS
-        let activeSmartModalTab = "layout";
-
-        function switchSmartModalTab(tab) {
-            activeSmartModalTab = tab;
-            ["layout", "mapping", "style"].forEach(t => {
-                const btn = document.getElementById(`smartTabBtn-${t}`);
-                const pane = document.getElementById(`smartTabPane-${t}`);
-                if (t === tab) {
-                    btn.className = "flex-1 py-1.5 text-center font-bold rounded text-[10px] cursor-pointer bg-white text-slate-800 shadow-3xs transition-all";
-                    pane.classList.remove("hidden");
-                } else {
-                    btn.className = "flex-1 py-1.5 text-center font-bold rounded text-[10px] cursor-pointer text-slate-500 hover:text-slate-800 transition-all";
-                    pane.classList.add("hidden");
-                }
-            });
-            if (tab === "mapping") {
-                renderModalMappingGrid();
-            } else if (tab === "style" && typeof window.renderSmartModalNudgePad === 'function') {
-                window.renderSmartModalNudgePad();
-            }
-        }
-
-        function renderModalMappingGrid() {
-            const grid = document.getElementById("modalMappingGrid");
-            grid.innerHTML = "";
-
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            const dynFields = typeof window.getAllowedGridFields === 'function'
-                ? window.getAllowedGridFields().map(f => ({ key: f.key, name: f.label }))
-                : Object.entries(FIELD_DEFINITIONS).map(([k, l]) => ({ key: k, name: l }));
-            const allFields = [{ key: "unmapped", name: "Custom / Unmapped" }].concat(dynFields);
-
-            allFields.forEach(f => {
-                const btn = document.createElement("button");
-                btn.dataset.fieldKey = f.key;
-                const isCurrent = sub.mapping === f.key;
-                btn.className = `w-full text-left px-3 py-1.5 rounded-lg border text-[11px] transition-all flex items-center justify-between cursor-pointer ${isCurrent
-                    ? 'bg-blue-50 border-blue-300 text-blue-700 font-bold shadow-3xs'
-                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white hover:border-slate-300'
-                    }`;
-
-                btn.innerHTML = `
-            <span class="truncate">${f.name}</span>
-            ${isCurrent ? '<i data-lucide="check" class="w-3.5 h-3.5 text-blue-600"></i>' : ''}
-          `;
-
-                btn.onclick = () => {
-                    sub.mapping = f.key;
-                    if (f.key !== "unmapped") {
-                        const niceLabel = f.name.toUpperCase();
-                        sub.label = niceLabel;
-                        document.getElementById("modalCustomLabelInput").value = niceLabel;
-                    } else {
-                        sub.label = `COL ${col.tag.split(" ").pop()}${dragContext.currentPillIndex + 1} S${dragContext.currentSubIndex + 1}`;
-                        document.getElementById("modalCustomLabelInput").value = sub.label;
-                    }
-
-                    // Sync with inspector panel too if they are viewing the same segment
-                    if (appState.selectedColIndex === dragContext.currentColIndex &&
-                        appState.activePillIndex === dragContext.currentPillIndex &&
-                        appState.activeSubIndex === dragContext.currentSubIndex) {
-                        document.getElementById("selectDbMapping").value = f.key;
-                        document.getElementById("inputCustomLabel").value = sub.label;
-                    }
-
-                    saveAppState();
-                    updateInspectorPanelUI();
-                    renderGrid();
-                    updateSmartModalFields();
-                    renderModalMappingGrid();
-                };
-                grid.appendChild(btn);
-            });
-
-            lucide.createIcons();
-        }
-
-        // Parametrized pill/subdivision manipulation triggers from Modal
         function adjustColWidth(colIndex, step) {
             const col = appState.columns[colIndex];
             col.offset = Math.max(-400, Math.min(250, col.offset + step));
@@ -19929,350 +19016,7 @@
             renderGrid();
         }
 
-        function adjustIndicatorStripHeight(step) {
-            appState.indicatorStripHeight = Math.max(0, Math.min(20, (Number(appState.indicatorStripHeight) || 0) + step));
-            const disp = document.getElementById("valIndicatorStripHeight");
-            if (disp) disp.textContent = `${appState.indicatorStripHeight}px`;
-            saveAppState();
-            renderGrid();
-        }
-
-
-
-        function handleModalFontAdjust(type, step) {
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            const target = type === 'label' ? 'header' : (type === 'inlineLabel' ? 'label' : 'value');
-            if (typeof window.getSubFontSize === 'function' && typeof window.setSubFontSize === 'function') {
-                const cur = window.getSubFontSize(sub, target);
-                window.setSubFontSize(sub, target, Math.round(cur + step));
-            } else if (type === 'label') {
-                sub.labelFontSize = Math.max(4, Math.min(72, (sub.labelFontSize || 11) + step));
-            } else if (type === 'inlineLabel') {
-                sub.inlineLabelFontSize = Math.max(4, Math.min(72, (sub.inlineLabelFontSize || 9) + step));
-            } else {
-                sub.dataFontSize = Math.max(4, Math.min(72, (sub.dataFontSize || 12) + step));
-            }
-
-            if (appState.selectedColIndex === dragContext.currentColIndex &&
-                appState.activePillIndex === dragContext.currentPillIndex &&
-                appState.activeSubIndex === dragContext.currentSubIndex) {
-                updateInspectorPanelUI();
-            }
-
-            saveAppState();
-            renderGrid();
-            updateSmartModalFields();
-            if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
-        }
-
-        function adjustColPillCountFromModal(step) {
-            if (dragContext.currentColIndex === null) return;
-            changeColPillCount(dragContext.currentColIndex, step);
-        }
-
-        function adjustPillSubdivisionCountFromModal(step) {
-            if (dragContext.currentColIndex === null) return;
-            changePillSubdivisionCount(dragContext.currentColIndex, dragContext.currentPillIndex, step);
-        }
-
-        function adjustUniversalWidth(step) {
-            let newVal = appState.universalWidth + step;
-            newVal = Math.max(120, Math.min(350, newVal));
-            updateUniversalWidth(newVal);
-        }
-        function adjustUniversalHeight(step) {
-            let newVal = appState.universalHeight + step;
-            newVal = Math.max(80, Math.min(250, newVal));
-            updateUniversalHeight(newVal);
-        }
-        function adjustColGap(step) {
-            let newVal = appState.colGap + step;
-            newVal = Math.max(0, Math.min(24, newVal));
-            updateColGap(newVal);
-        }
-        function adjustRowGap(step) {
-            let newVal = appState.rowGap + step;
-            newVal = Math.max(0, Math.min(32, newVal));
-            updateRowGap(newVal);
-        }
-
-        function adjustColWidthOffsetFromModal(step) {
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            col.offset = Math.max(-400, Math.min(250, col.offset + step));
-            renderGrid();
-            updateSmartModalFields();
-            saveAppState();
-        }
-
-        function adjustFlexWeightFromModal(step) {
-            if (dragContext.currentColIndex === null || dragContext.currentPillIndex === null || dragContext.currentSubIndex === null) return;
-            const pill = appState.columns[dragContext.currentColIndex].pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-            sub.flexWeight = Math.max(0.1, Math.round((sub.flexWeight + step) * 10) / 10);
-            saveAppState(); renderGrid();
-            updateSmartModalFields();
-        }
-
-        function adjustPillHeightWeightFromModal(step) {
-            if (dragContext.currentColIndex === null || dragContext.currentPillIndex === null) return;
-            const pill = appState.columns[dragContext.currentColIndex].pills[dragContext.currentPillIndex];
-            pill.heightWeight = Math.max(0.1, Math.round((pill.heightWeight + step) * 10) / 10);
-            document.getElementById("modalHeightWeightVal").textContent = pill.heightWeight.toFixed(1);
-            saveAppState(); renderGrid();
-            updateSmartModalFields();
-        }
-
-        function adjustColOffsetFromInspector(step) {
-            if (appState.selectedColIndex === null) return;
-            const col = appState.columns[appState.selectedColIndex];
-            const newOffset = Math.max(-400, Math.min(250, col.offset + step));
-            updateColOffset(newOffset);
-        }
-
-        function adjustPillHeightWeightFromInspector(step) {
-            if (appState.selectedColIndex === null || appState.activePillIndex === null) return;
-            const pill = appState.columns[appState.selectedColIndex].pills[appState.activePillIndex];
-            const newWeight = Math.max(0.5, Math.min(4, Math.round((pill.heightWeight + step) * 10) / 10));
-            updateActivePillHeightWeight(newWeight);
-        }
-
-        function adjustSubFlexWeight(step) {
-            if (appState.selectedColIndex === null || appState.activePillIndex === null || appState.activeSubIndex === null) return;
-            const sub = appState.columns[appState.selectedColIndex].pills[appState.activePillIndex].subdivisions[appState.activeSubIndex];
-            const newWeight = Math.max(0.5, Math.min(5, Math.round((sub.flexWeight + step) * 10) / 10));
-            updateSubFlexWeight(newWeight);
-        }
-
-
-
-        function changeColPillCount(colIndex, step) {
-            const col = appState.columns[colIndex];
-            const nextCount = col.pills.length + step;
-            if (nextCount >= 1 && nextCount <= 6) {
-                if (step > 0) {
-                    col.pills.push({
-                        heightWeight: 1.0,
-                        subdivisions: [
-                            {
-                                mapping: "unmapped",
-                                label: `COL ${col.tag.split(" ").pop()}${col.pills.length + 1} S1`,
-                                flexWeight: 1.0,
-                                labelFontSize: 11,
-                                dataFontSize: 12,
-                                inlineLabelFontSize: 9,
-                                headerAlign: "center",
-                                headerValign: "middle",
-                                dataAlign: "center",
-                                dataValign: "middle",
-                                inlineLabelAlign: "center",
-                                inlineLabelValign: "middle",
-                            }
-                        ]
-                    });
-                    // Normalize existing (1.0 always means even share)
-                    col.pills.forEach(p => p.heightWeight = 1.0);
-                } else {
-                    col.pills.pop();
-                    // Normalize existing (1.0 always means even share)
-                    if (col.pills.length > 0) {
-                        col.pills.forEach(p => p.heightWeight = 1.0);
-                    }
-                }
-
-                // boundary checks
-                if (appState.selectedColIndex === colIndex) {
-                    appState.activePillIndex = col.pills.length - 1;
-                    appState.activeSubIndex = 0;
-                }
-                if (dragContext.currentColIndex === colIndex) {
-                    dragContext.currentPillIndex = col.pills.length - 1;
-                    dragContext.currentSubIndex = 0;
-                }
-
-                updateInspectorPanelUI();
-                saveAppState();
-                renderGrid();
-                updateSmartModalFields();
-            }
-        }
-
-        function changePillSubdivisionCount(colIndex, pillIndex, step) {
-            const col = appState.columns[colIndex];
-            const pill = col.pills[pillIndex];
-            const nextCount = pill.subdivisions.length + step;
-            if (nextCount >= 1 && nextCount <= 6) {
-                if (step > 0) {
-                    pill.subdivisions.push({
-                        mapping: "unmapped",
-                        label: `${col.tag.split(" ").pop()}${pillIndex + 1} S${pill.subdivisions.length + 1}`,
-                        flexWeight: 1.0 / nextCount,
-                        labelFontSize: 11,
-                        dataFontSize: 11,
-                        inlineLabelFontSize: 9,
-                        headerAlign: "center",
-                        headerValign: "middle",
-                        dataAlign: "center",
-                        dataValign: "middle",
-                        inlineLabelAlign: "center",
-                        inlineLabelValign: "middle",
-                    });
-                    // Normalize
-                    pill.subdivisions.forEach(s => s.flexWeight = 1.0 / nextCount);
-                } else {
-                    pill.subdivisions.pop();
-                    // Normalize
-                    if (pill.subdivisions.length > 0) {
-                        pill.subdivisions.forEach(s => s.flexWeight = 1.0 / pill.subdivisions.length);
-                    }
-                }
-
-                // boundary checks
-                if (appState.selectedColIndex === colIndex && appState.activePillIndex === pillIndex) {
-                    appState.activeSubIndex = pill.subdivisions.length - 1;
-                }
-                if (dragContext.currentColIndex === colIndex && dragContext.currentPillIndex === pillIndex) {
-                    dragContext.currentSubIndex = pill.subdivisions.length - 1;
-                }
-
-                updateInspectorPanelUI();
-                saveAppState();
-                renderGrid();
-                updateSmartModalFields();
-            }
-        }
-
-        function launchSmartModal(colIndex, pillIndex, subIndex, event) {
-            // Configure Col (#smartModal) retired in v10.34.00 — Pencil Edit Window handles all Page 1 card layout
-            if (event && typeof event.stopPropagation === 'function') event.stopPropagation();
-        }
-
-        function updateSmartModalFields() {
-            if (!document.getElementById("smartModal")) return;
-            if (dragContext.currentColIndex === null) return;
-
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            document.getElementById("smartModalTitle").textContent = `Configure Col ${col.tag.split(" ").pop()}`;
-            document.getElementById("modalColLabel").textContent = col.tag;
-            document.getElementById("modalSegmentLabel").textContent = `P${dragContext.currentPillIndex + 1} / S${dragContext.currentSubIndex + 1}`;
-            document.getElementById("modalColMapping").textContent = FIELD_DEFINITIONS[sub.mapping] || "Custom / Unmapped";
-
-            // Count labels
-            document.getElementById("modalColPillsVal").textContent = col.pills.length;
-            document.getElementById("modalPillCountLabel").textContent = `${col.pills.length} Stack${col.pills.length === 1 ? '' : 's'}`;
-
-            document.getElementById("modalPillSubVal").textContent = pill.subdivisions.length;
-            document.getElementById("modalSubdivisionCountLabel").textContent = `${pill.subdivisions.length} Split${pill.subdivisions.length === 1 ? '' : 's'}`;
-
-            // Buttons (per-device font sizes synced with Edit Window & Page 1 Settings)
-            const _mValFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'value') : (sub.dataFontSize || 12);
-            const _mLblFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'label') : (sub.inlineLabelFontSize || 9);
-            const _mHdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header') : (sub.labelFontSize || 11);
-            document.getElementById("modalLabelFontVal").textContent = `${_mHdrFs}px`;
-            document.getElementById("modalLabelFontSizeDisplay").textContent = `${_mHdrFs}px`;
-            document.getElementById("modalDataFontVal").textContent = `${_mValFs}px`;
-            document.getElementById("modalDataFontSizeDisplay").textContent = `${_mValFs}px`;
-
-            const modalInlineLabelFontVal = document.getElementById("modalInlineLabelFontVal");
-            if (modalInlineLabelFontVal) modalInlineLabelFontVal.textContent = `${_mLblFs}px`;
-            const modalInlineLabelFontSizeDisplay = document.getElementById("modalInlineLabelFontSizeDisplay");
-            if (modalInlineLabelFontSizeDisplay) modalInlineLabelFontSizeDisplay.textContent = `${_mLblFs}px`;
-
-            document.getElementById("modalOffsetVal").textContent = `${col.offset >= 0 ? '+' : ''}${col.offset}px`;
-
-            const modalFlexVal = document.getElementById("modalFlexVal");
-            if (modalFlexVal) modalFlexVal.textContent = sub.flexWeight.toFixed(1);
-            const modalHeightWeightVal = document.getElementById("modalHeightWeightVal");
-            if (modalHeightWeightVal) modalHeightWeightVal.textContent = pill.heightWeight.toFixed(1);
-
-            // Override dropdown
-            const modalSubLabelPosSelect = document.getElementById("modalSubLabelPosition");
-            if (modalSubLabelPosSelect) modalSubLabelPosSelect.value = sub.labelPosition || "inherit";
-
-            // Text override input
-            document.getElementById("modalCustomLabelInput").value = sub.label || "";
-
-            // Decoupled Header Align styles
-            ["left", "center", "right"].forEach(align => {
-                const btn = document.getElementById(`modalHeaderAlign-${align}`);
-                if (sub.headerAlign === align) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                }
-            });
-
-            ["top", "middle", "bottom"].forEach(valign => {
-                const btn = document.getElementById(`modalHeaderVAlign-${valign}`);
-                if (sub.headerValign === valign) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                }
-            });
-
-            // Decoupled Data Align styles
-            ["left", "center", "right"].forEach(align => {
-                const btn = document.getElementById(`modalDataAlign-${align}`);
-                if (sub.dataAlign === align) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                }
-            });
-
-            ["top", "middle", "bottom"].forEach(valign => {
-                const btn = document.getElementById(`modalDataVAlign-${valign}`);
-                if (sub.dataValign === valign) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                }
-            });
-
-            // Decoupled Inline Label Align styles
-            ["left", "center", "right"].forEach(align => {
-                const btn = document.getElementById(`modalInlineLabelAlign-${align}`);
-                if (sub.inlineLabelAlign === align) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                }
-            });
-
-            ["top", "middle", "bottom"].forEach(valign => {
-                const btn = document.getElementById(`modalInlineLabelVAlign-${valign}`);
-                if (sub.inlineLabelValign === valign) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                }
-            });
-
-            // Calculation Display Label
-            const flexBasisPx = appState.universalWidth + col.offset;
-            document.getElementById("modalCalculationDisplay").textContent = `flex: ${sub.flexWeight} 1 calc(${appState.universalWidth}px + ${col.offset}px) [=${flexBasisPx}px]`;
-
-            // If mapping tab is active, re-render it
-            if (activeSmartModalTab === "mapping") {
-                renderModalMappingGrid();
-            }
-            if (typeof window.renderSmartModalNudgePad === 'function') {
-                window.renderSmartModalNudgePad();
-            }
-        }
-
         // ===== Prompts no. 64 Stage 1 Part A: Card Box Nudge Pad (reuses window.renderNudgePad from src/34) =====
-        let smartModalNudgeTarget = 'value'; // 'value' | 'label' | 'header'
-        let _smartNudgeHoldTimeout = null;
-        let _smartNudgeHoldInterval = null;
 
         window.getCardNudgeDeviceKind = function () {
             if (typeof window.getFilterBarDeviceKind === 'function') return window.getFilterBarDeviceKind();
@@ -20710,248 +19454,6 @@
             }
         };
 
-        function _stopSmartNudgeHold() {
-            if (_smartNudgeHoldTimeout) { clearTimeout(_smartNudgeHoldTimeout); _smartNudgeHoldTimeout = null; }
-            if (_smartNudgeHoldInterval) { clearInterval(_smartNudgeHoldInterval); _smartNudgeHoldInterval = null; }
-        }
-
-        window.selectSmartModalNudgeTarget = function (target) {
-            smartModalNudgeTarget = (target === 'label' || target === 'header') ? target : 'value';
-            window.renderSmartModalNudgePad();
-        };
-
-        window.renderSmartModalNudgePad = function () {
-            const host = document.getElementById('smartModalNudgePadHost');
-            if (!host) return;
-            const dev = window.getCardNudgeDeviceKind();
-            const devTag = document.getElementById('smartModalNudgeDeviceTag');
-            if (devTag) devTag.textContent = dev === 'phone' ? 'Phone' : 'Computer';
-
-            ['value', 'label', 'header'].forEach(t => {
-                const btn = document.getElementById('modalNudgeTarget-' + t);
-                if (!btn) return;
-                if (smartModalNudgeTarget === t) {
-                    btn.className = "flex-1 py-1 text-center font-bold text-blue-700 bg-white shadow-3xs rounded text-[10px] cursor-pointer";
-                    btn.setAttribute('aria-pressed', 'true');
-                } else {
-                    btn.className = "flex-1 py-1 text-center font-bold text-slate-400 rounded text-[10px] cursor-pointer hover:bg-white/50 hover:text-slate-600 transition-all";
-                    btn.setAttribute('aria-pressed', 'false');
-                }
-            });
-
-            if (dragContext.currentColIndex === null) {
-                host.innerHTML = '';
-                return;
-            }
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col && col.pills[dragContext.currentPillIndex];
-            const sub = pill && pill.subdivisions[dragContext.currentSubIndex];
-            if (!sub) return;
-
-            const cur = window.getSubNudge(sub, smartModalNudgeTarget, dev);
-            const targetLabel = smartModalNudgeTarget === 'label' ? 'Label' : (smartModalNudgeTarget === 'header' ? 'Header' : 'Value');
-            const plainTxt = window.formatNudgePlain(cur.x, cur.y);
-
-            if (typeof window.renderNudgePad === 'function') {
-                host.innerHTML = window.renderNudgePad({
-                    label: targetLabel + ' nudge',
-                    x: cur.x,
-                    y: cur.y,
-                    unit: 'px',
-                    coarse: 5,
-                    readoutHtml: '<span data-smart-nudge-readout="1">' + plainTxt + '</span>',
-                    attrs: dir => 'data-smart-nudge-dir="' + dir + '"'
-                });
-            }
-
-            host.querySelectorAll('button[data-smart-nudge-dir]').forEach(btn => {
-                const dir = btn.getAttribute('data-smart-nudge-dir');
-                let didHold = false;
-                btn.addEventListener('pointerdown', ev => {
-                    if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-                    didHold = false;
-                    _stopSmartNudgeHold();
-                    if (dir === 'center') return;
-                    const shiftHeld = !!ev.shiftKey;
-                    _smartNudgeHoldTimeout = setTimeout(() => {
-                        didHold = true;
-                        window.handleSmartModalNudge(dir, { shiftKey: shiftHeld });
-                        _smartNudgeHoldInterval = setInterval(() => {
-                            window.handleSmartModalNudge(dir, { shiftKey: shiftHeld });
-                        }, 70);
-                    }, 350);
-                });
-                const clearHold = () => _stopSmartNudgeHold();
-                btn.addEventListener('pointerup', clearHold);
-                btn.addEventListener('pointerleave', clearHold);
-                btn.addEventListener('pointercancel', clearHold);
-                btn.addEventListener('click', ev => {
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    _stopSmartNudgeHold();
-                    if (didHold) { didHold = false; return; }
-                    window.handleSmartModalNudge(dir, ev);
-                });
-            });
-        };
-
-        window.handleSmartModalNudge = function (dir, ev) {
-            if (dragContext.currentColIndex === null) return;
-            const c = dragContext.currentColIndex;
-            const p = dragContext.currentPillIndex;
-            const s = dragContext.currentSubIndex;
-            const col = appState.columns[c];
-            const pill = col && col.pills[p];
-            const sub = pill && pill.subdivisions[s];
-            if (!sub) return;
-
-            const dev = window.getCardNudgeDeviceKind();
-            const cur = window.getSubNudge(sub, smartModalNudgeTarget, dev);
-            const step = (ev && ev.shiftKey) ? 5 : 1;
-            let nextX = cur.x;
-            let nextY = cur.y;
-            if (dir === 'center') { nextX = 0; nextY = 0; }
-            else if (dir === 'left') nextX -= step;
-            else if (dir === 'right') nextX += step;
-            else if (dir === 'up') nextY -= step;
-            else if (dir === 'down') nextY += step;
-            else return;
-
-            // Stop at the box edge interactively so readout doesn't drift past what fits in the current box
-            if (dir !== 'center' && typeof window.measureNudgeBoundsForCell === 'function') {
-                const bounds = window.measureNudgeBoundsForCell(c, p, s, smartModalNudgeTarget);
-                if (bounds) {
-                    nextX = Math.max(bounds.minX, Math.min(bounds.maxX, nextX));
-                    nextY = Math.max(bounds.minY, Math.min(bounds.maxY, nextY));
-                }
-            }
-
-            window.setSubNudge(sub, smartModalNudgeTarget, nextX, nextY, dev);
-            saveAppState();
-            renderGrid();
-            window.renderSmartModalNudgePad();
-        };
-
-        function handleModalFlex(val) {
-            if (dragContext.currentColIndex === null) return;
-            const floatVal = parseFloat(val);
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            sub.flexWeight = floatVal;
-
-            // Sync values to inspector view
-            document.getElementById("modalFlexVal").textContent = floatVal.toFixed(1);
-            if (appState.selectedColIndex === dragContext.currentColIndex &&
-                appState.activePillIndex === dragContext.currentPillIndex &&
-                appState.activeSubIndex === dragContext.currentSubIndex) {
-                document.getElementById("valFlexWeight").textContent = floatVal.toFixed(1);
-            }
-
-            saveAppState();
-            renderGrid();
-            updateSmartModalFields();
-        }
-
-
-
-        function handleModalOffset(val) {
-            if (dragContext.currentColIndex === null) return;
-            const intVal = parseInt(val);
-            const col = appState.columns[dragContext.currentColIndex];
-
-            col.offset = intVal;
-            document.getElementById("modalOffsetVal").textContent = `${intVal >= 0 ? '+' : ''}${intVal}px`;
-
-            if (appState.selectedColIndex === dragContext.currentColIndex) {
-                document.getElementById("inspectorOffsetVal").textContent = `${intVal >= 0 ? '+' : ''}${intVal}px`;
-            }
-
-            saveAppState();
-            renderGrid();
-            updateSmartModalFields();
-        }
-
-        function handleModalAlign(target, align) {
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            if (target === 'header') {
-                sub.headerAlign = align;
-            } else if (target === 'inlineLabel') {
-                sub.inlineLabelAlign = align;
-            } else {
-                sub.dataAlign = align;
-            }
-
-            saveAppState();
-
-            if (appState.selectedColIndex === dragContext.currentColIndex &&
-                appState.activePillIndex === dragContext.currentPillIndex &&
-                appState.activeSubIndex === dragContext.currentSubIndex) {
-                updateInspectorPanelUI();
-            }
-
-            renderGrid();
-            updateSmartModalFields();
-        }
-
-        function handleModalVAlign(target, valign) {
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            if (target === 'header') {
-                sub.headerValign = valign;
-            } else if (target === 'inlineLabel') {
-                sub.inlineLabelValign = valign;
-            } else {
-                sub.dataValign = valign;
-            }
-
-            saveAppState();
-
-            if (appState.selectedColIndex === dragContext.currentColIndex &&
-                appState.activePillIndex === dragContext.currentPillIndex &&
-                appState.activeSubIndex === dragContext.currentSubIndex) {
-                updateInspectorPanelUI();
-            }
-
-            renderGrid();
-            updateSmartModalFields();
-        }
-
-        function handleModalCustomLabel(val) {
-            if (dragContext.currentColIndex === null) return;
-            const col = appState.columns[dragContext.currentColIndex];
-            const pill = col.pills[dragContext.currentPillIndex];
-            const sub = pill.subdivisions[dragContext.currentSubIndex];
-
-            sub.label = val;
-
-            if (appState.selectedColIndex === dragContext.currentColIndex &&
-                appState.activePillIndex === dragContext.currentPillIndex &&
-                appState.activeSubIndex === dragContext.currentSubIndex) {
-                document.getElementById("inputCustomLabel").value = val;
-            }
-
-            saveAppState();
-            renderGrid();
-        }
-
-        function closeSmartModal() {
-            if (typeof _stopSmartNudgeHold === 'function') _stopSmartNudgeHold();
-            const sm = document.getElementById("smartModal");
-            if (sm) sm.classList.add("hidden");
-            dragContext.currentColIndex = null;
-            dragContext.currentPillIndex = null;
-            dragContext.currentSubIndex = null;
-        }
-
         function openSystemDetails(itemObj, suppliedAuditState) {
             const esc = window.escapePage2HeaderHtml;      // catalog / audit text is escaped where it enters the details HTML (app-generated markup stays as it is)
             const content = document.getElementById("systemDetailsContent");
@@ -21359,8 +19861,6 @@
 
             const fieldName = sub.mapping;
             if (fieldName === "unmapped") {
-                launchSmartModal(colIndex, pillIndex, subIndex, event);
-                switchSmartModalTab("mapping");
                 return;
             }
 
@@ -21809,395 +20309,6 @@
                     inlineLabelAlign: 'center',
                     inlineLabelValign: 'middle'
                 };
-            }
-
-            function _rowXIntervals(subs) {
-                const ws = (subs || []).map(x => (Number(x && x.flexWeight) > 0 ? Number(x.flexWeight) : 1));
-                const sum = ws.reduce((a, b) => a + b, 0) || 1;
-                let acc = 0;
-                return (subs || []).map((sb, idx) => {
-                    const x0 = acc;
-                    acc = (idx === subs.length - 1) ? 100 : (acc + (ws[idx] / sum) * 100);
-                    return { idx, sb, x0, x1: acc };
-                });
-            }
-
-            // Align X-cuts across rows [rStart..rEnd] so every row has identical column track boundaries (0.0px shift)
-            function _alignBandXCuts(col, rStart, rEnd, makeFreshSub) {
-                const rawCuts = [0, 100];
-                const perRow = new Map();
-                for (let rp = rStart; rp <= rEnd; rp++) {
-                    const pl = col.pills[rp];
-                    if (!pl || !Array.isArray(pl.subdivisions)) continue;
-                    const ints = _rowXIntervals(pl.subdivisions);
-                    ints.forEach(it => { rawCuts.push(it.x0, it.x1); });
-                    perRow.set(rp, ints);
-                }
-                rawCuts.sort((a, b) => a - b);
-                const cuts = [0];
-                for (let i = 0; i < rawCuts.length; i++) {
-                    if (rawCuts[i] - cuts[cuts.length - 1] > 0.35) cuts.push(rawCuts[i]);
-                }
-                if (100 - cuts[cuts.length - 1] <= 0.35) cuts[cuts.length - 1] = 100;
-                else cuts.push(100);
-                const trackW = [];
-                for (let i = 0; i < cuts.length - 1; i++) trackW.push(Math.max(0.5, cuts[i + 1] - cuts[i]));
-                const nearCut = (x) => {
-                    let bi = 0, bd = Infinity;
-                    for (let i = 0; i < cuts.length; i++) {
-                        const d = Math.abs(cuts[i] - x);
-                        if (d < bd) { bd = d; bi = i; }
-                    }
-                    return bi;
-                };
-                // Map each row's subdivisions onto the unified cuts
-                const oldToNewCol = new Map();
-                for (let rp = rStart; rp <= rEnd; rp++) {
-                    const ints = perRow.get(rp);
-                    if (!ints) continue;
-                    const newSubs = [];
-                    for (let ti = 0; ti < trackW.length; ti++) {
-                        const mid = (cuts[ti] + cuts[ti + 1]) / 2;
-                        const hit = ints.find(it => mid >= it.x0 - 0.05 && mid <= it.x1 + 0.05);
-                        if (hit && hit.sb && !hit.sb.mergedInto && Math.abs(cuts[ti] - hit.x0) <= 0.45) {
-                            const cloned = JSON.parse(JSON.stringify(hit.sb));
-                            const origCs = Math.max(1, Math.round(Number(hit.sb.colSpan) || 1));
-                            const endHit = ints[Math.min(ints.length - 1, hit.idx + origCs - 1)] || hit;
-                            const endTi = Math.max(ti + 1, nearCut(endHit.x1));
-                            cloned.flexWeight = trackW[ti];
-                            if (endTi - ti > 1) cloned.colSpan = endTi - ti;
-                            else delete cloned.colSpan;
-                            delete cloned.mergedInto;
-                            delete cloned.mergedIntoId;
-                            newSubs.push(cloned);
-                            oldToNewCol.set(`${rp}:${hit.idx}`, { s: ti, cs: endTi - ti });
-                        } else {
-                            const blank = _cloneFreshSub(makeFreshSub);
-                            blank.flexWeight = trackW[ti];
-                            newSubs.push(blank);
-                        }
-                    }
-                    col.pills[rp].subdivisions = newSubs;
-                    _normArrWeights(col.pills[rp].subdivisions, 'flexWeight');
-                }
-                syncRefs(col);
-                return { cuts, trackW, oldToNewCol };
-            }
-
-            // Prompts no. 70 Stage 2 Item 3 (I-159): Reusable Split (side by side) & Stack (top/bottom) inside any box.
-            // Preserves exact row height & every neighbor's pixel rectangle to 0.0px!
-            function divideBox(col, pIdx, sIdx, mode, count, opts) {
-                const n = Math.max(2, Math.round(Number(count) || 2));
-                if (!col || !Array.isArray(col.pills) || !col.pills[pIdx]) return null;
-                syncRefs(col);
-                const origPill = col.pills[pIdx];
-                const sub = origPill.subdivisions && origPill.subdivisions[sIdx];
-                if (!sub || sub.mergedInto) return null;
-
-                const makeFreshSub = opts && opts.makeFreshSub;
-                const rs = Math.max(1, Math.round(Number(sub.rowSpan) || 1));
-                const cs = Math.max(1, Math.round(Number(sub.colSpan) || 1));
-                const origSnap = JSON.parse(JSON.stringify(sub));
-
-                // Find the connected vertical band of rows linked by rowSpan > 1 touching [pIdx .. pIdx+rs-1]
-                let bandStart = pIdx;
-                let bandEnd = Math.min(col.pills.length - 1, pIdx + rs - 1);
-                let expanded = true;
-                while (expanded) {
-                    expanded = false;
-                    for (let rp = 0; rp < col.pills.length; rp++) {
-                        const sArr = col.pills[rp] && col.pills[rp].subdivisions;
-                        if (!Array.isArray(sArr)) continue;
-                        for (let ss = 0; ss < sArr.length; ss++) {
-                            const sb = sArr[ss];
-                            if (!sb || sb.mergedInto) continue;
-                            const rSpan = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
-                            if (rSpan <= 1) continue;
-                            const rEnd = Math.min(col.pills.length - 1, rp + rSpan - 1);
-                            if (rp <= bandEnd && rEnd >= bandStart) {
-                                if (rp < bandStart) { bandStart = rp; expanded = true; }
-                                if (rEnd > bandEnd) { bandEnd = rEnd; expanded = true; }
-                            }
-                        }
-                    }
-                }
-
-                if (mode === 'split') {
-                    // Easy path: single row, no vertical merge anywhere in this row
-                    if (bandStart === bandEnd && rs === 1) {
-                        const subs = origPill.subdivisions;
-                        let totalW = 0;
-                        for (let cc = 0; cc < cs && (sIdx + cc) < subs.length; cc++) {
-                            totalW += (Number(subs[sIdx + cc].flexWeight) > 0 ? Number(subs[sIdx + cc].flexWeight) : 1);
-                        }
-                        const partW = totalW / n;
-                        const created = [];
-                        for (let i = 0; i < n; i++) {
-                            if (i === 0) {
-                                const first = JSON.parse(JSON.stringify(origSnap));
-                                first.flexWeight = partW;
-                                delete first.rowSpan;
-                                delete first.colSpan;
-                                delete first.mergedInto;
-                                delete first.mergedIntoId;
-                                created.push(first);
-                            } else {
-                                const emp = _cloneFreshSub(makeFreshSub);
-                                emp.flexWeight = partW;
-                                created.push(emp);
-                            }
-                        }
-                        subs.splice(sIdx, cs, ...created);
-                        _normArrWeights(subs, 'flexWeight');
-                        syncRefs(col);
-                        return { p: pIdx, s: sIdx, count: n, mode: 'split' };
-                    }
-
-                    // General path (vertical merges exist in band, or box itself has rowSpan > 1):
-                    // Align band X-cuts first so all rows in [bandStart..bandEnd] share identical column tracks
-                    const aligned = _alignBandXCuts(col, bandStart, bandEnd, makeFreshSub);
-                    const mapped = aligned.oldToNewCol.get(`${pIdx}:${sIdx}`);
-                    const tStart = mapped ? mapped.s : sIdx;
-                    const tCs = mapped ? mapped.cs : cs;
-                    const baseRowSubs = col.pills[pIdx].subdivisions;
-                    let totalW = 0;
-                    for (let cc = 0; cc < tCs && (tStart + cc) < baseRowSubs.length; cc++) {
-                        totalW += (Number(baseRowSubs[tStart + cc].flexWeight) > 0 ? Number(baseRowSubs[tStart + cc].flexWeight) : 1);
-                    }
-                    const partW = totalW / n;
-                    const deltaTracks = n - tCs;
-
-                    for (let rp = bandStart; rp <= bandEnd; rp++) {
-                        const rSubs = col.pills[rp].subdivisions;
-                        const insideTargetRows = (rp >= pIdx && rp < pIdx + rs);
-                        // For rows OUTSIDE target rows: adjust colSpan of any anchor that overlaps [tStart .. tStart+tCs-1]
-                        if (!insideTargetRows) {
-                            for (let ss = 0; ss < rSubs.length; ss++) {
-                                const sb = rSubs[ss];
-                                if (!sb || sb.mergedInto) continue;
-                                const sCs = Math.max(1, Math.round(Number(sb.colSpan) || 1));
-                                const sEnd = ss + sCs - 1;
-                                if (ss <= tStart && sEnd >= tStart + tCs - 1) {
-                                    // Anchor fully spans our replaced tracks -> extend/shrink its colSpan by deltaTracks
-                                    const nextCs = sCs + deltaTracks;
-                                    if (nextCs > 1) sb.colSpan = nextCs;
-                                    else delete sb.colSpan;
-                                }
-                            }
-                        }
-                        // Build replacement tracks for [tStart .. tStart+tCs-1] on row rp
-                        const repl = [];
-                        for (let i = 0; i < n; i++) {
-                            if (rp === pIdx) {
-                                if (i === 0) {
-                                    const first = JSON.parse(JSON.stringify(origSnap));
-                                    first.flexWeight = partW;
-                                    if (rs > 1) first.rowSpan = rs; else delete first.rowSpan;
-                                    delete first.colSpan;
-                                    delete first.mergedInto;
-                                    delete first.mergedIntoId;
-                                    repl.push(first);
-                                } else {
-                                    const emp = _cloneFreshSub(makeFreshSub);
-                                    emp.flexWeight = partW;
-                                    if (rs > 1) emp.rowSpan = rs;
-                                    repl.push(emp);
-                                }
-                            } else if (insideTargetRows) {
-                                const cov = _cloneFreshSub(makeFreshSub);
-                                cov.flexWeight = partW;
-                                repl.push(cov);
-                            } else {
-                                // Outside target rows: keep existing anchor if it started strictly inside [tStart]
-                                if (i === 0 && rSubs[tStart] && !rSubs[tStart].mergedInto) {
-                                    const keep = JSON.parse(JSON.stringify(rSubs[tStart]));
-                                    keep.flexWeight = partW;
-                                    const kCs = Math.max(1, Math.round(Number(keep.colSpan) || 1));
-                                    // If original box only covered [tStart..tStart+tCs-1], it now spans n tracks
-                                    if (kCs === tCs && n > 1) keep.colSpan = n;
-                                    repl.push(keep);
-                                } else {
-                                    const cov = _cloneFreshSub(makeFreshSub);
-                                    cov.flexWeight = partW;
-                                    repl.push(cov);
-                                }
-                            }
-                        }
-                        rSubs.splice(tStart, tCs, ...repl);
-                        _normArrWeights(rSubs, 'flexWeight');
-                    }
-                    syncRefs(col);
-                    return { p: pIdx, s: tStart, count: n, mode: 'split' };
-                }
-
-                if (mode === 'stack') {
-                    // Sub-case A: Box spans the ENTIRE width of its stack(s) & no vertical merges cross into/out of [pIdx..pIdx+rs-1]
-                    const spansFullWidth = (sIdx === 0 && cs >= origPill.subdivisions.length && bandStart === pIdx && bandEnd === pIdx + rs - 1);
-                    if (spansFullWidth) {
-                        let totalH = 0;
-                        for (let rr = 0; rr < rs; rr++) {
-                            totalH += (Number(col.pills[pIdx + rr].heightWeight) > 0 ? Number(col.pills[pIdx + rr].heightWeight) : 1);
-                        }
-                        const partH = totalH / n;
-                        const newPills = [];
-                        for (let i = 0; i < n; i++) {
-                            const sb = (i === 0) ? JSON.parse(JSON.stringify(origSnap)) : _cloneFreshSub(makeFreshSub);
-                            sb.flexWeight = 1;
-                            delete sb.rowSpan;
-                            delete sb.colSpan;
-                            delete sb.mergedInto;
-                            delete sb.mergedIntoId;
-                            newPills.push({ heightWeight: partH, subdivisions: [sb] });
-                        }
-                        col.pills.splice(pIdx, rs, ...newPills);
-                        _normArrWeights(col.pills, 'heightWeight');
-                        syncRefs(col);
-                        return { p: pIdx, s: 0, count: n, mode: 'stack' };
-                    }
-
-                    // Sub-case B (General): Box shares its row(s) with side neighbors (e.g. empty 29% | price 71%, or 3-box line, or joined box)!
-                    // If this column was previously rendered in Flexbox (no merges yet) and caller measured exact DOM box widths,
-                    // lock those exact visual ratios before entering CSS Grid so neighbors stay identical to 0.0px!
-                    const wasMergedBefore = hasMerges(col);
-                    if (!wasMergedBefore && opts && Array.isArray(opts.actualRowWidths) && opts.actualRowWidths.length === origPill.subdivisions.length) {
-                        const validW = opts.actualRowWidths.every(w => Number.isFinite(w) && w > 0);
-                        if (validW) {
-                            origPill.subdivisions.forEach((sb, idx) => { sb.flexWeight = opts.actualRowWidths[idx]; });
-                            _normArrWeights(origPill.subdivisions, 'flexWeight');
-                        }
-                    }
-                    // Align X-cuts across [bandStart..bandEnd] first so every row in the band shares the exact same column tracks.
-                    const aligned = _alignBandXCuts(col, bandStart, bandEnd, makeFreshSub);
-                    const mapped = aligned.oldToNewCol.get(`${pIdx}:${sIdx}`);
-                    const tStart = mapped ? mapped.s : sIdx;
-                    const tCs = mapped ? mapped.cs : cs;
-
-                    // Compute exact Y-intervals of existing rows [pIdx .. pIdx+rs-1] normalized to [0..100],
-                    // then union with new target cuts [0, 100/n, ..., 100] so EVERY neighbor keeps its exact pixel height!
-                    let totalH = 0;
-                    const rowHs = [];
-                    for (let rr = 0; rr < rs; rr++) {
-                        const hw = Number(col.pills[pIdx + rr].heightWeight) > 0 ? Number(col.pills[pIdx + rr].heightWeight) : 1;
-                        rowHs.push(hw);
-                        totalH += hw;
-                    }
-                    const oldYCuts = [0];
-                    let yAcc = 0;
-                    for (let rr = 0; rr < rs; rr++) {
-                        yAcc = (rr === rs - 1) ? 100 : (yAcc + (rowHs[rr] / totalH) * 100);
-                        oldYCuts.push(yAcc);
-                    }
-                    const targetYCuts = [0];
-                    for (let i = 1; i < n; i++) targetYCuts.push((i / n) * 100);
-                    targetYCuts.push(100);
-
-                    const rawYCuts = oldYCuts.concat(targetYCuts).sort((a, b) => a - b);
-                    const yCuts = [0];
-                    for (let i = 0; i < rawYCuts.length; i++) {
-                        if (rawYCuts[i] - yCuts[yCuts.length - 1] > 0.35) yCuts.push(rawYCuts[i]);
-                    }
-                    if (100 - yCuts[yCuts.length - 1] <= 0.35) yCuts[yCuts.length - 1] = 100;
-                    else yCuts.push(100);
-
-                    const newRowCount = yCuts.length - 1;
-                    const deltaRows = newRowCount - rs;
-                    const nearYCut = (y) => {
-                        let bi = 0, bd = Infinity;
-                        for (let i = 0; i < yCuts.length; i++) {
-                            const d = Math.abs(yCuts[i] - y);
-                            if (d < bd) { bd = d; bi = i; }
-                        }
-                        return bi;
-                    };
-
-                    // Snapshot existing anchors starting in [pIdx .. pIdx+rs-1] outside [tStart .. tStart+tCs-1]
-                    const existingOutsideAnchors = [];
-                    for (let rr = 0; rr < rs; rr++) {
-                        const rSubs = col.pills[pIdx + rr].subdivisions;
-                        for (let ss = 0; ss < rSubs.length; ss++) {
-                            if (ss >= tStart && ss < tStart + tCs) continue;
-                            const sb = rSubs[ss];
-                            if (!sb || sb.mergedInto) continue;
-                            const aRs = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
-                            const aCs = Math.max(1, Math.round(Number(sb.colSpan) || 1));
-                            const y0 = oldYCuts[rr];
-                            const endsInside = (rr + aRs <= rs);
-                            const newStartIdx = nearYCut(y0);
-                            const newEndIdx = endsInside ? nearYCut(oldYCuts[rr + aRs]) : newRowCount;
-                            const extraBelow = endsInside ? 0 : (rr + aRs - rs);
-                            existingOutsideAnchors.push({
-                                ss,
-                                newStartIdx,
-                                newRs: Math.max(1, (newEndIdx - newStartIdx) + extraBelow),
-                                aCs,
-                                snap: JSON.parse(JSON.stringify(sb))
-                            });
-                        }
-                    }
-
-                    // Adjust rowSpan of any anchor ABOVE pIdx that crosses into [pIdx .. pIdx+rs-1]
-                    for (let rp = bandStart; rp < pIdx; rp++) {
-                        const rSubs = col.pills[rp].subdivisions;
-                        for (let ss = 0; ss < rSubs.length; ss++) {
-                            const sb = rSubs[ss];
-                            if (!sb || sb.mergedInto) continue;
-                            const aRs = Math.max(1, Math.round(Number(sb.rowSpan) || 1));
-                            if (rp + aRs > pIdx) {
-                                const overlapEnd = Math.min(rs, rp + aRs - pIdx);
-                                const mappedEnd = nearYCut(oldYCuts[overlapEnd]);
-                                const abovePart = pIdx - rp;
-                                const belowPart = Math.max(0, (rp + aRs) - (pIdx + rs));
-                                sb.rowSpan = Math.max(1, abovePart + mappedEnd + belowPart);
-                            }
-                        }
-                    }
-
-                    // Build the newRowCount pills replacing [pIdx .. pIdx+rs-1]
-                    const trackWeights = col.pills[pIdx].subdivisions.map(x => (Number(x.flexWeight) > 0 ? Number(x.flexWeight) : 1));
-                    const newPills = [];
-                    for (let nr = 0; nr < newRowCount; nr++) {
-                        const hw = totalH * ((yCuts[nr + 1] - yCuts[nr]) / 100);
-                        const subs = trackWeights.map(w => {
-                            const blank = _cloneFreshSub(makeFreshSub);
-                            blank.flexWeight = w;
-                            return blank;
-                        });
-                        newPills.push({ heightWeight: hw, subdivisions: subs });
-                    }
-
-                    // Place all outside neighbor anchors onto the new rows with exact height preserved!
-                    existingOutsideAnchors.forEach(a => {
-                        const dest = newPills[a.newStartIdx].subdivisions[a.ss];
-                        const keepW = dest.flexWeight;
-                        const cloned = JSON.parse(JSON.stringify(a.snap));
-                        cloned.flexWeight = keepW;
-                        if (a.newRs > 1) cloned.rowSpan = a.newRs; else delete cloned.rowSpan;
-                        if (a.aCs > 1) cloned.colSpan = a.aCs; else delete cloned.colSpan;
-                        delete cloned.mergedInto;
-                        delete cloned.mergedIntoId;
-                        newPills[a.newStartIdx].subdivisions[a.ss] = cloned;
-                    });
-
-                    // Place our N equal stacked target boxes in columns [tStart .. tStart+tCs-1]
-                    for (let i = 0; i < n; i++) {
-                        const r0 = nearYCut(targetYCuts[i]);
-                        const r1 = nearYCut(targetYCuts[i + 1]);
-                        const partRs = Math.max(1, r1 - r0);
-                        const partSub = (i === 0) ? JSON.parse(JSON.stringify(origSnap)) : _cloneFreshSub(makeFreshSub);
-                        partSub.flexWeight = trackWeights[tStart];
-                        if (partRs > 1) partSub.rowSpan = partRs; else delete partSub.rowSpan;
-                        if (tCs > 1) partSub.colSpan = tCs; else delete partSub.colSpan;
-                        delete partSub.mergedInto;
-                        delete partSub.mergedIntoId;
-                        newPills[r0].subdivisions[tStart] = partSub;
-                    }
-
-                    col.pills.splice(pIdx, rs, ...newPills);
-                    _normArrWeights(col.pills, 'heightWeight');
-                    syncRefs(col);
-                    return { p: pIdx, s: tStart, count: n, mode: 'stack', deltaRows };
-                }
-                return null;
             }
 
             // Reusable Move-to / Swap primitive (Prompts no. 70 Stage 2 Item 4d + future no. 71):
@@ -23879,7 +21990,7 @@
             }
 
             return {
-                syncRefs, hasMerges, compute, applyGridContainer, placeCell, divideBox, moveOrSwapBox, renderStackOverlays,
+                syncRefs, hasMerges, compute, applyGridContainer, placeCell, moveOrSwapBox, renderStackOverlays,
                 toRects, fromRects, validateColumnInvariant, repairAndCleanupState,
                 getSideGroup, getSplitGroup, isMultiSide,
                 evaluateRectSelection, evaluateAreaRedivide, redivideRectArea,
@@ -27080,8 +25191,6 @@
             _syncConvertedProfileSnapshot();
 
             renderGrid();
-            if (typeof updateInspectorPanelUI === 'function') updateInspectorPanelUI();
-            if (typeof updateSmartModalFields === 'function') updateSmartModalFields();
             if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
             return true;
         };
@@ -27221,22 +25330,6 @@
                         // Same device kind and width actually changed (ignore mobile address-bar height-only resizes!)
                         if (typeof window.fitGridCellsToBoxes === 'function') window.fitGridCellsToBoxes();
                     }
-                    const sm = document.getElementById('smartModal');
-                    if (sm && !sm.classList.contains('hidden')) {
-                        const r = sm.getBoundingClientRect();
-                        const vw = window.innerWidth;
-                        const vh = window.innerHeight;
-                        if (r.right > vw - 8 || r.left < 8) {
-                            sm.style.left = Math.max(8, Math.round((vw - r.width) / 2)) + 'px';
-                            sm.style.transform = 'none';
-                        }
-                        if (r.bottom > vh - 8 && r.top > 20) {
-                            sm.style.top = Math.max(12, Math.round(vh - r.height - 12)) + 'px';
-                        }
-                        if (typeof window.renderSmartModalNudgePad === 'function') {
-                            window.renderSmartModalNudgePad();
-                        }
-                    }
                 }, 120);
             });
         }
@@ -27350,11 +25443,6 @@
             renderGrid();
         };
 
-        function toggleFilter(fieldName, val) {
-            window.toggleCardQuickFilter(fieldName, val);
-            closeHeaderFilterModal();
-        }
-
         function toggleHideFiltered(checked) {
             appState.hideFiltered = checked;
             saveAppState();
@@ -27388,9 +25476,6 @@
             window.syncIncludeCrossoversToggle();
             if (!(opts && opts.render === false) && typeof renderGrid === 'function') renderGrid();
         };
-        function toggleIncludeCrossovers(checked) {
-            window.setIncludeCrossovers(checked);
-        }
         window.syncIncludeCrossoversToggle();
         document.addEventListener('DOMContentLoaded', window.syncIncludeCrossoversToggle);
 
@@ -27456,9 +25541,6 @@
                 }
             }, 80);
         };
-        function toggleIssuesOnly(checked) {
-            window.setIssuesOnly(checked);
-        }
         window.syncIssuesOnlyToggle();
         document.addEventListener('DOMContentLoaded', window.syncIssuesOnlyToggle);
 
@@ -27476,45 +25558,6 @@
             appState.resultLimit = null;
             changeoutIssuesOnly = false;
             window.syncIssuesOnlyToggle();
-            if (typeof saveAppState === 'function') saveAppState();
-            renderGrid();
-        }
-
-        function removeFilterValue(fieldName, val) {
-            if (fieldName === 'SYSSORT') {
-                appState.resultSort = null;
-                if (typeof saveAppState === 'function') saveAppState();
-                renderGrid();
-                return;
-            }
-            if (fieldName === 'SYSLIMIT') {
-                appState.resultLimit = null;
-                if (typeof saveAppState === 'function') saveAppState();
-                renderGrid();
-                return;
-            }
-
-            let values = appState.activeFilters[fieldName];
-            if (!Array.isArray(values)) {
-                if (values === val) {
-                    delete appState.activeFilters[fieldName];
-                    if (appState.activeFilterModes) delete appState.activeFilterModes[fieldName];
-                    if (typeof saveAppState === 'function') saveAppState();
-                    renderGrid();
-                }
-                return;
-            }
-
-            const index = values.indexOf(val);
-            if (index === -1) return;
-
-            values.splice(index, 1);
-
-            if (values.length === 0) {
-                delete appState.activeFilters[fieldName];
-                if (appState.activeFilterModes) delete appState.activeFilterModes[fieldName];
-            }
-
             if (typeof saveAppState === 'function') saveAppState();
             renderGrid();
         }
@@ -27924,18 +25967,6 @@
             return st.items.filter(it => it.place === 'logo').length;
         };
 
-        window.getFilterBarAllFields = function () {
-            return window.resolveFilterBarItems().items.map(it => ({ key: it.key, label: it.label, place: it.place }));
-        };
-
-        window.getFilterBarPrefs = function () {
-            const st = window.resolveFilterBarItems();
-            return {
-                pins: st.items.filter(it => it.place === 'bar').map(it => it.key),
-                collapsed: st.collapsed
-            };
-        };
-
         window._saveResolvedFilterBarState = function (mutator) {
             const st = window.resolveFilterBarItems();
             const places = {};
@@ -27981,13 +26012,6 @@
                 draft.order[idx] = draft.order[nextIdx];
                 draft.order[nextIdx] = tmp;
             });
-        };
-
-        window.toggleFilterBarPin = function (fieldKey) {
-            const st = window.resolveFilterBarItems();
-            const hit = st.items.find(it => it.key === fieldKey);
-            const nextPlace = (hit && hit.place === 'bar') ? 'off' : 'bar';
-            window.setFilterBarItemPlace(fieldKey, nextPlace);
         };
 
         window.resetFilterBarToSheet = function () {
@@ -28740,72 +26764,6 @@
             requestAnimationFrame(window.syncPage1StickyOffsets);
         });
 
-        // EXPORT & STATE BLUEPRINT BUILDER
-        function copyBlueprintCode() {
-            const codeText = document.getElementById("codeBlock").textContent;
-            navigator.clipboard.writeText(codeText).then(() => {
-                alert("Blueprint code successfully copied to clipboard!");
-            });
-        }
-
-        function toggleCodeModal(show) {
-            const modal = document.getElementById("codeModal");
-            if (show) {
-                // Build comprehensive layout matrix blueprint JSON
-                const blueprint = {
-                    version: "3.5",
-                    timestamp: new Date().toISOString(),
-                    schema: "19-Column HVAC Matrix Specification",
-                    masterDimensions: {
-                        columnsCount: appState.colCount,
-                        rowsCount: appState.rowCount,
-                        universalWidthDefault: appState.universalWidth,
-                        universalHeightDefault: appState.universalHeight,
-                        columnSpacingGap: appState.colGap,
-                        rowSpacingGap: appState.rowGap,
-                        density: appState.uiDensity
-                    },
-                    columnsLayoutMatrix: appState.columns.slice(0, appState.colCount).map(c => ({
-                        tag: c.tag,
-                        themePreset: c.theme,
-                        individualWidthOffsetPx: c.offset,
-                        flexGrowWeight: c.flexWeight,
-                        pillsStructure: c.pills.map((p, pIdx) => ({
-                            pillIndex: pIdx + 1,
-                            verticalHeightWeight: p.heightWeight,
-                            subdivisionsCount: p.subdivisions.length,
-                            subdivisions: p.subdivisions.map((sub, sIdx) => ({
-                                subIndex: sIdx + 1,
-                                mappingField: sub.mapping,
-                                labelText: sub.label,
-                                flexWidthWeight: sub.flexWeight,
-                                labelFontSizePx: sub.labelFontSize || 11,
-                                dataFontSizePx: sub.dataFontSize || 12,
-                                inlineLabelFontSizePx: sub.inlineLabelFontSize || 9,
-                                headerAlign: sub.headerAlign || "center",
-                                headerValign: sub.headerValign || "middle",
-                                dataAlign: sub.dataAlign || "center",
-                                dataValign: sub.dataValign || "middle"
-                            }))
-                        }))
-                    })),
-                    activeFiltersCount: Object.keys(appState.activeFilters).length,
-                    activeFilters: appState.activeFilters
-                };
-
-                document.getElementById("codeBlock").textContent = JSON.stringify(blueprint, null, 2);
-                modal.classList.remove("hidden");
-            } else {
-                modal.classList.add("hidden");
-            }
-        }
-
-        // Bind export
-        const exportCodeBtn = document.getElementById("exportCodeBtn");
-        if (exportCodeBtn) {
-            exportCodeBtn.addEventListener("click", () => toggleCodeModal(true));
-        }
-
         // ===== Prompts no. 68 Item 2: Nine-spot placement helpers (Value, Label, Header) =====
         window.CEW_NINE_SPOTS = [
             'top-left', 'top-center', 'top-right',
@@ -29504,17 +27462,6 @@
                 if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
                     window.scrollTo(prevX, prevY);
                 }
-                if (typeof updateInspectorPanelUI === 'function') updateInspectorPanelUI();
-                if (typeof updateSmartModalFields === 'function') updateSmartModalFields();
-                // Sync Dims tab displays too
-                const hEl = document.getElementById('valCellHeight');
-                if (hEl) hEl.textContent = `${appState.universalHeight}px`;
-                const cgEl = document.getElementById('valColGap');
-                if (cgEl) cgEl.textContent = `${appState.colGap}px`;
-                const igEl = document.getElementById('colGapValueInline');
-                if (igEl) igEl.textContent = `${appState.colGap}px`;
-                const rgEl = document.getElementById('valRowGap');
-                if (rgEl) rgEl.textContent = `${appState.rowGap}px`;
                 if (!skipRenderWindow) window.refreshCardEditWindowUI();
             }
 
@@ -30204,19 +28151,6 @@
                 const row = grid && grid.querySelector('#canvasGrid > div[data-source-row]');
                 if (!row) return false;
                 return (row.scrollWidth > row.clientWidth + 6) && (_devKind() === 'phone');
-            }
-            function _measureDomLineHeights(colIdx) {
-                const row = document.querySelector('#canvasGrid > div[data-source-row]');
-                const colEl = row && row.querySelector(`[data-edit-col-box="${colIdx}"]`);
-                if (!colEl) return [];
-                if (colEl.getAttribute('data-grid-merged-col') === '1') {
-                    const col = appState && appState.columns && appState.columns[colIdx];
-                    if (!col || !Array.isArray(col.pills)) return [];
-                    const pcts = _weightsToRawPcts(col.pills.map(p => p.heightWeight));
-                    const totalH = colEl.getBoundingClientRect().height;
-                    return pcts.map(pct => Math.round(totalH * pct / 100));
-                }
-                return Array.from(colEl.children).map(el => Math.round(el.getBoundingClientRect().height));
             }
             function _measureDomBoxWidths(colIdx, pillIdx) {
                 const row = document.querySelector('#canvasGrid > div[data-source-row]');
@@ -31238,24 +29172,6 @@
                 }
                 return n;
             }
-            function _cleanupEmptyLinesAndCols() {
-                let cnt = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
-                for (let c = cnt - 1; c >= 0; c--) {
-                    const col = appState.columns[c];
-                    if (!col || !Array.isArray(col.pills)) continue;
-                    col.pills = col.pills.filter(pl => pl && Array.isArray(pl.subdivisions) && pl.subdivisions.length > 0);
-                    if (col.pills.length === 0 && cnt > 1) {
-                        appState.columns.splice(c, 1);
-                        cnt--;
-                    } else {
-                        col.pills.forEach(pl => _normalizeWeights(pl.subdivisions, 'flexWeight'));
-                        _normalizeWeights(col.pills, 'heightWeight');
-                        if (window.ColumnGridMerge) window.ColumnGridMerge.syncRefs(col);
-                    }
-                }
-                appState.colCount = Math.max(1, Math.min(8, cnt));
-                _retagColumns();
-            }
             function _pickSingleSub(c, p, s) {
                 cewState.multi = false;
                 cewState.pendingJoin = null;
@@ -31282,32 +29198,6 @@
                     return String(FIELD_DEFINITIONS[sub.mapping]);
                 }
                 return `Box ${fallbackNum || 1}`;
-            }
-            function _lineTouchesVerticalMerge(col, pIdx) {
-                if (!col || !Array.isArray(col.pills)) return false;
-                for (let p = 0; p < col.pills.length; p++) {
-                    const subs = col.pills[p] && col.pills[p].subdivisions;
-                    if (!Array.isArray(subs)) continue;
-                    for (let s = 0; s < subs.length; s++) {
-                        const sb = subs[s];
-                        const rs = sb ? Math.max(1, Math.round(Number(sb.rowSpan) || 1)) : 1;
-                        if (rs > 1 && p <= pIdx && pIdx < p + rs) return true;
-                    }
-                }
-                return false;
-            }
-            function _hasMergeCrossingBoundary(col, boundaryP) {
-                if (!col || !Array.isArray(col.pills)) return false;
-                for (let p = 0; p < col.pills.length; p++) {
-                    const subs = col.pills[p] && col.pills[p].subdivisions;
-                    if (!Array.isArray(subs)) continue;
-                    for (let s = 0; s < subs.length; s++) {
-                        const sb = subs[s];
-                        const rs = sb ? Math.max(1, Math.round(Number(sb.rowSpan) || 1)) : 1;
-                        if (rs > 1 && p < boundaryP && p + rs > boundaryP) return true;
-                    }
-                }
-                return false;
             }
             function _copySubSettings(dest, src) {
                 if (!dest || !src || dest === src) return;
@@ -32225,7 +30115,6 @@
                 if (ccEl) ccEl.textContent = `${next} cols`;
                 const topCcEl = document.getElementById('topColCount');
                 if (topCcEl) topCcEl.textContent = `${next} Cols`;
-                if (typeof renderSidebarSelectors === 'function') renderSidebarSelectors();
                 _ensureValidPicked();
                 _commitLayoutChange();
                 window.syncCardEditSelectionHighlights();
@@ -32382,21 +30271,6 @@
             function _applyColLabelPos(pos) {
                 _pushUndoSnapshot();
                 _getTargetCols().forEach(({ col }) => { col.masterLabelPos = pos; });
-                _commitLayoutChange();
-            }
-            function _applyCoastalScale(delta) {
-                let s = Number(appState.coastalDiffBadgeScale) || 0.55;
-                s = Math.max(0.25, Math.min(0.80, Math.round((s + delta) * 100) / 100));
-                appState.coastalDiffBadgeScale = s.toFixed(2);
-                _commitLayoutChange();
-            }
-            function _applySiteTagPos(pos) {
-                _pushUndoSnapshot();
-                appState.siteTagPos = pos;
-                _commitLayoutChange();
-            }
-            function _applySiteTagFont(delta) {
-                appState.siteTagFont = Math.max(6, Math.min(24, (Number(appState.siteTagFont) || 10) + delta));
                 _commitLayoutChange();
             }
 
@@ -33130,7 +31004,6 @@
                         if (ccEl) ccEl.textContent = `${appState.colCount} cols`;
                         const topCcEl = document.getElementById('topColCount');
                         if (topCcEl) topCcEl.textContent = `${appState.colCount} Cols`;
-                        if (typeof renderSidebarSelectors === 'function') renderSidebarSelectors();
                         if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                         _ensureValidPicked();
                         _commitLayoutChange();
@@ -34861,10 +32734,6 @@
                 if (colLblSel) {
                     colLblSel.addEventListener('change', () => { if (colLblSel.value) _applyColLabelPos(colLblSel.value); });
                 }
-                const sitePosSel = body.querySelector('#cew-sel-sitetag-pos');
-                if (sitePosSel) {
-                    sitePosSel.addEventListener('change', () => { if (sitePosSel.value) _applySiteTagPos(sitePosSel.value); });
-                }
                 // Prompts no. 71 Items 1 & 2: Unlimited side/split counters
                 body.querySelectorAll('[data-cew-count-act]').forEach(btn => {
                     btn.addEventListener('click', () => {
@@ -35031,8 +32900,6 @@
                         else if (act === 'colGap') _applyColGapDelta(delta);
                         else if (act === 'rowGap') _applyRowGapDelta(delta);
                         else if (act === 'stripH') _applyStripH(delta, false);
-                        else if (act === 'coastalScale') _applyCoastalScale(delta);
-                        else if (act === 'siteTagFont') _applySiteTagFont(delta);
                     });
                 });
 
@@ -35652,8 +33519,6 @@
                 if (typeof window.runDesktopFontCalibrationIfNeeded === 'function') {
                     window.runDesktopFontCalibrationIfNeeded(appState, { profileName: name });
                 }
-                if (typeof updatePrefLayoutUI === 'function') updatePrefLayoutUI();
-                if (typeof updateDensityUI === 'function') updateDensityUI();
                 if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
                 if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
                 if (dd) dd.value = name;
@@ -35812,7 +33677,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.04',
+                appVersion: 'v10.44.05',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35822,7 +33687,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.04.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.05.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35846,7 +33711,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.04',
+                appVersion: 'v10.44.05',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35855,7 +33720,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.04.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.05.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42037,7 +39902,7 @@
                     const b = btns[i];
                     if (b.style.display === 'none' || b.closest('.appwin-ctrl-bar')) continue;
                     const oc = (b.getAttribute('onclick') || '') + ' ' + (b.id || '') + ' ' + (b.title || '') + ' ' + (b.getAttribute('aria-label') || '');
-                    if (/close|cancel|toggleCodeModal|toggleProposalSettings|dp-close|mpl-close/i.test(oc) || b.textContent.trim() === '×' || b.querySelector('[data-lucide="x"]')) {
+                    if (/close|cancel|toggleProposalSettings|dp-close|mpl-close/i.test(oc) || b.textContent.trim() === '×' || b.querySelector('[data-lucide="x"]')) {
                         existingClose = b;
                         break;
                     }
@@ -42424,7 +40289,6 @@
                 { id: 'audit-settings-panel', headerId: 'audit-settings-header', isPanel: true, defaultWidth: 380, closeFn: () => typeof closeAuditSettingsModal === 'function' && closeAuditSettingsModal() },
                 { id: 'system-details-panel', headerId: 'system-details-header', isPanel: true, defaultWidth: 580, closeFn: () => typeof closeSystemDetails === 'function' && closeSystemDetails() },
                 { id: 'headerFilterModal', headerId: 'headerFilterModalHeader', isPanel: true, defaultWidth: 360, defaultHeight: 440, closeFn: () => typeof closeHeaderFilterModal === 'function' && closeHeaderFilterModal() },
-                { id: 'codeModal', winId: 'codeModal', defaultWidth: 680, defaultHeight: 520, closeFn: () => typeof toggleCodeModal === 'function' && toggleCodeModal(false) },
                 { id: 'sorter-settings-modal', headerId: 'sorter-settings-header', isPanel: true, defaultWidth: 480, closeFn: () => typeof window.closeSorterSettings === 'function' && window.closeSorterSettings() },
                 { id: 'proposal-settings-modal', headerId: 'proposal-settings-header', isPanel: true, defaultWidth: 400, closeFn: () => typeof toggleProposalSettings === 'function' && toggleProposalSettings() },
                 { id: 'smart-scope-item-config-modal', headerId: 'smart-scope-item-config-header', isPanel: true, defaultWidth: 440, closeFn: () => typeof window.closeSmartScopeItemConfig === 'function' && window.closeSmartScopeItemConfig() },
@@ -42509,10 +40373,6 @@
 
         window.toggleSystemDetailsModalSize = function () {
             window.toggleWorkModalSize('system-details-panel', '#system-details-size-btn i');
-        };
-
-        window.toggleSmartModalSize = function () {
-            window.toggleWorkModalSize('smartModal', '#smart-modal-size-btn i', 'h-[85dvh]', 'h-[40dvh]');
         };
 
         window.toggleSmartScopeItemConfigModalSize = function () {
@@ -47209,7 +45069,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.04';
+            const APP_VERSION = 'v10.44.05';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -47519,7 +45379,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.04';
+            const APP_VERSION = 'v10.44.05';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -49651,7 +47511,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.04 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.05 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -50320,7 +48180,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.04',
+                version: 'v10.44.05',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -50397,7 +48257,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.04';
+            const APP_VERSION = 'v10.44.05';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
