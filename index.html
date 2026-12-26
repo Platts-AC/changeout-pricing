@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.42.00 · 2026-12-26 09:05 | Prompts no. 71 Stage 2: Attach a Column (Reusable), Purple Stack Lines Stop at Price, Phone Capacity >=10px -->
+<!-- Changeout Lookup v10.42.01 · 2026-12-26 10:05 | Prompts no. 72 Stage 1: Speed Fix — One Debounced Grid Fit Pass for All Brand Logos -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.42.00</title>
+    <title>Changeout Lookup v10.42.01</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2593,7 +2593,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.42.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.42.01</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2867,7 +2867,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.42.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.42.01</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -10760,7 +10760,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.42.00',
+                appVersion: 'v10.42.01',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10954,7 +10954,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.42.00_${stamp}.json`;
+                `platts_config_v10.42.01_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -23114,8 +23114,52 @@
             return { currentDev, propFor, isAttachedLeft, isAttachedRight, setAttached, sanitize, preservePairsAcrossMutation, applyRowLayout };
         })();
 
+        // Prompts no. 72 Stage 1 (I-172): Shared debounced + max-wait logo layout scheduler
+        // Replaces 294 per-logo fitGridCellsToBoxes/positionCardFilterButtons storms with ONE pass (80ms quiet, 350ms max-wait).
+        window.__gridPerfStats = window.__gridPerfStats || { renderCalls: 0, fitCalls: 0, filterPosCalls: 0, singleRowUpdates: 0 };
+        let _logoFitDebounceTimer = null;
+        let _logoFitMaxTimer = null;
+        let _logoFitRenderSeq = 0;
+
+        window.cancelPendingGridLogoFit = function (bumpSeq) {
+            if (_logoFitDebounceTimer) { clearTimeout(_logoFitDebounceTimer); _logoFitDebounceTimer = null; }
+            if (_logoFitMaxTimer) { clearTimeout(_logoFitMaxTimer); _logoFitMaxTimer = null; }
+            if (bumpSeq) _logoFitRenderSeq++;
+        };
+
+        window.scheduleGridLogoFit = function (imgEl, isError) {
+            if (isError || !imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) {
+                if (imgEl && imgEl.dataset) {
+                    imgEl.dataset.logoFailed = '1';
+                    imgEl.onload = null;
+                    imgEl.onerror = null;
+                }
+                return;
+            }
+            // Item 2: If already on the device and sized at its real natural dimensions during initial pass, skip extra pass completely!
+            const natKey = `${imgEl.naturalWidth}x${imgEl.naturalHeight}`;
+            if (imgEl.dataset && imgEl.dataset.logoFittedNat === natKey) {
+                return;
+            }
+            const seq = _logoFitRenderSeq;
+            const runPass = () => {
+                window.cancelPendingGridLogoFit(false);
+                if (seq !== _logoFitRenderSeq) return;
+                if (typeof window.fitGridCellsToBoxes === 'function') {
+                    window.fitGridCellsToBoxes();
+                }
+            };
+            if (_logoFitDebounceTimer) clearTimeout(_logoFitDebounceTimer);
+            _logoFitDebounceTimer = setTimeout(runPass, 80);
+            if (!_logoFitMaxTimer) {
+                _logoFitMaxTimer = setTimeout(runPass, 350);
+            }
+        };
+
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
         function renderGrid(renderOpts) {
+            window.__gridPerfStats.renderCalls++;
+            window.cancelPendingGridLogoFit(true);
             if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
             const canvas = document.getElementById("canvasGrid");
             canvas.innerHTML = "";
@@ -23646,11 +23690,11 @@
                             if (sub.mapping === "brand") {
                                 const brandVal = String(displayValue || "").trim().toUpperCase();
                                 if (brandVal === "CARRIER") {
-                                    formattedValue = `<img src="./carrier.png" alt="Carrier" data-brand-key="CARRIER" onload="if(window.fitGridCellsToBoxes)window.fitGridCellsToBoxes()" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
+                                    formattedValue = `<img src="./carrier.png" alt="Carrier" width="841" height="349" data-brand-key="CARRIER" onload="if(window.scheduleGridLogoFit)window.scheduleGridLogoFit(this)" onerror="if(window.scheduleGridLogoFit)window.scheduleGridLogoFit(this,true)" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
                                 } else if (brandVal === "COMFORTMAKER") {
-                                    formattedValue = `<img src="./comfortmaker.png" alt="Comfortmaker" data-brand-key="COMFORTMAKER" onload="if(window.fitGridCellsToBoxes)window.fitGridCellsToBoxes()" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 2.0em; max-height: 100%; max-width: 100%;">`;
+                                    formattedValue = `<img src="./comfortmaker.png" alt="Comfortmaker" width="983" height="254" data-brand-key="COMFORTMAKER" onload="if(window.scheduleGridLogoFit)window.scheduleGridLogoFit(this)" onerror="if(window.scheduleGridLogoFit)window.scheduleGridLogoFit(this,true)" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 2.0em; max-height: 100%; max-width: 100%;">`;
                                 } else if (brandVal === "DURASTAR") {
-                                    formattedValue = `<img src="./durastar.png" alt="Durastar" data-brand-key="DURASTAR" onload="if(window.fitGridCellsToBoxes)window.fitGridCellsToBoxes()" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
+                                    formattedValue = `<img src="./durastar.png" alt="Durastar" width="763" height="173" data-brand-key="DURASTAR" onload="if(window.scheduleGridLogoFit)window.scheduleGridLogoFit(this)" onerror="if(window.scheduleGridLogoFit)window.scheduleGridLogoFit(this,true)" class="grid-brand-logo w-auto object-contain cursor-pointer transition-transform hover:scale-105" style="height: 1.5em; max-height: 100%; max-width: 100%;">`;
                                 } else {
                                     formattedValue = `<span class="font-bold cursor-pointer text-blue-400">${displayValue || "N/A"}</span>`;
                                 }
@@ -24174,6 +24218,7 @@
 
         // Prompts no. 63 Point 2: Place each card filter icon in a free corner without EVER moving or shrinking text!
         window.positionCardFilterButtons = function () {
+            if (window.__gridPerfStats) window.__gridPerfStats.filterPosCalls++;
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
             grid.querySelectorAll('.card-filter-btn').forEach(btn => {
@@ -24185,12 +24230,13 @@
                 const body = cell.querySelector('.grid-subcell-body');
                 if (!body) return;
                 body.querySelectorAll('img').forEach(img => {
-                    if (!img.complete && !img.dataset.cfLoadBound) {
+                    if (!img.complete && !img.dataset.cfLoadBound && img.dataset.logoFailed !== '1') {
                         img.dataset.cfLoadBound = '1';
                         img.addEventListener('load', () => {
-                            if (typeof window.positionCardFilterButtons === 'function') {
-                                window.positionCardFilterButtons();
-                            }
+                            if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, false);
+                        }, { once: true });
+                        img.addEventListener('error', () => {
+                            if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, true);
                         }, { once: true });
                     }
                 });
@@ -24265,6 +24311,8 @@
         //                Only un-sized badges (issue badge, Coastal +$, NEW PRICE) may shrink to fit on desktop.
         //  - Part A3/D5: On phone, automatic shrinking stays (never mutating saved numbers) and records data-rendered-fs for 'Set X, shows Y'.
         window.fitGridCellsToBoxes = function (fitOpts) {
+            if (window.__gridPerfStats) window.__gridPerfStats.fitCalls++;
+            if (typeof window.cancelPendingGridLogoFit === 'function') window.cancelPendingGridLogoFit(false);
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
             const forceLegacyFit = !!(fitOpts && fitOpts.forceLegacyFit);
@@ -24418,6 +24466,7 @@
             };
             const fitBrandLogos = () => {
                 let convertedAny = false;
+                const fittedLogoRefs = [];
                 grid.querySelectorAll('.grid-subcell-body').forEach(body => {
                     const img = body.querySelector('img.grid-brand-logo');
                     if (!img) return;
@@ -24466,11 +24515,15 @@
                     }
 
                     const bk = String(img.getAttribute('data-brand-key') || '').toUpperCase();
-                    const ar = (img.naturalWidth > 0 && img.naturalHeight > 0)
+                    const hasNat = (img.naturalWidth > 0 && img.naturalHeight > 0);
+                    const ar = hasNat
                         ? (img.naturalWidth / img.naturalHeight)
                         : (bk === 'CARRIER' ? 2.41 : (bk === 'COMFORTMAKER' ? 3.87 : 4.41));
                     const maxFitH = Math.max(6, Math.min(availH, availW / ar));
                     img.setAttribute('data-logo-max-h', maxFitH.toFixed(2));
+                    if (hasNat && img.dataset) {
+                        img.dataset.logoFittedNat = `${img.naturalWidth}x${img.naturalHeight}`;
+                    }
 
                     const cell = body.closest('[data-edit-cell]');
                     let sub = null, cIdx = -1, pIdx = -1, sIdx = -1;
@@ -24517,6 +24570,17 @@
                     } else {
                         img.style.maxHeight = Math.floor(availH) + 'px';
                         img.style.maxWidth = Math.floor(availW) + 'px';
+                    }
+                    if (img.dataset) {
+                        img.dataset.logoFittedAr = ar.toFixed(3);
+                        fittedLogoRefs.push(img);
+                    }
+                });
+                fittedLogoRefs.forEach(img => {
+                    const r = img.getBoundingClientRect();
+                    if (r.width > 4 && r.height > 4) {
+                        img.dataset.logoFittedW = r.width.toFixed(1);
+                        img.dataset.logoFittedH = r.height.toFixed(1);
                     }
                 });
                 if (convertedAny && typeof saveAppState === 'function') saveAppState();
@@ -33581,7 +33645,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.42.00',
+                appVersion: 'v10.42.01',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -33591,7 +33655,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.42.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.42.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -33615,7 +33679,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.42.00',
+                appVersion: 'v10.42.01',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -33624,7 +33688,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.42.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.42.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -44958,7 +45022,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.42.00';
+            const APP_VERSION = 'v10.42.01';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -45268,7 +45332,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.42.00';
+            const APP_VERSION = 'v10.42.01';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -47400,7 +47464,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.42.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.42.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -48069,7 +48133,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.42.00',
+                version: 'v10.42.01',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -48146,7 +48210,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.42.00';
+            const APP_VERSION = 'v10.42.01';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
