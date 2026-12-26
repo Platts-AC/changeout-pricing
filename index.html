@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.06 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
+<!-- Changeout Lookup v10.44.07 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.06</title>
+    <title>Changeout Lookup v10.44.07</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2844,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.06</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.07</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3118,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.06</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.07</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11009,7 +11009,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.06',
+                appVersion: 'v10.44.07',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11203,7 +11203,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.06_${stamp}.json`;
+                `platts_config_v10.44.07_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -19460,6 +19460,216 @@
             }
         };
 
+        // Prompts no. 82 Stage 2 (Item 5): In-place updates for Text size (Value, Label, Header), Nudge arrows, and Logo size (0 renderGrid calls!)
+        function _getSubByCellKeyInPlace(cellKey) {
+            if (!cellKey || typeof appState !== 'object' || !appState || !Array.isArray(appState.columns)) return null;
+            const parts = String(cellKey).split(':').map(Number);
+            if (parts.length !== 3 || !parts.every(Number.isFinite)) return null;
+            const col = appState.columns[parts[0]];
+            const pill = col && col.pills && col.pills[parts[1]];
+            return (pill && pill.subdivisions && pill.subdivisions[parts[2]]) || null;
+        }
+
+        window.applyCellFontInPlace = function (cellKeys, part, devOpt) {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return false;
+            const keyList = Array.from(new Set(Array.isArray(cellKeys) ? cellKeys : [cellKeys])).filter(Boolean);
+            if (!keyList.length) return false;
+            const dev = devOpt || (typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+            const pKind = (part === 'header' || part === 'label') ? part : 'value';
+            let touched = 0;
+
+            if (pKind === 'header') {
+                for (let ki = 0; ki < keyList.length; ki++) {
+                    const k = keyList[ki];
+                    const sub = _getSubByCellKeyInPlace(k);
+                    if (!sub) continue;
+                    const hdrFs = (typeof window.getSubFontSize === 'function') ? window.getSubFontSize(sub, 'header', dev) : (sub.labelFontSize || 11);
+                    const hdrEls = grid.querySelectorAll(`[data-nudge-cell="${k.replace(/"/g, '')}"][data-nudge-target="header"]`);
+                    for (let i = 0; i < hdrEls.length; i++) {
+                        hdrEls[i].style.fontSize = `${hdrFs}px`;
+                        touched++;
+                    }
+                }
+                if (window.__gridPerfStats) window.__gridPerfStats.boxesTouched = touched;
+                if (typeof window.applyCardNudges === 'function') {
+                    window.applyCardNudges({ onlyCellKeys: keyList });
+                }
+                if (typeof window.syncCardEditSelectionHighlights === 'function') {
+                    window.syncCardEditSelectionHighlights();
+                }
+                return true;
+            }
+
+            const bs = (typeof window.ensureBadgeSettings === 'function' && typeof appState === 'object' && appState)
+                ? window.ensureBadgeSettings(appState)
+                : null;
+            const devBadges = bs && bs[dev];
+            const slotSel = pKind === 'label' ? '.grid-label-slot' : '.grid-data-slot';
+            const fitKeys = [];
+
+            for (let ki = 0; ki < keyList.length; ki++) {
+                const k = keyList[ki];
+                const sub = _getSubByCellKeyInPlace(k);
+                if (!sub) continue;
+                const newFs = (typeof window.getSubFontSize === 'function')
+                    ? window.getSubFontSize(sub, pKind, dev)
+                    : (pKind === 'label' ? (sub.inlineLabelFontSize || 9) : (sub.dataFontSize || 12));
+                const cells = grid.querySelectorAll(`[data-edit-cell="${k.replace(/"/g, '')}"]`);
+                if (!cells.length) continue;
+                fitKeys.push(k);
+                const isPriceSub = (sub.mapping === 'price');
+                for (let ci = 0; ci < cells.length; ci++) {
+                    const sc = cells[ci];
+                    const body = sc.querySelector('.grid-subcell-body');
+                    if (!body) continue;
+                    if (typeof window.resetPhoneBodyToBaseline === 'function') {
+                        window.resetPhoneBodyToBaseline(body, true);
+                    }
+                    if (dev === 'desktop' && isPriceSub && pKind === 'value') {
+                        body.style.gap = '';
+                        const sh = body.querySelector('[data-price-shell="1"]');
+                        if (sh) {
+                            sh.style.gap = '';
+                            sh.style.paddingTop = '';
+                        }
+                        if (devBadges) {
+                            const bEls = body.querySelectorAll('[data-badge-kind]');
+                            for (let bi = 0; bi < bEls.length; bi++) {
+                                const bEl = bEls[bi];
+                                const bk = bEl.getAttribute('data-badge-kind');
+                                const bCfg = bk && devBadges[bk];
+                                if (bCfg && Number.isFinite(Number(bCfg.sizePx))) bEl.style.fontSize = `${bCfg.sizePx}px`;
+                                bEl.style.marginTop = '';
+                                bEl.style.paddingTop = '';
+                                bEl.style.paddingBottom = '';
+                                bEl.style.paddingLeft = '';
+                                bEl.style.paddingRight = '';
+                                bEl.style.lineHeight = '';
+                                bEl.removeAttribute('data-badge-overflow');
+                            }
+                        }
+                    }
+                    const slot = body.querySelector(slotSel);
+                    if (slot) {
+                        slot.style.fontSize = `${newFs}px`;
+                        slot.removeAttribute('data-rendered-fs');
+                        if (pKind === 'value' && isPriceSub) {
+                            const priceEl = slot.querySelector('.grid-price-value');
+                            if (priceEl) {
+                                priceEl.style.fontSize = '1.15em';
+                                delete priceEl.dataset.baseFs;
+                            }
+                        }
+                    }
+                    touched++;
+                }
+            }
+
+            if (fitKeys.length > 0 && typeof window.fitGridCellsToBoxes === 'function') {
+                window.fitGridCellsToBoxes({ onlyCellKeys: fitKeys });
+            }
+            if (window.__gridPerfStats) window.__gridPerfStats.boxesTouched = touched;
+            if (typeof window.syncCardEditSelectionHighlights === 'function') {
+                window.syncCardEditSelectionHighlights();
+            }
+            return true;
+        };
+
+        window.applyCellNudgeInPlace = function (cellKeys, target, devOpt) {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return false;
+            const keyList = Array.from(new Set(Array.isArray(cellKeys) ? cellKeys : [cellKeys])).filter(Boolean);
+            if (!keyList.length) return false;
+            const dev = devOpt || (typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+            const tKind = (target === 'header' || target === 'label') ? target : 'value';
+            let touched = 0;
+            const priceRefitKeys = [];
+
+            for (let ki = 0; ki < keyList.length; ki++) {
+                const k = keyList[ki];
+                const sub = _getSubByCellKeyInPlace(k);
+                if (!sub) continue;
+                const n = (typeof window.getSubNudge === 'function') ? window.getSubNudge(sub, tKind, dev) : { x: 0, y: 0 };
+                const nx = Number(n && n.x) || 0;
+                const ny = Number(n && n.y) || 0;
+                const els = grid.querySelectorAll(`[data-nudge-cell="${k.replace(/"/g, '')}"][data-nudge-target="${tKind}"]`);
+                let flippedManualPriceNudge = false;
+                for (let i = 0; i < els.length; i++) {
+                    const el = els[i];
+                    const prevNonZero = (Number(el.getAttribute('data-nudge-x')) || 0) !== 0 || (Number(el.getAttribute('data-nudge-y')) || 0) !== 0;
+                    const nowNonZero = (nx !== 0 || ny !== 0);
+                    if (sub.mapping === 'price' && tKind !== 'header' && prevNonZero !== nowNonZero) {
+                        flippedManualPriceNudge = true;
+                    }
+                    if (nowNonZero) {
+                        el.setAttribute('data-nudge-x', String(nx));
+                        el.setAttribute('data-nudge-y', String(ny));
+                    } else {
+                        el.removeAttribute('data-nudge-x');
+                        el.removeAttribute('data-nudge-y');
+                        el.style.transform = '';
+                    }
+                    touched++;
+                }
+                if (flippedManualPriceNudge) {
+                    priceRefitKeys.push(k);
+                    const cells = grid.querySelectorAll(`[data-edit-cell="${k.replace(/"/g, '')}"] > .grid-subcell-body`);
+                    for (let ci = 0; ci < cells.length; ci++) {
+                        if (typeof window.resetPhoneBodyToBaseline === 'function') {
+                            window.resetPhoneBodyToBaseline(cells[ci], true);
+                        }
+                    }
+                }
+            }
+
+            if (priceRefitKeys.length > 0 && typeof window.fitGridCellsToBoxes === 'function') {
+                window.fitGridCellsToBoxes({ onlyCellKeys: keyList });
+            } else {
+                if (typeof window.applyCardNudges === 'function') {
+                    window.applyCardNudges({ onlyCellKeys: keyList });
+                }
+                if (tKind !== 'header' && typeof window.positionCardFilterButtons === 'function') {
+                    window.positionCardFilterButtons({ onlyCellKeys: keyList });
+                }
+            }
+            if (window.__gridPerfStats) window.__gridPerfStats.boxesTouched = touched;
+            if (typeof window.syncCardEditSelectionHighlights === 'function') {
+                window.syncCardEditSelectionHighlights();
+            }
+            return true;
+        };
+
+        window.applyCellLogoInPlace = function (cellKeys, devOpt) {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return false;
+            const keyList = Array.from(new Set(Array.isArray(cellKeys) ? cellKeys : [cellKeys])).filter(Boolean);
+            const brandKeys = keyList.filter(k => {
+                const sub = _getSubByCellKeyInPlace(k);
+                return sub && sub.mapping === 'brand';
+            });
+            if (!brandKeys.length) return false;
+            let touched = 0;
+            for (let ki = 0; ki < brandKeys.length; ki++) {
+                const k = brandKeys[ki];
+                const bodies = grid.querySelectorAll(`[data-edit-cell="${k.replace(/"/g, '')}"] > .grid-subcell-body`);
+                for (let bi = 0; bi < bodies.length; bi++) {
+                    if (bodies[bi].dataset.phoneFitDirty === '1' && typeof window.resetPhoneBodyToBaseline === 'function') {
+                        window.resetPhoneBodyToBaseline(bodies[bi], true);
+                    }
+                    touched++;
+                }
+            }
+            if (typeof window.fitGridCellsToBoxes === 'function') {
+                window.fitGridCellsToBoxes({ onlyCellKeys: brandKeys });
+            }
+            if (window.__gridPerfStats) window.__gridPerfStats.boxesTouched = touched;
+            if (typeof window.syncCardEditSelectionHighlights === 'function') {
+                window.syncCardEditSelectionHighlights();
+            }
+            return true;
+        };
+
         function openSystemDetails(itemObj, suppliedAuditState) {
             const esc = window.escapePage2HeaderHtml;      // catalog / audit text is escaped where it enters the details HTML (app-generated markup stays as it is)
             const content = document.getElementById("systemDetailsContent");
@@ -23285,7 +23495,6 @@
                     lucide.createIcons();
                 }
             }
-            updateFilterPillsUI();
             if (typeof window.renderCompactFilterBar === 'function') {
                 window.renderCompactFilterBar({ qualifying: qualifyingCount, total: totalCount });
             }
@@ -23398,14 +23607,20 @@
             const onlyCellSet = (posOpts && posOpts.onlyCellKeys)
                 ? (posOpts.onlyCellKeys instanceof Set ? posOpts.onlyCellKeys : new Set(posOpts.onlyCellKeys))
                 : null;
-            const allBtns = Array.from(grid.querySelectorAll('.card-filter-btn'));
-            if (!allBtns.length) return;
-            const btns = onlyCellSet
-                ? allBtns.filter(btn => {
-                    const c = btn.parentElement;
-                    return c && onlyCellSet.has(c.getAttribute('data-edit-cell'));
-                })
-                : allBtns;
+            let btns;
+            if (onlyCellSet && onlyCellSet.size > 0 && onlyCellSet.size <= 16) {
+                const sel = Array.from(onlyCellSet).map(k => `[data-edit-cell="${String(k).replace(/"/g, '')}"] > .card-filter-btn`).join(',');
+                btns = Array.from(grid.querySelectorAll(sel));
+            } else {
+                const allBtns = Array.from(grid.querySelectorAll('.card-filter-btn'));
+                if (!allBtns.length) return;
+                btns = onlyCellSet
+                    ? allBtns.filter(btn => {
+                        const c = btn.parentElement;
+                        return c && onlyCellSet.has(c.getAttribute('data-edit-cell'));
+                    })
+                    : allBtns;
+            }
             if (!btns.length) return;
 
             const isPhone = window.innerWidth <= 767;
@@ -23673,9 +23888,21 @@
                     return sc && onlyCellSet.has(sc.getAttribute('data-edit-cell'));
                 });
             };
+            const _queryScopedBodies = (onlyPrice) => {
+                if (onlyCellSet && onlyCellSet.size > 0 && onlyCellSet.size <= 16) {
+                    const sel = Array.from(onlyCellSet).map(k => `[data-edit-cell="${String(k).replace(/"/g, '')}"] > .grid-subcell-body`).join(',');
+                    const list = Array.from(grid.querySelectorAll(sel));
+                    return onlyPrice ? list.filter(b => !!b.querySelector('[data-price-shell="1"]')) : list;
+                }
+                return _filterBodiesByScope(
+                    onlyPrice
+                        ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
+                        : Array.from(grid.querySelectorAll('.grid-subcell-body'))
+                );
+            };
 
             const applyInlineCenterPush = (scopeBodies) => {
-                const bodyPool = scopeBodies || _filterBodiesByScope(Array.from(grid.querySelectorAll('.grid-subcell-body')));
+                const bodyPool = scopeBodies || _queryScopedBodies(false);
                 const flexRowList = [];
                 const inlineList = [];
                 const spotList = [];
@@ -23911,12 +24138,18 @@
             };
             const fitBrandLogos = () => {
                 let convertedAny = false;
-                let logoImgs = Array.from(grid.querySelectorAll('img.grid-brand-logo'));
-                if (onlyCellSet) {
-                    logoImgs = logoImgs.filter(img => {
-                        const sc = img.closest('[data-edit-cell]');
-                        return sc && onlyCellSet.has(sc.getAttribute('data-edit-cell'));
-                    });
+                let logoImgs;
+                if (onlyCellSet && onlyCellSet.size > 0 && onlyCellSet.size <= 16) {
+                    const sel = Array.from(onlyCellSet).map(k => `[data-edit-cell="${String(k).replace(/"/g, '')}"] img.grid-brand-logo`).join(',');
+                    logoImgs = Array.from(grid.querySelectorAll(sel));
+                } else {
+                    logoImgs = Array.from(grid.querySelectorAll('img.grid-brand-logo'));
+                    if (onlyCellSet) {
+                        logoImgs = logoImgs.filter(img => {
+                            const sc = img.closest('[data-edit-cell]');
+                            return sc && onlyCellSet.has(sc.getAttribute('data-edit-cell'));
+                        });
+                    }
                 }
                 if (!logoImgs.length) return;
                 // Pass 1 (READ): measure brand cells & cache identical label glyph measurements across duplicate cards
@@ -24036,6 +24269,12 @@
                         img.style.maxWidth = Math.floor(availW) + 'px';
                         img.setAttribute('data-logo-pct', String(pct));
                     } else {
+                        if (!isDesktopExact && img.hasAttribute('data-logo-pct')) {
+                            const bkU = String(img.getAttribute('data-brand-key') || '').toUpperCase();
+                            img.style.height = (bkU === 'COMFORTMAKER') ? '2.0em' : '1.5em';
+                            img.style.width = '';
+                            img.removeAttribute('data-logo-pct');
+                        }
                         img.style.maxHeight = Math.floor(availH) + 'px';
                         img.style.maxWidth = Math.floor(availW) + 'px';
                     }
@@ -24086,17 +24325,13 @@
             };
 
             if (isDesktopExact) {
+                const allBodies = _queryScopedBodies(onlyPriceCells);
                 if (!onlyPriceCells) {
                     fitBrandLogos();
-                    applyInlineCenterPush();
+                    applyInlineCenterPush(allBodies);
                 }
                 const deskBadgeMap = _getDevBadgeMap('desktop');
                 const deskUserEdited = _anyPriceBadgeUserEdited('desktop');
-                const allBodies = _filterBodiesByScope(
-                    onlyPriceCells
-                        ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
-                        : Array.from(grid.querySelectorAll('.grid-subcell-body'))
-                );
                 if (window.__gridPerfStats) {
                     window.__gridPerfStats.boxesTotal = allBodies.length;
                     window.__gridPerfStats.boxesTouched = allBodies.length;
@@ -24236,11 +24471,7 @@
                 const phoneUserEdited = _anyPriceBadgeUserEdited('phone');
                 const siteUserSizedPhone = !!(phoneBadgeMap && phoneBadgeMap.siteTag && phoneBadgeMap.siteTag.userSized);
 
-                const allPhoneBodies = _filterBodiesByScope(
-                    onlyPriceCells
-                        ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
-                        : Array.from(grid.querySelectorAll('.grid-subcell-body'))
-                );
+                const allPhoneBodies = _queryScopedBodies(onlyPriceCells);
 
                 // Bind one coalesced font-ready refit if web fonts are still loading on initial open
                 if (allPhoneBodies.length > 0 && document.fonts && document.fonts.status === 'loading' && typeof window.bindGridFontReadyRefit === 'function') {
@@ -27428,25 +27659,67 @@
         }
 
         let lastFilterBarMatchInfo = { qualifying: 0, total: 0 };
-        window.renderCompactFilterBar = function (matchInfo) {
+        let _lastCompactFilterBarFp = '';
+        window.renderCompactFilterBar = function (matchInfo, opts) {
             const bar = document.getElementById('compact-filter-bar');
             if (!bar) return;
             if (matchInfo && typeof matchInfo.total === 'number') {
                 lastFilterBarMatchInfo = matchInfo;
             }
-            window.applyFilterBarLookCss();
 
-            const w = (k, fb) => (typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb);
             const st = window.resolveFilterBarItems();
             const canSeeIssues = window.canShowIssuesFilterChip();
             const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
+            const activeModes = (appState && appState.activeFilterModes) ? appState.activeFilterModes : {};
             const activeKeys = Object.keys(activeMap).filter(k =>
                 k !== 'taxCreditable' && k !== 'applicationStyle' && k !== 'application'
                 && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k])
             );
             const issuesOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
-            const hasAnyActive = activeKeys.length > 0 || issuesOn || !!(appState && (appState.resultSort || appState.resultLimit));
             const approvedIssueCount = (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
+            const isOwner = !!(window.CHANGEOUT_USER && window.CHANGEOUT_USER.role === 'Owner');
+            const warns = (isOwner && !window._FILTER_BAR_WARNINGS_DISMISSED && Array.isArray(window.HVAC_FILTER_BAR_WARNINGS))
+                ? window.HVAC_FILTER_BAR_WARNINGS
+                : [];
+            const cWarns = (isOwner && !window._COLORS_WARNINGS_DISMISSED && Array.isArray(window.HVAC_COLORS_WARNINGS))
+                ? window.HVAC_COLORS_WARNINGS
+                : [];
+
+            // Prompts no. 82 Stage 2 Item 8: skip rebuilding filter bar DOM if nothing affecting it changed!
+            const fbFp = JSON.stringify({
+                dev: window.getFilterBarDeviceKind(),
+                light: document.body.classList.contains('light-theme'),
+                collapsed: !!st.collapsed,
+                items: st.items.map(it => [it.key, it.place, it.label, it.choices ? it.choices.length : 0]),
+                activeMap,
+                activeModes,
+                issuesOn,
+                canSeeIssues,
+                approvedIssueCount,
+                hideFiltered: !!(appState && appState.hideFiltered),
+                showCoastalDiff: !(appState && appState.showCoastalDiff === false),
+                includeCrossovers: !!(typeof window.isIncludeCrossoversOn === 'function' && window.isIncludeCrossoversOn()),
+                forceDesktop: !!(typeof isForceDesktop !== 'undefined' && isForceDesktop),
+                resultSort: (appState && appState.resultSort) || null,
+                resultLimit: (appState && appState.resultLimit) || null,
+                colCount: (appState && appState.colCount) || 0,
+                matchInfo: st.collapsed ? lastFilterBarMatchInfo : null,
+                warns,
+                cWarns,
+                look: window.HVAC_FILTER_BAR_LOOK || null,
+                wording: window.HVAC_APP_WORDING || null,
+                dbLen: (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE.length : 0
+            });
+            if (!(opts && opts.force) && bar.childElementCount > 0 && fbFp === _lastCompactFilterBarFp) {
+                return;
+            }
+            _lastCompactFilterBarFp = fbFp;
+            if (window.__gridPerfStats) window.__gridPerfStats.filterBarDraws++;
+
+            window.applyFilterBarLookCss();
+
+            const w = (k, fb) => (typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb);
+            const hasAnyActive = activeKeys.length > 0 || issuesOn || !!(appState && (appState.resultSort || appState.resultLimit));
             const anyWord = w('filter_bar_any', 'Any');
             const ctx = { w, activeMap, issuesOn, approvedIssueCount, anyWord };
 
@@ -27601,10 +27874,6 @@
             }
 
             // 3. Owner-only wrong-cell note for Filter_Bar (Part 3e)
-            const isOwner = !!(window.CHANGEOUT_USER && window.CHANGEOUT_USER.role === 'Owner');
-            const warns = (isOwner && !window._FILTER_BAR_WARNINGS_DISMISSED && Array.isArray(window.HVAC_FILTER_BAR_WARNINGS))
-                ? window.HVAC_FILTER_BAR_WARNINGS
-                : [];
             if (warns.length > 0) {
                 const wb = document.createElement('div');
                 wb.id = 'filter-bar-warning-banner';
@@ -27627,9 +27896,6 @@
             }
 
             // 3b. Owner-only wrong-cell note for Colors tab (Prompts no. 68 Stage 3, Item 10a)
-            const cWarns = (isOwner && !window._COLORS_WARNINGS_DISMISSED && Array.isArray(window.HVAC_COLORS_WARNINGS))
-                ? window.HVAC_COLORS_WARNINGS
-                : [];
             if (cWarns.length > 0) {
                 const cwb = document.createElement('div');
                 cwb.id = 'colors-warning-banner';
@@ -28169,6 +28435,9 @@
                 holdTimer: null,
                 holdInterval: null,
                 holdUndoSaved: false,
+                inHoldRepeat: false,
+                holdRaf: null,
+                pendingHoldFlush: null,
                 textUndoTimer: null,
                 textUndoPending: false,
                 geomLoadedDev: null,
@@ -28386,22 +28655,80 @@
                 }
             }
 
-            function _commitLayoutChange(skipRenderWindow) {
-                const prevY = window.scrollY;
-                const prevX = window.scrollX;
-                if (typeof saveAppState === 'function') saveAppState();
-                if (typeof renderGrid === 'function') renderGrid();
-                if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
-                if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
-                    window.scrollTo(prevX, prevY);
+            function _runOrCoalesceHoldCommit(commitFn, quickUiFn) {
+                if (!cewState.inHoldRepeat) {
+                    commitFn(false);
+                    return;
                 }
-                if (!skipRenderWindow) window.refreshCardEditWindowUI();
+                if (typeof quickUiFn === 'function') {
+                    try { quickUiFn(); } catch (e) { }
+                }
+                cewState.pendingHoldFlush = commitFn;
+                cewState.holdNeedsFinalUi = true;
+                if (!cewState.holdRaf) {
+                    cewState.holdRaf = requestAnimationFrame(() => {
+                        cewState.holdRaf = null;
+                        const fn = cewState.pendingHoldFlush;
+                        cewState.pendingHoldFlush = null;
+                        if (fn) fn(!!cewState.inHoldRepeat);
+                    });
+                }
+            }
+
+            function _commitLayoutChange(skipRenderWindow) {
+                const run = (isHolding) => {
+                    const prevY = window.scrollY;
+                    const prevX = window.scrollX;
+                    if (!isHolding && typeof saveAppState === 'function') saveAppState();
+                    if (typeof renderGrid === 'function') renderGrid();
+                    if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
+                    if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
+                        window.scrollTo(prevX, prevY);
+                    }
+                    if (!skipRenderWindow && !isHolding) window.refreshCardEditWindowUI();
+                };
+                _runOrCoalesceHoldCommit(run);
+            }
+
+            function _commitInPlaceChange(applyFn, quickUiFn, skipRenderWindow) {
+                const run = (isHolding) => {
+                    const prevY = window.scrollY;
+                    const prevX = window.scrollX;
+                    if (!isHolding && typeof saveAppState === 'function') saveAppState();
+                    if (typeof applyFn === 'function') applyFn();
+                    if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
+                        window.scrollTo(prevX, prevY);
+                    }
+                    if (!skipRenderWindow && !isHolding) {
+                        const win = document.getElementById('card-edit-window');
+                        const body = win ? win.querySelector('#cew-body') : null;
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+                    }
+                };
+                _runOrCoalesceHoldCommit(run, quickUiFn);
             }
 
             function _stopHold() {
                 if (cewState.holdTimer) { clearTimeout(cewState.holdTimer); cewState.holdTimer = null; }
                 if (cewState.holdInterval) { clearInterval(cewState.holdInterval); cewState.holdInterval = null; }
+                cewState.inHoldRepeat = false;
                 cewState.holdUndoSaved = false;
+                if (cewState.holdRaf) {
+                    cancelAnimationFrame(cewState.holdRaf);
+                    cewState.holdRaf = null;
+                }
+                const hadFinalUi = !!cewState.holdNeedsFinalUi;
+                cewState.holdNeedsFinalUi = false;
+                if (cewState.pendingHoldFlush) {
+                    const fn = cewState.pendingHoldFlush;
+                    cewState.pendingHoldFlush = null;
+                    fn(false);
+                } else if (hadFinalUi) {
+                    if (typeof saveAppState === 'function') saveAppState();
+                    const win = document.getElementById('card-edit-window');
+                    const body = win ? win.querySelector('#cew-body') : null;
+                    window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+                }
             }
 
             function _bindRepeatableButton(btn, actionFn) {
@@ -28414,6 +28741,7 @@
                     const shiftHeld = !!ev.shiftKey;
                     cewState.holdTimer = setTimeout(() => {
                         didHold = true;
+                        cewState.inHoldRepeat = true;
                         if (!cewState.holdUndoSaved) {
                             _pushUndoSnapshot();
                             cewState.holdUndoSaved = true;
@@ -29311,11 +29639,26 @@
                 const dev = _devKind();
                 const part = cewState.target === 'badge' ? 'value' : cewState.target;
                 const subs = _getTargetSubs();
-                subs.forEach(({ sub }) => {
+                const cellKeys = [];
+                let firstVal = null;
+                subs.forEach(({ c, p, s, sub }) => {
                     const cur = window.getSubFontSize(sub, part, dev);
-                    window.setSubFontSize(sub, part, _stepFontValue(cur, delta), dev);
+                    const nxt = _stepFontValue(cur, delta);
+                    window.setSubFontSize(sub, part, nxt, dev);
+                    if (firstVal === null) firstVal = nxt;
+                    cellKeys.push(`${c}:${p}:${s}`);
                 });
-                _commitLayoutChange();
+                const quickUi = () => {
+                    if (subs.length === 1 && firstVal !== null) {
+                        const inp = document.getElementById('cew-inp-font') || document.getElementById('cew-mini-input');
+                        if (inp) inp.value = String(firstVal);
+                    }
+                };
+                if (typeof window.applyCellFontInPlace === 'function') {
+                    _commitInPlaceChange(() => window.applyCellFontInPlace(cellKeys, part, dev), quickUi);
+                } else {
+                    _commitLayoutChange();
+                }
             }
             function _applyFontSizeExact(px) {
                 cewState.activeMiniKey = 'fontSize';
@@ -29324,10 +29667,17 @@
                 const rounded = Math.max(4, Math.min(72, Math.round(num * 2) / 2));
                 const dev = _devKind();
                 const part = cewState.target === 'badge' ? 'value' : cewState.target;
-                _getTargetSubs().forEach(({ sub }) => {
+                const subs = _getTargetSubs();
+                const cellKeys = [];
+                subs.forEach(({ c, p, s, sub }) => {
                     window.setSubFontSize(sub, part, rounded, dev);
+                    cellKeys.push(`${c}:${p}:${s}`);
                 });
-                _commitLayoutChange();
+                if (typeof window.applyCellFontInPlace === 'function') {
+                    _commitInPlaceChange(() => window.applyCellFontInPlace(cellKeys, part, dev));
+                } else {
+                    _commitLayoutChange();
+                }
             }
             function _getSubLogoPct(sub, dev, cellKey) {
                 if (!sub) return 100;
@@ -29349,12 +29699,28 @@
                 cewState.activeMiniKey = 'logoPct';
                 const dev = _devKind();
                 const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
-                _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                const subs = _getTargetSubs();
+                const cellKeys = [];
+                let firstVal = null;
+                subs.forEach(({ c, p, s, sub }) => {
                     if (!sub || sub.mapping !== 'brand') return;
                     const cur = _getSubLogoPct(sub, dev, `${c}:${p}:${s}`);
-                    sub[lk] = Math.max(10, Math.min(100, Math.round(cur + delta)));
+                    const nxt = Math.max(10, Math.min(100, Math.round(cur + delta)));
+                    sub[lk] = nxt;
+                    if (firstVal === null) firstVal = nxt;
+                    cellKeys.push(`${c}:${p}:${s}`);
                 });
-                _commitLayoutChange();
+                const quickUi = () => {
+                    if (cellKeys.length === 1 && firstVal !== null) {
+                        const inp = document.getElementById('cew-inp-logoPct') || document.getElementById('cew-mini-input');
+                        if (inp) inp.value = String(firstVal);
+                    }
+                };
+                if (cellKeys.length && typeof window.applyCellLogoInPlace === 'function') {
+                    _commitInPlaceChange(() => window.applyCellLogoInPlace(cellKeys, dev), quickUi);
+                } else {
+                    _commitLayoutChange();
+                }
             }
             function _applyLogoPctExact(val) {
                 cewState.activeMiniKey = 'logoPct';
@@ -29363,11 +29729,17 @@
                 const clamped = Math.max(10, Math.min(100, Math.round(num)));
                 const dev = _devKind();
                 const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
-                _getTargetSubs().forEach(({ sub }) => {
+                const cellKeys = [];
+                _getTargetSubs().forEach(({ c, p, s, sub }) => {
                     if (!sub || sub.mapping !== 'brand') return;
                     sub[lk] = clamped;
+                    cellKeys.push(`${c}:${p}:${s}`);
                 });
-                _commitLayoutChange();
+                if (cellKeys.length && typeof window.applyCellLogoInPlace === 'function') {
+                    _commitInPlaceChange(() => window.applyCellLogoInPlace(cellKeys, dev));
+                } else {
+                    _commitLayoutChange();
+                }
             }
 
             function _relocatePickedByIds(savedIds) {
@@ -29673,18 +30045,23 @@
                 _commitLayoutChange();
             }
             function _commitBadgeChangeInPlace(bKind, opts) {
-                if (typeof saveAppState === 'function') saveAppState();
-                if (typeof window.applyBadgeSettingsInPlace === 'function') {
-                    window.applyBadgeSettingsInPlace(bKind, opts);
-                }
-                if (bKind === 'priceDiff' || bKind === 'all') {
-                    const cb = document.getElementById('coastalDiffToggle');
-                    if (cb) cb.checked = appState.showCoastalDiff !== false;
-                    if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
-                }
-                const win = document.getElementById('card-edit-window');
-                const body = win ? win.querySelector('#cew-body') : null;
-                window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+                const run = (isHolding) => {
+                    if (!isHolding && typeof saveAppState === 'function') saveAppState();
+                    if (typeof window.applyBadgeSettingsInPlace === 'function') {
+                        window.applyBadgeSettingsInPlace(bKind, opts);
+                    }
+                    if (!isHolding && (bKind === 'priceDiff' || bKind === 'all')) {
+                        const cb = document.getElementById('coastalDiffToggle');
+                        if (cb) cb.checked = appState.showCoastalDiff !== false;
+                        if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+                    }
+                    if (!isHolding) {
+                        const win = document.getElementById('card-edit-window');
+                        const body = win ? win.querySelector('#cew-body') : null;
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+                    }
+                };
+                _runOrCoalesceHoldCommit(run);
             }
 
             function _applyBadgeSizeDelta(delta) {
@@ -29789,8 +30166,10 @@
                     _commitBadgeChangeInPlace(bKind, { nudgeOnly: true });
                     return;
                 }
+                const target = cewState.target;
+                const cellKeys = [];
                 _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                    const cur = window.getSubNudge(sub, cewState.target, dev);
+                    const cur = window.getSubNudge(sub, target, dev);
                     let nx = cur.x, ny = cur.y;
                     if (dir === 'center') { nx = 0; ny = 0; }
                     else if (dir === 'left') nx -= step;
@@ -29799,15 +30178,20 @@
                     else if (dir === 'down') ny += step;
                     else return;
                     if (dir !== 'center' && typeof window.measureNudgeBoundsForCell === 'function') {
-                        const bounds = window.measureNudgeBoundsForCell(c, p, s, cewState.target);
+                        const bounds = window.measureNudgeBoundsForCell(c, p, s, target);
                         if (bounds) {
                             nx = Math.max(bounds.minX, Math.min(bounds.maxX, nx));
                             ny = Math.max(bounds.minY, Math.min(bounds.maxY, ny));
                         }
                     }
-                    window.setSubNudge(sub, cewState.target, nx, ny, dev);
+                    window.setSubNudge(sub, target, nx, ny, dev);
+                    cellKeys.push(`${c}:${p}:${s}`);
                 });
-                _commitLayoutChange();
+                if (typeof window.applyCellNudgeInPlace === 'function') {
+                    _commitInPlaceChange(() => window.applyCellNudgeInPlace(cellKeys, target, dev));
+                } else {
+                    _commitLayoutChange();
+                }
             }
 
             function _resetSettingToBaseline(resetKey) {
@@ -29824,10 +30208,18 @@
                     if (Number.isFinite(Number(bs.rowGap))) appState.rowGap = Number(bs.rowGap);
                 } else if (resetKey === 'font') {
                     const fPart = cewState.target === 'badge' ? 'value' : cewState.target;
+                    const cellKeys = [];
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
                         const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) window.setSubFontSize(sub, fPart, window.getSubFontSize(hit.sub, fPart, dev), dev);
+                        if (hit.sub) {
+                            window.setSubFontSize(sub, fPart, window.getSubFontSize(hit.sub, fPart, dev), dev);
+                            cellKeys.push(`${c}:${p}:${s}`);
+                        }
                     });
+                    if (cellKeys.length && typeof window.applyCellFontInPlace === 'function') {
+                        _commitInPlaceChange(() => window.applyCellFontInPlace(cellKeys, fPart, dev));
+                        return;
+                    }
                 } else if (resetKey === 'spot') {
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
                         const hit = _findBaselineSub(bs, c, p, s, sub);
@@ -29850,13 +30242,20 @@
                         }
                     });
                 } else if (resetKey === 'nudge') {
+                    const nTarget = cewState.target;
+                    const cellKeys = [];
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
                         const hit = _findBaselineSub(bs, c, p, s, sub);
                         if (hit.sub) {
-                            const bn = window.getSubNudge(hit.sub, cewState.target, dev);
-                            window.setSubNudge(sub, cewState.target, bn.x, bn.y, dev);
+                            const bn = window.getSubNudge(hit.sub, nTarget, dev);
+                            window.setSubNudge(sub, nTarget, bn.x, bn.y, dev);
+                            cellKeys.push(`${c}:${p}:${s}`);
                         }
                     });
+                    if (cellKeys.length && typeof window.applyCellNudgeInPlace === 'function') {
+                        _commitInPlaceChange(() => window.applyCellNudgeInPlace(cellKeys, nTarget, dev));
+                        return;
+                    }
                 } else if (resetKey === 'lblOn') {
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
                         const hit = _findBaselineSub(bs, c, p, s, sub);
@@ -29995,13 +30394,19 @@
                     });
                 } else if (resetKey === 'logoPct') {
                     const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                    const cellKeys = [];
                     _getTargetSubs().forEach(({ c, p, s, sub }) => {
                         if (!sub || sub.mapping !== 'brand') return;
                         const hit = _findBaselineSub(bs, c, p, s, sub);
                         if (hit.sub && Number.isFinite(Number(hit.sub[lk]))) sub[lk] = Number(hit.sub[lk]);
                         else if (dev === 'phone') delete sub[lk];
                         else sub[lk] = 100;
+                        cellKeys.push(`${c}:${p}:${s}`);
                     });
+                    if (cellKeys.length && typeof window.applyCellLogoInPlace === 'function') {
+                        _commitInPlaceChange(() => window.applyCellLogoInPlace(cellKeys, dev));
+                        return;
+                    }
                 } else if (resetKey === 'badgeSize' || resetKey === 'badgeShow' || resetKey === 'badgePlace' || resetKey === 'badgeLines' || resetKey === 'badgeNudge') {
                     const bKind = cewState.badgeKind || 'priceDiff';
                     const curBs = window.ensureBadgeSettings(appState);
@@ -31905,10 +32310,82 @@
                 _ensureActiveCardClearOfEditWindow();
             };
 
+            const _IN_PLACE_SUB_KEYS = new Set([
+                'dataFontSize', 'inlineLabelFontSize', 'labelFontSize', 'phoneFontSizes',
+                'nudges', 'logoScalePct', 'logoScalePctMobile'
+            ]);
+
+            function _diffInPlaceLayoutSnapshots(prevSt, nextSt, dev) {
+                try {
+                    if (!prevSt || !nextSt || !Array.isArray(prevSt.columns) || !Array.isArray(nextSt.columns)) return null;
+                    if (prevSt.columns.length !== nextSt.columns.length) return null;
+                    if (Number(prevSt.colCount) !== Number(nextSt.colCount)) return null;
+                    if (Number(prevSt.universalWidth) !== Number(nextSt.universalWidth)) return null;
+                    if (Number(prevSt.universalHeight) !== Number(nextSt.universalHeight)) return null;
+                    if (Number(prevSt.colGap) !== Number(nextSt.colGap)) return null;
+                    if (Number(prevSt.rowGap) !== Number(nextSt.rowGap)) return null;
+                    if (Number(prevSt.indicatorStripHeight) !== Number(nextSt.indicatorStripHeight)) return null;
+                    if (JSON.stringify(prevSt.topBarLayout || null) !== JSON.stringify(nextSt.topBarLayout || null)) return null;
+                    if (prevSt.coastalDiffBadgeScale !== nextSt.coastalDiffBadgeScale) return null;
+                    if (prevSt.siteTagPos !== nextSt.siteTagPos) return null;
+                    if (Number(prevSt.siteTagFont || 0) !== Number(nextSt.siteTagFont || 0)) return null;
+
+                    const badgesChanged = (JSON.stringify(prevSt.badgeSettings || null) !== JSON.stringify(nextSt.badgeSettings || null))
+                        || ((prevSt.showCoastalDiff !== false) !== (nextSt.showCoastalDiff !== false));
+                    const valueFontKeys = [];
+                    const labelFontKeys = [];
+                    const headerFontKeys = [];
+                    const logoKeys = [];
+                    const nudgeValueKeys = [];
+                    const nudgeLabelKeys = [];
+                    const nudgeHeaderKeys = [];
+
+                    const colLim = Math.min(prevSt.columns.length, Number(nextSt.colCount) || prevSt.columns.length);
+                    for (let c = 0; c < colLim; c++) {
+                        const c1 = prevSt.columns[c], c2 = nextSt.columns[c];
+                        if (!c1 || !c2) return null;
+                        if (Number(c1.flexWeight) !== Number(c2.flexWeight) || Number(c1.offset || 0) !== Number(c2.offset || 0)) return null;
+                        if (c1.theme !== c2.theme || c1.masterLabelPos !== c2.masterLabelPos) return null;
+                        if (!Array.isArray(c1.pills) || !Array.isArray(c2.pills) || c1.pills.length !== c2.pills.length) return null;
+                        for (let p = 0; p < c1.pills.length; p++) {
+                            const p1 = c1.pills[p], p2 = c2.pills[p];
+                            if (!p1 || !p2 || Number(p1.heightWeight) !== Number(p2.heightWeight)) return null;
+                            if (!Array.isArray(p1.subdivisions) || !Array.isArray(p2.subdivisions) || p1.subdivisions.length !== p2.subdivisions.length) return null;
+                            for (let s = 0; s < p1.subdivisions.length; s++) {
+                                const s1 = p1.subdivisions[s], s2 = p2.subdivisions[s];
+                                if (!s1 || !s2) return null;
+                                const allKeys = new Set([...Object.keys(s1), ...Object.keys(s2)]);
+                                for (const k of allKeys) {
+                                    if (_IN_PLACE_SUB_KEYS.has(k)) continue;
+                                    if (JSON.stringify(s1[k]) !== JSON.stringify(s2[k])) return null;
+                                }
+                                const ck = `${c}:${p}:${s}`;
+                                if (window.getSubFontSize(s1, 'value', dev) !== window.getSubFontSize(s2, 'value', dev)) valueFontKeys.push(ck);
+                                if (window.getSubFontSize(s1, 'label', dev) !== window.getSubFontSize(s2, 'label', dev)) labelFontKeys.push(ck);
+                                if (window.getSubFontSize(s1, 'header', dev) !== window.getSubFontSize(s2, 'header', dev)) headerFontKeys.push(ck);
+                                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                                if (s1.mapping === 'brand' && s1[lk] !== s2[lk]) logoKeys.push(ck);
+                                const nv1 = window.getSubNudge(s1, 'value', dev), nv2 = window.getSubNudge(s2, 'value', dev);
+                                if (nv1.x !== nv2.x || nv1.y !== nv2.y) nudgeValueKeys.push(ck);
+                                const nl1 = window.getSubNudge(s1, 'label', dev), nl2 = window.getSubNudge(s2, 'label', dev);
+                                if (nl1.x !== nl2.x || nl1.y !== nl2.y) nudgeLabelKeys.push(ck);
+                                const nh1 = window.getSubNudge(s1, 'header', dev), nh2 = window.getSubNudge(s2, 'header', dev);
+                                if (nh1.x !== nh2.x || nh1.y !== nh2.y) nudgeHeaderKeys.push(ck);
+                            }
+                        }
+                    }
+                    return { badgesChanged, valueFontKeys, labelFontKeys, headerFontKeys, logoKeys, nudgeValueKeys, nudgeLabelKeys, nudgeHeaderKeys };
+                } catch (e) {
+                    return null;
+                }
+            }
+
             function _restoreSnapshotRaw(raw) {
                 try {
                     const snap = JSON.parse(raw);
                     if (snap && Array.isArray(snap.columns)) {
+                        const dev = _devKind();
+                        const inPlaceDiff = _diffInPlaceLayoutSnapshots(appState, snap, dev);
                         appState.columns = snap.columns;
                         if (Number.isFinite(Number(snap.colCount))) appState.colCount = Number(snap.colCount);
                         if (Number.isFinite(Number(snap.universalWidth))) appState.universalWidth = Number(snap.universalWidth);
@@ -31939,9 +32416,36 @@
                         if (topCcEl) topCcEl.textContent = `${appState.colCount} Cols`;
                         if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                         _ensureValidPicked();
-                        _commitLayoutChange();
-                        if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
-                        window.syncCardEditSelectionHighlights();
+
+                        if (inPlaceDiff && typeof window.applyCellFontInPlace === 'function') {
+                            const prevY = window.scrollY;
+                            const prevX = window.scrollX;
+                            if (typeof saveAppState === 'function') saveAppState();
+                            if (inPlaceDiff.badgesChanged && typeof window.applyBadgeSettingsInPlace === 'function') {
+                                window.applyBadgeSettingsInPlace('all');
+                                const cb = document.getElementById('coastalDiffToggle');
+                                if (cb) cb.checked = appState.showCoastalDiff !== false;
+                                if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+                            }
+                            if (inPlaceDiff.valueFontKeys.length) window.applyCellFontInPlace(inPlaceDiff.valueFontKeys, 'value', dev);
+                            if (inPlaceDiff.labelFontKeys.length) window.applyCellFontInPlace(inPlaceDiff.labelFontKeys, 'label', dev);
+                            if (inPlaceDiff.headerFontKeys.length) window.applyCellFontInPlace(inPlaceDiff.headerFontKeys, 'header', dev);
+                            if (inPlaceDiff.logoKeys.length && typeof window.applyCellLogoInPlace === 'function') window.applyCellLogoInPlace(inPlaceDiff.logoKeys, dev);
+                            if (inPlaceDiff.nudgeValueKeys.length && typeof window.applyCellNudgeInPlace === 'function') window.applyCellNudgeInPlace(inPlaceDiff.nudgeValueKeys, 'value', dev);
+                            if (inPlaceDiff.nudgeLabelKeys.length && typeof window.applyCellNudgeInPlace === 'function') window.applyCellNudgeInPlace(inPlaceDiff.nudgeLabelKeys, 'label', dev);
+                            if (inPlaceDiff.nudgeHeaderKeys.length && typeof window.applyCellNudgeInPlace === 'function') window.applyCellNudgeInPlace(inPlaceDiff.nudgeHeaderKeys, 'header', dev);
+                            if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
+                                window.scrollTo(prevX, prevY);
+                            }
+                            const win = document.getElementById('card-edit-window');
+                            const body = win ? win.querySelector('#cew-body') : null;
+                            window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+                            window.syncCardEditSelectionHighlights();
+                        } else {
+                            _commitLayoutChange();
+                            if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+                            window.syncCardEditSelectionHighlights();
+                        }
                     }
                 } catch (e) { }
             }
@@ -34610,7 +35114,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.06',
+                appVersion: 'v10.44.07',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -34620,7 +35124,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.06.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.07.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -34644,7 +35148,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.06',
+                appVersion: 'v10.44.07',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -34653,7 +35157,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.06.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.07.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46002,7 +46506,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.06';
+            const APP_VERSION = 'v10.44.07';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -46312,7 +46816,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.06';
+            const APP_VERSION = 'v10.44.07';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -48444,7 +48948,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.06 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.07 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49113,7 +49617,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.06',
+                version: 'v10.44.07',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -49190,7 +49694,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.06';
+            const APP_VERSION = 'v10.44.07';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
