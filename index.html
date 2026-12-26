@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.42.01 · 2026-12-26 10:05 | Prompts no. 72 Stage 1: Speed Fix — One Debounced Grid Fit Pass for All Brand Logos -->
+<!-- Changeout Lookup v10.42.02 · 2026-12-26 10:25 | Prompts no. 72 Stage 2: Speed Fix — Single-Card Selection + Batched Grid Fit -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.42.01</title>
+    <title>Changeout Lookup v10.42.02</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2593,7 +2593,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.42.01</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.42.02</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2867,7 +2867,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.42.01</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.42.02</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -8527,7 +8527,7 @@
             refreshSiteDependentUI();
         }
 
-        function applyActiveSiteToSelectedOptions() {
+        function applyActiveSiteToSelectedOptions(opts) {
             const active = ensureActiveSiteState();
 
             selectedProposalRows.forEach(rowIndex => {
@@ -8621,8 +8621,14 @@
                 }
             });
 
-            updateProposalCartUI();
-            if (typeof renderGrid === 'function') renderGrid();
+            if (!(opts && opts.skipCartUI)) {
+                updateProposalCartUI();
+            }
+            // Page 1 grid cards only display catalog prices & selection highlights (not condo/floor allowance/addons),
+            // so updating site-derived scratchpad fields never requires rebuilding all 294 cards.
+            if (!(opts && opts.skipGridRender) && typeof window.syncAllCardSelectionUI === 'function') {
+                window.syncAllCardSelectionUI();
+            }
 
             // If a modal is open, re-render it
             const receiptModal = document.getElementById('sorter-breakdown-modal');
@@ -8642,72 +8648,82 @@
         }
 
         function toggleProposalRow(rowIndex) {
+            const finishSelectionUI = () => {
+                if (typeof window.updateCardRowSelectionUI === 'function') {
+                    window.updateCardRowSelectionUI(rowIndex);
+                } else if (typeof renderGrid === 'function') {
+                    renderGrid();
+                }
+                const badge = document.getElementById('cartCounterBadge');
+                if (badge) badge.innerText = selectedProposalRows.length;
+                if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
+            };
+
             const idx = selectedProposalRows.indexOf(rowIndex);
             if (idx > -1) {
                 executeProtectedSystemRemoval(rowIndex, () => {
                     const freshIdx = selectedProposalRows.indexOf(rowIndex);
                     if (freshIdx > -1) selectedProposalRows.splice(freshIdx, 1);
+                    finishSelectionUI();
                 });
-            } else {
-                const targetItem = (typeof HVAC_DATABASE !== 'undefined') ? HVAC_DATABASE[rowIndex] : null;
-                if (typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(targetItem)) {
-                    if (typeof showToast === 'function') showToast('Price pending \u2014 cannot add to cart or proposal until priced.');
-                    return;
-                }
-                selectedProposalRows.push(rowIndex);
-                // JIT Scratchpad Initialization
-                if (!window.systemScratchpads[rowIndex]) {
-                    let globalAddons = {};
-                    let globalDeductions = {};
-
-                    // Inherit global universal checkboxes currently active on the Dashboard
-                    if (window.proposalAppState && window.proposalAppState.addons) {
-                        globalAddons = JSON.parse(JSON.stringify(window.proposalAppState.addons));
-                    }
-                    if (window.proposalAppState && window.proposalAppState.deductions) {
-                        globalDeductions = JSON.parse(JSON.stringify(window.proposalAppState.deductions));
-                    }
-
-                    const itemSite = (HVAC_DATABASE[rowIndex] && HVAC_DATABASE[rowIndex].site) ? HVAC_DATABASE[rowIndex].site : 'Standard';
-                    window.systemScratchpads[rowIndex] = {
-                        absoluteIndex: rowIndex,
-                        manualRawBasePriceOverride: null,
-                        addons: globalAddons,
-                        deductions: globalDeductions,
-                        infusedItems: [],
-                        taggedItems: [],
-                        removedGlobals: [],
-                        pricingTreatments: {},
-                        saltShield: [],
-                        laborWarranty: null,
-                        travelFee: 0,
-                        refrigerantFee: 0,
-                        coastalMatch: false,
-                        site: itemSite,
-                        nativeSite: itemSite,
-                        condo: { required: false, includedInBase: false, charge: 0, locked: false, source: 'none' },
-                        siteFloorAllowance: { profileId: null, amount: 0, bakedIn: true }
-                    };
-
-                    const active = ensureActiveSiteState();
-                    if (selectedProposalRows.length === 1 && itemSite === 'Oceana' && !active.confirmed) {
-                        openSiteSetupModal('auto', 'oceana');
-                    } else {
-                        checkSiteSetupTriggers(itemSite);
-                    }
-                    applyActiveSiteToSelectedOptions();
-                } else {
-                    // (R1-7): re-checked system: keep its own add-ons, but re-apply the CURRENT site so stale
-                    // floor allowance / condo charges from an earlier site profile are not carried into this quote.
-                    const spBack = window.systemScratchpads[rowIndex];
-                    checkSiteSetupTriggers(spBack.nativeSite || 'Standard');
-                    applyActiveSiteToSelectedOptions();
-                }
+                return;
             }
-            renderGrid();
-            const badge = document.getElementById('cartCounterBadge');
-            if (badge) badge.innerText = selectedProposalRows.length;
-            if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
+
+            const targetItem = (typeof HVAC_DATABASE !== 'undefined') ? HVAC_DATABASE[rowIndex] : null;
+            if (typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(targetItem)) {
+                if (typeof showToast === 'function') showToast('Price pending \u2014 cannot add to cart or proposal until priced.');
+                return;
+            }
+            selectedProposalRows.push(rowIndex);
+            // JIT Scratchpad Initialization
+            if (!window.systemScratchpads[rowIndex]) {
+                let globalAddons = {};
+                let globalDeductions = {};
+
+                // Inherit global universal checkboxes currently active on the Dashboard
+                if (window.proposalAppState && window.proposalAppState.addons) {
+                    globalAddons = JSON.parse(JSON.stringify(window.proposalAppState.addons));
+                }
+                if (window.proposalAppState && window.proposalAppState.deductions) {
+                    globalDeductions = JSON.parse(JSON.stringify(window.proposalAppState.deductions));
+                }
+
+                const itemSite = (HVAC_DATABASE[rowIndex] && HVAC_DATABASE[rowIndex].site) ? HVAC_DATABASE[rowIndex].site : 'Standard';
+                window.systemScratchpads[rowIndex] = {
+                    absoluteIndex: rowIndex,
+                    manualRawBasePriceOverride: null,
+                    addons: globalAddons,
+                    deductions: globalDeductions,
+                    infusedItems: [],
+                    taggedItems: [],
+                    removedGlobals: [],
+                    pricingTreatments: {},
+                    saltShield: [],
+                    laborWarranty: null,
+                    travelFee: 0,
+                    refrigerantFee: 0,
+                    coastalMatch: false,
+                    site: itemSite,
+                    nativeSite: itemSite,
+                    condo: { required: false, includedInBase: false, charge: 0, locked: false, source: 'none' },
+                    siteFloorAllowance: { profileId: null, amount: 0, bakedIn: true }
+                };
+
+                const active = ensureActiveSiteState();
+                if (selectedProposalRows.length === 1 && itemSite === 'Oceana' && !active.confirmed) {
+                    openSiteSetupModal('auto', 'oceana');
+                } else {
+                    checkSiteSetupTriggers(itemSite);
+                }
+                applyActiveSiteToSelectedOptions({ skipGridRender: true, skipCartUI: true });
+            } else {
+                // (R1-7): re-checked system: keep its own add-ons, but re-apply the CURRENT site so stale
+                // floor allowance / condo charges from an earlier site profile are not carried into this quote.
+                const spBack = window.systemScratchpads[rowIndex];
+                checkSiteSetupTriggers(spBack.nativeSite || 'Standard');
+                applyActiveSiteToSelectedOptions({ skipGridRender: true, skipCartUI: true });
+            }
+            finishSelectionUI();
         }
 
         // TASK 1: Force Desktop & Theme State
@@ -10760,7 +10776,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.42.01',
+                appVersion: 'v10.42.02',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -10954,7 +10970,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.42.01_${stamp}.json`;
+                `platts_config_v10.42.02_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -15503,10 +15519,17 @@
             const rowIndex = selectedProposalRows[index];
             if (rowIndex === undefined) return;
             executeProtectedSystemRemoval(rowIndex, () => {
+                const sp = window.systemScratchpads && window.systemScratchpads[rowIndex];
+                const absIdx = (sp && sp.absoluteIndex !== undefined && sp.absoluteIndex !== null) ? sp.absoluteIndex : rowIndex;
                 const refreshedIdx = selectedProposalRows.indexOf(rowIndex);
                 if (refreshedIdx > -1) selectedProposalRows.splice(refreshedIdx, 1);
-                document.getElementById('cartCounterBadge').innerText = selectedProposalRows.length;
-                renderGrid();
+                const badge = document.getElementById('cartCounterBadge');
+                if (badge) badge.innerText = selectedProposalRows.length;
+                if (typeof window.updateCardRowSelectionUI === 'function') {
+                    window.updateCardRowSelectionUI(absIdx);
+                } else if (typeof renderGrid === 'function') {
+                    renderGrid();
+                }
                 updateProposalCartUI();
             });
         }
@@ -16160,18 +16183,31 @@
                 badgeContainer.innerHTML = badgeHtml;
             }
 
+            const _refreshProposalIcons = () => {
+                if (typeof lucide === 'undefined' || !lucide.createIcons) return;
+                const scopeEl = document.getElementById('zone-b-proposal') || sorterList;
+                if (scopeEl && scopeEl.querySelector) {
+                    if (!scopeEl.querySelector('[data-lucide]')) return;
+                    try {
+                        lucide.createIcons({ root: scopeEl });
+                        if (!scopeEl.querySelector('[data-lucide]')) return;
+                    } catch (e) {}
+                }
+                lucide.createIcons();
+            };
+
             if (!hasRenderableProposalContent()) {
                 sorterList.innerHTML = `<div class="text-slate-500 text-center text-xs italic mt-6 flex flex-col items-center gap-2"><i data-lucide="shopping-cart" class="w-6 h-6 opacity-50"></i>Your selected systems will appear here.</div>`;
                 window.cachedProposalText = "";
                 updateProposalTerminal();
-                if (typeof lucide !== 'undefined') lucide.createIcons();
+                _refreshProposalIcons();
                 return;
             }
 
             if (getProposalType() === 'custom') {      // the Custom proposal builds its own blocks; none of the System composer below runs for it
                 window.proposalBlocks = buildCustomProposalBlocks();
                 updateProposalTerminal();
-                if (typeof lucide !== 'undefined') lucide.createIcons();
+                _refreshProposalIcons();
                 return;
             }
 
@@ -17346,7 +17382,7 @@
 
             sorterList.innerHTML = html;
             updateProposalTerminal();
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            _refreshProposalIcons();
         }
 
         window.getProposalSelectionMarker = function () {
@@ -23574,15 +23610,31 @@
             // ----------------------------------------------------
             // 2. GENERATE DATA ROWS (ROWS 2+)
             // ----------------------------------------------------
+            const qualifyingSet = new Set(qualifyingItems);
+            const shownSet = new Set(itemsToShow);
+            const dbIndexMap = new Map();
+            for (let di = 0; di < HVAC_DATABASE.length; di++) {
+                dbIndexMap.set(HVAC_DATABASE[di], di);
+            }
+            const colMergeCache = [];
+            for (let c = 0; c < appState.colCount; c++) {
+                const col = appState.columns[c];
+                colMergeCache[c] = _isTaxOnlyCol(col)
+                    ? null
+                    : window.ColumnGridMerge.compute(col, { isPillHidden: _isTaxOnlyPill, isSubHidden: _isTaxOnlySub });
+            }
+            const rowsFrag = document.createDocumentFragment();
+
             itemsToRender.forEach((item, rIndex) => {
-                const failsFilter = !qualifyingItems.includes(item);
-                const failsLimit = !failsFilter && !itemsToShow.includes(item);
+                const failsFilter = !qualifyingSet.has(item);
+                const failsLimit = !failsFilter && !shownSet.has(item);
                 const isItemFiltered = failsFilter || failsLimit; // Keeping backward compatibility variable name
                 const isPricePending = typeof window.isPricePendingItem === 'function' && window.isPricePendingItem(item);
                 const sysIssue = typeof window.getSystemIssue === 'function' ? window.getSystemIssue(item) : '';
 
                 const rowEl = document.createElement("div");
-                const absoluteIndex = HVAC_DATABASE.indexOf(item);
+                const absoluteIndex = dbIndexMap.has(item) ? dbIndexMap.get(item) : HVAC_DATABASE.indexOf(item);
+                rowEl.dataset.absIndex = String(absoluteIndex);
                 if (item && item.sourceRow) rowEl.dataset.sourceRow = String(item.sourceRow);
                 if (isPricePending) {
                     rowEl.dataset.pricePending = "1";
@@ -24139,7 +24191,7 @@
                             parentEl.appendChild(subCell);
                     };
 
-                    const dataMerge = window.ColumnGridMerge.compute(col, { isPillHidden: _isTaxOnlyPill, isSubHidden: _isTaxOnlySub });
+                    const dataMerge = colMergeCache[c] || window.ColumnGridMerge.compute(col, { isPillHidden: _isTaxOnlyPill, isSubHidden: _isTaxOnlySub });
                     if (dataMerge.hasMerges) {
                         window.ColumnGridMerge.applyGridContainer(dataCell, dataMerge);
                         dataMerge.cells.forEach(cellSpec => {
@@ -24177,11 +24229,21 @@
                     window.ColumnGridAttach.applyRowLayout(rowEl, dataEntries, appState.colGap);
                 }
 
-                canvas.appendChild(rowEl);
+                rowsFrag.appendChild(rowEl);
             });
+            canvas.appendChild(rowsFrag);
 
-            // Initialize newly created lucide icons
-            lucide.createIcons();
+            // Initialize newly created lucide icons (scoped to headerDetails so 294 cards aren't full-DOM scanned!)
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                try {
+                    lucide.createIcons({ root: headerDetails });
+                } catch (e) {
+                    lucide.createIcons();
+                }
+                if (headerDetails && headerDetails.querySelector('[data-lucide]')) {
+                    lucide.createIcons();
+                }
+            }
             updateFilterPillsUI();
             if (typeof window.renderCompactFilterBar === 'function') {
                 window.renderCompactFilterBar({ qualifying: qualifyingCount, total: totalCount });
@@ -24193,6 +24255,76 @@
                 window.syncCardEditSelectionHighlights();
             }
         }
+
+        // Prompts no. 72 Stage 2 Item 5 (I-172): Update ONLY the tapped/removed card in place (0 renderGrid, 0 fitGridCellsToBoxes, scroll stays).
+        function _applyRowSelectionVisual(rowEl, isSelected) {
+            if (!rowEl) return;
+            const isPricePending = rowEl.dataset.pricePending === '1';
+            const sel = !!isSelected && !isPricePending;
+            rowEl.classList.toggle('ring-2', sel);
+            rowEl.classList.toggle('ring-blue-500', sel);
+            rowEl.classList.toggle('rounded-xl', sel);
+            rowEl.classList.toggle('shadow-lg', sel);
+            rowEl.style.background = sel ? 'rgba(59,130,246,0.07)' : '';
+
+            rowEl.querySelectorAll('[data-edit-col-box]').forEach(dataCell => {
+                if (sel) {
+                    dataCell.classList.remove(
+                        'bg-slate-900', 'bg-slate-900/75', 'text-slate-100', 'text-slate-400',
+                        'border-slate-500', 'border-slate-700', 'hover:border-slate-400', 'hover:shadow-xs'
+                    );
+                    dataCell.classList.add(
+                        'bg-blue-950', 'text-white', 'select-proposal-highlight',
+                        'border-blue-500', 'shadow-md', 'z-20', 'transition-colors'
+                    );
+                } else {
+                    dataCell.classList.remove(
+                        'bg-blue-950', 'text-white', 'select-proposal-highlight',
+                        'border-blue-500', 'shadow-md', 'z-20', 'transition-colors'
+                    );
+                    if (isPricePending) {
+                        dataCell.classList.add('bg-slate-900/75', 'text-slate-400', 'border-slate-700');
+                    } else {
+                        dataCell.classList.add('bg-slate-900', 'text-slate-100', 'border-slate-500', 'hover:border-slate-400', 'hover:shadow-xs');
+                    }
+                }
+            });
+        }
+
+        window.updateCardRowSelectionUI = function (absIndex) {
+            const idxNum = Number(absIndex);
+            if (!Number.isFinite(idxNum)) return false;
+            const rowEl = document.querySelector(`#canvasGrid > div[data-abs-index="${idxNum}"]`);
+            if (!rowEl) return true; // Hidden by active filter; cart state updated and highlight applies when filter clears
+            const isSelected = Array.isArray(selectedProposalRows) && selectedProposalRows.some(id => {
+                const sp = window.systemScratchpads && window.systemScratchpads[id];
+                return ((sp && sp.absoluteIndex !== undefined && sp.absoluteIndex !== null) ? sp.absoluteIndex : id) === idxNum;
+            });
+            _applyRowSelectionVisual(rowEl, isSelected);
+            if (window.__gridPerfStats) window.__gridPerfStats.singleRowUpdates++;
+            return true;
+        };
+
+        window.syncAllCardSelectionUI = function () {
+            const grid = document.getElementById('canvasGrid');
+            if (!grid) return;
+            const selSet = new Set();
+            if (Array.isArray(selectedProposalRows)) {
+                selectedProposalRows.forEach(id => {
+                    const sp = window.systemScratchpads && window.systemScratchpads[id];
+                    selSet.add((sp && sp.absoluteIndex !== undefined && sp.absoluteIndex !== null) ? sp.absoluteIndex : id);
+                });
+            }
+            grid.querySelectorAll('#canvasGrid > div[data-abs-index]').forEach(rowEl => {
+                const idxNum = Number(rowEl.dataset.absIndex);
+                const shouldBeSel = selSet.has(idxNum) && rowEl.dataset.pricePending !== '1';
+                const isCurrentlySel = rowEl.classList.contains('ring-2');
+                if (shouldBeSel !== isCurrentlySel) {
+                    _applyRowSelectionVisual(rowEl, shouldBeSel);
+                    if (window.__gridPerfStats) window.__gridPerfStats.singleRowUpdates++;
+                }
+            });
+        };
 
         // Measure actual rendered text/image rects inside an element (ignores empty flex wrapper space)
         function _collectRenderedGlyphRects(container) {
@@ -24216,20 +24348,47 @@
             return rects;
         }
 
-        // Prompts no. 63 Point 2: Place each card filter icon in a free corner without EVER moving or shrinking text!
+        // Prompts no. 63 Point 2 + no. 72 Stage 2 Item 6: Place each card filter icon in a free corner without EVER moving or shrinking text (batched read/write).
         window.positionCardFilterButtons = function () {
             if (window.__gridPerfStats) window.__gridPerfStats.filterPosCalls++;
             const grid = document.getElementById('canvasGrid');
             if (!grid) return;
-            grid.querySelectorAll('.card-filter-btn').forEach(btn => {
+            const btns = Array.from(grid.querySelectorAll('.card-filter-btn'));
+            if (!btns.length) return;
+
+            const isPhone = window.innerWidth <= 767;
+            const sizes = isPhone
+                ? [[18, 18, '', 2, 4], [14, 14, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]]
+                : [[20, 20, '', 2, 4], [15, 15, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]];
+            const corners = ['tr', 'br', 'tl', 'bl'];
+            const minOv = isPhone ? 0.5 : 1;
+            const overlapArea = (a, rects) => {
+                let total = 0;
+                for (let i = 0; i < rects.length; i++) {
+                    const b = rects[i];
+                    const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                    const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                    if (ox > minOv && oy > minOv) total += ox * oy;
+                }
+                return total;
+            };
+
+            // Pass 1 (WRITE): reset all filter buttons & bind unloaded logo listeners in one batch
+            const items = [];
+            for (let bi = 0; bi < btns.length; bi++) {
+                const btn = btns[bi];
                 const cell = btn.parentElement;
-                if (!cell) return;
-                btn.style.display = '';
-                btn.removeAttribute('data-corner');
-                btn.classList.remove('is-compact', 'is-micro');
+                if (!cell) continue;
+                if (btn.style.display) btn.style.display = '';
+                if (btn.hasAttribute('data-corner')) btn.removeAttribute('data-corner');
+                if (btn.classList.contains('is-compact') || btn.classList.contains('is-micro')) {
+                    btn.classList.remove('is-compact', 'is-micro');
+                }
                 const body = cell.querySelector('.grid-subcell-body');
-                if (!body) return;
-                body.querySelectorAll('img').forEach(img => {
+                if (!body) continue;
+                const imgs = body.querySelectorAll('img');
+                for (let ii = 0; ii < imgs.length; ii++) {
+                    const img = imgs[ii];
                     if (!img.complete && !img.dataset.cfLoadBound && img.dataset.logoFailed !== '1') {
                         img.dataset.cfLoadBound = '1';
                         img.addEventListener('load', () => {
@@ -24239,17 +24398,19 @@
                             if (typeof window.scheduleGridLogoFit === 'function') window.scheduleGridLogoFit(img, true);
                         }, { once: true });
                     }
-                });
-                const cellRect = cell.getBoundingClientRect();
-                if (cellRect.width <= 12 || cellRect.height <= 12) return;
-                const contentRects = _collectRenderedGlyphRects(body);
-                if (!contentRects.length) return;
+                }
+                items.push({ btn, cell, body });
+            }
 
-                const isPhone = window.innerWidth <= 767;
-                const sizes = isPhone
-                    ? [[18, 18, '', 2, 4], [14, 14, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]]
-                    : [[20, 20, '', 2, 4], [15, 15, 'is-compact', 2, 4], [11, 11, 'is-micro', 1, 2]];
-                const corners = ['tr', 'br', 'tl', 'bl'];
+            // Pass 2 (READ): measure all cells & rendered glyph rects in one read-only pass (1 layout total!)
+            const ops = [];
+            for (let i = 0; i < items.length; i++) {
+                const { btn, cell, body } = items[i];
+                const cellRect = cell.getBoundingClientRect();
+                if (cellRect.width <= 12 || cellRect.height <= 12) continue;
+                const contentRects = _collectRenderedGlyphRects(body);
+                if (!contentRects.length) continue;
+
                 const bl = cell.clientLeft || 0;
                 const bt = cell.clientTop || 0;
                 const padL = cellRect.left + bl;
@@ -24261,17 +24422,6 @@
                     if (c === 'br') return { left: padR - edge - w - 1, top: padB - bot - h - 1, right: padR - edge + 1, bottom: padB - bot + 1 };
                     if (c === 'tl') return { left: padL + edge - 1, top: padT + edge - 1, right: padL + edge + w + 1, bottom: padT + edge + h + 1 };
                     return { left: padL + edge - 1, top: padB - bot - h - 1, right: padL + edge + w + 1, bottom: padB - bot + 1 };
-                };
-                const minOv = isPhone ? 0.5 : 1;
-                const overlapArea = (a, rects) => {
-                    let total = 0;
-                    for (let i = 0; i < rects.length; i++) {
-                        const b = rects[i];
-                        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-                        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-                        if (ox > minOv && oy > minOv) total += ox * oy;
-                    }
-                    return total;
                 };
 
                 let chosen = null;
@@ -24295,13 +24445,25 @@
                 // Prompts no. 70 Stage 3 + no. 71 Stage 2 Item 7b (I-164): Filter signs must never crowd or cover text in narrow phone boxes
                 const isNarrowPhoneCell = isPhone && (cellRect.width < 68 || (body.getAttribute('data-stacked-fallback') === '1' && cellRect.width < 76));
                 if (isPhone && !btn.classList.contains('is-active') && (isNarrowPhoneCell || (!chosen && bestArea > 0))) {
-                    btn.style.display = 'none';
-                    return;
+                    ops.push({ btn, hide: true, corner: 'tr', cls: '' });
+                } else {
+                    const pick = chosen || bestFallback;
+                    if (pick.corner !== 'tr' || pick.cls) {
+                        ops.push({ btn, hide: false, corner: pick.corner, cls: pick.cls });
+                    }
                 }
-                const pick = chosen || bestFallback;
-                if (pick.corner !== 'tr') btn.setAttribute('data-corner', pick.corner);
-                if (pick.cls) btn.classList.add(pick.cls);
-            });
+            }
+
+            // Pass 3 (WRITE): apply computed placements in one write-only batch
+            for (let i = 0; i < ops.length; i++) {
+                const op = ops[i];
+                if (op.hide) {
+                    op.btn.style.display = 'none';
+                } else {
+                    if (op.corner !== 'tr') op.btn.setAttribute('data-corner', op.corner);
+                    if (op.cls) op.btn.classList.add(op.cls);
+                }
+            }
         };
 
         // Prompts no. 57 Part 6 + Prompts no. 63 Points 2 & 3 + Prompts no. 66 Part A1-A5 & F1:
@@ -24321,75 +24483,104 @@
             document.body.classList.toggle('desktop-exact-cards', isDesktopExact);
 
             const applyInlineCenterPush = () => {
-                // Part F1: also protect non-centered inline-left flex-row cells on narrow viewports so long labels wrap cleanly
+                // Part F1: protect non-centered inline-left flex-row cells on narrow viewports (batched reset -> read -> write)
+                const flexRowList = [];
                 grid.querySelectorAll('.grid-subcell-body.flex-row:not([data-inline-center="1"]):not([data-stacked-fallback="1"])').forEach(body => {
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
                     if (!labelSlot || !dataSlot) return;
-                    labelSlot.style.maxWidth = '';
+                    if (labelSlot.style.maxWidth) labelSlot.style.maxWidth = '';
+                    flexRowList.push({ body, labelSlot });
+                });
+                const flexRowWrites = [];
+                for (let i = 0; i < flexRowList.length; i++) {
+                    const { body, labelSlot } = flexRowList[i];
                     const bodyRect = body.getBoundingClientRect();
                     if (bodyRect.width > 40) {
                         const maxLblW = Math.max(28, Math.floor(bodyRect.width * 0.44));
                         const rawLblRects = _collectRenderedGlyphRects(labelSlot);
                         if (rawLblRects.length) {
                             const rawLblW = Math.max(...rawLblRects.map(r => r.right)) - Math.min(...rawLblRects.map(r => r.left));
-                            if (rawLblW > maxLblW) labelSlot.style.maxWidth = maxLblW + 'px';
+                            if (rawLblW > maxLblW) flexRowWrites.push({ labelSlot, maxLblW });
                         }
                     }
-                });
+                }
+                for (let i = 0; i < flexRowWrites.length; i++) {
+                    flexRowWrites[i].labelSlot.style.maxWidth = flexRowWrites[i].maxLblW + 'px';
+                }
 
+                // Inline-center cells (batched reset -> read long labels -> write wrap -> read overlap -> write push)
+                const inlineList = [];
                 grid.querySelectorAll('.grid-subcell-body[data-inline-center="1"]:not([data-phone-horiz-fitted="1"])').forEach(body => {
                     body.classList.remove('is-inline-pushed');
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
                     if (!labelSlot || !dataSlot) return;
-                    labelSlot.style.maxWidth = '';
-                    dataSlot.style.paddingLeft = '';
-                    dataSlot.style.paddingRight = '';
-                    const bodyRect = body.getBoundingClientRect();
-                    // Part F1: on narrow cells (e.g. 390px phone with computer layout), cap overflowing long labels
-                    // like "STYLE / COASTAL" (> 52% of box width) so they wrap inside <= 44% and NEVER push the value off-screen,
-                    // while leaving normal short labels (e.g. SERIES, SEER2) pixel-identical to v10.31.00.
-                    let wrappedLongLbl = false;
-                    if (bodyRect.width > 40) {
-                        const rawLblRects = _collectRenderedGlyphRects(labelSlot);
-                        if (rawLblRects.length) {
-                            const rawLblW = Math.max(...rawLblRects.map(r => r.right)) - Math.min(...rawLblRects.map(r => r.left));
-                            if (rawLblW > bodyRect.width * 0.52) {
-                                labelSlot.style.maxWidth = Math.max(28, Math.floor(bodyRect.width * 0.44)) + 'px';
-                                wrappedLongLbl = true;
-                            }
+                    if (labelSlot.style.maxWidth) labelSlot.style.maxWidth = '';
+                    if (dataSlot.style.paddingLeft) dataSlot.style.paddingLeft = '';
+                    if (dataSlot.style.paddingRight) dataSlot.style.paddingRight = '';
+                    inlineList.push({ body, labelSlot, dataSlot, bodyRect: null, lblRects: null, valRects: null, wrapped: false });
+                });
+                const longLabelWraps = [];
+                for (let i = 0; i < inlineList.length; i++) {
+                    const it = inlineList[i];
+                    const bodyRect = it.body.getBoundingClientRect();
+                    it.bodyRect = bodyRect;
+                    const rawLblRects = _collectRenderedGlyphRects(it.labelSlot);
+                    it.lblRects = rawLblRects;
+                    if (bodyRect.width > 40 && rawLblRects.length) {
+                        const rawLblW = Math.max(...rawLblRects.map(r => r.right)) - Math.min(...rawLblRects.map(r => r.left));
+                        if (rawLblW > bodyRect.width * 0.52) {
+                            it.wrapped = true;
+                            longLabelWraps.push({ it, maxW: Math.max(28, Math.floor(bodyRect.width * 0.44)) });
                         }
                     }
-                    const lblRects = _collectRenderedGlyphRects(labelSlot);
-                    const valRects = _collectRenderedGlyphRects(dataSlot);
-                    if (!lblRects.length || !valRects.length) return;
+                }
+                for (let i = 0; i < longLabelWraps.length; i++) {
+                    longLabelWraps[i].it.labelSlot.style.maxWidth = longLabelWraps[i].maxW + 'px';
+                }
+                const inlinePushes = [];
+                for (let i = 0; i < inlineList.length; i++) {
+                    const it = inlineList[i];
+                    const lblRects = it.wrapped ? _collectRenderedGlyphRects(it.labelSlot) : it.lblRects;
+                    const valRects = _collectRenderedGlyphRects(it.dataSlot);
+                    if (!lblRects || !lblRects.length || !valRects.length) continue;
                     const lblRight = Math.max(...lblRects.map(r => r.right));
                     const valLeft = Math.min(...valRects.map(r => r.left));
                     if (valLeft < lblRight + 6) {
-                        const padL = Math.max(10, Math.ceil(lblRight - bodyRect.left + 6));
-                        body.classList.add('is-inline-pushed');
-                        dataSlot.style.paddingLeft = padL + 'px';
-                        dataSlot.style.paddingRight = '6px';
+                        const padL = Math.max(10, Math.ceil(lblRight - it.bodyRect.left + 6));
+                        inlinePushes.push({ body: it.body, dataSlot: it.dataSlot, padL });
                     }
-                });
+                }
+                for (let i = 0; i < inlinePushes.length; i++) {
+                    const p = inlinePushes[i];
+                    p.body.classList.add('is-inline-pushed');
+                    p.dataSlot.style.paddingLeft = p.padL + 'px';
+                    p.dataSlot.style.paddingRight = '6px';
+                }
 
-                // Prompts no. 68 Item 2b + no. 70 Item 1 (I-160): 9-spot overlay collision avoidance (horizontal + vertical, only when glyphs/logo actually touch label)
+                // Prompts no. 68 Item 2b + no. 70 Item 1 (I-160): 9-spot overlay collision avoidance (batched reset -> read -> write)
+                const spotList = [];
                 grid.querySelectorAll('.grid-subcell-body[data-spot-layout="1"]').forEach(body => {
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
                     if (!labelSlot || !dataSlot) return;
-                    dataSlot.style.paddingLeft = '';
-                    dataSlot.style.paddingRight = '';
-                    dataSlot.style.paddingTop = '';
-                    dataSlot.style.paddingBottom = '';
-                    dataSlot.style.justifyContent = '';
-                    dataSlot.style.alignItems = '';
+                    if (dataSlot.style.paddingLeft) dataSlot.style.paddingLeft = '';
+                    if (dataSlot.style.paddingRight) dataSlot.style.paddingRight = '';
+                    if (dataSlot.style.paddingTop) dataSlot.style.paddingTop = '';
+                    if (dataSlot.style.paddingBottom) dataSlot.style.paddingBottom = '';
+                    if (dataSlot.style.justifyContent) dataSlot.style.justifyContent = '';
+                    if (dataSlot.style.alignItems) dataSlot.style.alignItems = '';
+                    spotList.push({ body, labelSlot, dataSlot });
+                });
+                const spotWrites = [];
+                for (let i = 0; i < spotList.length; i++) {
+                    const { body, labelSlot, dataSlot } = spotList[i];
                     const bodyRect = body.getBoundingClientRect();
-                    if (bodyRect.width <= 30 || bodyRect.height <= 8) return;
+                    if (bodyRect.width <= 30 || bodyRect.height <= 8) continue;
                     const lblRects = _collectRenderedGlyphRects(labelSlot);
                     const valRects = _collectRenderedGlyphRects(dataSlot);
-                    if (!lblRects.length || !valRects.length) return;
+                    if (!lblRects.length || !valRects.length) continue;
                     const lL = Math.min(...lblRects.map(r => r.left));
                     const lR = Math.max(...lblRects.map(r => r.right));
                     const lT = Math.min(...lblRects.map(r => r.top));
@@ -24400,43 +24591,41 @@
                     const vB = Math.max(...valRects.map(r => r.bottom));
                     const verticalOverlap = (lB > vT - 1) && (vB > lT - 1);
                     const horizTouch = (vL < lR + 4) && (vR > lL - 4);
-                    if (!verticalOverlap || !horizTouch) return;
+                    if (!verticalOverlap || !horizTouch) continue;
 
                     const lblV = labelSlot.getAttribute('data-spot-v') || 'middle';
                     const valV = dataSlot.getAttribute('data-spot-v') || 'middle';
                     const lblH = labelSlot.getAttribute('data-spot-h') || 'left';
                     const valH = dataSlot.getAttribute('data-spot-h') || 'center';
-
+                    const w = { dataSlot };
                     if (lblV === valV) {
                         if (lblH === 'left' || (lblH === 'center' && valH === 'right')) {
-                            const padL = Math.max(8, Math.ceil(lR - bodyRect.left + 6));
-                            dataSlot.style.paddingLeft = padL + 'px';
-                            if (valH === 'center') dataSlot.style.justifyContent = 'flex-start';
+                            w.paddingLeft = Math.max(8, Math.ceil(lR - bodyRect.left + 6)) + 'px';
+                            if (valH === 'center') w.justifyContent = 'flex-start';
                         } else if (lblH === 'right' || (lblH === 'center' && valH === 'left')) {
-                            const padR = Math.max(8, Math.ceil(bodyRect.right - lL + 6));
-                            dataSlot.style.paddingRight = padR + 'px';
-                            if (valH === 'center') dataSlot.style.justifyContent = 'flex-end';
+                            w.paddingRight = Math.max(8, Math.ceil(bodyRect.right - lL + 6)) + 'px';
+                            if (valH === 'center') w.justifyContent = 'flex-end';
                         }
                     } else {
-                        if (lblV === 'top') {
-                            const padT = Math.max(4, Math.ceil(lB - bodyRect.top + 2));
-                            dataSlot.style.paddingTop = padT + 'px';
-                        } else if (lblV === 'bottom') {
-                            const padB = Math.max(4, Math.ceil(bodyRect.bottom - lT + 2));
-                            dataSlot.style.paddingBottom = padB + 'px';
-                        } else if (lblV === 'middle' && valV === 'top') {
-                            const padB = Math.max(4, Math.ceil(bodyRect.bottom - lT + 2));
-                            dataSlot.style.paddingBottom = padB + 'px';
-                        } else if (lblV === 'middle' && valV === 'bottom') {
-                            const padT = Math.max(4, Math.ceil(lB - bodyRect.top + 2));
-                            dataSlot.style.paddingTop = padT + 'px';
-                        }
+                        if (lblV === 'top') w.paddingTop = Math.max(4, Math.ceil(lB - bodyRect.top + 2)) + 'px';
+                        else if (lblV === 'bottom') w.paddingBottom = Math.max(4, Math.ceil(bodyRect.bottom - lT + 2)) + 'px';
+                        else if (lblV === 'middle' && valV === 'top') w.paddingBottom = Math.max(4, Math.ceil(bodyRect.bottom - lT + 2)) + 'px';
+                        else if (lblV === 'middle' && valV === 'bottom') w.paddingTop = Math.max(4, Math.ceil(lB - bodyRect.top + 2)) + 'px';
                     }
-                });
+                    spotWrites.push(w);
+                }
+                for (let i = 0; i < spotWrites.length; i++) {
+                    const w = spotWrites[i];
+                    if (w.paddingLeft) w.dataSlot.style.paddingLeft = w.paddingLeft;
+                    if (w.paddingRight) w.dataSlot.style.paddingRight = w.paddingRight;
+                    if (w.paddingTop) w.dataSlot.style.paddingTop = w.paddingTop;
+                    if (w.paddingBottom) w.dataSlot.style.paddingBottom = w.paddingBottom;
+                    if (w.justifyContent) w.dataSlot.style.justifyContent = w.justifyContent;
+                }
             };
 
             // Prompts no. 69 Item 2 (I-149) + Prompts no. 70 Item 1 (I-160):
-            // Brand logo images size in % of available room (10%-100%), measuring actual label LETTERS (never full-box overlay!).
+            // Brand logo images size in % of available room (10%-100%), measuring actual label LETTERS (batched read -> write -> read!).
             const _syncConvertedLogoPctToActiveProfile = (cIdx, pIdx, sIdx, pct) => {
                 try {
                     if (!window.LayoutStore) return;
@@ -24466,13 +24655,17 @@
             };
             const fitBrandLogos = () => {
                 let convertedAny = false;
-                const fittedLogoRefs = [];
-                grid.querySelectorAll('.grid-subcell-body').forEach(body => {
-                    const img = body.querySelector('img.grid-brand-logo');
-                    if (!img) return;
+                const logoImgs = Array.from(grid.querySelectorAll('img.grid-brand-logo'));
+                if (!logoImgs.length) return;
+                // Pass 1 (READ): measure all brand cells & optional labels without mutating styles
+                const measured = [];
+                for (let i = 0; i < logoImgs.length; i++) {
+                    const img = logoImgs[i];
+                    const body = img.closest('.grid-subcell-body');
+                    if (!body) continue;
                     const ch = body.clientHeight;
                     const cw = body.clientWidth;
-                    if (ch <= 6 || cw <= 10) return;
+                    if (ch <= 6 || cw <= 10) continue;
 
                     let availH = ch;
                     let availW = Math.max(16, cw);
@@ -24513,18 +24706,12 @@
                             }
                         }
                     }
-
                     const bk = String(img.getAttribute('data-brand-key') || '').toUpperCase();
                     const hasNat = (img.naturalWidth > 0 && img.naturalHeight > 0);
                     const ar = hasNat
                         ? (img.naturalWidth / img.naturalHeight)
                         : (bk === 'CARRIER' ? 2.41 : (bk === 'COMFORTMAKER' ? 3.87 : 4.41));
                     const maxFitH = Math.max(6, Math.min(availH, availW / ar));
-                    img.setAttribute('data-logo-max-h', maxFitH.toFixed(2));
-                    if (hasNat && img.dataset) {
-                        img.dataset.logoFittedNat = `${img.naturalWidth}x${img.naturalHeight}`;
-                    }
-
                     const cell = body.closest('[data-edit-cell]');
                     let sub = null, cIdx = -1, pIdx = -1, sIdx = -1;
                     if (cell) {
@@ -24536,10 +24723,19 @@
                             sub = (pill && pill.subdivisions && pill.subdivisions[sIdx]) || null;
                         }
                     }
+                    measured.push({ img, availH, availW, hasNat, ar, maxFitH, sub, cIdx, pIdx, sIdx });
+                }
 
+                // Pass 2 (WRITE): apply computed logo sizes in one write-only batch
+                const fittedLogoRefs = [];
+                for (let i = 0; i < measured.length; i++) {
+                    const { img, availH, availW, hasNat, ar, maxFitH, sub, cIdx, pIdx, sIdx } = measured[i];
+                    img.setAttribute('data-logo-max-h', maxFitH.toFixed(2));
+                    if (hasNat && img.dataset) {
+                        img.dataset.logoFittedNat = `${img.naturalWidth}x${img.naturalHeight}`;
+                    }
                     if (isDesktopExact && !forceLegacyFit && sub && sub.mapping === 'brand') {
                         if (!Number.isFinite(Number(sub.logoScalePct))) {
-                            // One-time day-1 conversion (Item 2c): keep old dataFontSize saved!
                             const oldFs = (typeof window.getSubFontSize === 'function')
                                 ? window.getSubFontSize(sub, 'value', 'desktop')
                                 : (Number(sub.dataFontSize) || 14);
@@ -24575,14 +24771,16 @@
                         img.dataset.logoFittedAr = ar.toFixed(3);
                         fittedLogoRefs.push(img);
                     }
-                });
-                fittedLogoRefs.forEach(img => {
+                }
+                // Pass 3 (READ): stamp fitted dimensions in one read batch
+                for (let i = 0; i < fittedLogoRefs.length; i++) {
+                    const img = fittedLogoRefs[i];
                     const r = img.getBoundingClientRect();
                     if (r.width > 4 && r.height > 4) {
                         img.dataset.logoFittedW = r.width.toFixed(1);
                         img.dataset.logoFittedH = r.height.toFixed(1);
                     }
-                });
+                }
                 if (convertedAny && typeof saveAppState === 'function') saveAppState();
             };
             fitBrandLogos();
@@ -24590,35 +24788,63 @@
             // 0) Point 3 initial pass: apply push-right on narrow inline-left cells & 9-spot collision avoidance AFTER logo sizing
             applyInlineCenterPush();
 
+            let needRefitLogos = false;
+            let needRefitInline = false;
+
             if (isDesktopExact) {
-                // Prompts no. 66 Part A1/A2 + Prompts no. 67 Items 1-3:
+                // Prompts no. 66 Part A1/A2 + Prompts no. 67 Items 1-3 + no. 72 Stage 2 Item 6 (batched read/write):
                 // Desktop ALWAYS keeps tight single-line spacing (via body.desktop-exact-cards), NEVER shrinks value, label, or price,
                 // shrinks inter-item gap/margin FIRST on stacked-top (WIDTH/HEIGHT) and price+badge cells as far as needed,
                 // and only shrinks un-sized badges (issue badge, Coastal +$, NEW PRICE) if still overflowing.
-                grid.querySelectorAll('.grid-subcell-body').forEach(body => {
-                    const ch = body.clientHeight;
-                    const cw = body.clientWidth;
+                const allBodies = Array.from(grid.querySelectorAll('.grid-subcell-body'));
+                // Pass 1 (WRITE): clear stale phone attributes & reset stacked-top tight state
+                const stackedCheck = [];
+                const badgeCandidates = [];
+                for (let i = 0; i < allBodies.length; i++) {
+                    const body = allBodies[i];
                     const dataSlot = body.querySelector('.grid-data-slot');
                     const labelSlot = body.querySelector('.grid-label-slot');
-                    if (dataSlot) dataSlot.removeAttribute('data-rendered-fs');
-                    if (labelSlot) labelSlot.removeAttribute('data-rendered-fs');
-                    if (ch <= 10 || cw <= 10) return;
-
-                    // Stacked-top (label above value, e.g. WIDTH / HEIGHT): when tight, shrink gap to 0 and remove empty leading together (never shrinks saved font sizes)
+                    if (dataSlot && dataSlot.hasAttribute('data-rendered-fs')) dataSlot.removeAttribute('data-rendered-fs');
+                    if (labelSlot && labelSlot.hasAttribute('data-rendered-fs')) labelSlot.removeAttribute('data-rendered-fs');
                     if (body.getAttribute('data-stacked-top') === '1') {
-                        body.classList.remove('is-tight-stacked');
-                        body.style.gap = '';
-                        if (body.scrollHeight > ch + 1) {
-                            body.style.gap = '0px';
-                            body.classList.add('is-tight-stacked');
-                        }
+                        if (body.classList.contains('is-tight-stacked')) body.classList.remove('is-tight-stacked');
+                        if (body.style.gap) body.style.gap = '';
+                        stackedCheck.push(body);
                     }
-
                     const badgeBtn = body.querySelector('button.issue-badge');
                     const coastalEl = body.querySelector('.coastal-diff-badge');
                     const newPriceEl = body.querySelector('.new-price-tag');
-                    if (!badgeBtn && !coastalEl && !newPriceEl) return;
-
+                    if (badgeBtn || coastalEl || newPriceEl) {
+                        badgeCandidates.push({ body, badgeBtn, coastalEl, newPriceEl });
+                    }
+                }
+                // Pass 2 (READ): check stacked-top overflow in one read batch
+                const tightStacked = [];
+                for (let i = 0; i < stackedCheck.length; i++) {
+                    const body = stackedCheck[i];
+                    const ch = body.clientHeight;
+                    const cw = body.clientWidth;
+                    if (ch > 10 && cw > 10 && body.scrollHeight > ch + 1) tightStacked.push(body);
+                }
+                // Pass 3 (WRITE): apply tight stacked-top
+                for (let i = 0; i < tightStacked.length; i++) {
+                    tightStacked[i].style.gap = '0px';
+                    tightStacked[i].classList.add('is-tight-stacked');
+                }
+                // Pass 4 (READ): filter badge cells that actually overflow
+                const badgeWork = [];
+                for (let i = 0; i < badgeCandidates.length; i++) {
+                    const it = badgeCandidates[i];
+                    const ch = it.body.clientHeight;
+                    const cw = it.body.clientWidth;
+                    if (ch <= 10 || cw <= 10) continue;
+                    const bdgOver = !!(it.badgeBtn && it.badgeBtn.scrollWidth > (cw - 6));
+                    const vOver = it.body.scrollHeight > ch + 1;
+                    if (bdgOver || vOver) badgeWork.push({ ...it, ch, cw, bdgOver, vOver });
+                }
+                // Pass 5 (FIX ONLY OVERFLOWING BADGE CELLS)
+                for (let i = 0; i < badgeWork.length; i++) {
+                    const { body, badgeBtn, coastalEl, newPriceEl, ch, cw } = badgeWork[i];
                     if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
                         let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
                         while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
@@ -24628,10 +24854,7 @@
                             badgeBtn.style.paddingRight = '3px';
                         }
                     }
-
-                    if (body.scrollHeight <= ch + 1) return;
-
-                    // Shrink space between price and badges first, as far as needed
+                    if (body.scrollHeight <= ch + 1) continue;
                     body.style.gap = '0px';
                     body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
                         el.style.marginTop = '1px';
@@ -24662,11 +24885,10 @@
                         if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
                         scale *= 0.88;
                     }
-                });
+                }
             } else {
                 // Part A3 (Phone) or A4 legacy measurement pass: automatic shrinking stays, never mutating saved numbers!
-                // Prompts no. 70 Stage 3 Item 7a & 7b (I-157): In narrow phone boxes, reduce side padding down to 3px
-                // BEFORE shrinking text, never break label words mid-word, and keep boxes that already fit pixel-identical.
+                // Prompts no. 70 Stage 3 Item 7a & 7b (I-157) + no. 72 Stage 2 Item 6 (batched read/write):
                 const tightenNarrowSubCellPad = (bodyEl, minPad) => {
                     if (forceLegacyFit || !bodyEl) return false;
                     const sc = bodyEl.closest('[data-edit-cell]');
@@ -24698,43 +24920,59 @@
                     if (sc) delete sc.dataset.narrowSideInset;
                 };
 
-                // 1) Fit price spans horizontally inside their box (e.g. narrow 2x2 column or 5-digit prices on 390px phone)
+                // 1) Fit price spans horizontally inside their box (batched read -> reset -> read -> fix overflowing only)
+                const priceItems = [];
                 grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
                     const cell = priceEl.closest('.grid-subcell-body');
                     if (!cell) return;
-                    let availW = cell.clientWidth - 6;
+                    const availW = cell.clientWidth - 6;
                     if (availW <= 12) return;
                     if (!priceEl.dataset.baseFs) {
                         priceEl.dataset.baseFs = String(parseFloat(getComputedStyle(priceEl).fontSize) || 16);
                     }
                     const baseFs = parseFloat(priceEl.dataset.baseFs) || 16;
-                    priceEl.style.fontSize = baseFs + 'px';
-                    let sw = priceEl.scrollWidth;
+                    priceItems.push({ priceEl, cell, availW, baseFs });
+                });
+                for (let i = 0; i < priceItems.length; i++) {
+                    const it = priceItems[i];
+                    if (it.priceEl.style.fontSize !== it.baseFs + 'px') {
+                        it.priceEl.style.fontSize = it.baseFs + 'px';
+                    }
+                }
+                const priceOverflow = [];
+                for (let i = 0; i < priceItems.length; i++) {
+                    const it = priceItems[i];
+                    const sw = it.priceEl.scrollWidth;
+                    if (sw > it.availW) priceOverflow.push({ ...it, sw });
+                }
+                for (let i = 0; i < priceOverflow.length; i++) {
+                    let { priceEl, cell, availW, baseFs, sw } = priceOverflow[i];
+                    if (!forceLegacyFit && tightenNarrowSubCellPad(cell, 3)) {
+                        cell.style.paddingLeft = '0px';
+                        cell.style.paddingRight = '0px';
+                        availW = Math.max(12, cell.clientWidth - 2);
+                        sw = priceEl.scrollWidth;
+                    }
                     if (sw > availW) {
-                        // Item 7b: First reclaim side padding down to 3px on narrow phone boxes before shrinking Price!
-                        if (!forceLegacyFit && tightenNarrowSubCellPad(cell, 3)) {
-                            cell.style.paddingLeft = '0px';
-                            cell.style.paddingRight = '0px';
-                            availW = Math.max(12, cell.clientWidth - 2);
-                            sw = priceEl.scrollWidth;
-                        }
-                        if (sw > availW) {
-                            const fitted = Math.max(11, Math.floor((baseFs * (availW / sw)) * 0.96 * 10) / 10);
-                            priceEl.style.fontSize = fitted + 'px';
-                            let guard = 0;
-                            while (priceEl.scrollWidth > availW && parseFloat(priceEl.style.fontSize) > 10 && guard < 8) {
-                                priceEl.style.fontSize = (Math.round((parseFloat(priceEl.style.fontSize) - 0.5) * 10) / 10) + 'px';
-                                guard++;
-                            }
+                        const fitted = Math.max(11, Math.floor((baseFs * (availW / sw)) * 0.96 * 10) / 10);
+                        priceEl.style.fontSize = fitted + 'px';
+                        let guard = 0;
+                        while (priceEl.scrollWidth > availW && parseFloat(priceEl.style.fontSize) > 10 && guard < 8) {
+                            priceEl.style.fontSize = (Math.round((parseFloat(priceEl.style.fontSize) - 0.5) * 10) / 10) + 'px';
+                            guard++;
                         }
                     }
-                });
+                }
 
-                // 2) Fit stacked text cells & price+badge cells vertically (and badges horizontally) so nothing clips!
-                grid.querySelectorAll('.grid-subcell-body').forEach(body => {
+                // 2) Fit stacked text cells & price+badge cells vertically (batched read -> fix overflowing only -> batched stamp!)
+                const allPhoneBodies = Array.from(grid.querySelectorAll('.grid-subcell-body'));
+                const bodyMeta = [];
+                const vertWork = [];
+                for (let i = 0; i < allPhoneBodies.length; i++) {
+                    const body = allPhoneBodies[i];
                     const ch = body.clientHeight;
                     const cw = body.clientWidth;
-                    if (ch <= 10 || cw <= 10) return;
+                    if (ch <= 10 || cw <= 10) continue;
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
                     const badgeBtn = body.querySelector('button.issue-badge');
@@ -24743,6 +24981,18 @@
                     const newPriceEl = body.querySelector('.new-price-tag');
                     const isInlineCenter = body.getAttribute('data-inline-center') === '1';
                     const isSpotLayout = body.getAttribute('data-spot-layout') === '1';
+                    const scrollH = ((isInlineCenter || isSpotLayout) && dataSlot)
+                        ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
+                        : body.scrollHeight;
+                    const bdgOver = !!(badgeBtn && badgeBtn.scrollWidth > (cw - 6));
+                    const meta = { body, ch, cw, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, isInlineCenter, isSpotLayout };
+                    bodyMeta.push(meta);
+                    if (bdgOver || scrollH > ch + 1) {
+                        vertWork.push({ ...meta, bdgOver, vOver: scrollH > ch + 1 });
+                    }
+                }
+                for (let i = 0; i < vertWork.length; i++) {
+                    const { body, ch, cw, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, isInlineCenter, isSpotLayout } = vertWork[i];
                     const measureScrollH = () => ((isInlineCenter || isSpotLayout) && dataSlot)
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
@@ -24760,7 +25010,6 @@
                     }
 
                     if (measureScrollH() > ch + 1) {
-                        // Item 7b: Try reclaiming side space down to 3px on narrow phone boxes only if unwrapping actually lowers scrollHeight
                         if (!forceLegacyFit) {
                             const hBeforePad = measureScrollH();
                             if (tightenNarrowSubCellPad(body, 3)) {
@@ -24770,7 +25019,7 @@
                             }
                         }
                         if (measureScrollH() > ch + 1) {
-                            // Tighten spacing & line height first
+                            if (body.querySelector('img.grid-brand-logo')) needRefitLogos = true;
                             body.style.gap = '0px';
                             body.style.lineHeight = '1.02';
                             body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
@@ -24793,8 +25042,6 @@
                                 coastalEl.style.paddingTop = '0px';
                                 coastalEl.style.paddingBottom = '0px';
                             }
-
-                            // Proportionally scale down rendered font sizes inside this cell only until scrollHeight <= ch
                             let scale = 0.90;
                             const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
                             const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
@@ -24802,7 +25049,6 @@
                             const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
                             const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
                             const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
-
                             for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
                                 if (labelSlot) labelSlot.style.fontSize = Math.max(7, Math.round(baseLbl * scale * 10) / 10) + 'px';
                                 if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
@@ -24814,78 +25060,84 @@
                             }
                         }
                     }
-
-                    // Part D5: Stamp rendered size on phone so Edit Window shows 'Set X, shows Y' when shrunk
-                    if (!forceLegacyFit) {
+                }
+                // Part D5: Stamp rendered size on phone in a batched read -> write pass
+                if (!forceLegacyFit) {
+                    const fsStamps = [];
+                    for (let i = 0; i < bodyMeta.length; i++) {
+                        const { dataSlot, labelSlot, priceEl } = bodyMeta[i];
+                        let dVal = null, lVal = null;
                         if (dataSlot) {
                             let shownDat = parseFloat(getComputedStyle(dataSlot).fontSize) || 12;
                             if (priceEl) {
                                 const prcFs = parseFloat(getComputedStyle(priceEl).fontSize) || 16;
                                 shownDat = Math.min(shownDat, prcFs / 1.15);
                             }
-                            dataSlot.setAttribute('data-rendered-fs', String(Math.round(shownDat * 10) / 10));
+                            dVal = String(Math.round(shownDat * 10) / 10);
                         }
                         if (labelSlot) {
                             const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
-                            labelSlot.setAttribute('data-rendered-fs', String(Math.round(shownLbl * 10) / 10));
+                            lVal = String(Math.round(shownLbl * 10) / 10);
                         }
+                        fsStamps.push({ dataSlot, labelSlot, dVal, lVal });
                     }
-                });
+                    for (let i = 0; i < fsStamps.length; i++) {
+                        const s = fsStamps[i];
+                        if (s.dataSlot && s.dVal !== null) s.dataSlot.setAttribute('data-rendered-fs', s.dVal);
+                        if (s.labelSlot && s.lVal !== null) s.labelSlot.setAttribute('data-rendered-fs', s.lVal);
+                    }
+                }
 
-                // 3) Point 3 final pass: refine push-right padding using final fitted font sizes
-                applyInlineCenterPush();
+                // 3) Point 3 final pass: only re-run push-right if vertical shrinking changed any cell
+                if (vertWork.length > 0 || priceOverflow.length > 0) {
+                    applyInlineCenterPush();
+                }
 
-                // 3b) Prompts no. 69 Item 3 (I-155) + Prompts no. 70 Stage 3 Items 7a/7b (I-157):
-                // Phone horizontal fit: reduce side padding down to 3px FIRST, wrap only between words (never break labels mid-word),
-                // then shrink >= 7px (targeted to overflowing slots so Price & fitting parts stay crisp; never touches cells that already fit!)
+                // 3b) Prompts no. 69 Item 3 (I-155) + Prompts no. 70 Stage 3 Items 7a/7b (I-157) + no. 72 Stage 2 Item 6 (batched read -> fix overflowing only):
                 if (!forceLegacyFit) {
-                    grid.querySelectorAll('.grid-subcell-body').forEach(body => {
-                        if (body.querySelector('img.grid-brand-logo')) return;
-                        const ch = body.clientHeight;
-                        const cw = body.clientWidth;
-                        if (ch <= 10 || cw <= 10) return;
-                        const labelSlot = body.querySelector('.grid-label-slot');
-                        const dataSlot = body.querySelector('.grid-data-slot');
-                        const badgeBtn = body.querySelector('button.issue-badge');
-                        const priceEl = body.querySelector('.grid-price-value');
-                        const coastalEl = body.querySelector('.coastal-diff-badge');
-                        const newPriceEl = body.querySelector('.new-price-tag');
-                        const isInlineCenter = body.getAttribute('data-inline-center') === '1';
-
+                    const checkSlotHorizOver = (body, br, slotEl, tol) => {
+                        if (!slotEl || br.width < 10) return false;
+                        const t = (tol === undefined) ? 0.5 : tol;
+                        const els = slotEl.querySelectorAll('span, a');
+                        const swTol = Math.max(0.5, t);
+                        for (let i = 0; i < els.length; i++) {
+                            const el = els[i];
+                            if (!(el.textContent || '').trim()) continue;
+                            if (el.scrollWidth > el.clientWidth + swTol) return true;
+                            const r = el.getBoundingClientRect();
+                            if (r.width > 0 && (r.right > br.right + t || r.left < br.left - t)) return true;
+                        }
+                        return false;
+                    };
+                    // Pass A (READ ONLY across all cells -> 1 layout total!)
+                    const horizWork = [];
+                    for (let i = 0; i < bodyMeta.length; i++) {
+                        const m = bodyMeta[i];
+                        if (m.body.querySelector('img.grid-brand-logo')) continue;
+                        const br = m.body.getBoundingClientRect();
+                        if (br.width < 10) continue;
+                        const over = (m.body.scrollWidth > m.body.clientWidth + 1.5)
+                            || checkSlotHorizOver(m.body, br, m.labelSlot, 0.5)
+                            || checkSlotHorizOver(m.body, br, m.dataSlot, 0.5);
+                        if (over) horizWork.push(m);
+                    }
+                    // Pass B (FIX ONLY OVERFLOWING CELLS)
+                    if (horizWork.length > 0) needRefitInline = true;
+                    for (let hi = 0; hi < horizWork.length; hi++) {
+                        const { body, ch, labelSlot, dataSlot, badgeBtn, priceEl, coastalEl, newPriceEl, isInlineCenter } = horizWork[hi];
                         const measureScrollH = () => (isInlineCenter && dataSlot)
                             ? Math.max(body.scrollHeight, dataSlot.scrollHeight)
                             : body.scrollHeight;
-
-                        const isSlotHorizOver = (slotEl, tol) => {
-                            if (!slotEl) return false;
-                            const t = (tol === undefined) ? 0.5 : tol;
-                            const br = body.getBoundingClientRect();
-                            if (br.width < 10) return false;
-                            const els = slotEl.querySelectorAll('span, a');
-                            const swTol = Math.max(0.5, t);
-                            for (let i = 0; i < els.length; i++) {
-                                const el = els[i];
-                                if (!(el.textContent || '').trim()) continue;
-                                if (el.scrollWidth > el.clientWidth + swTol) return true;
-                                const r = el.getBoundingClientRect();
-                                if (r.width > 0 && (r.right > br.right + t || r.left < br.left - t)) return true;
-                            }
-                            return false;
-                        };
-
+                        const isSlotHorizOver = (slotEl, tol) => checkSlotHorizOver(body, body.getBoundingClientRect(), slotEl, tol);
                         const isHorizOver = (tol) => {
                             const t = (tol === undefined) ? 0.5 : tol;
                             const br = body.getBoundingClientRect();
                             if (br.width < 10) return false;
                             if (body.scrollWidth > body.clientWidth + 1.5) return true;
-                            if (isSlotHorizOver(labelSlot, t) || isSlotHorizOver(dataSlot, t)) return true;
-                            return false;
+                            return checkSlotHorizOver(body, br, labelSlot, t) || checkSlotHorizOver(body, br, dataSlot, t);
                         };
 
-                        if (!isHorizOver(0.5)) return; // Already fits cleanly: keep exact size and place!
-
                         body.setAttribute('data-phone-horiz-fitted', '1');
-                        // Step 1: Tighten inner body padding/gap & allow natural wrap on overflowing multi-word spans first
                         body.style.paddingLeft = '1px';
                         body.style.paddingRight = '1px';
                         body.style.gap = '1px';
@@ -24927,7 +25179,6 @@
                         };
                         recalcInlinePad();
 
-                        // Item 7b: If STILL overflowing horizontally, reclaim parent subCell side padding down to 3px BEFORE shrinking text!
                         if (isHorizOver(0.5)) {
                             if (tightenNarrowSubCellPad(body, 3)) {
                                 body.style.paddingLeft = '0px';
@@ -24937,8 +25188,6 @@
                             }
                         }
 
-                        // Step 2: Only shrink if STILL overflowing after side-padding reduction!
-                        // Shrink overflowing slots down to 7px floor (never shrink Price below 10px unless truly wider than box).
                         const initDatFs = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
                         const initLblFs = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
                         if (isHorizOver(0.5) || measureScrollH() > ch + 1) {
@@ -24995,8 +25244,6 @@
                             }
                         }
 
-                        // Step 3 (incl. Prompts no. 71 Item 7b): If an ultra-narrow phone inline cell STILL overflows OR crushed value below 10px
-                        // while having vertical room to stack: stack label above value, restore full-width value size, and re-fit cleanly!
                         const curDatAfterStep2 = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 12;
                         const isInlineLayout = !!(labelSlot && dataSlot && (isInlineCenter || body.classList.contains('flex-row')));
                         const shouldStackForSize = isInlineLayout && ch >= 24 && initDatFs >= 10 && curDatAfterStep2 < 10;
@@ -25023,7 +25270,6 @@
                                 dataSlot.style.justifyContent = 'center';
                                 dataSlot.style.lineHeight = '1.05';
 
-                                // Restore value & label size and re-fit inside the full freed width!
                                 let sDat = initDatFs;
                                 let sLbl = initLblFs;
                                 dataSlot.style.fontSize = sDat + 'px';
@@ -25069,11 +25315,11 @@
                             const shownLbl = parseFloat(getComputedStyle(labelSlot).fontSize) || 9;
                             labelSlot.setAttribute('data-rendered-fs', String(Math.round(shownLbl * 10) / 10));
                         }
-                    });
+                    }
                 }
             }
-            fitBrandLogos();
-            applyInlineCenterPush();
+            if (needRefitLogos) fitBrandLogos();
+            if (needRefitInline) applyInlineCenterPush();
 
             // 4) Prompts no. 64 Part A: Apply edge-clamped card & header nudges (zero nudge = untouched; narrow screens clamp without mutating saved numbers)
             if (typeof window.applyCardNudges === 'function') {
@@ -33645,7 +33891,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.42.01',
+                appVersion: 'v10.42.02',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -33655,7 +33901,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.42.01.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.42.02.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -33679,7 +33925,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.42.01',
+                appVersion: 'v10.42.02',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -33688,7 +33934,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.42.01.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.42.02.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35177,7 +35423,11 @@
             if (badge) badge.innerText = 0;
 
             refreshSiteDependentUI();
-            renderGrid();
+            if (typeof window.syncAllCardSelectionUI === 'function') {
+                window.syncAllCardSelectionUI();
+            } else if (typeof renderGrid === 'function') {
+                renderGrid();
+            }
             showToast("🧹 New Quote started - Cart and state cleared!");
         }
 
@@ -45022,7 +45272,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.42.01';
+            const APP_VERSION = 'v10.42.02';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -45332,7 +45582,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.42.01';
+            const APP_VERSION = 'v10.42.02';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -47464,7 +47714,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.42.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.42.02 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -48133,7 +48383,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.42.01',
+                version: 'v10.42.02',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -48210,7 +48460,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.42.01';
+            const APP_VERSION = 'v10.42.02';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
