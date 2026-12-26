@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.01 · 2026-12-26 12:16 | Prompts no. 73 L74 Addition: Manual Nudge Always Wins Over Auto Overlap -->
+<!-- Changeout Lookup v10.44.02 · 2026-12-26 13:02 | Prompts no. 74 Repair: Same Picture as v10.42.02, Oceana Tag, Non-Price Phone Fit, Vertical Badges, Phone Shrink Note -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.01</title>
+    <title>Changeout Lookup v10.44.02</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2562,7 +2562,7 @@
             border-color: #075985 !important;
             color: #ffffff !important;
         }
-        /* ===== Prompts no. 73 Stage 1: Every Badge Is Its Own Piece ===== */
+        /* ===== Prompts no. 73 Stage 1 + no. 74 Repair: Every Badge Is Its Own Piece (v10.42.02 exact geometry) ===== */
         .price-box-shell {
             display: flex;
             flex-direction: column;
@@ -2571,7 +2571,7 @@
             width: 100%;
             min-width: 0;
             max-width: 100%;
-            gap: 3px;
+            gap: var(--price-shell-gap, 6px);
             padding-top: 2px;
         }
         .price-middle-row {
@@ -2584,6 +2584,27 @@
             min-width: 0;
             max-width: 100%;
         }
+        /* Prompts no. 74 Item 1c: On phone, side badge yields under price before price shrinks */
+        .price-middle-row.is-side-wrapped {
+            flex-wrap: wrap;
+            row-gap: 2px;
+        }
+        .price-middle-row.is-side-wrapped > .price-val-wrap {
+            flex: 1 0 100%;
+            order: 1;
+        }
+        .price-middle-row.is-side-wrapped > .price-zone-left {
+            order: 2;
+            max-width: 100%;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+        .price-middle-row.is-side-wrapped > .price-zone-right {
+            order: 3;
+            max-width: 100%;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
         .price-val-wrap {
             display: flex;
             align-items: center;
@@ -2591,7 +2612,6 @@
             min-width: 0;
             max-width: 100%;
             flex: 0 1 auto;
-            padding-bottom: 1px;
         }
         .price-badge-zone {
             display: flex;
@@ -2604,14 +2624,38 @@
         .price-badge-zone.is-empty {
             display: none !important;
         }
+        /* Prompts no. 74 Item 3: Several badges in same vertical zone stack vertically as in v10.42.02 */
         .price-zone-above,
         .price-zone-below {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--price-shell-gap, 6px);
+            width: 100%;
+        }
+        .price-zone-below:not(.is-row-wrap) > .coastal-diff-badge,
+        .price-zone-below:not(.is-row-wrap) > .issue-badge,
+        .price-zone-above:not(.is-row-wrap) > .coastal-diff-badge,
+        .price-zone-above:not(.is-row-wrap) > .issue-badge {
+            margin-left: 4px;
+            margin-right: 4px;
+            max-width: calc(100% - 8px);
+        }
+        /* Switch to side-by-side ONLY when height isn't enough and width IS enough */
+        .price-zone-above.is-row-wrap,
+        .price-zone-below.is-row-wrap {
             flex-direction: row;
             flex-wrap: wrap;
             gap: 2px 4px;
-            width: 100%;
-            padding-left: 2px;
-            padding-right: 2px;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+        .price-zone-above.is-row-wrap > [data-badge-kind],
+        .price-zone-below.is-row-wrap > [data-badge-kind],
+        .price-zone-above > [data-badge-kind],
+        .price-zone-left > [data-badge-kind],
+        .price-zone-right > [data-badge-kind] {
+            margin-top: 0 !important;
         }
         .price-zone-left,
         .price-zone-right {
@@ -2896,7 +2940,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.01</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.02</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3170,7 +3214,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.01</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.02</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5149,7 +5193,9 @@
             const clickJs = isCard
                 ? 'event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { const _c = this.closest(\'[data-edit-cell]\'); if (_c && typeof window.handleCardEditPick === \'function\') { const _p = _c.getAttribute(\'data-edit-cell\').split(\':\').map(Number); const _r = Number(_c.getAttribute(\'data-edit-row\')) || 0; window.handleCardEditPick(_p[0], _p[1], _p[2], _r, false, event); } return; } window.showPriceChange(this.dataset.ids.split(\',\'))'
                 : 'event.preventDefault(); event.stopPropagation(); window.showPriceChange(this.dataset.ids.split(\',\'))';
-            return '<button type="button" class="new-price-tag inline-flex items-center justify-center text-center px-1.5 py-[1px] rounded-full border border-amber-400/70 bg-amber-500/20 text-amber-300 font-extrabold tracking-wider leading-tight cursor-pointer max-w-full' + lineCls + hideCls + '"'
+            const leadCls = lines === 'one' ? ' leading-none' : ' leading-tight max-w-full';
+            const cardMarginCls = isCard ? ' mt-0.5' : '';
+            return '<button type="button" class="new-price-tag inline-flex items-center justify-center text-center px-1.5 py-[1px] rounded-full border border-amber-400/70 bg-amber-500/20 text-amber-300 font-extrabold tracking-wider cursor-pointer' + leadCls + cardMarginCls + lineCls + hideCls + '"'
                 + ' style="font-size: ' + sizeCss + ';" title="' + window.describePriceChange(c) + '" data-ids="' + list.join(',') + '"' + nudgeAttrs
                 + ' onclick="' + clickJs + '">' + labelHtml + '</button>';
         };
@@ -11094,7 +11140,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.01',
+                appVersion: 'v10.44.02',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11288,7 +11334,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.01_${stamp}.json`;
+                `platts_config_v10.44.02_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -20326,11 +20372,15 @@
             return [];
         };
 
+        // Prompts no. 74 Item 1a: In v10.42.02, all 4 legacy siteTagPos values rendered (OCEANA) ABOVE the price
+        // (because the outer wrapper had flex-col overriding flex-row/flex-row-reverse/flex-col-reverse).
+        // Migration takes over what was SEEN in v10.42.02, not the old setting name!
         function _legacySitePosToPlace(pos) {
-            if (pos === 'inline-left') return 'left';
-            if (pos === 'stacked-top') return 'above';
-            if (pos === 'stacked-bottom') return 'below';
-            return 'right';
+            return 'above';
+        }
+        // In v10.42.02, inline-right / inline-left had gap-1.5 (6px) while stacked-top / stacked-bottom had gap-0.5 (2px).
+        function _legacyPriceGapPx(pos) {
+            return (pos === 'stacked-top' || pos === 'stacked-bottom') ? 2 : 6;
         }
         function _placeToLegacySitePos(place) {
             if (place === 'left') return 'inline-left';
@@ -20356,43 +20406,62 @@
         }
         function _computeLegacyBadgeDefaults(st, dev) {
             const pSub = _findPriceSubInState(st);
-            let baseValFs = 20;
+            let baseValFs = 14;
             if (pSub) {
                 if (dev === 'phone' && pSub.phoneFontSizes && Number.isFinite(Number(pSub.phoneFontSizes.value))) {
                     baseValFs = Number(pSub.phoneFontSizes.value);
                 } else if (Number.isFinite(Number(pSub.dataFontSize))) {
                     baseValFs = Number(pSub.dataFontSize);
+                } else if (Number.isFinite(Number(pSub.fontSize))) {
+                    baseValFs = Number(pSub.fontSize);
+                } else if (typeof window.getSubFontSize === 'function') {
+                    baseValFs = Number(window.getSubFontSize(pSub, 'value', dev)) || 14;
                 }
             }
             let cScale = Number(st && st.coastalDiffBadgeScale);
             if (!Number.isFinite(cScale)) cScale = 0.55;
             cScale = Math.max(0.25, Math.min(0.80, cScale));
-            const r1 = (v) => Math.max(6, Math.min(36, Math.round(v * 10) / 10));
+            const r2 = (v) => Math.max(6, Math.min(36, Math.round(v * 100) / 100));
             const showCoastal = !(st && st.showCoastalDiff === false);
             const siteFs = Number.isFinite(Number(st && st.siteTagFont)) ? Math.max(6, Math.min(36, Number(st.siteTagFont))) : 10;
             const sitePlace = _legacySitePosToPlace(st && st.siteTagPos);
             return {
-                priceDiff: { sizePx: r1(baseValFs * cScale), show: showCoastal, place: 'below', lines: 'auto', nudge: { x: 0, y: 0 } },
-                issue:     { sizePx: r1(Math.max(9, Math.min(11, baseValFs * 0.44))), show: true, place: 'below', lines: 'auto', nudge: { x: 0, y: 0 } },
-                newPrice:  { sizePx: r1(baseValFs * 0.55), show: true, place: 'below', lines: 'one', nudge: { x: 0, y: 0 } },
-                siteTag:   { sizePx: r1(siteFs), show: true, place: sitePlace, lines: 'one', nudge: { x: 0, y: 0 } },
+                priceDiff: { sizePx: r2(baseValFs * cScale), show: showCoastal, place: 'below', lines: 'auto', nudge: { x: 0, y: 0 } },
+                issue:     { sizePx: r2(Math.max(9, Math.min(11, baseValFs * 0.44))), show: true, place: 'below', lines: 'auto', nudge: { x: 0, y: 0 } },
+                newPrice:  { sizePx: r2(baseValFs * 0.55), show: true, place: 'below', lines: 'one', nudge: { x: 0, y: 0 } },
+                siteTag:   { sizePx: r2(siteFs), show: true, place: sitePlace, lines: 'one', nudge: { x: 0, y: 0 } },
                 seriesTier:{ show: true, nudge: { x: 0, y: 0 } }
             };
         }
+
+        const BADGE_CANONICAL_ORDER = ['siteTag', 'priceDiff', 'newPrice', 'issue'];
 
         window.ensureBadgeSettings = function (stateObj, opts) {
             const st = stateObj || (typeof appState !== 'undefined' ? appState : null);
             if (!st || typeof st !== 'object') return null;
             const isLive = (typeof appState !== 'undefined' && st === appState) && !(opts && opts.noBackup);
             const hadNone = !st.badgeSettings || typeof st.badgeSettings !== 'object';
+            const prevVer = Number(st.badgeSettingsVersion) || (hadNone ? 0 : 1);
+
             if (hadNone && isLive) {
                 try {
                     if (!localStorage.getItem('changeout_pre_badge_migration_backup_v1')) {
                         localStorage.setItem('changeout_pre_badge_migration_backup_v1', JSON.stringify(st));
                     }
                 } catch (e) { }
+            } else if (!hadNone && prevVer < 2 && isLive) {
+                // Prompts no. 74 Item 1b: One-time backup before repairing v10.43.00-v10.44.01 migrated layouts
+                try {
+                    if (!localStorage.getItem('changeout_pre_badge_fix_v104402_backup_v1')) {
+                        localStorage.setItem('changeout_pre_badge_fix_v104402_backup_v1', JSON.stringify(st));
+                    }
+                } catch (e) { }
             }
+
             if (!st.badgeSettings || typeof st.badgeSettings !== 'object') st.badgeSettings = {};
+            if (!Number.isFinite(Number(st.badgeSettings.legacyGapPx))) {
+                st.badgeSettings.legacyGapPx = _legacyPriceGapPx(st.siteTagPos);
+            }
             const validPlaces = new Set(['above', 'below', 'left', 'right']);
             const validLines = new Set(['one', 'two', 'auto']);
             ['desktop', 'phone'].forEach(dev => {
@@ -20412,7 +20481,7 @@
                     if (typeof c.show !== 'boolean') c.show = d.show;
                     if (window.BADGE_META[k].hasSize) {
                         const sz = Number(c.sizePx);
-                        c.sizePx = Number.isFinite(sz) ? Math.max(6, Math.min(36, Math.round(sz * 10) / 10)) : d.sizePx;
+                        c.sizePx = Number.isFinite(sz) ? Math.max(6, Math.min(36, Math.round(sz * 100) / 100)) : d.sizePx;
                     }
                     if (window.BADGE_META[k].hasPlace) {
                         c.place = validPlaces.has(c.place) ? c.place : d.place;
@@ -20424,7 +20493,16 @@
                     c.nudge.x = Number.isFinite(Number(c.nudge.x)) ? Math.max(-240, Math.min(240, Math.round(Number(c.nudge.x)))) : 0;
                     c.nudge.y = Number.isFinite(Number(c.nudge.y)) ? Math.max(-240, Math.min(240, Math.round(Number(c.nudge.y)))) : 0;
                 });
+
+                // Prompts no. 74 Item 1b: Repair layouts already migrated by v10.43.00-v10.44.01 once.
+                // Move siteTag back to 'above' unless Dan V explicitly chose its place (userPlaced === true).
+                if (!hadNone && prevVer < 2 && curDev.siteTag && !curDev.siteTag.userPlaced) {
+                    if (curDev.siteTag.place === 'right' || curDev.siteTag.place === 'left' || curDev.siteTag.place === 'below') {
+                        curDev.siteTag.place = 'above';
+                    }
+                }
             });
+            st.badgeSettingsVersion = 2;
             return st.badgeSettings;
         };
 
@@ -20463,6 +20541,23 @@
             });
         }
 
+        function _insertBadgeInCanonicalOrder(zoneEl, badgeEl) {
+            if (!zoneEl || !badgeEl) return;
+            const kind = badgeEl.getAttribute('data-badge-kind') || '';
+            const targetIdx = BADGE_CANONICAL_ORDER.indexOf(kind);
+            const children = Array.from(zoneEl.children);
+            for (let i = 0; i < children.length; i++) {
+                const ch = children[i];
+                if (ch === badgeEl) continue;
+                const chIdx = BADGE_CANONICAL_ORDER.indexOf(ch.getAttribute('data-badge-kind') || '');
+                if (chIdx > targetIdx) {
+                    zoneEl.insertBefore(badgeEl, ch);
+                    return;
+                }
+            }
+            zoneEl.appendChild(badgeEl);
+        }
+
         // Prompts no. 73 Stage 1 Item 9: Update badge styling/visibility/zone/lines/nudge in place on existing cards (0 renderGrid rebuilds, <= 1 fit pass!)
         window.applyBadgeSettingsInPlace = function (badgeKind, opts) {
             const grid = document.getElementById('canvasGrid');
@@ -20479,7 +20574,9 @@
             }
             if (kindsSet.has('siteTag') && bs[dev].siteTag) {
                 appState.siteTagFont = bs[dev].siteTag.sizePx;
-                appState.siteTagPos = _placeToLegacySitePos(bs[dev].siteTag.place);
+                if (bs[dev].siteTag.userPlaced) {
+                    appState.siteTagPos = _placeToLegacySitePos(bs[dev].siteTag.place);
+                }
             }
 
             if (kindsSet.has('seriesTier')) {
@@ -20504,6 +20601,9 @@
                 const shells = grid.querySelectorAll('[data-price-shell="1"]');
                 for (let si = 0; si < shells.length; si++) {
                     const shell = shells[si];
+                    const midRow = shell.querySelector('.price-middle-row');
+                    if (midRow) midRow.classList.remove('is-side-wrapped');
+                    shell.querySelectorAll('.price-zone-above, .price-zone-below').forEach(z => z.classList.remove('is-row-wrap'));
                     for (let ki = 0; ki < priceKinds.length; ki++) {
                         const k = priceKinds[ki];
                         const cfg = bs[dev][k];
@@ -20512,6 +20612,11 @@
 
                         // Size & reset stale fit overrides so fresh fit pass sees exact set size
                         el.style.fontSize = `${cfg.sizePx}px`;
+                        el.style.marginTop = '';
+                        el.style.paddingTop = '';
+                        el.style.paddingBottom = '';
+                        el.style.paddingLeft = '';
+                        el.style.paddingRight = '';
                         el.removeAttribute('data-rendered-fs');
                         el.removeAttribute('data-badge-overflow');
 
@@ -20539,10 +20644,10 @@
                             el.innerHTML = cfg.lines === 'two' ? 'NEW<br>PRICE' : 'NEW PRICE';
                         }
 
-                        // Move to configured zone if changed
+                        // Move to configured zone if changed (preserving canonical v10.42.02 order!)
                         const targetZone = shell.querySelector(`[data-badge-zone="${cfg.place}"]`);
                         if (targetZone && el.parentElement !== targetZone) {
-                            targetZone.appendChild(el);
+                            _insertBadgeInCanonicalOrder(targetZone, el);
                         }
 
                         // Nudge attributes
@@ -24353,12 +24458,13 @@
                                     formattedValue = `<span class="font-bold cursor-pointer text-blue-400">${displayValue || "N/A"}</span>`;
                                 }
                             } else if (sub.mapping === "price") {
-                                if (typeof window.ensureBadgeSettings === 'function') window.ensureBadgeSettings(appState);
+                                const bsAll = (typeof window.ensureBadgeSettings === 'function') ? window.ensureBadgeSettings(appState) : null;
                                 const bDev = typeof window.getCardNudgeDeviceKind === 'function' ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
                                 const stCfg = window.getBadgeCfg('siteTag', bDev);
                                 const pdCfg = window.getBadgeCfg('priceDiff', bDev);
                                 const issCfg = window.getBadgeCfg('issue', bDev);
                                 const npCfg = window.getBadgeCfg('newPrice', bDev);
+                                const shellGapPx = (bsAll && Number.isFinite(Number(bsAll.legacyGapPx))) ? Number(bsAll.legacyGapPx) : _legacyPriceGapPx(appState && appState.siteTagPos);
                                 const _mkLineCls = (lm) => lm === 'one' ? 'whitespace-nowrap badge-lines-one' : (lm === 'two' ? 'whitespace-normal badge-lines-two' : 'whitespace-normal badge-lines-auto');
                                 const _mkNudge = (kind, cfg) => {
                                     const nx = cfg && cfg.nudge ? cfg.nudge.x : 0;
@@ -24384,7 +24490,7 @@
                                 if (isPricePending) {
                                     const zHtml = (z, cls) => `<div class="price-badge-zone ${cls}${zoneHasVis[z] ? '' : ' is-empty'}" data-badge-zone="${z}">${zones[z].join('')}</div>`;
                                     formattedValue = `
-              <div class="price-box-shell" data-price-shell="1">
+              <div class="price-box-shell pt-0.5" data-price-shell="1" style="--price-shell-gap: 2px;">
                 ${zHtml('above', 'price-zone-above')}
                 <div class="price-middle-row">
                   ${zHtml('left', 'price-zone-left')}
@@ -24439,7 +24545,7 @@
                                         const diffBadgeColorCls = targetLabel === 'Standard'
                                             ? 'coastal-diff-badge coastal-diff-badge-standard border border-slate-500/70 bg-slate-800/80 text-slate-100'
                                             : 'coastal-diff-badge coastal-diff-badge-coastal border border-blue-500/60 bg-blue-900/30 text-blue-300';
-                                        const coastalDiffHtml = `<span class="${diffBadgeColorCls} px-1.5 py-[1px] rounded-full font-bold tracking-wide max-w-full text-center leading-tight ${_mkLineCls(pdCfg.lines)}${pdVis ? '' : ' cew-badge-hidden'}" style="font-size: ${pdCfg.sizePx}px;" data-badge-kind="priceDiff" data-badge-lines="${pdCfg.lines}" data-diff-label="${targetLabel}" data-diff-delta="${delta}" ${_mkNudge('priceDiff', pdCfg)}>${diffInner}</span>`;
+                                        const coastalDiffHtml = `<span class="${diffBadgeColorCls} mt-1 px-1.5 py-[1px] rounded-full font-bold tracking-wide max-w-full text-center leading-tight ${_mkLineCls(pdCfg.lines)}${pdVis ? '' : ' cew-badge-hidden'}" style="font-size: ${pdCfg.sizePx}px;" data-badge-kind="priceDiff" data-badge-lines="${pdCfg.lines}" data-diff-label="${targetLabel}" data-diff-delta="${delta}" ${_mkNudge('priceDiff', pdCfg)}>${diffInner}</span>`;
                                         pushZone(pdCfg.place, coastalDiffHtml, pdVis);
                                     }
 
@@ -24465,13 +24571,13 @@
                                         const canTapBadge = typeof window.hasPermission !== 'function' || !window.HVAC_PERMISSIONS || window.HVAC_PERMISSIONS.badge_tap !== 'no';
                                         const issVis = !!issCfg.show;
                                         const issInner = window.formatIssueBadgeInnerHtml(escIss, issCfg.lines);
-                                        const issueBadgeHtml = `<button type="button" class="issue-badge inline-flex items-center justify-center gap-0.5 px-1.5 py-[1px] rounded-md border border-amber-500/60 bg-amber-950/75 ${canTapBadge ? 'hover:bg-amber-900/90 cursor-pointer' : 'cursor-default'} text-amber-300 font-bold leading-tight break-words text-center max-w-full transition-colors ${_mkLineCls(issCfg.lines)}${issVis ? '' : ' cew-badge-hidden'}" style="font-size: ${issCfg.sizePx}px;" title="${escIss}" data-issue-pbid="${safePbId}" data-issue-esc="${escIss}" data-badge-kind="issue" data-badge-lines="${issCfg.lines}" ${_mkNudge('issue', issCfg)} onclick="event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(${c}, ${pIdx}, ${sIdx}, ${rIndex}, false, event); return; } if (typeof window.openIssueBadgePopup === 'function') window.openIssueBadgePopup(this.dataset.issuePbid, ${absoluteIndex}, { source: 'grid' });">${issInner}</button>`;
+                                        const issueBadgeHtml = `<button type="button" class="issue-badge mt-0.5 inline-flex items-center justify-center gap-0.5 px-1.5 py-[1px] rounded-md border border-amber-500/60 bg-amber-950/75 ${canTapBadge ? 'hover:bg-amber-900/90 cursor-pointer' : 'cursor-default'} text-amber-300 font-bold leading-tight break-words text-center max-w-full transition-colors ${_mkLineCls(issCfg.lines)}${issVis ? '' : ' cew-badge-hidden'}" style="font-size: ${issCfg.sizePx}px;" title="${escIss}" data-issue-pbid="${safePbId}" data-issue-esc="${escIss}" data-badge-kind="issue" data-badge-lines="${issCfg.lines}" ${_mkNudge('issue', issCfg)} onclick="event.preventDefault(); event.stopPropagation(); if (window.CARD_EDIT_MODE) { if (typeof window.handleCardEditPick === 'function') window.handleCardEditPick(${c}, ${pIdx}, ${sIdx}, ${rIndex}, false, event); return; } if (typeof window.openIssueBadgePopup === 'function') window.openIssueBadgePopup(this.dataset.issuePbid, ${absoluteIndex}, { source: 'grid' });">${issInner}</button>`;
                                         pushZone(issCfg.place, issueBadgeHtml, issVis);
                                     }
 
                                     const zHtml = (z, cls) => `<div class="price-badge-zone ${cls}${zoneHasVis[z] ? '' : ' is-empty'}" data-badge-zone="${z}">${zones[z].join('')}</div>`;
                                     formattedValue = `
-              <div class="price-box-shell" data-price-shell="1">
+              <div class="price-box-shell pt-0.5" data-price-shell="1" style="--price-shell-gap: ${shellGapPx}px;">
                 ${zHtml('above', 'price-zone-above')}
                 <div class="price-middle-row">
                   ${zHtml('left', 'price-zone-left')}
@@ -25451,10 +25557,40 @@
             let needRefitLogos = false;
             let needRefitInline = false;
 
+            const _tryRowWrapIfFitsWidth = (shellEl, cw) => {
+                if (!shellEl) return false;
+                let changed = false;
+                shellEl.querySelectorAll('.price-zone-above, .price-zone-below').forEach(z => {
+                    const vis = Array.from(z.children).filter(el => !el.classList.contains('cew-badge-hidden'));
+                    if (vis.length < 2) return;
+                    let sumW = 0;
+                    for (let k = 0; k < vis.length; k++) sumW += vis[k].getBoundingClientRect().width;
+                    const needW = sumW + (vis.length - 1) * 4 + 8;
+                    if (needW <= cw + 1) {
+                        z.classList.add('is-row-wrap');
+                        changed = true;
+                    }
+                });
+                return changed;
+            };
+            const _getDevBadgeMap = (devKey) => {
+                const bs = (typeof appState !== 'undefined' && appState && appState.badgeSettings) ? appState.badgeSettings : null;
+                return (bs && bs[devKey]) ? bs[devKey] : null;
+            };
+            const _anyPriceBadgeUserEdited = (devKey) => {
+                const dm = _getDevBadgeMap(devKey);
+                if (!dm) return false;
+                return ['priceDiff', 'issue', 'newPrice', 'siteTag'].some(k => dm[k] && (dm[k].userSized || dm[k].userPlaced));
+            };
+
             if (isDesktopExact) {
-                // Prompts no. 66 Part A1/A2 + no. 67 Items 1-3 + no. 72 Stage 2 + no. 73 Stage 1 Item 7:
-                // Desktop ALWAYS renders value, label, price, AND every badge at its EXACT set px size!
-                // Never silently shrink badges on desktop; if a box is too tight, flag data-badge-overflow="1" for the Edit Window warning.
+                // Prompts no. 66 Part A1/A2 + no. 67 Items 1-3 + no. 72 Stage 2 + no. 73 Item 7 + no. 74 Repair:
+                // - Untouched migrated layouts match v10.42.02 to 1px.
+                // - Any badge whose size Dan V set on computer (userSized) ALWAYS renders at that exact px size (never silently shrunk),
+                //   switches multi-badge vertical zones side-by-side only when height isn't enough and width IS enough (Item 3),
+                //   and flags data-badge-overflow="1" for the Edit Window warning if still too tight.
+                const deskBadgeMap = _getDevBadgeMap('desktop');
+                const deskUserEdited = _anyPriceBadgeUserEdited('desktop');
                 const allBodies = onlyPriceCells
                     ? Array.from(grid.querySelectorAll('[data-price-shell="1"]')).map(sh => sh.closest('.grid-subcell-body')).filter(Boolean)
                     : Array.from(grid.querySelectorAll('.grid-subcell-body'));
@@ -25471,13 +25607,26 @@
                         if (body.style.gap) body.style.gap = '';
                         stackedCheck.push(body);
                     }
+                    const sh = body.querySelector('[data-price-shell="1"]');
+                    if (sh) {
+                        if (deskUserEdited) {
+                            sh.style.gap = '';
+                            sh.style.paddingTop = '';
+                        }
+                        const mid = sh.querySelector('.price-middle-row');
+                        if (mid) mid.classList.remove('is-side-wrapped');
+                        sh.querySelectorAll('.price-zone-above, .price-zone-below').forEach(z => z.classList.remove('is-row-wrap'));
+                    }
                     const badgeEls = Array.from(body.querySelectorAll('[data-badge-kind]')).filter(el => !el.classList.contains('cew-badge-hidden'));
                     for (let bi = 0; bi < badgeEls.length; bi++) {
                         badgeEls[bi].removeAttribute('data-rendered-fs');
                         badgeEls[bi].removeAttribute('data-badge-overflow');
                     }
-                    if (badgeEls.length) {
-                        badgeCandidates.push({ body, badgeEls });
+                    const badgeBtn = body.querySelector('button.issue-badge:not(.cew-badge-hidden)');
+                    const coastalEl = body.querySelector('.coastal-diff-badge:not(.cew-badge-hidden)');
+                    const newPriceEl = body.querySelector('.new-price-tag:not(.cew-badge-hidden)');
+                    if (badgeBtn || coastalEl || newPriceEl || (sh && badgeEls.length)) {
+                        badgeCandidates.push({ body, sh, badgeEls, badgeBtn, coastalEl, newPriceEl });
                     }
                 }
                 const tightStacked = [];
@@ -25491,33 +25640,100 @@
                     tightStacked[i].style.gap = '0px';
                     tightStacked[i].classList.add('is-tight-stacked');
                 }
-                const badgeTight = [];
+                const badgeWork = [];
                 for (let i = 0; i < badgeCandidates.length; i++) {
                     const it = badgeCandidates[i];
                     const ch = it.body.clientHeight;
                     const cw = it.body.clientWidth;
                     if (ch <= 10 || cw <= 10) continue;
-                    if (it.body.scrollHeight > ch + 1 || it.body.scrollWidth > cw + 1) {
-                        badgeTight.push({ ...it, ch, cw });
-                    }
+                    const bdgOver = !!(it.badgeBtn && it.badgeBtn.scrollWidth > (cw - 6));
+                    const vOver = it.body.scrollHeight > ch + 1;
+                    const hOver = deskUserEdited && (it.body.scrollWidth > cw + 1);
+                    if (bdgOver || vOver || hOver) badgeWork.push({ ...it, ch, cw, bdgOver, vOver, hOver });
                 }
-                for (let i = 0; i < badgeTight.length; i++) {
-                    const { body, badgeEls, ch, cw } = badgeTight[i];
-                    body.style.gap = '0px';
-                    const sh = body.querySelector('[data-price-shell="1"]');
-                    if (sh) {
-                        sh.style.gap = '1px';
-                        sh.style.paddingTop = '0px';
-                    }
-                    if (body.scrollHeight > ch + 1 || body.scrollWidth > cw + 1) {
-                        for (let bi = 0; bi < badgeEls.length; bi++) {
-                            badgeEls[bi].setAttribute('data-badge-overflow', '1');
+                for (let i = 0; i < badgeWork.length; i++) {
+                    const { body, sh, badgeEls, badgeBtn, coastalEl, newPriceEl, ch, cw } = badgeWork[i];
+                    const issUserSized = !!(deskBadgeMap && deskBadgeMap.issue && deskBadgeMap.issue.userSized);
+                    const cstUserSized = !!(deskBadgeMap && deskBadgeMap.priceDiff && deskBadgeMap.priceDiff.userSized);
+                    const newUserSized = !!(deskBadgeMap && deskBadgeMap.newPrice && deskBadgeMap.newPrice.userSized);
+                    if (!deskUserEdited) {
+                        // Exact v10.42.02 desktop badge fit for untouched legacy layouts (same picture to 1px!)
+                        if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
+                            let bfs = parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5;
+                            while (badgeBtn.scrollWidth > (cw - 6) && bfs > 7.5) {
+                                bfs = Math.round((bfs - 0.5) * 10) / 10;
+                                badgeBtn.style.fontSize = bfs + 'px';
+                                badgeBtn.style.paddingLeft = '3px';
+                                badgeBtn.style.paddingRight = '3px';
+                            }
+                        }
+                        if (body.scrollHeight <= ch + 1) continue;
+                        body.style.gap = '0px';
+                        body.querySelectorAll('.mt-1, .mt-0\\.5').forEach(el => {
+                            el.style.marginTop = '1px';
+                        });
+                        body.querySelectorAll('.pt-0\\.5').forEach(el => {
+                            el.style.marginTop = '1px';
+                            el.style.paddingTop = '0px';
+                        });
+                        if (body.scrollHeight > ch + 1) {
+                            body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                                el.style.marginTop = '0px';
+                            });
+                        }
+                        if (badgeBtn) {
+                            badgeBtn.style.lineHeight = '1.05';
+                            badgeBtn.style.paddingTop = '1px';
+                            badgeBtn.style.paddingBottom = '1px';
+                        }
+                        if (coastalEl) {
+                            coastalEl.style.lineHeight = '1.05';
+                            coastalEl.style.paddingTop = '0px';
+                            coastalEl.style.paddingBottom = '0px';
+                        }
+                        let scale = 0.90;
+                        const baseBdg = badgeBtn ? (parseFloat(getComputedStyle(badgeBtn).fontSize) || 9.5) : 0;
+                        const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
+                        const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
+                        for (let step = 0; step < 9 && body.scrollHeight > ch + 1; step++) {
+                            if (badgeBtn && !issUserSized) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
+                            if (coastalEl && !cstUserSized) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
+                            if (newPriceEl && !newUserSized) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
+                            scale *= 0.88;
+                        }
+                    } else {
+                        // User explicitly edited badges on computer: NEVER silently shrink set px sizes!
+                        body.style.gap = '0px';
+                        body.querySelectorAll('.mt-1, .mt-0\\.5').forEach(el => {
+                            el.style.marginTop = '0px';
+                        });
+                        body.querySelectorAll('.pt-0\\.5').forEach(el => {
+                            el.style.marginTop = '0px';
+                            el.style.paddingTop = '0px';
+                        });
+                        if (sh) {
+                            sh.style.gap = '2px';
+                            sh.style.paddingTop = '0px';
+                        }
+                        if (body.scrollHeight > ch + 1 && sh) {
+                            _tryRowWrapIfFitsWidth(sh, cw);
+                        }
+                        if (body.scrollHeight > ch + 1 || body.scrollWidth > cw + 1) {
+                            for (let bi = 0; bi < badgeEls.length; bi++) {
+                                badgeEls[bi].setAttribute('data-badge-overflow', '1');
+                            }
                         }
                     }
                 }
             } else {
                 // Part A3 (Phone) or A4 legacy measurement pass: automatic shrinking stays, never mutating saved numbers!
-                // Prompts no. 70 Stage 3 + no. 72 Stage 2 + no. 73 Stage 1 Items 7 & 8 (label+price+badges non-overlap on phone):
+                // Prompts no. 74:
+                //  - Item 1c: Side badges (left/right of price) yield FIRST (shrink to 6.5px, then wrap under price) before price shrinks.
+                //  - Item 2: Non-price boxes run the EXACT v10.42.02 Step 2 fit (step < 9, label min 7, data min 7.5, measureScrollH only).
+                //  - Item 3: Several badges in same vertical zone stack vertically; switch side-by-side ONLY when height isn't enough and width IS enough.
+                //  - Item 4: Stamp data-rendered-fs accurately on all badges after every phone fit pass.
+                const phoneBadgeMap = _getDevBadgeMap('phone');
+                const phoneUserEdited = _anyPriceBadgeUserEdited('phone');
                 const tightenNarrowSubCellPad = (bodyEl, minPad) => {
                     if (forceLegacyFit || !bodyEl) return false;
                     const sc = bodyEl.closest('[data-edit-cell]');
@@ -25549,7 +25765,7 @@
                     if (sc) delete sc.dataset.narrowSideInset;
                 };
 
-                // 1) Fit price spans horizontally inside their box (batched read -> reset -> read -> fix overflowing only)
+                // 1) Fit price spans horizontally inside their box (with Item 1c: side badges yield FIRST before price shrinks!)
                 const priceItems = [];
                 grid.querySelectorAll('.grid-price-value').forEach(priceEl => {
                     const cell = priceEl.closest('.grid-subcell-body');
@@ -25560,14 +25776,57 @@
                         priceEl.dataset.baseFs = String(parseFloat(getComputedStyle(priceEl).fontSize) || 16);
                     }
                     const baseFs = parseFloat(priceEl.dataset.baseFs) || 16;
-                    priceItems.push({ priceEl, cell, availW, baseFs });
+                    const midRow = priceEl.closest('.price-middle-row');
+                    priceItems.push({ priceEl, cell, availW, baseFs, midRow });
                 });
                 for (let i = 0; i < priceItems.length; i++) {
                     const it = priceItems[i];
                     if (it.priceEl.style.fontSize !== it.baseFs + 'px') {
                         it.priceEl.style.fontSize = it.baseFs + 'px';
                     }
+                    if (it.midRow) {
+                        it.midRow.classList.remove('is-side-wrapped');
+                    }
                 }
+                // 1a) Prompts no. 74 Item 1c: If a badge stands left/right of the price and there is no room on phone,
+                //     the side badge gives way FIRST (shrinks down to 6.5px, then drops under the price), and ONLY THEN does the price shrink!
+                for (let i = 0; i < priceItems.length; i++) {
+                    const it = priceItems[i];
+                    if (!it.midRow) continue;
+                    const sideBadges = Array.from(it.midRow.querySelectorAll('.price-zone-left [data-badge-kind]:not(.cew-badge-hidden), .price-zone-right [data-badge-kind]:not(.cew-badge-hidden)'));
+                    if (!sideBadges.length) continue;
+                    const maxRowW = Math.max(12, it.cell.clientWidth - 2);
+                    const rowOver = () => {
+                        if (it.midRow.scrollWidth > maxRowW + 0.5) return true;
+                        const prW = it.priceEl.scrollWidth;
+                        let sW = 0;
+                        for (let sb = 0; sb < sideBadges.length; sb++) {
+                            sW += Math.max(sideBadges[sb].scrollWidth, sideBadges[sb].getBoundingClientRect().width);
+                        }
+                        return (prW + sW + 8) > maxRowW;
+                    };
+                    if (rowOver()) {
+                        let guard = 0;
+                        while (rowOver() && guard < 16) {
+                            let shrunkAny = false;
+                            for (let sb = 0; sb < sideBadges.length; sb++) {
+                                const bEl = sideBadges[sb];
+                                const cur = parseFloat(getComputedStyle(bEl).fontSize) || 10;
+                                if (cur > 6.5) {
+                                    const next = Math.max(6.5, Math.round((cur * 0.88) * 10) / 10);
+                                    bEl.style.fontSize = next + 'px';
+                                    shrunkAny = true;
+                                }
+                            }
+                            if (!shrunkAny) break;
+                            guard++;
+                        }
+                        if (rowOver()) {
+                            it.midRow.classList.add('is-side-wrapped');
+                        }
+                    }
+                }
+                // 1b) Now fit .grid-price-value horizontally only if the price itself still overflows!
                 const priceOverflow = [];
                 for (let i = 0; i < priceItems.length; i++) {
                     const it = priceItems[i];
@@ -25593,7 +25852,7 @@
                     }
                 }
 
-                // 2) Fit stacked text cells & price+badge+label cells vertically (batched read -> fix overflowing/overlapping only -> batched stamp!)
+                // 2) Fit stacked text cells & price+badge+label cells vertically
                 const _checkLabelContentOverlap = (labelSlot, priceShell) => {
                     if (!labelSlot || !priceShell) return false;
                     const lSpan = labelSlot.querySelector('span');
@@ -25635,6 +25894,13 @@
                     const labelSlot = body.querySelector('.grid-label-slot');
                     const dataSlot = body.querySelector('.grid-data-slot');
                     const priceShell = body.querySelector('[data-price-shell="1"]');
+                    if (priceShell) {
+                        if (phoneUserEdited) {
+                            priceShell.style.gap = '';
+                            priceShell.style.paddingTop = '';
+                        }
+                        priceShell.querySelectorAll('.price-zone-above, .price-zone-below').forEach(z => z.classList.remove('is-row-wrap'));
+                    }
                     const badgeBtn = body.querySelector('button.issue-badge:not(.cew-badge-hidden)');
                     const priceEl = body.querySelector('.grid-price-value');
                     const coastalEl = body.querySelector('.coastal-diff-badge:not(.cew-badge-hidden)');
@@ -25647,20 +25913,61 @@
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
                     const bdgOver = !!(badgeBtn && badgeBtn.scrollWidth > (cw - 6));
-                    // Prompts!L74: Item 8 automatic label-overlap help ONLY runs when nothing in the price box was nudged by hand
-                    const lblOv = !!(priceShell && labelSlot && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
+                    // Prompts!L74 + no. 74 Item 2: Label-overlap check applies ONLY to non-inline priceShell (inline-left uses Step 3b stackedInlineFallback!) and only when nothing was nudged by hand
+                    const lblOv = !!(priceShell && labelSlot && !isInlineCenter && !forceLegacyFit && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
                     const meta = { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout, hasManualNudge };
                     bodyMeta.push(meta);
                     if (bdgOver || scrollH > ch + 1 || lblOv) {
                         vertWork.push({ ...meta, bdgOver, vOver: scrollH > ch + 1, lblOv });
                     }
                 }
+                const siteUserSizedPhone = !!(phoneBadgeMap && phoneBadgeMap.siteTag && phoneBadgeMap.siteTag.userSized);
                 for (let i = 0; i < vertWork.length; i++) {
                     const { body, ch, cw, labelSlot, dataSlot, priceShell, badgeBtn, priceEl, coastalEl, newPriceEl, siteTagEl, isInlineCenter, isSpotLayout, hasManualNudge } = vertWork[i];
                     const measureScrollH = () => ((isInlineCenter || isSpotLayout) && dataSlot)
                         ? Math.max(body.scrollHeight, dataSlot.scrollHeight, isSpotLayout && labelSlot ? labelSlot.scrollHeight : 0)
                         : body.scrollHeight;
-                    const needsShrink = () => (measureScrollH() > ch + 1) || !!(priceShell && labelSlot && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
+
+                    if (!priceShell) {
+                        // Prompts no. 74 Item 2: Every non-price box runs the EXACT v10.42.02 Step 2 logic!
+                        if (measureScrollH() > ch + 1) {
+                            if (!forceLegacyFit) {
+                                const hBeforePad = measureScrollH();
+                                if (tightenNarrowSubCellPad(body, 3)) {
+                                    if (measureScrollH() >= hBeforePad - 0.5) {
+                                        revertNarrowSubCellPad(body);
+                                    }
+                                }
+                            }
+                            if (measureScrollH() > ch + 1) {
+                                if (body.querySelector('img.grid-brand-logo')) needRefitLogos = true;
+                                body.style.gap = '0px';
+                                body.style.lineHeight = '1.02';
+                                body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                                    el.style.marginTop = '1px';
+                                    el.style.paddingTop = '0px';
+                                });
+                                if (labelSlot) {
+                                    labelSlot.style.lineHeight = '1.0';
+                                    const lSpan = labelSlot.querySelector('span');
+                                    if (lSpan) lSpan.style.lineHeight = '1.0';
+                                }
+                                if (dataSlot) dataSlot.style.lineHeight = '1.02';
+                                let scale = 0.90;
+                                const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
+                                const baseDat = dataSlot ? (parseFloat(getComputedStyle(dataSlot).fontSize) || 12) : 0;
+                                for (let step = 0; step < 9 && measureScrollH() > ch + 1; step++) {
+                                    if (labelSlot) labelSlot.style.fontSize = Math.max(7, Math.round(baseLbl * scale * 10) / 10) + 'px';
+                                    if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
+                                    scale *= 0.88;
+                                }
+                            }
+                        }
+                        continue;
+                    }
+
+                    // Price box ONLY: exact v10.42.02 fit first, then Item 3 side-by-side / Item 8 overlap fallback only if still needed!
+                    const needsShrink = () => (measureScrollH() > ch + 1) || !!(labelSlot && !isInlineCenter && !forceLegacyFit && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell));
 
                     if (badgeBtn && badgeBtn.scrollWidth > (cw - 6)) {
                         if (!forceLegacyFit) tightenNarrowSubCellPad(body, 3);
@@ -25678,20 +25985,18 @@
                         if (!forceLegacyFit) {
                             const hBeforePad = measureScrollH();
                             if (tightenNarrowSubCellPad(body, 3)) {
-                                if (measureScrollH() >= hBeforePad - 0.5 && !(priceShell && labelSlot && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell))) {
+                                if (measureScrollH() >= hBeforePad - 0.5 && !(labelSlot && !isInlineCenter && !hasManualNudge && _checkLabelContentOverlap(labelSlot, priceShell))) {
                                     revertNarrowSubCellPad(body);
                                 }
                             }
                         }
                         if (needsShrink()) {
-                            if (body.querySelector('img.grid-brand-logo')) needRefitLogos = true;
                             body.style.gap = '0px';
                             body.style.lineHeight = '1.02';
-                            if (priceShell) {
-                                priceShell.style.gap = '1px';
-                                priceShell.style.paddingTop = '0px';
-                            }
-                            body.querySelectorAll('.mt-1, .mt-0\\.5, .pt-0\\.5').forEach(el => {
+                            body.querySelectorAll('.mt-1, .mt-0\\.5').forEach(el => {
+                                el.style.marginTop = '1px';
+                            });
+                            body.querySelectorAll('.pt-0\\.5').forEach(el => {
                                 el.style.marginTop = '1px';
                                 el.style.paddingTop = '0px';
                             });
@@ -25712,12 +26017,16 @@
                                 coastalEl.style.paddingBottom = '0px';
                             }
                             // If 9-spot overlay label touches price shell on phone (and nothing was nudged), push dataSlot clear of the label first!
-                            if (!hasManualNudge && isSpotLayout && labelSlot && dataSlot && priceShell && _checkLabelContentOverlap(labelSlot, priceShell)) {
+                            if (!forceLegacyFit && !hasManualNudge && isSpotLayout && labelSlot && dataSlot && _checkLabelContentOverlap(labelSlot, priceShell)) {
                                 const br = body.getBoundingClientRect();
                                 const lr = labelSlot.getBoundingClientRect();
                                 const lv = labelSlot.getAttribute('data-spot-v') || 'top';
                                 if (lv === 'top') dataSlot.style.paddingTop = Math.max(4, Math.ceil(lr.bottom - br.top + 2)) + 'px';
                                 else if (lv === 'bottom') dataSlot.style.paddingBottom = Math.max(4, Math.ceil(br.bottom - lr.top + 2)) + 'px';
+                            }
+                            // Item 3: On user-edited phone badge setups, if height isn't enough and width IS enough, try side-by-side before crushing text
+                            if (!forceLegacyFit && phoneUserEdited && measureScrollH() > ch + 1) {
+                                _tryRowWrapIfFitsWidth(priceShell, body.clientWidth);
                             }
                             let scale = 0.90;
                             const baseLbl = labelSlot ? (parseFloat(getComputedStyle(labelSlot).fontSize) || 9) : 0;
@@ -25727,20 +26036,35 @@
                             const baseCst = coastalEl ? (parseFloat(getComputedStyle(coastalEl).fontSize) || 9.5) : 0;
                             const baseNew = newPriceEl ? (parseFloat(getComputedStyle(newPriceEl).fontSize) || 9) : 0;
                             const baseSite = siteTagEl ? (parseFloat(getComputedStyle(siteTagEl).fontSize) || 9) : 0;
-                            for (let step = 0; step < 12 && needsShrink(); step++) {
-                                if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
+                            for (let step = 0; step < 9 && needsShrink(); step++) {
+                                if (labelSlot) labelSlot.style.fontSize = Math.max(7, Math.round(baseLbl * scale * 10) / 10) + 'px';
                                 if (dataSlot) dataSlot.style.fontSize = Math.max(7.5, Math.round(baseDat * scale * 10) / 10) + 'px';
-                                if (priceEl) priceEl.style.fontSize = Math.max(9.5, Math.round(basePrc * scale * 10) / 10) + 'px';
+                                if (priceEl) priceEl.style.fontSize = Math.max(10, Math.round(basePrc * scale * 10) / 10) + 'px';
                                 if (badgeBtn) badgeBtn.style.fontSize = Math.max(6.5, Math.round(baseBdg * scale * 10) / 10) + 'px';
-                                if (coastalEl) coastalEl.style.fontSize = Math.max(6.5, Math.round(baseCst * scale * 10) / 10) + 'px';
+                                if (coastalEl) coastalEl.style.fontSize = Math.max(7, Math.round(baseCst * scale * 10) / 10) + 'px';
                                 if (newPriceEl) newPriceEl.style.fontSize = Math.max(6.5, Math.round(baseNew * scale * 10) / 10) + 'px';
-                                if (siteTagEl) siteTagEl.style.fontSize = Math.max(6.5, Math.round(baseSite * scale * 10) / 10) + 'px';
+                                if (siteTagEl && siteUserSizedPhone) siteTagEl.style.fontSize = Math.max(6.5, Math.round(baseSite * scale * 10) / 10) + 'px';
                                 scale *= 0.88;
+                            }
+                            // Only if price box STILL overflows after exact v10.42.02 9-step fit (e.g. giant user-set badge or tight phone label overlap):
+                            if (!forceLegacyFit && needsShrink()) {
+                                _tryRowWrapIfFitsWidth(priceShell, body.clientWidth);
+                                if (needsShrink()) {
+                                    priceShell.style.gap = '1px';
+                                    priceShell.style.paddingTop = '0px';
+                                    for (let step = 0; step < 4 && needsShrink(); step++) {
+                                        if (labelSlot) labelSlot.style.fontSize = Math.max(6.5, Math.round(baseLbl * scale * 10) / 10) + 'px';
+                                        if (priceEl) priceEl.style.fontSize = Math.max(9.5, Math.round(basePrc * scale * 10) / 10) + 'px';
+                                        if (coastalEl) coastalEl.style.fontSize = Math.max(6.5, Math.round(baseCst * scale * 10) / 10) + 'px';
+                                        if (siteTagEl) siteTagEl.style.fontSize = Math.max(6.5, Math.round(baseSite * scale * 10) / 10) + 'px';
+                                        scale *= 0.88;
+                                    }
+                                }
                             }
                         }
                     }
                 }
-                // Part D5 + no. 73 Item 7: Stamp rendered size on phone (text AND badges!) in a batched read -> write pass
+                // Part D5 + no. 73 Item 7 + no. 74 Item 4: Stamp rendered size on phone (text AND badges!) in a batched read -> write pass
                 if (!forceLegacyFit) {
                     const fsStamps = [];
                     const badgeStamps = [];
@@ -25913,22 +26237,22 @@
                                         moved = true;
                                     }
                                 }
-                                if (badgeBtn && curBdg > 6.5 && (datOver || vOver)) {
-                                    curBdg = Math.max(6.5, Math.round((curBdg * 0.90) * 10) / 10);
+                                if (badgeBtn && curBdg > 7 && (datOver || vOver)) {
+                                    curBdg = Math.max(7, Math.round((curBdg * 0.90) * 10) / 10);
                                     badgeBtn.style.fontSize = curBdg + 'px';
                                     moved = true;
                                 }
-                                if (coastalEl && curCst > 6.5 && (datOver || vOver)) {
-                                    curCst = Math.max(6.5, Math.round((curCst * 0.90) * 10) / 10);
+                                if (coastalEl && curCst > 7 && (datOver || vOver)) {
+                                    curCst = Math.max(7, Math.round((curCst * 0.90) * 10) / 10);
                                     coastalEl.style.fontSize = curCst + 'px';
                                     moved = true;
                                 }
-                                if (newPriceEl && curNew > 6.5 && (datOver || vOver)) {
-                                    curNew = Math.max(6.5, Math.round((curNew * 0.90) * 10) / 10);
+                                if (newPriceEl && curNew > 7 && (datOver || vOver)) {
+                                    curNew = Math.max(7, Math.round((curNew * 0.90) * 10) / 10);
                                     newPriceEl.style.fontSize = curNew + 'px';
                                     moved = true;
                                 }
-                                if (siteTagEl && curSite > 6.5 && (datOver || vOver)) {
+                                if (siteTagEl && curSite > 6.5 && (siteUserSizedPhone || siteTagEl.scrollWidth > body.clientWidth - 2) && (datOver || vOver)) {
                                     curSite = Math.max(6.5, Math.round((curSite * 0.90) * 10) / 10);
                                     siteTagEl.style.fontSize = curSite + 'px';
                                     moved = true;
@@ -29015,19 +29339,30 @@
                 return '';
             }
 
+            function _fmtBadgePx(val) {
+                const r = Math.round(Number(val) * 10) / 10;
+                if (!Number.isFinite(r)) return '0';
+                return Number.isInteger(r) ? String(r) : r.toFixed(1);
+            }
+
             function _getBadgeShrinkOrOverflowNote(bKind, cfg) {
                 if (!cfg || !bKind || bKind === 'seriesTier') return null;
                 const grid = document.getElementById('canvasGrid');
                 if (!grid) return null;
                 const rowIdx = cewState.lastRow >= 0 ? cewState.lastRow : 0;
-                const el = grid.querySelector(`[data-edit-row="${rowIdx}"] [data-badge-kind="${bKind}"]:not(.cew-badge-hidden)`)
+                const el = grid.querySelector(`[data-edit-card-row="${rowIdx}"] [data-badge-kind="${bKind}"]:not(.cew-badge-hidden)`)
                     || grid.querySelector(`[data-badge-kind="${bKind}"]:not(.cew-badge-hidden)`);
                 if (!el) return null;
                 if (_devKind() === 'phone') {
                     const attr = el.getAttribute('data-rendered-fs');
-                    const rendered = attr ? parseFloat(attr) : parseFloat(getComputedStyle(el).fontSize);
-                    if (Number.isFinite(rendered) && Math.round(rendered) < Math.round(cfg.sizePx)) {
-                        return { kind: 'shrink', text: `Set ${Math.round(cfg.sizePx)}, shows ${Math.round(rendered)}` };
+                    const attrVal = attr ? parseFloat(attr) : NaN;
+                    const compVal = parseFloat(getComputedStyle(el).fontSize);
+                    const rendered = (Number.isFinite(attrVal) && Number.isFinite(compVal))
+                        ? Math.min(attrVal, compVal)
+                        : (Number.isFinite(compVal) ? compVal : attrVal);
+                    const setVal = Number(cfg.sizePx);
+                    if (Number.isFinite(rendered) && Number.isFinite(setVal) && rendered < setVal - 0.15) {
+                        return { kind: 'shrink', text: `Set ${_fmtBadgePx(setVal)}, shows ${_fmtBadgePx(rendered)}` };
                     }
                     return null;
                 }
@@ -30180,6 +30515,7 @@
                 if (!cfg) return;
                 const cur = Number(cfg.sizePx) || 10;
                 cfg.sizePx = Math.max(6, Math.min(36, Math.round(cur + delta)));
+                cfg.userSized = true;
                 _commitBadgeChangeInPlace(bKind);
             }
 
@@ -30195,6 +30531,7 @@
                 const cfg = bs && bs[dev] && bs[dev][bKind];
                 if (!cfg) return;
                 cfg.sizePx = Math.max(6, Math.min(36, Math.round(num)));
+                cfg.userSized = true;
                 _commitBadgeChangeInPlace(bKind);
             }
 
@@ -30221,6 +30558,7 @@
                 if (!cfg) return;
                 _pushUndoSnapshot();
                 cfg.place = place;
+                cfg.userPlaced = true;
                 _commitBadgeChangeInPlace(bKind);
             }
 
@@ -30471,12 +30809,16 @@
                     const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
                     const basCfg = window.getBadgeCfg(bKind, dev, bs);
                     if (curCfg && basCfg) {
-                        if (resetKey === 'badgeSize') curCfg.sizePx = basCfg.sizePx;
-                        else if (resetKey === 'badgeShow') {
+                        if (resetKey === 'badgeSize') {
+                            curCfg.sizePx = basCfg.sizePx;
+                            if (basCfg.userSized) curCfg.userSized = true; else delete curCfg.userSized;
+                        } else if (resetKey === 'badgeShow') {
                             curCfg.show = !!basCfg.show;
                             if (bKind === 'priceDiff') appState.showCoastalDiff = !!basCfg.show;
-                        } else if (resetKey === 'badgePlace') curCfg.place = basCfg.place;
-                        else if (resetKey === 'badgeLines') curCfg.lines = basCfg.lines;
+                        } else if (resetKey === 'badgePlace') {
+                            curCfg.place = basCfg.place;
+                            if (basCfg.userPlaced) curCfg.userPlaced = true; else delete curCfg.userPlaced;
+                        } else if (resetKey === 'badgeLines') curCfg.lines = basCfg.lines;
                         else if (resetKey === 'badgeNudge') curCfg.nudge = { x: basCfg.nudge ? basCfg.nudge.x : 0, y: basCfg.nudge ? basCfg.nudge.y : 0 };
                         _commitBadgeChangeInPlace(bKind, { nudgeOnly: resetKey === 'badgeNudge' });
                         return;
@@ -33747,7 +34089,8 @@
                             const an = ac.nudge || { x: 0, y: 0 }, bn = ab.nudge || { x: 0, y: 0 };
                             return an.x !== bn.x || an.y !== bn.y;
                         });
-                        badgeGrpSummary = `${bMeta.shortLabel} · ${bCfg.show ? (bMeta.hasSize ? `${bCfg.sizePx} px` : 'On') : 'Hidden'}`;
+                        const bNote = _getBadgeShrinkOrOverflowNote(bKind, bCfg);
+                        badgeGrpSummary = `${bMeta.shortLabel} · ${bCfg.show ? (bMeta.hasSize ? (bNote && bNote.kind === 'shrink' ? bNote.text : `${bCfg.sizePx} px`) : 'On') : 'Hidden'}`;
 
                         const placeNames = { above: 'Above', below: 'Below', left: 'Left', right: 'Right' };
                         const linesNames = { one: 'One line', two: 'Two lines', auto: 'Automatic' };
@@ -33766,7 +34109,6 @@
                             return `<button type="button" class="cew-badge-pill ${k === bKind ? 'is-active' : ''} ${isHid ? 'is-hidden-badge' : ''}" data-cew-badge-pick="${k}">${_esc(km.shortLabel)}${isHid ? ' (hidden)' : ''}</button>`;
                         }).join('');
 
-                        const bNote = _getBadgeShrinkOrOverflowNote(bKind, bCfg);
                         const showBadgeNudgeHere = (cewState.target === 'badge');
                         const bNudgePadHtml = (showBadgeNudgeHere && typeof window.renderNudgePad === 'function')
                             ? window.renderNudgePad({
@@ -35113,7 +35455,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.01',
+                appVersion: 'v10.44.02',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35123,7 +35465,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.01.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.02.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35147,7 +35489,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.01',
+                appVersion: 'v10.44.02',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35156,7 +35498,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.01.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.02.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46510,7 +46852,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.01';
+            const APP_VERSION = 'v10.44.02';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -46820,7 +47162,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.01';
+            const APP_VERSION = 'v10.44.02';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -48952,7 +49294,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.02 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49621,7 +49963,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.01',
+                version: 'v10.44.02',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -49698,7 +50040,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.01';
+            const APP_VERSION = 'v10.44.02';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
