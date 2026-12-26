@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.03 · 2026-12-26 13:34 | Prompts no. 75 Repair: Stack Height & Width Unified Recursive Edge-Sharing -->
+<!-- Changeout Lookup v10.44.04 · 2026-12-26 14:08 | Prompts no. 78 Cleanup Round 1: Safe Saved Layouts, Columns +/-, Phone Rotation Redraw -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.03</title>
+    <title>Changeout Lookup v10.44.04</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2940,7 +2940,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.03</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.04</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3214,7 +3214,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.03</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.04</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11140,7 +11140,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.03',
+                appVersion: 'v10.44.04',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11334,7 +11334,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.03_${stamp}.json`;
+                `platts_config_v10.44.04_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18635,6 +18635,16 @@
             appState.activeFilterModes = preservedModes;
             appState.resultSort = preservedSort;
             appState.resultLimit = preservedLimit;
+            // Prompts no. 78 (I-178, 1a): Standard layout counts as converted so next reload never re-calibrates or overwrites a saved layout.
+            appState.desktopFontCalibratedV1 = true;
+            appState.desktopFontCalibratedV2 = true;
+            appState.desktopFontCalibratedV3 = true;
+            // Prompts no. 78 (I-178, 1c): Detach from any saved layout name ('Standard', not saved) so Save cannot overwrite MINE by accident.
+            if (window.LayoutStore && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
+                window.LayoutStore.setActiveProfileMeta({ name: '', snapshot: '', label: 'Standard' });
+            }
+            const profDd = document.getElementById('profileSelectDropdown');
+            if (profDd) profDd.value = '';
             sanitizeAppState();
             saveAppState();
             if (typeof syncCoastalDiffToggleFromState === 'function') syncCoastalDiffToggleFromState();
@@ -18642,6 +18652,7 @@
             if (typeof updateDensityUI === 'function') updateDensityUI();
             if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
             if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
+            if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
             if (typeof renderSidebarSelectors === 'function') renderSidebarSelectors();
             if (typeof selectColumnForInspector === 'function') selectColumnForInspector(0);
             if (typeof renderGrid === 'function') renderGrid();
@@ -18800,6 +18811,12 @@
                 }
             }
             if (!stateObj.columns) return;
+            // Prompts no. 78 (2b): colCount can never exceed the columns that actually exist.
+            if (Array.isArray(stateObj.columns) && stateObj.columns.length > 0) {
+                const rawCc = Number(stateObj.colCount);
+                const clampedCc = Number.isFinite(rawCc) ? Math.max(1, Math.min(8, Math.round(rawCc))) : stateObj.columns.length;
+                stateObj.colCount = Math.min(clampedCc, stateObj.columns.length);
+            }
             stateObj.columns.forEach(col => {
                 if (!col.labelPosition) col.labelPosition = "stacked-top";
                 if (col.pills) {
@@ -19151,8 +19168,10 @@
             if (!colSelectorContainer) return;
             colSelectorContainer.innerHTML = "";
 
-            for (let c = 0; c < appState.colCount; c++) {
+            const selCnt = Math.min(Number(appState.colCount) || 1, Array.isArray(appState.columns) ? appState.columns.length : 0);
+            for (let c = 0; c < selCnt; c++) {
                 const col = appState.columns[c];
+                if (!col) continue;
                 const btn = document.createElement("button");
 
                 btn.className = `px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${appState.selectedColIndex === c
@@ -19653,19 +19672,34 @@
             renderGrid();
         }
 
-        // Cols & Rows count modifications
+        // Cols & Rows count modifications (Prompts no. 78 2a: share Edit Window safe column-count logic!)
         function changeColCount(step) {
-            const nextCols = appState.colCount + step;
-            if (nextCols >= 1 && nextCols <= 8) {
-                appState.colCount = nextCols;
-                const cc = document.getElementById("colCountValue");
-                if (cc) cc.textContent = `${nextCols} cols`;
-                const topCounter = document.getElementById('topColCount');
-                if (topCounter) topCounter.textContent = nextCols + ' Cols';
-                renderSidebarSelectors();
-                saveAppState();
-                renderGrid();
+            if (typeof window.changeGridColCount === 'function') {
+                window.changeGridColCount(step);
+                return;
             }
+            const realLen = Array.isArray(appState.columns) ? appState.columns.length : 0;
+            const curCnt = Math.max(1, Math.min(8, Math.min(Number(appState.colCount) || 1, realLen || 1)));
+            const nextCols = Math.max(1, Math.min(8, curCnt + step));
+            if (nextCols === curCnt) return;
+            while (appState.columns.length < nextCols) {
+                appState.columns.push({
+                    tag: `COL ${appState.columns.length + 1}`,
+                    theme: 'dark',
+                    offset: 0,
+                    flexWeight: 1,
+                    masterLabelPos: 'inline-left',
+                    pills: [{ heightWeight: 1, subdivisions: [{ mapping: 'unmapped', label: '', flexWeight: 1, dataFontSize: 13, labelFontSize: 9, labelPosition: 'hidden', dataAlign: 'center', dataValign: 'center', inlineLabelAlign: 'left', inlineLabelValign: 'center' }] }]
+                });
+            }
+            appState.colCount = nextCols;
+            const cc = document.getElementById("colCountValue");
+            if (cc) cc.textContent = `${nextCols} cols`;
+            const topCounter = document.getElementById('topColCount');
+            if (topCounter) topCounter.textContent = nextCols + ' Cols';
+            renderSidebarSelectors();
+            saveAppState();
+            renderGrid();
         }
 
         function changeRowCount(step) {
@@ -24013,6 +24047,10 @@
         // HIGH-PERFORMANCE HVAC SPREADSHEET RENDER ENGINE
         function renderGrid(renderOpts) {
             window.__gridPerfStats.renderCalls++;
+            window._lastRenderedGridDeviceKind = (typeof window.getCardNudgeDeviceKind === 'function')
+                ? window.getCardNudgeDeviceKind()
+                : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            window._lastGridResizeWidth = window.innerWidth;
             window.cancelPendingGridLogoFit(true);
             if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
             const canvas = document.getElementById("canvasGrid");
@@ -24230,9 +24268,10 @@
             // Header cells
             if (window.ColumnGridAttach) window.ColumnGridAttach.sanitize(appState.columns);
             const headerEntries = [];
-            for (let c = 0; c < appState.colCount; c++) {
+            const headerColCount = Math.min(Number(appState.colCount) || 1, Array.isArray(appState.columns) ? appState.columns.length : 0);
+            for (let c = 0; c < headerColCount; c++) {
                 const col = appState.columns[c];
-                if (_isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
+                if (!col || _isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
 
                 const headerCell = document.createElement("div");
 
@@ -24435,9 +24474,10 @@
                 dbIndexMap.set(HVAC_DATABASE[di], di);
             }
             const colMergeCache = [];
-            for (let c = 0; c < appState.colCount; c++) {
+            const activeColCount = Math.min(Number(appState.colCount) || 1, Array.isArray(appState.columns) ? appState.columns.length : 0);
+            for (let c = 0; c < activeColCount; c++) {
                 const col = appState.columns[c];
-                colMergeCache[c] = _isTaxOnlyCol(col)
+                colMergeCache[c] = (!col || _isTaxOnlyCol(col))
                     ? null
                     : window.ColumnGridMerge.compute(col, { isPillHidden: _isTaxOnlyPill, isSubHidden: _isTaxOnlySub });
             }
@@ -24473,9 +24513,9 @@
 
                 // Render each column cell matching the Pills/Subdivisions matrix structure!
                 const dataEntries = [];
-                for (let c = 0; c < appState.colCount; c++) {
+                for (let c = 0; c < activeColCount; c++) {
                     const col = appState.columns[c];
-                    if (_isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
+                    if (!col || _isTaxOnlyCol(col)) continue; // I-117: omit retired Tax Eligible column neatly
                     const dataCell = document.createElement("div");
 
                     // Cell total basis calculation (min 80px)
@@ -25501,29 +25541,56 @@
 
             // Prompts no. 69 Item 2 (I-149) + Prompts no. 70 Item 1 (I-160):
             // Brand logo images size in % of available room (10%-100%), measuring actual label LETTERS (batched read -> write -> read!).
+            window._stableLayoutJson = window._stableLayoutJson || function _stableLayoutJson(v) {
+                if (v === null || typeof v !== 'object') return JSON.stringify(v);
+                if (Array.isArray(v)) return '[' + v.map(_stableLayoutJson).join(',') + ']';
+                const keys = Object.keys(v).filter(k => v[k] !== undefined).sort();
+                return '{' + keys.map(k => JSON.stringify(k) + ':' + _stableLayoutJson(v[k])).join(',') + '}';
+            };
             const _syncConvertedLogoPctToActiveProfile = (cIdx, pIdx, sIdx, pct) => {
                 try {
-                    if (!window.LayoutStore) return;
+                    if (!window.LayoutStore || typeof _cleanGridStateForProfile !== 'function') return;
                     const meta = typeof window.LayoutStore.getActiveProfileMeta === 'function' ? window.LayoutStore.getActiveProfileMeta() : null;
                     const activeName = meta && meta.name ? meta.name : '';
                     if (!activeName) return;
                     if (typeof window.LayoutStore.loadProfiles === 'function' && typeof window.LayoutStore.saveProfiles === 'function') {
-                        const profs = window.LayoutStore.loadProfiles();
-                        const pObj = profs && profs[activeName];
-                        const snap = pObj && (pObj.layoutState || pObj);
+                        const profs = window.LayoutStore.loadProfiles() || {};
+                        const pObj = profs[activeName];
+                        const snap = pObj && (pObj.layoutState || (Array.isArray(pObj.columns) ? pObj : null));
                         const bSub = snap && snap.columns && snap.columns[cIdx] && snap.columns[cIdx].pills && snap.columns[cIdx].pills[pIdx] && snap.columns[cIdx].pills[pIdx].subdivisions && snap.columns[cIdx].pills[pIdx].subdivisions[sIdx];
                         if (bSub && bSub.mapping === 'brand' && !Number.isFinite(Number(bSub.logoScalePct))) {
-                            bSub.logoScalePct = pct;
-                            window.LayoutStore.saveProfiles(profs);
-                        }
-                    }
-                    if (meta && meta.snapshot && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
-                        const parsed = JSON.parse(meta.snapshot);
-                        const snap = parsed && (parsed.layoutState || parsed);
-                        const bSub = snap && snap.columns && snap.columns[cIdx] && snap.columns[cIdx].pills && snap.columns[cIdx].pills[pIdx] && snap.columns[cIdx].pills[pIdx].subdivisions && snap.columns[cIdx].pills[pIdx].subdivisions[sIdx];
-                        if (bSub && bSub.mapping === 'brand' && !Number.isFinite(Number(bSub.logoScalePct))) {
-                            bSub.logoScalePct = pct;
-                            window.LayoutStore.setActiveProfileMeta({ name: activeName, snapshot: JSON.stringify(parsed) });
+                            // Prompts no. 78 (I-178, 1b/1d): Only write if screen layout actually matches this saved profile!
+                            const cleanScreen = _cleanGridStateForProfile(appState);
+                            const sSub = cleanScreen && cleanScreen.columns && cleanScreen.columns[cIdx] && cleanScreen.columns[cIdx].pills && cleanScreen.columns[cIdx].pills[pIdx] && cleanScreen.columns[cIdx].pills[pIdx].subdivisions && cleanScreen.columns[cIdx].pills[pIdx].subdivisions[sIdx];
+                            if (sSub) delete sSub.logoScalePct;
+                            const cleanSaved = _cleanGridStateForProfile(snap);
+                            ['isHeaderExpanded', 'selectedColIndex', 'activePillIndex', 'activeSubIndex', 'hideFiltered'].forEach(tk => {
+                                if (cleanSaved[tk] === undefined) delete cleanScreen[tk];
+                            });
+                            if (window._stableLayoutJson(cleanScreen) === window._stableLayoutJson(cleanSaved)) {
+                                try {
+                                    const em = typeof window.LayoutStore.getActiveEmail === 'function' ? window.LayoutStore.getActiveEmail() : '';
+                                    const bKey = (em ? em + '::' : '') + activeName;
+                                    const storeKey = 'changeout_logo_pct_backup_v1';
+                                    let bMap = {};
+                                    try { bMap = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (err) { bMap = {}; }
+                                    if (!bMap[bKey]) {
+                                        bMap[bKey] = { savedAt: new Date().toISOString(), profileName: activeName, entry: JSON.parse(JSON.stringify(pObj)) };
+                                        localStorage.setItem(storeKey, JSON.stringify(bMap));
+                                    }
+                                } catch (err) { }
+                                bSub.logoScalePct = pct;
+                                window.LayoutStore.saveProfiles(profs);
+                                if (meta && meta.snapshot && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
+                                    const parsed = JSON.parse(meta.snapshot);
+                                    const mSnap = parsed && (parsed.layoutState || parsed);
+                                    const mSub = mSnap && mSnap.columns && mSnap.columns[cIdx] && mSnap.columns[cIdx].pills && mSnap.columns[cIdx].pills[pIdx] && mSnap.columns[cIdx].pills[pIdx].subdivisions && mSnap.columns[cIdx].pills[pIdx].subdivisions[sIdx];
+                                    if (mSub && mSub.mapping === 'brand' && !Number.isFinite(Number(mSub.logoScalePct))) {
+                                        mSub.logoScalePct = pct;
+                                        window.LayoutStore.setActiveProfileMeta({ name: activeName, snapshot: JSON.stringify(parsed) });
+                                    }
+                                }
+                            }
                         }
                     }
                 } catch (e) { }
@@ -26515,22 +26582,84 @@
             const isV2Upgrade = !!st.desktopFontCalibratedV2;
             const isV1Upgrade = !!st.desktopFontCalibratedV1 && !isV2Upgrade;
 
-            const _syncConvertedProfileSnapshot = () => {
-                if (!window.LayoutStore || typeof _captureCurrentLayoutBundle !== 'function') return;
-                try {
+            // Prompts no. 78 (I-178, 1b): Verify BEFORE calibration whether a saved layout itself is unconverted
+            // AND matches what is on screen. Never overwrite a converted saved layout or a layout edited away from what is saved!
+            let _calibSyncTarget = null;
+            try {
+                if (window.LayoutStore && typeof window.LayoutStore.loadProfiles === 'function' && typeof _cleanGridStateForProfile === 'function') {
                     const meta = typeof window.LayoutStore.getActiveProfileMeta === 'function' ? window.LayoutStore.getActiveProfileMeta() : null;
-                    const targetProfName = (opts && opts.profileName) || (meta && meta.name) || '';
-                    if (!targetProfName) return;
-                    const updatedBundle = _captureCurrentLayoutBundle();
-                    if (typeof window.LayoutStore.loadProfiles === 'function' && typeof window.LayoutStore.saveProfiles === 'function') {
-                        const profs = window.LayoutStore.loadProfiles();
-                        if (profs && profs[targetProfName]) {
-                            profs[targetProfName] = updatedBundle;
-                            window.LayoutStore.saveProfiles(profs);
+                    const candName = (opts && opts.profileName) || (meta && meta.name) || '';
+                    if (candName) {
+                        const profs = window.LayoutStore.loadProfiles() || {};
+                        const savedEntry = profs[candName];
+                        const savedSt = savedEntry && (savedEntry.layoutState || (Array.isArray(savedEntry.columns) ? savedEntry : null));
+                        const savedAlreadyConverted = !!(savedSt && savedSt.desktopFontCalibratedV1 && savedSt.desktopFontCalibratedV2 && savedSt.desktopFontCalibratedV3);
+                        if (savedSt && !savedAlreadyConverted) {
+                            const cleanScreenObj = _cleanGridStateForProfile(st);
+                            const cleanSavedObj = _cleanGridStateForProfile(savedSt);
+                            // renderGrid() may set transient UI flags (isHeaderExpanded) or auto-init brand logoScalePct before calibration runs; ignore only those!
+                            ['isHeaderExpanded', 'selectedColIndex', 'activePillIndex', 'activeSubIndex', 'hideFiltered'].forEach(tk => {
+                                if (cleanSavedObj[tk] === undefined) delete cleanScreenObj[tk];
+                            });
+                            (cleanScreenObj.columns || []).forEach((col, ci) => {
+                                const sCol = cleanSavedObj.columns && cleanSavedObj.columns[ci];
+                                (col && col.pills || []).forEach((pl, pi) => {
+                                    const sPl = sCol && sCol.pills && sCol.pills[pi];
+                                    (pl && pl.subdivisions || []).forEach((sb, si) => {
+                                        const sSb = sPl && sPl.subdivisions && sPl.subdivisions[si];
+                                        if (sb && sSb && sb.mapping === 'brand' && sSb.mapping === 'brand' && !Number.isFinite(Number(sSb.logoScalePct))) {
+                                            delete sb.logoScalePct;
+                                        }
+                                    });
+                                });
+                            });
+                            const _cmpJson = (typeof window._stableLayoutJson === 'function') ? window._stableLayoutJson : JSON.stringify;
+                            if (_cmpJson(cleanScreenObj) === _cmpJson(cleanSavedObj)) {
+                                _calibSyncTarget = {
+                                    name: candName,
+                                    rawEntryBackup: JSON.parse(JSON.stringify(savedEntry))
+                                };
+                            }
                         }
                     }
-                    if (meta && meta.name === targetProfName && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
-                        window.LayoutStore.setActiveProfileMeta({ name: targetProfName, snapshot: JSON.stringify(updatedBundle) });
+                }
+            } catch (e) { _calibSyncTarget = null; }
+
+            const _syncConvertedProfileSnapshot = () => {
+                if (!_calibSyncTarget || !window.LayoutStore || typeof _cleanGridStateForProfile !== 'function') return;
+                try {
+                    const targetProfName = _calibSyncTarget.name;
+                    if (!targetProfName) return;
+                    if (typeof window.LayoutStore.loadProfiles === 'function' && typeof window.LayoutStore.saveProfiles === 'function') {
+                        const profs = window.LayoutStore.loadProfiles() || {};
+                        const curSaved = profs[targetProfName];
+                        const curSavedSt = curSaved && (curSaved.layoutState || (Array.isArray(curSaved.columns) ? curSaved : null));
+                        if (!curSavedSt) return;
+                        if (curSavedSt.desktopFontCalibratedV1 && curSavedSt.desktopFontCalibratedV2 && curSavedSt.desktopFontCalibratedV3) return;
+                        // Keep a write-once backup copy of the unconverted saved layout before writing!
+                        try {
+                            const em = typeof window.LayoutStore.getActiveEmail === 'function' ? window.LayoutStore.getActiveEmail() : '';
+                            const bKey = (em ? em + '::' : '') + targetProfName;
+                            const storeKey = 'changeout_font_calib_backup_v1';
+                            let bMap = {};
+                            try { bMap = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (err) { bMap = {}; }
+                            if (!bMap[bKey]) {
+                                bMap[bKey] = { savedAt: new Date().toISOString(), profileName: targetProfName, entry: _calibSyncTarget.rawEntryBackup };
+                                localStorage.setItem(storeKey, JSON.stringify(bMap));
+                            }
+                        } catch (err) { }
+                        const convertedSt = _cleanGridStateForProfile(st);
+                        const baseEntry = JSON.parse(JSON.stringify(_calibSyncTarget.rawEntryBackup));
+                        const updatedEntry = (baseEntry && baseEntry.layoutState && typeof baseEntry.layoutState === 'object')
+                            ? Object.assign({}, baseEntry, { layoutState: convertedSt })
+                            : convertedSt;
+                        profs[targetProfName] = updatedEntry;
+                        window.LayoutStore.saveProfiles(profs);
+                        const meta = typeof window.LayoutStore.getActiveProfileMeta === 'function' ? window.LayoutStore.getActiveProfileMeta() : null;
+                        if (meta && meta.name === targetProfName && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
+                            const updatedBundle = (typeof _captureCurrentLayoutBundle === 'function') ? _captureCurrentLayoutBundle() : updatedEntry;
+                            window.LayoutStore.setActiveProfileMeta({ name: targetProfName, snapshot: JSON.stringify(updatedBundle) });
+                        }
                     }
                 } catch (e) { }
             };
@@ -27044,7 +27173,54 @@
             window.addEventListener('resize', () => {
                 clearTimeout(_fitTimer);
                 _fitTimer = setTimeout(() => {
-                    if (typeof window.fitGridCellsToBoxes === 'function') window.fitGridCellsToBoxes();
+                    const curW = window.innerWidth;
+                    const curDev = (typeof window.getCardNudgeDeviceKind === 'function')
+                        ? window.getCardNudgeDeviceKind()
+                        : (curW < 768 ? 'phone' : 'desktop');
+                    const prevDev = window._lastRenderedGridDeviceKind || curDev;
+                    const prevW = window._lastGridResizeWidth;
+                    window._lastGridResizeWidth = curW;
+
+                    if (curDev !== prevDev) {
+                        // Prompts no. 78 (3): Phone <-> computer changed (e.g. phone turned) -> redraw ONCE and keep place in list!
+                        let anchorRow = null;
+                        let anchorDelta = 0;
+                        const prevScrollY = window.scrollY;
+                        const stickyTop = (document.getElementById('page1-header')?.getBoundingClientRect().bottom || 0)
+                            + (document.getElementById('compact-filter-bar')?.getBoundingClientRect().height || 0);
+                        if (prevScrollY > 4) {
+                            const rows = document.querySelectorAll('#canvasGrid > div[data-source-row]');
+                            for (let i = 0; i < rows.length; i++) {
+                                const r = rows[i].getBoundingClientRect();
+                                if (r.bottom > stickyTop + 4) {
+                                    anchorRow = rows[i].getAttribute('data-source-row');
+                                    anchorDelta = r.top - stickyTop;
+                                    break;
+                                }
+                            }
+                        }
+                        window._lastRenderedGridDeviceKind = curDev;
+                        if (typeof window.renderGrid === 'function') {
+                            window.renderGrid();
+                        } else if (typeof renderGrid === 'function') {
+                            renderGrid();
+                        }
+                        if (anchorRow) {
+                            const newEl = document.querySelector(`#canvasGrid > div[data-source-row="${CSS.escape(anchorRow)}"]`);
+                            if (newEl) {
+                                const newStickyTop = (document.getElementById('page1-header')?.getBoundingClientRect().bottom || 0)
+                                    + (document.getElementById('compact-filter-bar')?.getBoundingClientRect().height || 0);
+                                const curTop = newEl.getBoundingClientRect().top;
+                                const targetY = Math.max(0, window.scrollY + (curTop - newStickyTop) - anchorDelta);
+                                window.scrollTo(window.scrollX, targetY);
+                            }
+                        } else if (prevScrollY > 4) {
+                            window.scrollTo(window.scrollX, prevScrollY);
+                        }
+                    } else if (prevW === undefined || Math.abs(curW - prevW) > 1) {
+                        // Same device kind and width actually changed (ignore mobile address-bar height-only resizes!)
+                        if (typeof window.fitGridCellsToBoxes === 'function') window.fitGridCellsToBoxes();
+                    }
                     const sm = document.getElementById('smartModal');
                     if (sm && !sm.classList.contains('hidden')) {
                         const r = sm.getBoundingClientRect();
@@ -29300,7 +29476,10 @@
                     siteTagFont: appState.siteTagFont,
                     showCoastalDiff: appState.showCoastalDiff,
                     badgeSettings: appState.badgeSettings ? JSON.parse(JSON.stringify(appState.badgeSettings)) : null,
-                    topBarLayout: appState.topBarLayout || null
+                    topBarLayout: appState.topBarLayout || null,
+                    activeProfileMeta: (window.LayoutStore && typeof window.LayoutStore.getActiveProfileMeta === 'function')
+                        ? window.LayoutStore.getActiveProfileMeta()
+                        : null
                 });
             }
 
@@ -30103,10 +30282,11 @@
                         }
                     } catch (e) { }
                 }
+                const displayLabel = (meta && meta.label) ? String(meta.label) : '';
                 if (cewState.editStartBaseline && Array.isArray(cewState.editStartBaseline.columns)) {
-                    return { mode: 'before', word: 'before', name: '', state: cewState.editStartBaseline };
+                    return { mode: 'before', word: 'before', name: '', displayLabel, state: cewState.editStartBaseline };
                 }
-                return { mode: 'before', word: 'before', name: '', state: null };
+                return { mode: 'before', word: 'before', name: '', displayLabel, state: null };
             }
             function _findBaselineSub(baseSt, c, p, s, curSub) {
                 if (!baseSt || !Array.isArray(baseSt.columns) || !curSub) return { isNew: false, sub: null, col: null, c: -1, p: -1, s: -1 };
@@ -31977,43 +32157,80 @@
             }
 
             function _arrangeChangeColCount(delta) {
-                const curCnt = Number(appState.colCount) || 1;
+                const realLen = Array.isArray(appState.columns) ? appState.columns.length : 0;
+                const curCnt = Math.max(1, Math.min(8, Math.min(Number(appState.colCount) || 1, realLen || 1)));
                 const next = Math.max(1, Math.min(8, curCnt + delta));
                 if (next === curCnt) return;
+                const _colHasPrice = (col) => !!(col && Array.isArray(col.pills) && col.pills.some(pl =>
+                    (pl.subdivisions || []).some(sb => sb && !sb.mergedInto && sb.mapping === 'price')
+                ));
+                const _colIsEmpty = (col) => !!(col && Array.isArray(col.pills) && col.pills.every(pl =>
+                    (pl.subdivisions || []).every(sb => !sb || sb.mergedInto || sb.mapping === 'unmapped')
+                ));
+                let removeEmptyIdx = -1;
                 if (next < curCnt) {
-                    // Block hiding the last price box!
+                    // Block hiding the last price box! If the last column holds the last Price, take the last empty column if one exists.
                     let remainingPrices = 0;
                     for (let c = 0; c < next; c++) {
-                        const col = appState.columns[c];
-                        if (col && Array.isArray(col.pills)) {
-                            col.pills.forEach(pl => (pl.subdivisions || []).forEach(sb => { if (sb && !sb.mergedInto && sb.mapping === 'price') remainingPrices++; }));
-                        }
+                        if (_colHasPrice(appState.columns[c])) remainingPrices++;
                     }
-                    if (remainingPrices === 0 && _countVisibleMatches(s => s.mapping === 'price') > 0) {
-                        cewState.arrangeMsg = "Can't hide the column with the last Price box — move Price to another column first.";
-                        window.refreshCardEditWindowUI();
-                        return;
+                    const totalPrices = _countVisibleMatches(s => s.mapping === 'price');
+                    if (remainingPrices === 0 && totalPrices > 0) {
+                        for (let c = curCnt - 1; c >= 0; c--) {
+                            if (_colIsEmpty(appState.columns[c])) { removeEmptyIdx = c; break; }
+                        }
+                        if (removeEmptyIdx < 0) {
+                            const msg = "Can't hide the column with the last Price box — move Price to another column first.";
+                            cewState.arrangeMsg = msg;
+                            if (typeof showToast === 'function') showToast(msg);
+                            window.refreshCardEditWindowUI();
+                            return;
+                        }
                     }
                 }
                 _pushUndoSnapshot();
                 cewState.arrangeMsg = '';
                 cewState.pendingJoin = null;
-                while (appState.columns.length < next) {
-                    appState.columns.push({
-                        tag: 'COL',
-                        theme: 'dark',
-                        offset: 0,
-                        flexWeight: 1,
-                        masterLabelPos: 'inline-left',
-                        pills: [{ heightWeight: 1, subdivisions: [_makeFreshSub()] }]
-                    });
+                if (removeEmptyIdx >= 0) {
+                    if (window.ColumnGridAttach && typeof window.ColumnGridAttach.preservePairsAcrossMutation === 'function') {
+                        window.ColumnGridAttach.preservePairsAcrossMutation(appState.columns, () => {
+                            appState.columns.splice(removeEmptyIdx, 1);
+                        });
+                    } else {
+                        appState.columns.splice(removeEmptyIdx, 1);
+                    }
+                } else if (next < curCnt && appState.columns.length === curCnt && _colIsEmpty(appState.columns[curCnt - 1])) {
+                    if (window.ColumnGridAttach && typeof window.ColumnGridAttach.preservePairsAcrossMutation === 'function') {
+                        window.ColumnGridAttach.preservePairsAcrossMutation(appState.columns, () => {
+                            appState.columns.pop();
+                        });
+                    } else {
+                        appState.columns.pop();
+                    }
+                } else {
+                    while (appState.columns.length < next) {
+                        appState.columns.push({
+                            tag: 'COL',
+                            theme: 'dark',
+                            offset: 0,
+                            flexWeight: 1,
+                            masterLabelPos: 'inline-left',
+                            pills: [{ heightWeight: 1, subdivisions: [_makeFreshSub()] }]
+                        });
+                    }
                 }
                 appState.colCount = next;
                 _retagColumns();
+                const ccEl = document.getElementById('colCountValue');
+                if (ccEl) ccEl.textContent = `${next} cols`;
+                const topCcEl = document.getElementById('topColCount');
+                if (topCcEl) topCcEl.textContent = `${next} Cols`;
+                if (typeof renderSidebarSelectors === 'function') renderSidebarSelectors();
                 _ensureValidPicked();
                 _commitLayoutChange();
                 window.syncCardEditSelectionHighlights();
             }
+            window.changeGridColCount = _arrangeChangeColCount;
 
             function _arrangeMove(dir) {
                 const guard = _getArrangeGuardInfo();
@@ -32903,7 +33120,18 @@
                         cewState.pendingDrop = null;
                         cewState.moveToSource = null;
                         cewState.justAddedSubId = null;
+                        if (snap.activeProfileMeta !== undefined && window.LayoutStore && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
+                            window.LayoutStore.setActiveProfileMeta(snap.activeProfileMeta || { name: '', snapshot: '' });
+                            const profDd = document.getElementById('profileSelectDropdown');
+                            if (profDd) profDd.value = (snap.activeProfileMeta && snap.activeProfileMeta.name) ? snap.activeProfileMeta.name : '';
+                        }
                         if (typeof sanitizeAppState === 'function') sanitizeAppState();
+                        const ccEl = document.getElementById('colCountValue');
+                        if (ccEl) ccEl.textContent = `${appState.colCount} cols`;
+                        const topCcEl = document.getElementById('topColCount');
+                        if (topCcEl) topCcEl.textContent = `${appState.colCount} Cols`;
+                        if (typeof renderSidebarSelectors === 'function') renderSidebarSelectors();
+                        if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                         _ensureValidPicked();
                         _commitLayoutChange();
                         if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
@@ -33041,7 +33269,7 @@
                     footerEl.innerHTML = `
                         <div class="flex items-center justify-between gap-2 text-[11px]">
                             <button type="button" id="cew-mylayouts-toggle" class="flex items-center gap-1 font-extrabold truncate text-left cursor-pointer hover:underline ${hasNamed ? 'text-slate-200' : 'text-slate-400'}" title="Open My Layouts">
-                                <span class="truncate">${_esc(hasNamed ? baseInfo.name : 'Unsaved layout')}</span>
+                                <span class="truncate">${_esc(hasNamed ? baseInfo.name : (baseInfo.displayLabel || 'Unsaved layout'))}</span>
                                 <span class="text-[10px] text-cyan-400 shrink-0">${cewState.myLayoutsOpen ? '&#9652;' : '&#9662;'} Layouts</span>
                             </button>
                             <span class="${chCount > 0 ? 'cew-amber-saved' : 'text-[10px] font-bold text-slate-400'} shrink-0">${_esc(chText)}</span>
@@ -34494,7 +34722,7 @@
                     footerEl.innerHTML = `
                         <div class="flex items-center justify-between gap-2 text-[11px]">
                             <button type="button" id="cew-mylayouts-toggle" class="flex items-center gap-1 font-extrabold truncate text-left cursor-pointer hover:underline ${hasNamed ? 'text-slate-200' : 'text-slate-400'}" title="Open My Layouts">
-                                <span class="truncate">${_esc(hasNamed ? baseInfo.name : 'Unsaved layout')}</span>
+                                <span class="truncate">${_esc(hasNamed ? baseInfo.name : (baseInfo.displayLabel || 'Unsaved layout'))}</span>
                                 <span class="text-[10px] text-cyan-400 shrink-0">${cewState.myLayoutsOpen ? '&#9652;' : '&#9662;'} Layouts</span>
                             </button>
                             <span class="${chCount > 0 ? 'cew-amber-saved' : 'text-[10px] font-bold text-slate-400'} shrink-0">${_esc(chText)}</span>
@@ -35288,7 +35516,8 @@
                 ? window.LayoutStore.getActiveProfileMeta()
                 : { name: '', snapshot: '' };
             const activeName = meta && meta.name ? String(meta.name) : '';
-            if (nameEl) nameEl.textContent = activeName || 'Unsaved layout';
+            const fallbackLbl = (meta && meta.label) ? String(meta.label) : 'Unsaved layout';
+            if (nameEl) nameEl.textContent = activeName || fallbackLbl;
             if (badgeEl) {
                 badgeEl.textContent = getW('profiles_changed_badge', 'Changed since saved');
                 let changed = false;
@@ -35583,7 +35812,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.03',
+                appVersion: 'v10.44.04',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35593,7 +35822,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.03.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.04.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35617,7 +35846,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.03',
+                appVersion: 'v10.44.04',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35626,7 +35855,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.03.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.04.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46980,7 +47209,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.03';
+            const APP_VERSION = 'v10.44.04';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -47290,7 +47519,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.03';
+            const APP_VERSION = 'v10.44.04';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -49422,7 +49651,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.03 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.04 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -50091,7 +50320,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.03',
+                version: 'v10.44.04',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -50168,7 +50397,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.03';
+            const APP_VERSION = 'v10.44.04';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
