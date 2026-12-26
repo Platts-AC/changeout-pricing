@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.43.00 · 2026-12-26 11:36 | Prompts no. 73 Stage 1: Every Badge Is Its Own Piece -->
+<!-- Changeout Lookup v10.44.00 · 2026-12-26 11:54 | Prompts no. 73 Stage 2: Phone Edit Window Without Hunting -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.43.00</title>
+    <title>Changeout Lookup v10.44.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2676,6 +2676,195 @@
             border-color: #075985 !important;
             color: #ffffff !important;
         }
+        /* ===== Prompts no. 73 Stage 2: Phone Edit Window Without Hunting (Items 10a-10e) ===== */
+        #card-edit-window .cew-body-wrap {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #card-edit-window.cew-mini .cew-body-wrap {
+            overflow: visible;
+        }
+        #card-edit-window .cew-body-wrap > #cew-body {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+        #card-edit-window .cew-scroll-cue {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.16s ease;
+            z-index: 4;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            color: #7dd3fc;
+        }
+        #card-edit-window .cew-scroll-cue.is-visible {
+            opacity: 1;
+        }
+        #card-edit-window .cew-scroll-cue-top {
+            top: 0;
+            align-items: flex-start;
+            padding-top: 2px;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.96) 20%, rgba(15, 23, 42, 0));
+        }
+        #card-edit-window .cew-scroll-cue-bot {
+            bottom: 0;
+            align-items: flex-end;
+            padding-bottom: 2px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.96) 20%, rgba(15, 23, 42, 0));
+        }
+        body.light-theme #card-edit-window .cew-scroll-cue {
+            color: #0369a1;
+        }
+        body.light-theme #card-edit-window .cew-scroll-cue-top {
+            background: linear-gradient(to bottom, rgba(248, 250, 252, 0.98) 20%, rgba(248, 250, 252, 0));
+        }
+        body.light-theme #card-edit-window .cew-scroll-cue-bot {
+            background: linear-gradient(to top, rgba(248, 250, 252, 0.98) 20%, rgba(248, 250, 252, 0));
+        }
+        /* Compact fixed rows on phone so >= 260px stays for #cew-body on 390x844 (10a) */
+        #card-edit-window.cew-pickers-compact .cew-header {
+            padding: 3px 8px;
+            min-height: 30px;
+        }
+        #card-edit-window.cew-pickers-compact #cew-frozen-pickers {
+            padding: 3px 7px;
+            gap: 2px;
+        }
+        #card-edit-window.cew-pickers-compact #cew-frozen-pickers .cew-seg-btn {
+            padding: 2px 4px;
+            font-size: 10px;
+            line-height: 1.15;
+        }
+        #card-edit-window.cew-pickers-compact #cew-footer {
+            padding: 4px 8px;
+            gap: 3px;
+        }
+        #card-edit-window.cew-pickers-compact #cew-footer .cew-foot-btn {
+            padding: 3px 7px;
+            font-size: 10px;
+        }
+        /* Collapsible Contents groups (10b & 10e) */
+        #card-edit-window .cew-grp {
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.55);
+            overflow: hidden;
+        }
+        #card-edit-window .cew-grp.is-changed {
+            border-color: rgba(245, 158, 11, 0.55);
+        }
+        #card-edit-window .cew-grp-hdr {
+            width: 100%;
+            min-height: 34px;
+            padding: 6px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.72);
+            color: #f1f5f9;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: left;
+            border: 0;
+            transition: background 0.12s;
+        }
+        #card-edit-window .cew-grp-hdr:hover {
+            background: rgba(51, 65, 85, 0.85);
+        }
+        #card-edit-window .cew-grp.is-open > .cew-grp-hdr {
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            background: rgba(14, 116, 144, 0.24);
+        }
+        #card-edit-window .cew-grp-name {
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            font-size: 10.5px;
+            color: #e2e8f0;
+            flex-shrink: 0;
+        }
+        #card-edit-window .cew-grp-summary {
+            margin-left: auto;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            truncate: ellipsis;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #card-edit-window .cew-grp.is-changed .cew-grp-summary {
+            color: #fbbf24;
+        }
+        #card-edit-window .cew-grp-chev {
+            font-size: 11px;
+            color: #94a3b8;
+            flex-shrink: 0;
+            width: 12px;
+            text-align: center;
+        }
+        #card-edit-window .cew-grp-body {
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        #card-edit-window .cew-grp:not(.is-open) > .cew-grp-body {
+            display: none;
+        }
+        body.light-theme #card-edit-window .cew-grp {
+            background: #ffffff;
+            border-color: #cbd5e1;
+        }
+        body.light-theme #card-edit-window .cew-grp.is-changed {
+            border-color: #d97706;
+        }
+        body.light-theme #card-edit-window .cew-grp-hdr {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        body.light-theme #card-edit-window .cew-grp-hdr:hover {
+            background: #e2e8f0;
+        }
+        body.light-theme #card-edit-window .cew-grp.is-open > .cew-grp-hdr {
+            background: #e0f2fe;
+            border-bottom-color: #bae6fd;
+        }
+        body.light-theme #card-edit-window .cew-grp-name {
+            color: #0f172a;
+        }
+        body.light-theme #card-edit-window .cew-grp-summary {
+            color: #475569;
+        }
+        body.light-theme #card-edit-window .cew-grp-chev {
+            color: #334155;
+        }
+        body.light-theme #card-edit-window .cew-grp.is-changed .cew-grp-summary {
+            color: #b45309;
+        }
+        /* Finger-sized touch targets (>= 32px) inside #cew-body (10e) */
+        #card-edit-window.cew-pickers-compact #cew-body .cew-step-btn,
+        #card-edit-window.cew-pickers-compact #cew-body .cew-num-input,
+        #card-edit-window.cew-pickers-compact #cew-body .cew-seg-btn,
+        #card-edit-window.cew-pickers-compact #cew-body .cew-badge-pill,
+        #card-edit-window.cew-pickers-compact #cew-body .cew-arrange-btn,
+        #card-edit-window.cew-pickers-compact #cew-body select,
+        #card-edit-window.cew-pickers-compact #cew-body input[type="text"] {
+            min-height: 32px;
+        }
 </style>
 </head>
 
@@ -2707,7 +2896,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.43.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -2981,7 +3170,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.43.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -10905,7 +11094,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.43.00',
+                appVersion: 'v10.44.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11099,7 +11288,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.43.00_${stamp}.json`;
+                `platts_config_v10.44.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -28444,9 +28633,25 @@
                 divideCount: 2,      // unlimited (Prompts no. 71 Item 1)
                 gridLinesOn: _initGridLines, // ON by default, remembered (Item 4f)
                 moveToSource: null,  // { c, p, s } when 'Move to ...' tap mode is active (Item 4d)
-                pendingDrop: null    // { c, mode, targetCount, areaKeys, candidates, needDropCount } for Item 2c chooser
+                pendingDrop: null,   // { c, mode, targetCount, areaKeys, candidates, needDropCount } for Item 2c chooser
+                openGroup: 'text',   // 'text' | 'place' | 'label' | 'badges' | 'color' (phone accordion, no. 73 Stage 2)
+                desktopClosedGroups: {} // map of explicitly closed group ids on desktop
             };
             window._cardEditState = cewState;
+
+            function _getPrimaryGroupForTarget() {
+                if (cewState.target === 'badge') return 'badges';
+                if (cewState.target === 'label') return 'label';
+                return 'text';
+            }
+
+            function _syncOpenGroupToTarget() {
+                const g = _getPrimaryGroupForTarget();
+                cewState.openGroup = g;
+                if (cewState.desktopClosedGroups && cewState.desktopClosedGroups[g]) {
+                    delete cewState.desktopClosedGroups[g];
+                }
+            }
 
             function _esc(s) {
                 return String(s == null ? '' : s)
@@ -28803,12 +29008,12 @@
             function _computeFirstOpenRect(vw, vh, isPhone) {
                 const margin = 12;
                 const card1 = document.querySelector('#canvasGrid > div[data-source-row]');
-                const card1Bot = card1 ? Math.ceil(card1.getBoundingClientRect().bottom) : (isPhone ? Math.round(vh * 0.44) : 260);
+                const card1Bot = card1 ? Math.ceil(card1.getBoundingClientRect().bottom) : (isPhone ? Math.round(vh * 0.42) : 260);
                 if (isPhone) {
-                    const w = Math.min(350, vw - 12);
-                    const availBelow = vh - card1Bot - 16;
-                    const h = Math.max(220, Math.min(340, availBelow >= 220 ? availBelow : Math.round(vh * 0.44)));
-                    const top = Math.max(margin, Math.min(vh - h - 6, Math.max(card1Bot + 8, vh - h - 10)));
+                    const w = Math.min(366, vw - 10);
+                    const availBelow = vh - card1Bot - 14;
+                    const h = availBelow >= 220 ? Math.min(455, availBelow) : Math.max(220, Math.min(340, Math.round(vh * 0.40)));
+                    const top = Math.max(margin, Math.min(vh - h - 6, Math.max(card1Bot + 8, vh - h - 6)));
                     return { width: w, height: h, left: Math.round((vw - w) / 2), top: top };
                 }
                 const w = Math.min(326, vw - margin * 2);
@@ -28816,6 +29021,25 @@
                 const h = Math.max(250, Math.min(460, availBelow >= 250 ? availBelow : Math.round(vh * 0.48)));
                 const top = Math.max(card1Bot + 10, vh - h - margin);
                 return { width: w, height: h, left: margin, top: top };
+            }
+
+            // Prompts no. 73 Stage 2 Item 10c: Show subtle top/bottom fade + arrow when #cew-body can scroll further
+            function _updateScrollCues(win) {
+                const w = win || document.getElementById('card-edit-window');
+                if (!w) return;
+                const body = w.querySelector('#cew-body');
+                const topCue = w.querySelector('#cew-cue-top');
+                const botCue = w.querySelector('#cew-cue-bot');
+                if (!body || !topCue || !botCue) return;
+                if (cewState.sizeMode === 'small' || cewState.mini) {
+                    topCue.classList.remove('is-visible');
+                    botCue.classList.remove('is-visible');
+                    return;
+                }
+                const canUp = body.scrollTop > 4;
+                const canDown = (body.scrollTop + body.clientHeight) < (body.scrollHeight - 4);
+                topCue.classList.toggle('is-visible', canUp);
+                botCue.classList.toggle('is-visible', canDown);
             }
 
             // Prompts no. 70 Stage 3 Item 7d (I-157): On phone, ensure the Edit Window never covers the active card being edited
@@ -28872,7 +29096,7 @@
                 const maxH = Math.max(120, vh - margin * 2);
                 const mode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
 
-                let w = parseFloat(win.style.width) || (isPhone ? Math.min(340, maxW) : 326);
+                let w = parseFloat(win.style.width) || (isPhone ? Math.min(366, maxW) : 326);
                 if (mode === 'small') {
                     w = isPhone ? Math.min(300, maxW) : Math.min(280, maxW);
                 } else {
@@ -28881,7 +29105,7 @@
                 win.style.width = Math.round(w) + 'px';
 
                 if (mode !== 'small') {
-                    let h = parseFloat(win.style.height) || (isPhone ? Math.min(360, Math.round(vh * 0.52)) : Math.min(460, maxH));
+                    let h = parseFloat(win.style.height) || (isPhone ? Math.min(460, Math.round(vh * 0.55)) : Math.min(460, maxH));
                     h = Math.max(220, Math.min(maxH, h));
                     win.style.height = Math.round(h) + 'px';
                 } else {
@@ -28906,6 +29130,7 @@
                 }
                 win.style.left = Math.round(left) + 'px';
                 win.style.top = Math.round(top) + 'px';
+                _updateScrollCues(win);
             }
 
             function _saveGeom(win) {
@@ -28913,8 +29138,8 @@
                 const dev = _devKind();
                 const prev = window.LayoutStore.loadEditWindowGeom(dev) || {};
                 const mode = cewState.sizeMode || (cewState.mini ? 'small' : 'normal');
-                const normalW = Number(win.dataset.normW) || prev.normalWidth || prev.width || (dev === 'phone' ? 340 : 326);
-                const normalH = Number(win.dataset.normH) || prev.normalHeight || prev.height || (dev === 'phone' ? 340 : 460);
+                const normalW = Number(win.dataset.normW) || prev.normalWidth || prev.width || (dev === 'phone' ? 366 : 326);
+                const normalH = Number(win.dataset.normH) || prev.normalHeight || prev.height || (dev === 'phone' ? 440 : 460);
                 const curW = Math.round(parseFloat(win.style.width) || normalW);
                 const curH = Math.round(parseFloat(win.style.height) || normalH);
                 const geom = {
@@ -28953,8 +29178,8 @@
                     win.style.width = Math.round(bigW) + 'px';
                     win.style.height = Math.round(bigH) + 'px';
                 } else if (nextMode === 'normal') {
-                    const nw = Number(win.dataset.normW) || (isPhone ? Math.min(350, vw - 12) : 326);
-                    const nh = Number(win.dataset.normH) || (isPhone ? Math.min(340, Math.round(vh * 0.46)) : 460);
+                    const nw = Number(win.dataset.normW) || (isPhone ? Math.min(366, vw - 10) : 326);
+                    const nh = Number(win.dataset.normH) || (isPhone ? Math.min(460, Math.round(vh * 0.55)) : 460);
                     win.style.width = Math.round(nw) + 'px';
                     win.style.height = Math.round(nh) + 'px';
                 }
@@ -28974,8 +29199,8 @@
                     ? window.LayoutStore.loadEditWindowGeom(dev)
                     : null;
                 if (saved && typeof saved === 'object') {
-                    const normW = Number(saved.normalWidth || saved.width) || (isPhone ? Math.min(350, vw - 12) : 326);
-                    const normH = Number(saved.normalHeight || saved.height) || (isPhone ? Math.min(340, Math.round(vh * 0.46)) : 460);
+                    const normW = Number(saved.normalWidth || saved.width) || (isPhone ? Math.min(366, vw - 10) : 326);
+                    const normH = Number(saved.normalHeight || saved.height) || (isPhone ? Math.min(460, Math.round(vh * 0.55)) : 460);
                     win.dataset.normW = String(Math.round(normW));
                     win.dataset.normH = String(Math.round(normH));
                     if (Number.isFinite(Number(saved.left))) win.style.left = Number(saved.left) + 'px';
@@ -28993,7 +29218,7 @@
                         win.style.height = Math.round(normH) + 'px';
                     }
                 } else {
-                    // Item 5a: First time opening — use free space (bottom-left below first card), never covering Card 1 or Price column!
+                    // Item 5a: First time opening — use free space (below first card), never covering Card 1 or Price column!
                     const defR = _computeFirstOpenRect(vw, vh, isPhone);
                     win.dataset.normW = String(Math.round(defR.width));
                     win.dataset.normH = String(Math.round(defR.height));
@@ -29030,7 +29255,11 @@
                         </div>
                     </div>
                     <div id="cew-frozen-pickers"></div>
-                    <div class="cew-body" id="cew-body"></div>
+                    <div class="cew-body-wrap">
+                        <div class="cew-scroll-cue cew-scroll-cue-top" id="cew-cue-top" aria-hidden="true"><span>&#9650; More above</span></div>
+                        <div class="cew-body" id="cew-body"></div>
+                        <div class="cew-scroll-cue cew-scroll-cue-bot" id="cew-cue-bot" aria-hidden="true"><span>&#9660; More below</span></div>
+                    </div>
                     <div id="cew-mylayouts-drawer" class="hidden">
                         <div id="my-layouts-section" class="space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
@@ -29193,6 +29422,7 @@
                 const bodyEl = win.querySelector('#cew-body');
                 bodyEl.addEventListener('scroll', () => {
                     cewState.scrollTop = bodyEl.scrollTop;
+                    _updateScrollCues(win);
                 });
 
                 return win;
@@ -32103,6 +32333,12 @@
                         cewState.target = hitPiece;
                     }
                     // else: empty spot of a different box -> keep cewState.target as it was!
+                    if (hitPiece || sameBoxAlreadyPicked) {
+                        _syncOpenGroupToTarget();
+                    }
+                }
+                if (tappedIsEmpty && !cewState.multi && !isHeader) {
+                    cewState.openGroup = 'text';
                 }
 
                 window.syncCardEditSelectionHighlights();
@@ -33411,9 +33647,40 @@
                         `;
                     }
 
-                    // Prompts no. 73 Stage 1: Per-badge settings panel (at the very top when a badge is picked!)
+                    // Prompts no. 73 Stage 1 & Stage 2 (10b & 10e): Collapsible groups — Text, Place, Label, Badges, Color
+                    const isPhoneWin = (dev === 'phone');
+                    const primaryGrp = _getPrimaryGroupForTarget();
+                    const validGrps = ['text', 'place', 'label'];
+                    if (availBadges.length > 0) validGrps.push('badges');
+                    if (cewState.target !== 'header') validGrps.push('color');
+                    if (!validGrps.includes(cewState.openGroup)) {
+                        cewState.openGroup = validGrps.includes(primaryGrp) ? primaryGrp : 'text';
+                    }
+                    const _isGrpOpen = (gid) => isPhoneWin
+                        ? (cewState.openGroup === gid)
+                        : !(cewState.desktopClosedGroups && cewState.desktopClosedGroups[gid]);
+
+                    const _renderCewGroup = (gid, title, summary, changed, innerHtml) => {
+                        const isOpen = _isGrpOpen(gid);
+                        return `
+                            <div class="cew-grp ${isOpen ? 'is-open' : ''} ${changed ? 'is-changed' : ''}" data-cew-group="${gid}">
+                                <button type="button" class="cew-grp-hdr" data-cew-grp-toggle="${gid}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                                    <span class="cew-grp-name">${_esc(title)}</span>
+                                    <span class="cew-grp-summary">${_esc(summary)}</span>
+                                    <span class="cew-grp-chev" aria-hidden="true">${isOpen ? '&#9662;' : '&#9656;'}</span>
+                                </button>
+                                <div class="cew-grp-body">${innerHtml}</div>
+                            </div>
+                        `;
+                    };
+
+                    // Build Badges group content (whenever the picked box can have badges)
+                    let badgeGroupHtml = '';
                     let badgePanelHtml = '';
-                    if (cewState.target === 'badge' && availBadges.length > 0) {
+                    let badgeGrpChanged = false;
+                    let badgeGrpSummary = '';
+                    let seriesSizeInBadges = false;
+                    if (availBadges.length > 0) {
                         const bKind = availBadges.includes(cewState.badgeKind) ? cewState.badgeKind : availBadges[0];
                         cewState.badgeKind = bKind;
                         const bMeta = window.BADGE_META[bKind] || { label: bKind, shortLabel: bKind, hasSize: true, hasPlace: true, hasLines: true };
@@ -33427,6 +33694,19 @@
                         const bCurN = bCfg.nudge || { x: 0, y: 0 };
                         const bBasN = (basCfg && basCfg.nudge) ? basCfg.nudge : { x: 0, y: 0 };
                         const bNudgeChanged = !!(basCfg && (bCurN.x !== bBasN.x || bCurN.y !== bBasN.y));
+                        badgeGrpChanged = availBadges.some(ak => {
+                            const am = window.BADGE_META[ak];
+                            const ac = window.getBadgeCfg(ak, dev, appState);
+                            const ab = baseSt ? window.getBadgeCfg(ak, dev, baseSt) : null;
+                            if (!am || !ac || !ab) return false;
+                            if (!!ac.show !== !!ab.show) return true;
+                            if (am.hasSize && Math.abs((Number(ac.sizePx) || 0) - (Number(ab.sizePx) || 0)) > 0.05) return true;
+                            if (am.hasPlace && ac.place !== ab.place) return true;
+                            if (am.hasLines && ac.lines !== ab.lines) return true;
+                            const an = ac.nudge || { x: 0, y: 0 }, bn = ab.nudge || { x: 0, y: 0 };
+                            return an.x !== bn.x || an.y !== bn.y;
+                        });
+                        badgeGrpSummary = `${bMeta.shortLabel} · ${bCfg.show ? (bMeta.hasSize ? `${bCfg.sizePx} px` : 'On') : 'Hidden'}`;
 
                         const placeNames = { above: 'Above', below: 'Below', left: 'Left', right: 'Right' };
                         const linesNames = { one: 'One line', two: 'Two lines', auto: 'Automatic' };
@@ -33446,7 +33726,8 @@
                         }).join('');
 
                         const bNote = _getBadgeShrinkOrOverflowNote(bKind, bCfg);
-                        const bNudgePadHtml = (typeof window.renderNudgePad === 'function')
+                        const showBadgeNudgeHere = (cewState.target === 'badge');
+                        const bNudgePadHtml = (showBadgeNudgeHere && typeof window.renderNudgePad === 'function')
                             ? window.renderNudgePad({
                                 label: bMeta.shortLabel + ' nudge',
                                 x: bCurN.x, y: bCurN.y, unit: 'px', coarse: 5,
@@ -33454,6 +33735,9 @@
                                 attrs: dir => 'data-cew-nudge-dir="' + dir + '"'
                             })
                             : '';
+
+                        // For seriesTier on phone when Badges is open, embed Value Text size controls right inside Badges (so no duplicate #cew-inp-font in DOM!)
+                        seriesSizeInBadges = (!bMeta.hasSize && isPhoneWin && _isGrpOpen('badges'));
 
                         badgePanelHtml = `
                             <div class="flex flex-col gap-2" data-cew-badge-panel="${bKind}">
@@ -33498,7 +33782,7 @@
                                         <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="5">+5</button>
                                     </div>
                                     ${bNote ? `<div data-cew-badge-note="${bNote.kind}" class="text-[11px] font-bold text-amber-400 text-center">${_esc(bNote.text)}</div>` : ''}
-                                </div>` : sizeSectionHtml}
+                                </div>` : (seriesSizeInBadges ? sizeSectionHtml : `<div class="text-[10px] text-slate-400 px-1">Text size follows this box's Value size (in Text).</div>`)}
 
                                 ${bMeta.hasPlace ? `
                                 <div class="cew-card-sec">
@@ -33528,71 +33812,93 @@
                                     </div>
                                 </div>` : ''}
 
+                                ${showBadgeNudgeHere ? `
                                 <div class="cew-card-sec" id="cew-badge-nudge-host">
                                     ${bNudgeChanged ? `<div class="flex items-center justify-between mb-1">${_amberBadge('badgeNudge', `${bWord} ${window.formatNudgePlain(bBasN.x, bBasN.y)}`)}${_dotBtn('badgeNudge', true, 'Back to saved nudge')}</div>` : ''}
                                     ${bNudgePadHtml}
-                                </div>
+                                </div>` : ''}
                             </div>
                         `;
+                        badgeGroupHtml = _renderCewGroup('badges', 'Badges', badgeGrpSummary, badgeGrpChanged, badgePanelHtml);
                     }
 
-                    const isBadgeTarget = cewState.target === 'badge' && !!badgePanelHtml;
-                    html += `
-                        <div class="flex flex-col gap-2" data-cew-panel="contents">
-                            ${firstBaseHit.isNew ? `<div class="flex items-center justify-between px-1">${_amberBadge('newBox', 'new')}</div>` : ''}
-                            ${isBadgeTarget ? badgePanelHtml : `
-                            ${sizeSectionHtml}
-
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="cew-sec-lbl">Where it sits</span>
-                                    <div class="flex items-center gap-1">
-                                        ${spotChanged ? _amberBadge('spot', spotAmberText) : ''}
-                                        ${spotChanged ? _dotBtn('spot', true, `Back to ${bWord} ${(subs.length === 1 && savedSpot) ? _getSpotLabelShort(savedSpot) : 'spots'}`) : ''}
-                                        ${otherSpot ? `<span class="text-[10px] text-slate-400">${otherTag} = ${otherPart === 'label' ? 'Label' : 'Value'} (tap to swap)</span>` : ''}
-                                    </div>
-                                </div>
-                                <div class="cew-spot-grid" role="group" aria-label="Where it sits (9 spots)">
-                                    ${spotGridHtml}
+                    // Build Text group (Text/Logo size + Shows field)
+                    const textSummary = isLogoSizeMode
+                        ? (() => {
+                            const ul = _uniformOrMixed(subs.map(({ c, p, s, sub }) => _getSubLogoPct(sub, dev, `${c}:${p}:${s}`)));
+                            return ul.mixed ? 'Mixed' : `${ul.value}%`;
+                        })()
+                        : (uFs.mixed ? 'Mixed' : `${_fmtHalf(uFs.value)} px`);
+                    const textChanged = fsChanged || showsChanged;
+                    const textInnerHtml = `
+                        ${seriesSizeInBadges ? '' : sizeSectionHtml}
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="cew-sec-lbl">Shows</span>
+                                <div class="flex items-center gap-1">
+                                    ${showsChanged ? _amberBadge('shows', showsAmberText) : ''}
+                                    ${showsChanged ? _dotBtn('shows', true, 'Back to saved field') : ''}
                                 </div>
                             </div>
-
-                            <div class="cew-card-sec" id="cew-nudge-host">
-                                ${nudgeChanged ? `<div class="flex items-center justify-between mb-1">${_amberBadge('nudge', nudgeAmberText)}${_dotBtn('nudge', true, 'Back to saved nudge')}</div>` : ''}
-                                ${nudgePadHtml}
-                            </div>`}
-
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="cew-sec-lbl">Label</span>
-                                        ${lblOnChanged ? _amberBadge('lblOn', lblOnAmberText) : ''}
-                                        ${lblOnChanged ? _dotBtn('lblOn', true, 'Back to saved Label on/off') : ''}
-                                    </div>
-                                    <div class="cew-seg" style="width: 112px;">
-                                        <button type="button" class="cew-seg-btn ${anyLblOn ? 'is-active' : ''}" data-cew-lblon="1">On</button>
-                                        <button type="button" class="cew-seg-btn ${!anyLblOn ? 'is-active' : ''}" data-cew-lblon="0">Off</button>
-                                    </div>
-                                </div>
-                                ${lblWordsChanged ? `<div class="flex items-center justify-between gap-1">${_amberBadge('lblWords', lblWordsAmberText)}${_dotBtn('lblWords', true, 'Back to saved label words')}</div>` : ''}
-                                <input type="text" id="cew-inp-lblwords" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100" value="${uLblWords.mixed ? '' : _esc(uLblWords.value)}" placeholder="${uLblWords.mixed ? 'Mixed words' : 'Own words'}" aria-label="Label words">
-                            </div>
-
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Shows</span>
-                                    <div class="flex items-center gap-1">
-                                        ${showsChanged ? _amberBadge('shows', showsAmberText) : ''}
-                                        ${showsChanged ? _dotBtn('shows', true, 'Back to saved field') : ''}
-                                    </div>
-                                </div>
-                                <select id="cew-sel-shows" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100 cursor-pointer" aria-label="Shows field">
-                                    ${fieldOptionsHtml}
-                                </select>
-                            </div>
+                            <select id="cew-sel-shows" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100 cursor-pointer" aria-label="Shows field">
+                                ${fieldOptionsHtml}
+                            </select>
+                        </div>
                     `;
+                    const textGroupHtml = _renderCewGroup('text', 'Text', textSummary, textChanged, textInnerHtml);
 
-                    if (cewState.target === 'value' || cewState.target === 'label') {
+                    // Build Place group (9-spot grid + Value/Label/Header nudge pad when not targeting badge)
+                    const placeSummary = uSpot.mixed ? 'Mixed' : _getSpotLabelShort(uSpot.value);
+                    const placeChanged = spotChanged || (cewState.target !== 'badge' && nudgeChanged);
+                    const placeInnerHtml = `
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="cew-sec-lbl">Where it sits</span>
+                                <div class="flex items-center gap-1">
+                                    ${spotChanged ? _amberBadge('spot', spotAmberText) : ''}
+                                    ${spotChanged ? _dotBtn('spot', true, `Back to ${bWord} ${(subs.length === 1 && savedSpot) ? _getSpotLabelShort(savedSpot) : 'spots'}`) : ''}
+                                    ${otherSpot ? `<span class="text-[10px] text-slate-400">${otherTag} = ${otherPart === 'label' ? 'Label' : 'Value'} (tap to swap)</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="cew-spot-grid" role="group" aria-label="Where it sits (9 spots)">
+                                ${spotGridHtml}
+                            </div>
+                        </div>
+                        ${cewState.target !== 'badge' ? `
+                        <div class="cew-card-sec" id="cew-nudge-host">
+                            ${nudgeChanged ? `<div class="flex items-center justify-between mb-1">${_amberBadge('nudge', nudgeAmberText)}${_dotBtn('nudge', true, 'Back to saved nudge')}</div>` : ''}
+                            ${nudgePadHtml}
+                        </div>` : ''}
+                    `;
+                    const placeGroupHtml = _renderCewGroup('place', 'Place', placeSummary, placeChanged, placeInnerHtml);
+
+                    // Build Label group (Label On/Off + Label words)
+                    const lblSummary = anyLblOn
+                        ? (uLblWords.mixed ? 'On' : (uLblWords.value ? `On · ${String(uLblWords.value).slice(0, 14)}` : 'On'))
+                        : 'Off';
+                    const lblGroupChanged = lblOnChanged || lblWordsChanged;
+                    const lblInnerHtml = `
+                        <div class="cew-card-sec">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="cew-sec-lbl">Label</span>
+                                    ${lblOnChanged ? _amberBadge('lblOn', lblOnAmberText) : ''}
+                                    ${lblOnChanged ? _dotBtn('lblOn', true, 'Back to saved Label on/off') : ''}
+                                </div>
+                                <div class="cew-seg" style="width: 112px;">
+                                    <button type="button" class="cew-seg-btn ${anyLblOn ? 'is-active' : ''}" data-cew-lblon="1">On</button>
+                                    <button type="button" class="cew-seg-btn ${!anyLblOn ? 'is-active' : ''}" data-cew-lblon="0">Off</button>
+                                </div>
+                            </div>
+                            ${lblWordsChanged ? `<div class="flex items-center justify-between gap-1">${_amberBadge('lblWords', lblWordsAmberText)}${_dotBtn('lblWords', true, 'Back to saved label words')}</div>` : ''}
+                            <input type="text" id="cew-inp-lblwords" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100" value="${uLblWords.mixed ? '' : _esc(uLblWords.value)}" placeholder="${uLblWords.mixed ? 'Mixed words' : 'Own words'}" aria-label="Label words">
+                        </div>
+                    `;
+                    const labelGroupHtml = _renderCewGroup('label', 'Label', lblSummary, lblGroupChanged, lblInnerHtml);
+
+                    // Build Color group (Value or Label color)
+                    let colorGroupHtml = '';
+                    if (cewState.target !== 'header') {
                         const colorKey = cewState.target === 'label' ? 'labelColor' : 'valueColor';
                         const uCol = _uniformOrMixed(subs.map(({ sub }) => String((sub && sub[colorKey]) || '').toLowerCase()));
                         const curColHex = uCol.mixed ? '' : String(uCol.value || '');
@@ -33620,7 +33926,7 @@
                             ).join('') +
                             (uCol.mixed ? `<option value="__mixed__" selected disabled>Mixed colors</option>` : '');
 
-                        html += `
+                        const colorInnerHtml = `
                             <div class="cew-card-sec">
                                 <div class="flex items-center justify-between gap-1">
                                     <span class="cew-sec-lbl">${cewState.target === 'label' ? 'Label color' : 'Color'}</span>
@@ -33635,13 +33941,28 @@
                                 ${lowContrast ? `<div id="cew-color-contrast-warn" class="text-[11px] font-bold text-amber-400">Hard to read on this background (low contrast) — still saved.</div>` : ''}
                             </div>
                         `;
+                        colorGroupHtml = _renderCewGroup('color', 'Color', uCol.mixed ? 'Mixed' : colorNameOf(curColHex), colChanged, colorInnerHtml);
                     }
 
-                    if (cewState.scope === 'column') {
-                        html += _renderAttachColSection();
-                    }
+                    // Order groups: picked piece's group FIRST at the top, followed by the rest!
+                    const grpMap = {
+                        text: textGroupHtml,
+                        place: placeGroupHtml,
+                        label: labelGroupHtml,
+                        badges: badgeGroupHtml,
+                        color: colorGroupHtml
+                    };
+                    const baseOrder = ['text', 'place', 'label', 'badges', 'color'];
+                    const orderedIds = [primaryGrp].concat(baseOrder.filter(id => id !== primaryGrp));
+                    const groupsHtml = orderedIds.map(id => grpMap[id] || '').filter(Boolean).join('');
 
-                    html += `</div>`;
+                    html += `
+                        <div class="flex flex-col gap-1.5" data-cew-panel="contents">
+                            ${firstBaseHit.isNew ? `<div class="flex items-center justify-between px-1">${_amberBadge('newBox', 'new')}</div>` : ''}
+                            ${groupsHtml}
+                            ${cewState.scope === 'column' ? _renderAttachColSection() : ''}
+                        </div>
+                    `;
                 }
 
                 if (cewState._inRefresh) return;
@@ -33714,9 +34035,10 @@
                             const next = btn.getAttribute('data-cew-target');
                             if (!next || next === cewState.target) return;
                             cewState.target = next;
-                            cewState.activeMiniKey = 'fontSize';
+                            cewState.activeMiniKey = next === 'badge' ? 'badgeSize' : 'fontSize';
+                            _syncOpenGroupToTarget();
                             window.syncCardEditSelectionHighlights();
-                            window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                            window.refreshCardEditWindowUI({ preserveScrollTop: 0 });
                         });
                     });
                 }
@@ -34028,13 +34350,34 @@
                     });
                 });
 
+                body.querySelectorAll('[data-cew-grp-toggle]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const gid = btn.getAttribute('data-cew-grp-toggle');
+                        if (!gid) return;
+                        if (dev === 'phone') {
+                            cewState.openGroup = gid;
+                            if (gid === 'badges' && availBadges.length > 0 && cewState.target !== 'badge') {
+                                cewState.target = 'badge';
+                                window.syncCardEditSelectionHighlights();
+                            }
+                            window.refreshCardEditWindowUI({ preserveScrollTop: 0 });
+                        } else {
+                            if (!cewState.desktopClosedGroups) cewState.desktopClosedGroups = {};
+                            if (cewState.desktopClosedGroups[gid]) delete cewState.desktopClosedGroups[gid];
+                            else cewState.desktopClosedGroups[gid] = true;
+                            window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                        }
+                    });
+                });
+
                 body.querySelectorAll('[data-cew-spot]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const sp = btn.getAttribute('data-cew-spot');
                         if (!sp) return;
                         _pushUndoSnapshot();
+                        const spotTarget = cewState.target === 'badge' ? 'value' : cewState.target;
                         _getTargetSubs().forEach(({ col, sub }) => {
-                            window.applySubSpotWithSwap(col, sub, cewState.target, sp, dev);
+                            window.applySubSpotWithSwap(col, sub, spotTarget, sp, dev);
                         });
                         _commitLayoutChange();
                     });
@@ -34126,6 +34469,8 @@
                 body.scrollTop = savedScroll;
                 cewState.scrollTop = body.scrollTop;
                 _clampEditWindowToViewport(win);
+                _updateScrollCues(win);
+                requestAnimationFrame(() => _updateScrollCues(win));
             };
 
             window.setCardEditMode = function (on) {
@@ -34727,7 +35072,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.43.00',
+                appVersion: 'v10.44.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -34737,7 +35082,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.43.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -34761,7 +35106,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.43.00',
+                appVersion: 'v10.44.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -34770,7 +35115,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.43.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46124,7 +46469,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.43.00';
+            const APP_VERSION = 'v10.44.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -46434,7 +46779,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.43.00';
+            const APP_VERSION = 'v10.44.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -48566,7 +48911,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.43.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49235,7 +49580,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.43.00',
+                version: 'v10.44.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -49312,7 +49657,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.43.00';
+            const APP_VERSION = 'v10.44.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
