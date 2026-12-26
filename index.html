@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.02 · 2026-12-26 13:02 | Prompts no. 74 Repair: Same Picture as v10.42.02, Oceana Tag, Non-Price Phone Fit, Vertical Badges, Phone Shrink Note -->
+<!-- Changeout Lookup v10.44.03 · 2026-12-26 13:34 | Prompts no. 75 Repair: Stack Height & Width Unified Recursive Edge-Sharing -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.02</title>
+    <title>Changeout Lookup v10.44.03</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2940,7 +2940,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.02</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.03</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3214,7 +3214,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.02</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.03</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11140,7 +11140,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.02',
+                appVersion: 'v10.44.03',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11334,7 +11334,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.02_${stamp}.json`;
+                `platts_config_v10.44.03_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -22894,110 +22894,250 @@
                 return { ok: true, p: loc.p, s: loc.s, count: n, mode, idMap: compiled.idMap, maxCount: ev.maxCount };
             }
 
-            // Item 2e: Side-only Stack height info & mutators (never moves the other side!)
-            function getSideHeightInfo(col, p, s) {
-                const info = toRects(col);
-                const R = info.rects.find(r => r.p === p && r.s === s);
-                if (!R) return null;
-                const side = getSideGroup(info.rects, R);
-                const y0 = side[0].y0;
-                const y1 = side[side.length - 1].y1;
-                const sideH = Math.max(0.1, y1 - y0);
-                const rawPcts = side.map(r => ((r.y1 - r.y0) / sideH) * 100);
-                const pickedIdx = side.findIndex(r => r.p === p && r.s === s);
+            // Prompts no. 75 (I-177): Unified recursive band-slicer for BOTH Height and Width.
+            // Rule: a box moves its whole edge together with every box sharing that edge; what it gains,
+            // neighbors on the other side lose. A side moves on its own iff none of its interior edges
+            // is shared with a box beside it. Never a hole, never an overlap; row height & column width stay 100%.
+            function _sliceMembersLabel(members, fallback) {
+                const seen = [];
+                const sorted = members.slice().sort((a, b) => (Math.abs(a.y0 - b.y0) > EPS ? a.y0 - b.y0 : a.x0 - b.x0));
+                for (let i = 0; i < sorted.length; i++) {
+                    const sb = sorted[i].sub;
+                    const raw = String((sb && (sb.label || (sb.mapping && sb.mapping !== 'unmapped' ? sb.mapping : ''))) || '').trim();
+                    if (raw) seen.push(raw);
+                }
+                return seen.length ? seen.join(' + ') : fallback;
+            }
+
+            function _computeHeightSlices(allRects, R, regX0, regX1, regY0, regY1, opts, depth) {
+                const d = depth || 0;
+                const regRects = allRects.filter(r =>
+                    r.x0 >= regX0 - EPS && r.x1 <= regX1 + EPS &&
+                    r.y0 >= regY0 - EPS && r.y1 <= regY1 + EPS
+                );
+                // 1) Expand horizontal band [bx0, bx1] starting from [R.x0, R.x1] over rects in regRects that:
+                //    (a) strictly horizontally overlap (bx0, bx1), OR
+                //    (b) share an interior horizontal edge (regY0 < y < regY1) with any rect in the band.
+                let bx0 = R.x0, bx1 = R.x1;
+                let grown = true;
+                while (grown) {
+                    grown = false;
+                    const inBand = regRects.filter(b => b.x0 >= bx0 - EPS && b.x1 <= bx1 + EPS);
+                    const interiorYs = [];
+                    for (let i = 0; i < inBand.length; i++) {
+                        if (inBand[i].y0 > regY0 + EPS && inBand[i].y0 < regY1 - EPS) interiorYs.push(inBand[i].y0);
+                        if (inBand[i].y1 > regY0 + EPS && inBand[i].y1 < regY1 - EPS) interiorYs.push(inBand[i].y1);
+                    }
+                    for (let i = 0; i < regRects.length; i++) {
+                        const b = regRects[i];
+                        const hOv = (Math.min(b.x1, bx1) - Math.max(b.x0, bx0)) > EPS;
+                        let sharedEdge = false;
+                        if (!hOv && interiorYs.length) {
+                            for (let yi = 0; yi < interiorYs.length; yi++) {
+                                const yy = interiorYs[yi];
+                                if (Math.abs(b.y0 - yy) <= EPS || Math.abs(b.y1 - yy) <= EPS) {
+                                    sharedEdge = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (hOv || sharedEdge) {
+                            if (b.x0 < bx0 - EPS) { bx0 = b.x0; grown = true; }
+                            if (b.x1 > bx1 + EPS) { bx1 = b.x1; grown = true; }
+                        }
+                    }
+                }
+                const bandRects = regRects.filter(b => b.x0 >= bx0 - EPS && b.x1 <= bx1 + EPS);
+
+                // 2) Full-band horizontal cuts (regY0 < y < regY1) that NO rect in bandRects strictly crosses
+                const candY = [regY0, regY1];
+                bandRects.forEach(b => { candY.push(b.y0, b.y1); });
+                const uniqueY = _snapCuts(candY, 0.45);
+                const fullCuts = [regY0];
+                for (let i = 1; i < uniqueY.length - 1; i++) {
+                    const y = uniqueY[i];
+                    if (y <= regY0 + EPS || y >= regY1 - EPS) continue;
+                    const crossed = bandRects.some(b => b.y0 < y - EPS && b.y1 > y + EPS);
+                    if (!crossed) fullCuts.push(y);
+                }
+                fullCuts.push(regY1);
+
+                // 3) Find slice [sliceY0, sliceY1] containing R
+                let sliceIdx = 0;
+                for (let k = 0; k < fullCuts.length - 1; k++) {
+                    if (R.y0 >= fullCuts[k] - EPS && R.y1 <= fullCuts[k + 1] + EPS) {
+                        sliceIdx = k;
+                        break;
+                    }
+                }
+                const sliceY0 = fullCuts[sliceIdx];
+                const sliceY1 = fullCuts[sliceIdx + 1];
+                const spansFullSlice = Math.abs(R.y0 - sliceY0) <= EPS && Math.abs(R.y1 - sliceY1) <= EPS;
+
+                // 4) If R sits strictly inside a slice (e.g. Divide only this box or right side of a joined box),
+                //    recurse into [bx0, bx1] x [sliceY0, sliceY1] unless pickedKeys already cover all sub-slices!
+                if (!spansFullSlice && d < 6) {
+                    const inner = _computeHeightSlices(allRects, R, bx0, bx1, sliceY0, sliceY1, opts, d + 1);
+                    if (inner && inner.slices.length > 1) {
+                        const pKeys = opts && opts.pickedKeys;
+                        const allInnerPicked = !!(pKeys && pKeys.size > 1 && inner.slices.every(sl => sl.members.some(m => pKeys.has(`${m.p}:${m.s}`))));
+                        if (!allInnerPicked) return inner;
+                    }
+                }
+
+                const spanH = Math.max(0.1, regY1 - regY0);
+                const slices = [];
+                for (let k = 0; k < fullCuts.length - 1; k++) {
+                    const sy0 = fullCuts[k], sy1 = fullCuts[k + 1];
+                    const members = bandRects.filter(b => b.y0 >= sy0 - EPS && b.y1 <= sy1 + EPS)
+                        .sort((a, b) => (Math.abs(a.y0 - b.y0) > EPS ? a.y0 - b.y0 : a.x0 - b.x0));
+                    const rep = members.find(m => m.p === R.p && m.s === R.s) || members[0];
+                    slices.push({
+                        idx: k,
+                        y0: sy0,
+                        y1: sy1,
+                        pct: ((sy1 - sy0) / spanH) * 100,
+                        members,
+                        rep,
+                        label: _sliceMembersLabel(members, `Stack ${k + 1}`)
+                    });
+                }
+                const multiSide = (bx0 > EPS || bx1 < 100 - EPS || regY0 > EPS || regY1 < 100 - EPS);
                 return {
-                    side,
-                    pickedIdx,
-                    y0, y1, sideH,
-                    rawPcts,
-                    multiSide: isMultiSide(info.rects, R),
-                    count: side.length
+                    bx0, bx1,
+                    y0: regY0,
+                    y1: regY1,
+                    sideH: spanH,
+                    slices,
+                    side: slices.map(sl => sl.rep).filter(Boolean),
+                    pickedIdx: sliceIdx,
+                    rawPcts: slices.map(sl => sl.pct),
+                    multiSide,
+                    isFullColumn: !multiSide,
+                    heading: multiSide ? 'Stack height (% of this side)' : 'Stack height (% of row)',
+                    count: slices.length,
+                    canStep: slices.length > 1
                 };
             }
 
+            // Item 2e + Prompts no. 75: Unified Stack height info & mutators (split stacks move together; true isolated sides move on their own!)
+            function getSideHeightInfo(col, p, s, opts) {
+                const info = toRects(col);
+                const R = info.rects.find(r => r.p === p && r.s === s);
+                if (!R) return null;
+                return _computeHeightSlices(info.rects, R, 0, 100, 0, 100, opts, 0);
+            }
+
             function changeSideHeight(col, p, s, val, isExact, opts) {
-                const hInfo = getSideHeightInfo(col, p, s);
-                if (!hInfo || hInfo.side.length <= 1 || hInfo.pickedIdx < 0) {
-                    return { ok: false, reason: 'Only 1 stack on this side' };
+                const hInfo = getSideHeightInfo(col, p, s, opts);
+                if (!hInfo || hInfo.slices.length <= 1 || hInfo.pickedIdx < 0) {
+                    return { ok: false, reason: hInfo && hInfo.multiSide ? 'This is the only stack on this side' : 'This is the only stack' };
                 }
                 const info = toRects(col);
-                const sideKeys = new Set(hInfo.side.map(r => `${r.p}:${r.s}`));
-                const pickedSet = (opts && opts.pickedKeys)
-                    ? new Set(hInfo.side.map((r, i) => opts.pickedKeys.has(`${r.p}:${r.s}`) ? i : -1).filter(i => i >= 0))
+                const targetR = info.rects.find(r => r.p === p && r.s === s);
+                const targetId = targetR && targetR.sub && targetR.sub.id;
+                const pickedSet = (opts && opts.pickedKeys && opts.pickedKeys.size)
+                    ? new Set(hInfo.slices.map((sl, i) => sl.members.some(m => opts.pickedKeys.has(`${m.p}:${m.s}`)) ? i : -1).filter(i => i >= 0))
                     : new Set([hInfo.pickedIdx]);
-                if (pickedSet.size === 0 || pickedSet.size >= hInfo.side.length) {
-                    return { ok: false, reason: 'All stacks on this side are picked' };
+                if (pickedSet.size === 0 || pickedSet.size >= hInfo.slices.length) {
+                    return { ok: false, reason: 'All stacks are picked' };
                 }
                 const nextPcts = _rebalanceShareArr(hInfo.rawPcts, pickedSet, val, isExact, 5);
-                let yCur = hInfo.y0;
-                const updatedSide = hInfo.side.map((r, idx) => {
-                    const yNext = (idx === hInfo.side.length - 1) ? hInfo.y1 : (yCur + hInfo.sideH * (nextPcts[idx] / 100));
-                    const out = { x0: r.x0, x1: r.x1, y0: yCur, y1: yNext, sub: r.sub };
-                    yCur = yNext;
-                    return out;
+                const newCuts = [hInfo.y0];
+                let yAcc = hInfo.y0;
+                for (let k = 0; k < nextPcts.length; k++) {
+                    yAcc = (k === nextPcts.length - 1) ? hInfo.y1 : (yAcc + hInfo.sideH * (nextPcts[k] / 100));
+                    newCuts.push(yAcc);
+                }
+                const nextRects = info.rects.map(r => {
+                    if (r.x0 < hInfo.bx0 - EPS || r.x1 > hInfo.bx1 + EPS || r.y0 < hInfo.y0 - EPS || r.y1 > hInfo.y1 + EPS) return r;
+                    let k = 0;
+                    for (let i = 0; i < hInfo.slices.length; i++) {
+                        if (r.y0 >= hInfo.slices[i].y0 - EPS && r.y1 <= hInfo.slices[i].y1 + EPS) { k = i; break; }
+                    }
+                    const oy0 = hInfo.slices[k].y0, oy1 = hInfo.slices[k].y1;
+                    const ny0 = newCuts[k], ny1 = newCuts[k + 1];
+                    const oSpan = Math.max(0.1, oy1 - oy0);
+                    const nSpan = ny1 - ny0;
+                    return {
+                        x0: r.x0, x1: r.x1,
+                        y0: ny0 + ((r.y0 - oy0) / oSpan) * nSpan,
+                        y1: ny0 + ((r.y1 - oy0) / oSpan) * nSpan,
+                        sub: r.sub
+                    };
                 });
-                const others = info.rects.filter(r => !sideKeys.has(`${r.p}:${r.s}`));
-                const targetId = hInfo.side[hInfo.pickedIdx].sub.id;
-                const compiled = fromRects(col, others.concat(updatedSide), opts);
+                const compiled = fromRects(col, nextRects, opts);
                 const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
                 return { ok: true, p: loc.p, s: loc.s, idMap: compiled.idMap };
             }
 
             function evenSideHeight(col, p, s, opts) {
-                const hInfo = getSideHeightInfo(col, p, s);
-                if (!hInfo || hInfo.side.length <= 1) return { ok: false };
+                const hInfo = getSideHeightInfo(col, p, s, opts);
+                if (!hInfo || hInfo.slices.length <= 1) return { ok: false };
                 const info = toRects(col);
-                const sideKeys = new Set(hInfo.side.map(r => `${r.p}:${r.s}`));
-                const n = hInfo.side.length;
-                const updatedSide = hInfo.side.map((r, idx) => ({
-                    x0: r.x0,
-                    x1: r.x1,
-                    y0: hInfo.y0 + hInfo.sideH * (idx / n),
-                    y1: (idx === n - 1) ? hInfo.y1 : (hInfo.y0 + hInfo.sideH * ((idx + 1) / n)),
-                    sub: r.sub
-                }));
-                const others = info.rects.filter(r => !sideKeys.has(`${r.p}:${r.s}`));
-                const targetId = hInfo.side[hInfo.pickedIdx] && hInfo.side[hInfo.pickedIdx].sub.id;
-                const compiled = fromRects(col, others.concat(updatedSide), opts);
+                const targetR = info.rects.find(r => r.p === p && r.s === s);
+                const targetId = targetR && targetR.sub && targetR.sub.id;
+                const n = hInfo.slices.length;
+                const newCuts = [hInfo.y0];
+                for (let k = 1; k < n; k++) newCuts.push(hInfo.y0 + hInfo.sideH * (k / n));
+                newCuts.push(hInfo.y1);
+                const nextRects = info.rects.map(r => {
+                    if (r.x0 < hInfo.bx0 - EPS || r.x1 > hInfo.bx1 + EPS || r.y0 < hInfo.y0 - EPS || r.y1 > hInfo.y1 + EPS) return r;
+                    let k = 0;
+                    for (let i = 0; i < n; i++) {
+                        if (r.y0 >= hInfo.slices[i].y0 - EPS && r.y1 <= hInfo.slices[i].y1 + EPS) { k = i; break; }
+                    }
+                    const oy0 = hInfo.slices[k].y0, oy1 = hInfo.slices[k].y1;
+                    const ny0 = newCuts[k], ny1 = newCuts[k + 1];
+                    const oSpan = Math.max(0.1, oy1 - oy0);
+                    return {
+                        x0: r.x0, x1: r.x1,
+                        y0: ny0 + ((r.y0 - oy0) / oSpan) * (ny1 - ny0),
+                        y1: ny0 + ((r.y1 - oy0) / oSpan) * (ny1 - ny0),
+                        sub: r.sub
+                    };
+                });
+                const compiled = fromRects(col, nextRects, opts);
                 const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
                 return { ok: true, p: loc.p, s: loc.s, idMap: compiled.idMap };
             }
 
-            // Addition Item 8: Side-coupled width engine (moves whole side edge when a multi-stack box shares that edge!)
-            function getWidthCouplingInfo(col, p, s) {
-                const info = toRects(col);
-                const R = info.rects.find(r => r.p === p && r.s === s);
-                if (!R) return null;
-
-                // Expand vertical band [BY0, BY1] to fixed point over all rects vertically overlapping (BY0, BY1)
+            // Addition Item 8 + Prompts no. 75 Item 4: Recursive side-coupled width engine (moves whole shared vertical edge, including nested Divide-only parts!)
+            function _computeWidthSlices(allRects, R, regX0, regX1, regY0, regY1, opts, depth) {
+                const d = depth || 0;
+                const regRects = allRects.filter(r =>
+                    r.x0 >= regX0 - EPS && r.x1 <= regX1 + EPS &&
+                    r.y0 >= regY0 - EPS && r.y1 <= regY1 + EPS
+                );
+                // Expand vertical band [by0, by1] to fixed point over all rects in regRects vertically overlapping (by0, by1)
                 let by0 = R.y0, by1 = R.y1;
                 let grown = true;
                 while (grown) {
                     grown = false;
-                    for (let i = 0; i < info.rects.length; i++) {
-                        const b = info.rects[i];
+                    for (let i = 0; i < regRects.length; i++) {
+                        const b = regRects[i];
                         if ((Math.min(b.y1, by1) - Math.max(b.y0, by0)) > EPS) {
                             if (b.y0 < by0 - EPS) { by0 = b.y0; grown = true; }
                             if (b.y1 > by1 + EPS) { by1 = b.y1; grown = true; }
                         }
                     }
                 }
-                const bandRects = info.rects.filter(b => b.y0 >= by0 - EPS && b.y1 <= by1 + EPS);
-                const isMultiStackBand = (by1 - by0) > (R.y1 - R.y0) + EPS || bandRects.some(b => (b.y1 - b.y0) < (by1 - by0) - EPS);
+                const bandRects = regRects.filter(b => b.y0 >= by0 - EPS && b.y1 <= by1 + EPS);
 
-                // Find full-band vertical cuts (0 < x < 100) that NO rect in bandRects strictly crosses
-                const candX = [0, 100];
+                // Find full-band vertical cuts (regX0 < x < regX1) that NO rect in bandRects strictly crosses
+                const candX = [regX0, regX1];
                 bandRects.forEach(b => { candX.push(b.x0, b.x1); });
                 const uniqueX = _snapCuts(candX, 0.45);
-                const fullCuts = [0];
+                const fullCuts = [regX0];
                 for (let i = 1; i < uniqueX.length - 1; i++) {
                     const x = uniqueX[i];
+                    if (x <= regX0 + EPS || x >= regX1 - EPS) continue;
                     const crossed = bandRects.some(b => b.x0 < x - EPS && b.x1 > x + EPS);
                     if (!crossed) fullCuts.push(x);
                 }
-                fullCuts.push(100);
+                fullCuts.push(regX1);
 
-                // Find which full-band slice [fullCuts[k], fullCuts[k+1]] contains R
+                // Find slice [sliceX0, sliceX1] containing R
                 let sliceIdx = 0;
                 for (let k = 0; k < fullCuts.length - 1; k++) {
                     if (R.x0 >= fullCuts[k] - EPS && R.x1 <= fullCuts[k + 1] + EPS) {
@@ -23009,61 +23149,61 @@
                 const sliceX1 = fullCuts[sliceIdx + 1];
                 const spansFullSlice = Math.abs(R.x0 - sliceX0) <= EPS && Math.abs(R.x1 - sliceX1) <= EPS;
 
-                // Mode = 'side' if band spans multiple stacks AND R sits directly on a side edge shared with a multi-stack box!
-                if (isMultiStackBand && fullCuts.length > 2 && spansFullSlice) {
-                    const slices = [];
-                    for (let k = 0; k < fullCuts.length - 1; k++) {
-                        const sx0 = fullCuts[k], sx1 = fullCuts[k + 1];
-                        const members = bandRects.filter(b => b.x0 >= sx0 - EPS && b.x1 <= sx1 + EPS)
-                            .sort((a, b) => (Math.abs(a.y0 - b.y0) > EPS ? a.y0 - b.y0 : a.x0 - b.x0));
-                        const rep = members[0];
-                        slices.push({
-                            idx: k, x0: sx0, x1: sx1, pct: sx1 - sx0,
-                            members,
-                            rep,
-                            label: members.length === 1
-                                ? (rep && (rep.sub.label || rep.sub.mapping || `Side ${k + 1}`))
-                                : `Side ${k + 1} (${members.length})`
-                        });
+                // If R is nested inside a slice (e.g. sub-split or Divide-only inside a side), recurse into [sliceX0, sliceX1] x [by0, by1]!
+                if (!spansFullSlice && d < 6) {
+                    const inner = _computeWidthSlices(allRects, R, sliceX0, sliceX1, by0, by1, opts, d + 1);
+                    if (inner && inner.slices.length > 1) {
+                        const pKeys = opts && opts.pickedKeys;
+                        const allInnerPicked = !!(pKeys && pKeys.size > 1 && inner.slices.every(sl => sl.members.some(m => pKeys.has(`${m.p}:${m.s}`))));
+                        if (!allInnerPicked) return inner;
                     }
-                    return {
-                        mode: 'side',
-                        heading: 'Side width (% of column)',
-                        by0, by1,
-                        fullCuts,
-                        slices,
-                        pickedSliceIdx: sliceIdx,
-                        canStep: slices.length > 1
-                    };
                 }
 
-                // Mode = 'stack': normal single-stack split (or inner sub-split inside a side slice!)
-                const split = getSplitGroup(info.rects, R);
-                const spX0 = split[0].x0;
-                const spX1 = split[split.length - 1].x1;
-                const spSpan = Math.max(0.1, spX1 - spX0);
-                const pickedSplitIdx = split.findIndex(r => r.p === p && r.s === s);
-                const slices = split.map((r, idx) => ({
-                    idx, x0: r.x0, x1: r.x1,
-                    pct: ((r.x1 - r.x0) / spSpan) * 100,
-                    members: [r],
-                    rep: r,
-                    label: r.sub.label || r.sub.mapping || `Box ${idx + 1}`
-                }));
+                const spSpan = Math.max(0.1, regX1 - regX0);
+                const isMultiStackBand = (by1 - by0) > (R.y1 - R.y0) + EPS || bandRects.some(b => (b.y1 - b.y0) < (by1 - by0) - EPS);
+                const isSideMode = isMultiStackBand && fullCuts.length > 2;
+                const slices = [];
+                for (let k = 0; k < fullCuts.length - 1; k++) {
+                    const sx0 = fullCuts[k], sx1 = fullCuts[k + 1];
+                    const members = bandRects.filter(b => b.x0 >= sx0 - EPS && b.x1 <= sx1 + EPS)
+                        .sort((a, b) => (Math.abs(a.y0 - b.y0) > EPS ? a.y0 - b.y0 : a.x0 - b.x0));
+                    const rep = members.find(m => m.p === R.p && m.s === R.s) || members[0];
+                    slices.push({
+                        idx: k,
+                        x0: sx0,
+                        x1: sx1,
+                        pct: ((sx1 - sx0) / spSpan) * 100,
+                        members,
+                        rep,
+                        label: members.length === 1
+                            ? (rep && (rep.sub.label || rep.sub.mapping || `Box ${k + 1}`))
+                            : `Side ${k + 1} (${members.length})`
+                    });
+                }
                 return {
-                    mode: 'stack',
-                    heading: 'Box width (% of stack)',
-                    by0: R.y0, by1: R.y1,
-                    spX0, spX1, spSpan,
+                    mode: isSideMode ? 'side' : 'stack',
+                    heading: isSideMode ? 'Side width (% of column)' : 'Box width (% of stack)',
+                    by0, by1,
+                    spX0: regX0,
+                    spX1: regX1,
+                    spSpan,
+                    fullCuts,
                     slices,
-                    pickedSliceIdx: pickedSplitIdx,
+                    pickedSliceIdx: sliceIdx,
                     canStep: slices.length > 1
                 };
             }
 
+            function getWidthCouplingInfo(col, p, s, opts) {
+                const info = toRects(col);
+                const R = info.rects.find(r => r.p === p && r.s === s);
+                if (!R) return null;
+                return _computeWidthSlices(info.rects, R, 0, 100, 0, 100, opts, 0);
+            }
+
             function applyWidthChange(col, p, s, val, isExact, opts) {
-                const wInfo = getWidthCouplingInfo(col, p, s);
-                if (!wInfo || !wInfo.canStep) return { ok: false, reason: 'Only 1 box wide' };
+                const wInfo = getWidthCouplingInfo(col, p, s, opts);
+                if (!wInfo || !wInfo.canStep) return { ok: false, reason: 'This is the only box wide' };
                 const info = toRects(col);
                 const targetR = info.rects.find(r => r.p === p && r.s === s);
                 const targetId = targetR && targetR.sub && targetR.sub.id;
@@ -23072,96 +23212,65 @@
                 const selSet = (opts && opts.pickedSliceIndices && opts.pickedSliceIndices.size)
                     ? opts.pickedSliceIndices
                     : new Set([wInfo.pickedSliceIdx]);
-                if (selSet.size >= wInfo.slices.length) return { ok: false, reason: 'All sides picked' };
+                if (selSet.size >= wInfo.slices.length) return { ok: false, reason: 'All boxes across are picked' };
                 const nextPcts = _rebalanceShareArr(curPcts, selSet, val, isExact, 5);
 
-                if (wInfo.mode === 'side') {
-                    // Linearly remap every rect inside [by0, by1] from its old slice [sx0, sx1] to [nx0, nx1]!
-                    const newCuts = [0];
-                    let acc = 0;
-                    for (let k = 0; k < nextPcts.length; k++) {
-                        acc = (k === nextPcts.length - 1) ? 100 : (acc + nextPcts[k]);
-                        newCuts.push(acc);
-                    }
-                    const nextRects = info.rects.map(r => {
-                        if (r.y0 < wInfo.by0 - EPS || r.y1 > wInfo.by1 + EPS) return r;
-                        // Find old slice containing r
-                        let k = 0;
-                        for (let i = 0; i < wInfo.slices.length; i++) {
-                            if (r.x0 >= wInfo.slices[i].x0 - EPS && r.x1 <= wInfo.slices[i].x1 + EPS) { k = i; break; }
-                        }
-                        const ox0 = wInfo.slices[k].x0, ox1 = wInfo.slices[k].x1;
-                        const nx0 = newCuts[k], nx1 = newCuts[k + 1];
-                        const oSpan = Math.max(0.1, ox1 - ox0);
-                        const nSpan = nx1 - nx0;
-                        return {
-                            x0: nx0 + ((r.x0 - ox0) / oSpan) * nSpan,
-                            x1: nx0 + ((r.x1 - ox0) / oSpan) * nSpan,
-                            y0: r.y0, y1: r.y1, sub: r.sub
-                        };
-                    });
-                    const compiled = fromRects(col, nextRects, opts);
-                    const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
-                    return { ok: true, mode: 'side', p: loc.p, s: loc.s, idMap: compiled.idMap };
-                } else {
-                    // Normal single-stack split (or inner sub-split inside a side)
-                    const splitKeys = new Set(wInfo.slices.map(sl => `${sl.rep.p}:${sl.rep.s}`));
-                    let xCur = wInfo.spX0;
-                    const updatedSplit = wInfo.slices.map((sl, idx) => {
-                        const xNext = (idx === wInfo.slices.length - 1) ? wInfo.spX1 : (xCur + wInfo.spSpan * (nextPcts[idx] / 100));
-                        const out = { x0: xCur, x1: xNext, y0: sl.rep.y0, y1: sl.rep.y1, sub: sl.rep.sub };
-                        xCur = xNext;
-                        return out;
-                    });
-                    const others = info.rects.filter(r => !splitKeys.has(`${r.p}:${r.s}`));
-                    const compiled = fromRects(col, others.concat(updatedSplit), opts);
-                    const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
-                    return { ok: true, mode: 'stack', p: loc.p, s: loc.s, idMap: compiled.idMap };
+                const newCuts = [wInfo.spX0];
+                let acc = wInfo.spX0;
+                for (let k = 0; k < nextPcts.length; k++) {
+                    acc = (k === nextPcts.length - 1) ? wInfo.spX1 : (acc + wInfo.spSpan * (nextPcts[k] / 100));
+                    newCuts.push(acc);
                 }
+                const nextRects = info.rects.map(r => {
+                    if (r.y0 < wInfo.by0 - EPS || r.y1 > wInfo.by1 + EPS || r.x0 < wInfo.spX0 - EPS || r.x1 > wInfo.spX1 + EPS) return r;
+                    let k = 0;
+                    for (let i = 0; i < wInfo.slices.length; i++) {
+                        if (r.x0 >= wInfo.slices[i].x0 - EPS && r.x1 <= wInfo.slices[i].x1 + EPS) { k = i; break; }
+                    }
+                    const ox0 = wInfo.slices[k].x0, ox1 = wInfo.slices[k].x1;
+                    const nx0 = newCuts[k], nx1 = newCuts[k + 1];
+                    const oSpan = Math.max(0.1, ox1 - ox0);
+                    const nSpan = nx1 - nx0;
+                    return {
+                        x0: nx0 + ((r.x0 - ox0) / oSpan) * nSpan,
+                        x1: nx0 + ((r.x1 - ox0) / oSpan) * nSpan,
+                        y0: r.y0, y1: r.y1, sub: r.sub
+                    };
+                });
+                const compiled = fromRects(col, nextRects, opts);
+                const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
+                return { ok: true, mode: wInfo.mode, p: loc.p, s: loc.s, idMap: compiled.idMap };
             }
 
             function applyWidthEven(col, p, s, opts) {
-                const wInfo = getWidthCouplingInfo(col, p, s);
+                const wInfo = getWidthCouplingInfo(col, p, s, opts);
                 if (!wInfo || !wInfo.canStep) return { ok: false };
                 const info = toRects(col);
                 const targetR = info.rects.find(r => r.p === p && r.s === s);
                 const targetId = targetR && targetR.sub && targetR.sub.id;
                 const n = wInfo.slices.length;
 
-                if (wInfo.mode === 'side') {
-                    const newCuts = [0];
-                    for (let k = 1; k < n; k++) newCuts.push((k / n) * 100);
-                    newCuts.push(100);
-                    const nextRects = info.rects.map(r => {
-                        if (r.y0 < wInfo.by0 - EPS || r.y1 > wInfo.by1 + EPS) return r;
-                        let k = 0;
-                        for (let i = 0; i < n; i++) {
-                            if (r.x0 >= wInfo.slices[i].x0 - EPS && r.x1 <= wInfo.slices[i].x1 + EPS) { k = i; break; }
-                        }
-                        const ox0 = wInfo.slices[k].x0, ox1 = wInfo.slices[k].x1;
-                        const nx0 = newCuts[k], nx1 = newCuts[k + 1];
-                        const oSpan = Math.max(0.1, ox1 - ox0);
-                        return {
-                            x0: nx0 + ((r.x0 - ox0) / oSpan) * (nx1 - nx0),
-                            x1: nx0 + ((r.x1 - ox0) / oSpan) * (nx1 - nx0),
-                            y0: r.y0, y1: r.y1, sub: r.sub
-                        };
-                    });
-                    const compiled = fromRects(col, nextRects, opts);
-                    const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
-                    return { ok: true, mode: 'side', p: loc.p, s: loc.s, idMap: compiled.idMap };
-                } else {
-                    const splitKeys = new Set(wInfo.slices.map(sl => `${sl.rep.p}:${sl.rep.s}`));
-                    const updatedSplit = wInfo.slices.map((sl, idx) => ({
-                        x0: wInfo.spX0 + wInfo.spSpan * (idx / n),
-                        x1: (idx === n - 1) ? wInfo.spX1 : (wInfo.spX0 + wInfo.spSpan * ((idx + 1) / n)),
-                        y0: sl.rep.y0, y1: sl.rep.y1, sub: sl.rep.sub
-                    }));
-                    const others = info.rects.filter(r => !splitKeys.has(`${r.p}:${r.s}`));
-                    const compiled = fromRects(col, others.concat(updatedSplit), opts);
-                    const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
-                    return { ok: true, mode: 'stack', p: loc.p, s: loc.s, idMap: compiled.idMap };
-                }
+                const newCuts = [wInfo.spX0];
+                for (let k = 1; k < n; k++) newCuts.push(wInfo.spX0 + wInfo.spSpan * (k / n));
+                newCuts.push(wInfo.spX1);
+                const nextRects = info.rects.map(r => {
+                    if (r.y0 < wInfo.by0 - EPS || r.y1 > wInfo.by1 + EPS || r.x0 < wInfo.spX0 - EPS || r.x1 > wInfo.spX1 + EPS) return r;
+                    let k = 0;
+                    for (let i = 0; i < n; i++) {
+                        if (r.x0 >= wInfo.slices[i].x0 - EPS && r.x1 <= wInfo.slices[i].x1 + EPS) { k = i; break; }
+                    }
+                    const ox0 = wInfo.slices[k].x0, ox1 = wInfo.slices[k].x1;
+                    const nx0 = newCuts[k], nx1 = newCuts[k + 1];
+                    const oSpan = Math.max(0.1, ox1 - ox0);
+                    return {
+                        x0: nx0 + ((r.x0 - ox0) / oSpan) * (nx1 - nx0),
+                        x1: nx0 + ((r.x1 - ox0) / oSpan) * (nx1 - nx0),
+                        y0: r.y0, y1: r.y1, sub: r.sub
+                    };
+                });
+                const compiled = fromRects(col, nextRects, opts);
+                const loc = (targetId && compiled.idMap.get(targetId)) || { p, s };
+                return { ok: true, mode: wInfo.mode, p: loc.p, s: loc.s, idMap: compiled.idMap };
             }
 
             // Helper: cleanly absorb one removed rectangle R into remaining rectangles (zero holes, zero overlaps!)
@@ -23629,17 +23738,19 @@
                         const tmp = order[kA];
                         order[kA] = order[kB];
                         order[kB] = tmp;
+                        const rx0 = (wInfo.spX0 != null) ? wInfo.spX0 : 0;
+                        const rx1 = (wInfo.spX1 != null) ? wInfo.spX1 : 100;
                         const newOrigin = new Map();
-                        let xCur = 0;
+                        let xCur = rx0;
                         order.forEach((sl, idx) => {
                             const w = sl.x1 - sl.x0;
                             const nx0 = xCur;
-                            const nx1 = (idx === order.length - 1) ? 100 : (xCur + w);
+                            const nx1 = (idx === order.length - 1) ? rx1 : (xCur + w);
                             newOrigin.set(sl.idx, { ox0: sl.x0, ox1: sl.x1, nx0, nx1 });
                             xCur = nx1;
                         });
                         const nextRects = info.rects.map(r => {
-                            if (r.y0 < wInfo.by0 - EPS || r.y1 > wInfo.by1 + EPS) return r;
+                            if (r.y0 < wInfo.by0 - EPS || r.y1 > wInfo.by1 + EPS || r.x0 < rx0 - EPS || r.x1 > rx1 + EPS) return r;
                             let origK = 0;
                             for (let i = 0; i < wInfo.slices.length; i++) {
                                 if (r.x0 >= wInfo.slices[i].x0 - EPS && r.x1 <= wInfo.slices[i].x1 + EPS) { origK = i; break; }
@@ -30240,19 +30351,23 @@
                 const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
                 const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
 
-                // Item 2e: On a multi-side / merged column, height buttons & typing work on THIS side ONLY (other side stays 1px identical!)
+                // Prompts no. 75 (I-177): Unified height engine for Box, Stack, and Pick several
                 if ((cewState.scope === 'box' || cewState.scope === 'line') && window.ColumnGridMerge && typeof window.ColumnGridMerge.changeSideHeight === 'function') {
+                    const colPickedKeys = new Map();
+                    picks.forEach(pk => {
+                        if (!colPickedKeys.has(pk.c)) colPickedKeys.set(pk.c, new Set());
+                        colPickedKeys.get(pk.c).add(`${pk.p}:${pk.s}`);
+                    });
                     const byColSide = new Map();
                     picks.forEach(pk => {
                         const col = appState.columns[pk.c];
                         if (!col) return;
-                        const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s);
-                        if (!hInfo) return;
-                        if (hInfo.multiSide || window.ColumnGridMerge.hasMerges(col)) {
-                            const sk = `${pk.c}:${Math.round(hInfo.side[0].x0 * 10)}:${Math.round(hInfo.side[0].x1 * 10)}:${Math.round(hInfo.y0 * 10)}`;
-                            if (!byColSide.has(sk)) byColSide.set(sk, { c: pk.c, p: pk.p, s: pk.s, keys: new Set() });
-                            byColSide.get(sk).keys.add(`${pk.p}:${pk.s}`);
-                        }
+                        const pKeys = colPickedKeys.get(pk.c);
+                        const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
+                        if (!hInfo || !hInfo.canStep) return;
+                        const sk = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
+                        if (!byColSide.has(sk)) byColSide.set(sk, { c: pk.c, p: pk.p, s: pk.s, keys: new Set() });
+                        byColSide.get(sk).keys.add(`${pk.p}:${pk.s}`);
                     });
                     if (byColSide.size > 0) {
                         byColSide.forEach(({ c, p, s, keys }) => {
@@ -30264,6 +30379,7 @@
                         window.syncCardEditSelectionHighlights();
                         return;
                     }
+                    return;
                 }
 
                 const targetLines = _getTargetLines();
@@ -30291,27 +30407,34 @@
                 const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
                 const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
 
-                // Addition Item 8a/8b: Use side-coupled width engine so a multi-stack side edge moves ALL stacks on that side together (zero overlap!)
+                // Addition Item 8a/8b + Prompts no. 75 Item 4: Unified recursive width engine
                 if (window.ColumnGridMerge && typeof window.ColumnGridMerge.applyWidthChange === 'function') {
                     const targetSubs = _getTargetSubs();
+                    const colPickedKeys = new Map();
+                    targetSubs.forEach(({ c, p, s }) => {
+                        if (!colPickedKeys.has(c)) colPickedKeys.set(c, new Set());
+                        colPickedKeys.get(c).add(`${p}:${s}`);
+                    });
                     const groups = new Map();
                     targetSubs.forEach(({ c, p, s, col }) => {
-                        const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s);
+                        const pKeys = colPickedKeys.get(c);
+                        const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s, { pickedKeys: pKeys });
                         if (!wInfo || !wInfo.canStep) return;
-                        const gk = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${wInfo.mode === 'stack' ? Math.round((wInfo.spX0 || 0) * 10) : 0}`;
-                        if (!groups.has(gk)) groups.set(gk, { c, p, s, sliceIndices: new Set() });
+                        const gk = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}:${Math.round((wInfo.spX1 || 100) * 10)}`;
+                        if (!groups.has(gk)) groups.set(gk, { c, p, s, pKeys, sliceIndices: new Set() });
                         groups.get(gk).sliceIndices.add(wInfo.pickedSliceIdx);
                     });
                     if (groups.size > 0) {
-                        groups.forEach(({ c, p, s, sliceIndices }) => {
+                        groups.forEach(({ c, p, s, pKeys, sliceIndices }) => {
                             const col = appState.columns[c];
-                            if (col) window.ColumnGridMerge.applyWidthChange(col, p, s, val, isExact, { pickedSliceIndices: sliceIndices, makeFreshSub: mkFresh });
+                            if (col) window.ColumnGridMerge.applyWidthChange(col, p, s, val, isExact, { pickedKeys: pKeys, pickedSliceIndices: sliceIndices, makeFreshSub: mkFresh });
                         });
                         _relocatePickedByIds(savedIds);
                         _commitLayoutChange();
                         window.syncCardEditSelectionHighlights();
                         return;
                     }
+                    return;
                 }
 
                 const targetSubs = _getTargetSubs();
@@ -30374,16 +30497,22 @@
                 if (kind === 'line') {
                     let usedSide = false;
                     if ((cewState.scope === 'box' || cewState.scope === 'line') && window.ColumnGridMerge && typeof window.ColumnGridMerge.evenSideHeight === 'function') {
+                        const colPickedKeys = new Map();
+                        picks.forEach(pk => {
+                            if (!colPickedKeys.has(pk.c)) colPickedKeys.set(pk.c, new Set());
+                            colPickedKeys.get(pk.c).add(`${pk.p}:${pk.s}`);
+                        });
                         const done = new Set();
                         picks.forEach(pk => {
                             const col = appState.columns[pk.c];
                             if (!col) return;
-                            const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s);
-                            if (hInfo && (hInfo.multiSide || window.ColumnGridMerge.hasMerges(col))) {
-                                const sk = `${pk.c}:${Math.round(hInfo.side[0].x0 * 10)}:${Math.round(hInfo.y0 * 10)}`;
+                            const pKeys = colPickedKeys.get(pk.c);
+                            const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
+                            if (hInfo && hInfo.canStep) {
+                                const sk = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
                                 if (!done.has(sk)) {
                                     done.add(sk);
-                                    window.ColumnGridMerge.evenSideHeight(col, pk.p, pk.s, { makeFreshSub: mkFresh });
+                                    window.ColumnGridMerge.evenSideHeight(col, pk.p, pk.s, { pickedKeys: pKeys, makeFreshSub: mkFresh });
                                     usedSide = true;
                                 }
                             }
@@ -30399,14 +30528,21 @@
                 } else if (kind === 'box') {
                     let usedEngine = false;
                     if (window.ColumnGridMerge && typeof window.ColumnGridMerge.applyWidthEven === 'function') {
+                        const targetSubs = _getTargetSubs();
+                        const colPickedKeys = new Map();
+                        targetSubs.forEach(({ c, p, s }) => {
+                            if (!colPickedKeys.has(c)) colPickedKeys.set(c, new Set());
+                            colPickedKeys.get(c).add(`${p}:${s}`);
+                        });
                         const done = new Set();
-                        _getTargetSubs().forEach(({ c, p, s, col }) => {
-                            const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s);
+                        targetSubs.forEach(({ c, p, s, col }) => {
+                            const pKeys = colPickedKeys.get(c);
+                            const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s, { pickedKeys: pKeys });
                             if (!wInfo || !wInfo.canStep) return;
-                            const gk = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}`;
+                            const gk = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}:${Math.round((wInfo.spX1 || 100) * 10)}`;
                             if (!done.has(gk)) {
                                 done.add(gk);
-                                window.ColumnGridMerge.applyWidthEven(col, p, s, { makeFreshSub: mkFresh });
+                                window.ColumnGridMerge.applyWidthEven(col, p, s, { pickedKeys: pKeys, makeFreshSub: mkFresh });
                                 usedEngine = true;
                             }
                         });
@@ -30699,18 +30835,36 @@
                     const picks = _ensureValidPicked();
                     const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
                     const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
-                    const cols = new Set(_getTargetLines().map(x => x.c));
-                    cols.forEach(c => {
-                        const col = appState.columns[c];
-                        const bCol = bs.columns[c];
+                    const done = new Set();
+                    picks.forEach(pk => {
+                        const col = appState.columns[pk.c];
+                        const bCol = bs.columns[pk.c];
                         if (!col || !bCol || !Array.isArray(col.pills) || !Array.isArray(bCol.pills)) return;
-                        if (col.pills.length === bCol.pills.length) {
-                            col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
-                        } else if (window.ColumnGridMerge && picks[0] && picks[0].c === c) {
-                            const bInfo = window.ColumnGridMerge.getSideHeightInfo(bCol, Math.min(bCol.pills.length - 1, picks[0].p), Math.min((bCol.pills[0].subdivisions || []).length - 1, picks[0].s));
-                            if (bInfo && bInfo.rawPcts && bInfo.pickedIdx >= 0) {
-                                window.ColumnGridMerge.changeSideHeight(col, picks[0].p, picks[0].s, bInfo.rawPcts[bInfo.pickedIdx], true, { makeFreshSub: mkFresh });
+                        const sub = _getSub(pk.c, pk.p, pk.s);
+                        if (window.ColumnGridMerge && typeof window.ColumnGridMerge.getSideHeightInfo === 'function') {
+                            const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s);
+                            if (hInfo && hInfo.canStep) {
+                                const key = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
+                                if (done.has(key)) return;
+                                done.add(key);
+                                if (hInfo.isFullColumn && col.pills.length === bCol.pills.length && !window.ColumnGridMerge.hasMerges(col) && !window.ColumnGridMerge.hasMerges(bCol)) {
+                                    col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
+                                    return;
+                                }
+                                const bHit = _findBaselineSub(bs, pk.c, pk.p, pk.s, sub);
+                                const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min(bCol.pills.length - 1, pk.p);
+                                const bSubLen = (bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
+                                const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, pk.s);
+                                const bInfo = window.ColumnGridMerge.getSideHeightInfo(bCol, bp, bsIdx);
+                                if (bInfo && bInfo.rawPcts && bInfo.pickedIdx >= 0) {
+                                    window.ColumnGridMerge.changeSideHeight(col, pk.p, pk.s, bInfo.rawPcts[bInfo.pickedIdx], true, { makeFreshSub: mkFresh });
+                                }
+                                return;
                             }
+                        }
+                        if (col.pills.length === bCol.pills.length && !done.has(String(pk.c))) {
+                            done.add(String(pk.c));
+                            col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
                         }
                     });
                     _relocatePickedByIds(savedIds);
@@ -30724,19 +30878,17 @@
                             const bCol = bs.columns[c];
                             if (!col || !bCol) return;
                             const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s);
-                            if (wInfo && wInfo.mode === 'side') {
-                                const key = `${c}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}`;
+                            if (wInfo && wInfo.canStep) {
+                                const key = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}`;
                                 if (handledCols.has(key)) return;
                                 handledCols.add(key);
-                                // Find matching baseline width for this sub (by id or position)
                                 const bHit = _findBaselineSub(bs, c, p, s, sub);
-                                const bInfo = window.ColumnGridMerge.toRects(bCol);
-                                const bRect = (bHit && bHit.sub && bInfo.rects.find(r => r.sub.id === bHit.sub.id))
-                                    || bInfo.rects.find(r => r.p === p && r.s === s)
-                                    || bInfo.rects[0];
-                                if (bRect) {
-                                    const bPct = bRect.x1 - bRect.x0;
-                                    window.ColumnGridMerge.applyWidthChange(col, p, s, bPct, true, { makeFreshSub: mkFresh });
+                                const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min(bCol.pills.length - 1, p);
+                                const bSubLen = (bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
+                                const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, s);
+                                const bWi = window.ColumnGridMerge.getWidthCouplingInfo(bCol, bp, bsIdx);
+                                if (bWi && bWi.slices && bWi.slices[bWi.pickedSliceIdx]) {
+                                    window.ColumnGridMerge.applyWidthChange(col, p, s, bWi.slices[bWi.pickedSliceIdx].pct, true, { makeFreshSub: mkFresh });
                                 }
                             }
                         });
@@ -32349,7 +32501,7 @@
                     };
                 }
                 if (k === 'lineHeight' && lines.length) {
-                    const vals = (cewState.scope === 'box' && subs.length && window.ColumnGridMerge && typeof window.ColumnGridMerge.getSideHeightInfo === 'function')
+                    const vals = ((cewState.scope === 'box' || cewState.scope === 'line') && subs.length && window.ColumnGridMerge && typeof window.ColumnGridMerge.getSideHeightInfo === 'function')
                         ? subs.map(({ c, p, s }) => {
                             const col = appState.columns[c];
                             const hi = col ? window.ColumnGridMerge.getSideHeightInfo(col, p, s) : null;
@@ -33375,30 +33527,31 @@
                         }
                     }
 
-                    // 3) Stack height (% of row / % of this side — Item 2e & Item 5/9)
+                    // 3) Stack height (% of row / % of this side — Prompts no. 75 unified rule)
                     if ((cewState.scope === 'box' || cewState.scope === 'line') && firstCol) {
                         const cgm = window.ColumnGridMerge;
-                        const hInfo = (cewState.scope === 'box' && cgm && typeof cgm.getSideHeightInfo === 'function')
-                            ? cgm.getSideHeightInfo(firstCol, firstPick.p, firstPick.s)
+                        const pickedSubKeys = new Set(subs.filter(x => x.c === firstPick.c).map(x => `${x.p}:${x.s}`));
+                        const hInfo = (cgm && typeof cgm.getSideHeightInfo === 'function')
+                            ? cgm.getSideHeightInfo(firstCol, firstPick.p, firstPick.s, { pickedKeys: pickedSubKeys })
                             : null;
-                        const useSideMode = !!(hInfo && (hInfo.multiSide || (typeof cgm.hasMerges === 'function' && cgm.hasMerges(firstCol))));
 
-                        if (useSideMode) {
+                        if (hInfo && hInfo.slices && hInfo.slices.length) {
                             const sidePcts = _formatPctsSum100(hInfo.rawPcts);
                             const colSz = _measureColPxSize(firstPick.c);
-                            const pickedSubKeys = new Set(subs.filter(x => x.c === firstPick.c).map(x => `${x.p}:${x.s}`));
                             const uLinePct = _uniformOrMixed(subs.map(({ c, p, s }) => {
                                 const cl = appState.columns[c];
-                                const hi = cl ? cgm.getSideHeightInfo(cl, p, s) : null;
+                                const cKeys = new Set(subs.filter(x => x.c === c).map(x => `${x.p}:${x.s}`));
+                                const hi = cl ? cgm.getSideHeightInfo(cl, p, s, { pickedKeys: cKeys }) : null;
                                 return (hi && hi.pickedIdx >= 0) ? _formatPctsSum100(hi.rawPcts)[hi.pickedIdx] : 100;
                             }));
                             let bLinePct = null;
                             if (baseSt && baseSt.columns[firstPick.c]) {
                                 const bCol = baseSt.columns[firstPick.c];
                                 const bHit = _findBaselineSub(baseSt, firstPick.c, firstPick.p, firstPick.s, firstSub);
-                                const bHi = (bHit && bHit.sub && Number.isFinite(bHit.p))
-                                    ? cgm.getSideHeightInfo(bCol, bHit.p, bHit.s)
-                                    : cgm.getSideHeightInfo(bCol, firstPick.p, firstPick.s);
+                                const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min((bCol.pills || []).length - 1, firstPick.p);
+                                const bSubLen = (bCol.pills && bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
+                                const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, firstPick.s);
+                                const bHi = cgm.getSideHeightInfo(bCol, bp, bsIdx);
                                 if (bHi && bHi.pickedIdx >= 0 && bHi.rawPcts.length) {
                                     bLinePct = _formatPctsSum100(bHi.rawPcts)[bHi.pickedIdx];
                                 }
@@ -33407,23 +33560,31 @@
                                 const cl = appState.columns[c];
                                 const bc = baseSt && baseSt.columns[c];
                                 if (!cl || !bc) return false;
-                                const hi = cgm.getSideHeightInfo(cl, p, s);
+                                const cKeys = new Set(subs.filter(x => x.c === c).map(x => `${x.p}:${x.s}`));
+                                const hi = cgm.getSideHeightInfo(cl, p, s, { pickedKeys: cKeys });
                                 const bh = _findBaselineSub(baseSt, c, p, s, sub);
-                                const bhi = (bh && bh.sub && Number.isFinite(bh.p)) ? cgm.getSideHeightInfo(bc, bh.p, bh.s) : cgm.getSideHeightInfo(bc, p, s);
-                                if (!hi || !bhi || hi.pickedIdx < 0 || bhi.pickedIdx < 0 || hi.side.length !== bhi.side.length) return false;
+                                const bp = (bh && bh.sub && Number.isFinite(bh.p)) ? bh.p : Math.min((bc.pills || []).length - 1, p);
+                                const bSubLen = (bc.pills && bc.pills[bp] && bc.pills[bp].subdivisions) ? bc.pills[bp].subdivisions.length : 1;
+                                const bsIdx = (bh && bh.sub && Number.isFinite(bh.s)) ? bh.s : Math.min(bSubLen - 1, s);
+                                const bhi = cgm.getSideHeightInfo(bc, bp, bsIdx);
+                                if (!hi || !bhi || hi.pickedIdx < 0 || bhi.pickedIdx < 0 || hi.slices.length !== bhi.slices.length) return false;
                                 return Math.abs(_formatPctsSum100(hi.rawPcts)[hi.pickedIdx] - _formatPctsSum100(bhi.rawPcts)[bhi.pickedIdx]) > 0.25;
                             });
-                            const pickedInSide = hInfo.side.filter(r => pickedSubKeys.has(`${r.p}:${r.s}`)).length;
-                            const canStepLinePct = hInfo.side.length > 1 && pickedInSide < hInfo.side.length;
-                            const lineStripHtml = hInfo.side.map((r, idx) => {
-                                const lbl = (r.sub && r.sub.label) ? r.sub.label : `Stack ${idx + 1}`;
-                                const pxVal = Math.round((colSz.h * (r.y1 - r.y0)) / 100);
+                            const pickedSlicesInBand = hInfo.slices.filter(sl => sl.members.some(m => pickedSubKeys.has(`${m.p}:${m.s}`))).length;
+                            const canStepLinePct = hInfo.slices.length > 1 && pickedSlicesInBand < hInfo.slices.length;
+                            const heightDisabledReason = hInfo.slices.length <= 1
+                                ? (hInfo.multiSide ? 'This is the only stack on this side' : 'This is the only stack')
+                                : (pickedSlicesInBand >= hInfo.slices.length ? 'All stacks are picked — unpick one to share height' : '');
+                            const lineStripHtml = hInfo.slices.map((sl, idx) => {
+                                const rep = sl.rep || { p: firstPick.p, s: firstPick.s };
+                                const lbl = sl.label || `Stack ${idx + 1}`;
+                                const pxVal = Math.round((colSz.h * (sl.y1 - sl.y0)) / 100);
                                 const pxStr = pxVal ? ` · ${pxVal} px` : '';
-                                const isPickedChip = pickedSubKeys.has(`${r.p}:${r.s}`);
-                                return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${r.p}" data-cew-share-p="${r.p}" data-cew-share-s="${r.s}" data-cew-share-pct="${sidePcts[idx]}" data-cew-share-px="${pxVal}">${_esc(lbl.slice(0, 10))} ${_fmtPctNum(sidePcts[idx])}%${pxStr}</button>`;
+                                const isPickedChip = sl.members.some(m => pickedSubKeys.has(`${m.p}:${m.s}`));
+                                return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${rep.p}" data-cew-share-p="${rep.p}" data-cew-share-s="${rep.s}" data-cew-share-pct="${sidePcts[idx]}" data-cew-share-px="${pxVal}">${_esc(String(lbl).slice(0, 24))} ${_fmtPctNum(sidePcts[idx])}%${pxStr}</button>`;
                             }).join('');
                             const linePctAmberText = (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
-                            const sideHeading = hInfo.multiSide ? 'Stack height (% of this side)' : 'Stack height (% of row)';
+                            const sideHeading = hInfo.heading || (hInfo.multiSide ? 'Stack height (% of this side)' : 'Stack height (% of row)');
 
                             html += `
                                 <div class="cew-card-sec">
@@ -33432,7 +33593,7 @@
                                         <div class="flex items-center gap-1">
                                             ${linePctChanged ? _amberBadge('linePct', linePctAmberText) : ''}
                                             ${!canStepLinePct && linePctChanged ? _dotBtn('linePct', true, `Back to ${bWord}`) : ''}
-                                            ${hInfo.side.length > 1 && canStepLinePct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="line">Even</button>` : ''}
+                                            ${hInfo.slices.length > 1 && canStepLinePct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="line">Even</button>` : ''}
                                         </div>
                                     </div>
                                     <div class="cew-share-strip">${lineStripHtml}</div>
@@ -33444,81 +33605,34 @@
                                         <input type="number" step="1" min="5" max="95" id="cew-inp-linePct" class="cew-num-input" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" placeholder="${uLinePct.mixed ? '—' : ''}" aria-label="Stack height percent">
                                         <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="1">+1%</button>
                                         <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="5">+5%</button>
-                                    </div>` : ''}
-                                </div>
-                            `;
-                        } else {
-                            const pList = firstCol.pills || [];
-                            const linePcts = _formatPctsSum100(_weightsToRawPcts(pList.map(x => x.heightWeight)));
-                            const linePxs = _measureDomLineHeights(firstPick.c);
-                            const pickedLineSet = new Set(lines.filter(x => x.c === firstPick.c).map(x => x.p));
-                            const uLinePct = _uniformOrMixed(lines.map(({ c, p }) => {
-                                const cl = appState.columns[c];
-                                return cl ? _formatPctsSum100(_weightsToRawPcts(cl.pills.map(x => x.heightWeight)))[p] : 100;
-                            }));
-                            const bCol = baseSt && baseSt.columns[firstPick.c];
-                            const bLinePct = (bCol && bCol.pills && bCol.pills[firstPick.p])
-                                ? _formatPctsSum100(_weightsToRawPcts(bCol.pills.map(x => x.heightWeight)))[firstPick.p]
-                                : null;
-                            const linePctChanged = lines.some(({ c, p }) => {
-                                const cl = appState.columns[c];
-                                const bc = baseSt && baseSt.columns[c];
-                                if (!cl || !bc || !cl.pills || !bc.pills || cl.pills.length !== bc.pills.length) return false;
-                                const curP = _formatPctsSum100(_weightsToRawPcts(cl.pills.map(x => x.heightWeight)))[p];
-                                const basP = _formatPctsSum100(_weightsToRawPcts(bc.pills.map(x => x.heightWeight)))[p];
-                                return Math.abs(curP - basP) > 0.25;
-                            });
-                            const canStepLinePct = lines.some(({ c }) => {
-                                const cl = appState.columns[c];
-                                if (!cl || !cl.pills || cl.pills.length <= 1) return false;
-                                const pickedInCol = new Set(lines.filter(x => x.c === c).map(x => x.p));
-                                return pickedInCol.size < cl.pills.length;
-                            });
-                            const lineStripHtml = pList.map((pl, idx) => {
-                                const firstLbl = (pl.subdivisions && pl.subdivisions[0] && pl.subdivisions[0].label) ? pl.subdivisions[0].label : `Stack ${idx + 1}`;
-                                const pxStr = linePxs[idx] ? ` · ${linePxs[idx]} px` : '';
-                                return `<button type="button" class="cew-share-chip ${pickedLineSet.has(idx) ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${idx}" data-cew-share-pct="${linePcts[idx]}" data-cew-share-px="${linePxs[idx] || 0}">${_esc(firstLbl.slice(0, 10))} ${_fmtPctNum(linePcts[idx])}%${pxStr}</button>`;
-                            }).join('');
-                            const linePctAmberText = (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
-
-                            html += `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl" data-cew-height-sec-lbl="1">Stack height (% of row)</span>
-                                        <div class="flex items-center gap-1">
-                                            ${linePctChanged ? _amberBadge('linePct', linePctAmberText) : ''}
-                                            ${!canStepLinePct && linePctChanged ? _dotBtn('linePct', true, `Back to ${bWord}`) : ''}
-                                            ${pList.length > 1 && canStepLinePct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="line">Even</button>` : ''}
-                                        </div>
-                                    </div>
-                                    <div class="cew-share-strip">${lineStripHtml}</div>
-                                    ${canStepLinePct ? `
+                                    </div>` : `
                                     <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-5">-5%</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-1">-1%</button>
-                                        ${_dotBtn('linePct', linePctChanged, `Back to ${bWord} ${(!uLinePct.mixed && bLinePct !== null) ? _fmtPctNum(bLinePct) + '%' : ''}`)}
-                                        <input type="number" step="1" min="5" max="95" id="cew-inp-linePct" class="cew-num-input" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" placeholder="${uLinePct.mixed ? '—' : ''}" aria-label="Stack height percent">
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="1">+1%</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="5">+5%</button>
-                                    </div>` : ''}
+                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="-5" disabled title="${_esc(heightDisabledReason)}">-5%</button>
+                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="-1" disabled title="${_esc(heightDisabledReason)}">-1%</button>
+                                        <input type="number" step="1" min="5" max="100" id="cew-inp-linePct" class="cew-num-input opacity-50" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" disabled aria-label="Stack height percent">
+                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="1" disabled title="${_esc(heightDisabledReason)}">+1%</button>
+                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="5" disabled title="${_esc(heightDisabledReason)}">+5%</button>
+                                    </div>
+                                    <div data-cew-height-reason="1" class="text-[10px] text-slate-400 text-center">${_esc(heightDisabledReason)}</div>`}
                                 </div>
                             `;
                         }
                     }
 
-                    // 4) Side width (% of column) or Box width (% of stack) — Addition Item 8
+                    // 4) Side width (% of column) or Box width (% of stack) — Addition Item 8 + Prompts no. 75 Item 4/5
                     if (cewState.scope === 'box' && firstCol && firstCol.pills[firstPick.p]) {
                         const cgm = window.ColumnGridMerge;
+                        const pickedKeySet = new Set(subs.filter(x => x.c === firstPick.c).map(x => `${x.p}:${x.s}`));
                         const wInfo = (cgm && typeof cgm.getWidthCouplingInfo === 'function')
-                            ? cgm.getWidthCouplingInfo(firstCol, firstPick.p, firstPick.s)
+                            ? cgm.getWidthCouplingInfo(firstCol, firstPick.p, firstPick.s, { pickedKeys: pickedKeySet })
                             : null;
                         const colSz = _measureColPxSize(firstPick.c);
                         const slicePcts = wInfo ? _formatPctsSum100(wInfo.slices.map(sl => sl.pct)) : [100];
-                        const pickedKeySet = new Set(subs.filter(x => x.c === firstPick.c).map(x => `${x.p}:${x.s}`));
                         const uBoxPct = _uniformOrMixed(subs.map(({ c, p, s }) => {
                             const cl = appState.columns[c];
+                            const cKeys = new Set(subs.filter(x => x.c === c).map(x => `${x.p}:${x.s}`));
                             const wi = (cl && cgm && typeof cgm.getWidthCouplingInfo === 'function')
-                                ? cgm.getWidthCouplingInfo(cl, p, s)
+                                ? cgm.getWidthCouplingInfo(cl, p, s, { pickedKeys: cKeys })
                                 : null;
                             if (wi && wi.slices && wi.slices[wi.pickedSliceIdx]) {
                                 return _formatPctsSum100(wi.slices.map(sl => sl.pct))[wi.pickedSliceIdx];
@@ -33530,9 +33644,10 @@
                         if (baseSt && baseSt.columns[firstPick.c] && cgm && typeof cgm.getWidthCouplingInfo === 'function') {
                             const bCol = baseSt.columns[firstPick.c];
                             const bh = _findBaselineSub(baseSt, firstPick.c, firstPick.p, firstPick.s, firstSub);
-                            const bWi = (bh && bh.sub && Number.isFinite(bh.p))
-                                ? cgm.getWidthCouplingInfo(bCol, bh.p, bh.s)
-                                : cgm.getWidthCouplingInfo(bCol, firstPick.p, firstPick.s);
+                            const bp = (bh && bh.sub && Number.isFinite(bh.p)) ? bh.p : Math.min((bCol.pills || []).length - 1, firstPick.p);
+                            const bSubLen = (bCol.pills && bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
+                            const bsIdx = (bh && bh.sub && Number.isFinite(bh.s)) ? bh.s : Math.min(bSubLen - 1, firstPick.s);
+                            const bWi = cgm.getWidthCouplingInfo(bCol, bp, bsIdx);
                             if (bWi && bWi.slices && bWi.slices[bWi.pickedSliceIdx]) {
                                 bBoxPct = _formatPctsSum100(bWi.slices.map(sl => sl.pct))[bWi.pickedSliceIdx];
                             }
@@ -33541,11 +33656,13 @@
                             const cl = appState.columns[c];
                             const bc = baseSt && baseSt.columns[c];
                             if (!cl || !bc || !cgm || typeof cgm.getWidthCouplingInfo !== 'function') return false;
-                            const wi = cgm.getWidthCouplingInfo(cl, p, s);
+                            const cKeys = new Set(subs.filter(x => x.c === c).map(x => `${x.p}:${x.s}`));
+                            const wi = cgm.getWidthCouplingInfo(cl, p, s, { pickedKeys: cKeys });
                             const bh = _findBaselineSub(baseSt, c, p, s, sub);
-                            const bwi = (bh && bh.sub && Number.isFinite(bh.p))
-                                ? cgm.getWidthCouplingInfo(bc, bh.p, bh.s)
-                                : cgm.getWidthCouplingInfo(bc, p, s);
+                            const bp = (bh && bh.sub && Number.isFinite(bh.p)) ? bh.p : Math.min((bc.pills || []).length - 1, p);
+                            const bSubLen = (bc.pills && bc.pills[bp] && bc.pills[bp].subdivisions) ? bc.pills[bp].subdivisions.length : 1;
+                            const bsIdx = (bh && bh.sub && Number.isFinite(bh.s)) ? bh.s : Math.min(bSubLen - 1, s);
+                            const bwi = cgm.getWidthCouplingInfo(bc, bp, bsIdx);
                             if (!wi || !bwi || !wi.slices[wi.pickedSliceIdx] || !bwi.slices[bwi.pickedSliceIdx]) return false;
                             return Math.abs(_formatPctsSum100(wi.slices.map(sl => sl.pct))[wi.pickedSliceIdx] - _formatPctsSum100(bwi.slices.map(sl => sl.pct))[bwi.pickedSliceIdx]) > 0.25;
                         });
@@ -33553,13 +33670,16 @@
                             ? wInfo.slices.filter(sl => sl.members.some(m => pickedKeySet.has(`${m.p}:${m.s}`))).length
                             : 1;
                         const canStepBoxPct = !!(wInfo && wInfo.canStep && pickedSliceCount < wInfo.slices.length);
+                        const widthDisabledReason = (!wInfo || !wInfo.canStep)
+                            ? 'This is the only box wide'
+                            : (pickedSliceCount >= wInfo.slices.length ? 'All boxes across are picked — unpick one to share width' : '');
                         const boxChips = wInfo ? wInfo.slices.map((sl, idx) => {
                             const pxSum = Math.round((colSz.w * (sl.x1 - sl.x0)) / 100);
                             const pxStr = pxSum ? ` · ${pxSum} px` : '';
                             const rep = sl.rep || { p: firstPick.p, s: firstPick.s };
                             const isPickedChip = sl.members.some(m => pickedKeySet.has(`${m.p}:${m.s}`));
                             const lbl = sl.label || `Box ${idx + 1}`;
-                            return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${rep.s}" data-cew-share-p="${rep.p}" data-cew-share-pct="${slicePcts[idx]}" data-cew-share-px="${pxSum}">${_esc(String(lbl).slice(0, 12))} ${_fmtPctNum(slicePcts[idx])}%${pxStr}</button>`;
+                            return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${rep.s}" data-cew-share-p="${rep.p}" data-cew-share-pct="${slicePcts[idx]}" data-cew-share-px="${pxSum}">${_esc(String(lbl).slice(0, 18))} ${_fmtPctNum(slicePcts[idx])}%${pxStr}</button>`;
                         }) : [];
                         const boxStripHtml = boxChips.join('');
                         const boxPctAmberText = (!uBoxPct.mixed && bBoxPct !== null) ? `${bWord} ${_fmtPctNum(bBoxPct)}%` : 'changed';
@@ -33584,7 +33704,15 @@
                                     <input type="number" step="1" min="5" max="95" id="cew-inp-boxPct" class="cew-num-input" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" placeholder="${uBoxPct.mixed ? '—' : ''}" aria-label="${_esc(widthHeading)}">
                                     <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="1">+1%</button>
                                     <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="5">+5%</button>
-                                </div>` : ''}
+                                </div>` : `
+                                <div class="flex items-center justify-center gap-1">
+                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="-5" disabled title="${_esc(widthDisabledReason)}">-5%</button>
+                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="-1" disabled title="${_esc(widthDisabledReason)}">-1%</button>
+                                    <input type="number" step="1" min="5" max="100" id="cew-inp-boxPct" class="cew-num-input opacity-50" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" disabled aria-label="${_esc(widthHeading)}">
+                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="1" disabled title="${_esc(widthDisabledReason)}">+1%</button>
+                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="5" disabled title="${_esc(widthDisabledReason)}">+5%</button>
+                                </div>
+                                <div data-cew-width-reason="1" class="text-[10px] text-slate-400 text-center">${_esc(widthDisabledReason)}</div>`}
                             </div>
                         `;
                     }
@@ -35455,7 +35583,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.02',
+                appVersion: 'v10.44.03',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35465,7 +35593,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.02.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.03.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35489,7 +35617,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.02',
+                appVersion: 'v10.44.03',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35498,7 +35626,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.02.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.03.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46852,7 +46980,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.02';
+            const APP_VERSION = 'v10.44.03';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -47162,7 +47290,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.02';
+            const APP_VERSION = 'v10.44.03';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -49294,7 +49422,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.02 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.03 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49963,7 +50091,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.02',
+                version: 'v10.44.03',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -50040,7 +50168,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.02';
+            const APP_VERSION = 'v10.44.03';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
