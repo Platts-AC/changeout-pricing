@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.50.00 · 2026-12-27 07:54 | Prompts no. 92 Stage 3: Quote-Owned Pricing, Included Wording, Two Salt Shields -->
+<!-- Changeout Lookup v10.51.00 · 2026-12-27 09:15 | Prompts no. 94 Stage 1: The Calm Header -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.50.00</title>
+    <title>Changeout Lookup v10.51.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2813,7 +2813,7 @@
         #card-edit-window.cew-pickers-compact #cew-body input[type="text"] {
             min-height: 32px;
         }
-        /* ===== Prompts no. 92 (Stage 1 & 2): Page 1 Header & Filter Bar Grid ===== */
+        /* ===== Prompts no. 92 & 94 (Stage 1 Calm Header): Page 1 Header & Filter Bar Grid ===== */
         #master-header-inner.top-grid-active {
             display: flex !important;
             flex-direction: column !important;
@@ -2827,7 +2827,7 @@
         .top-grid-row {
             display: flex;
             flex-direction: row;
-            align-items: center;
+            align-items: stretch;
             justify-content: space-between;
             width: 100%;
             max-width: 100%;
@@ -2836,7 +2836,7 @@
             box-sizing: border-box;
         }
         .top-grid-row.is-phone-starter {
-            align-items: flex-start;
+            align-items: stretch;
             gap: 4px;
         }
         .top-grid-row.is-phone-starter > .top-grid-section:first-child {
@@ -2869,9 +2869,24 @@
             flex-direction: row;
             align-items: center;
             gap: var(--top-grid-gap, 6px);
+            width: 100%;
             min-width: 0;
             max-width: 100%;
             box-sizing: border-box;
+        }
+        /* Prompts no. 94 Stage 1: desktop header stacks share row height evenly; empty stacks/boxes keep 14px x 24px space (Pencil ON & OFF) */
+        .top-grid-row:not(.is-filter-row) .top-grid-stack {
+            min-height: 14px;
+        }
+        .top-grid-row:not(.is-filter-row):not(.is-phone-starter) > .top-grid-section > .top-grid-stack {
+            flex: 1 0 auto;
+        }
+        .top-grid-row:not(.is-filter-row) .top-grid-cell.is-empty-slot {
+            min-width: 24px;
+            min-height: 14px;
+        }
+        body:not(.card-edit-mode) .top-grid-row:not(.is-filter-row) .top-grid-cell.is-empty-slot {
+            pointer-events: none;
         }
         .top-grid-section.align-left > .top-grid-stack { justify-content: flex-start; }
         .top-grid-section.align-center > .top-grid-stack { justify-content: center; }
@@ -2891,78 +2906,47 @@
         .top-grid-section.align-left .top-grid-cell { justify-content: flex-start; }
         .top-grid-section.align-right .top-grid-cell { justify-content: flex-end; }
         .top-grid-section.align-center .top-grid-cell { justify-content: center; }
-        /* While pencil is OFF: empty stacks and empty rows take zero height, and empty cells take no space */
-        body:not(.card-edit-mode) .top-grid-row.is-empty-row,
-        body:not(.card-edit-mode) .top-grid-stack.is-empty-stack,
-        body:not(.card-edit-mode) .top-grid-cell.is-empty-slot {
+        /* Prompts no. 94 item 6: center phone logo above title (as in v10.47.00) so glow is never clipped */
+        .top-grid-row.is-phone-starter > .top-grid-section:first-child > .top-grid-stack:first-child {
+            justify-content: center;
+        }
+        .top-grid-row.is-phone-starter .top-grid-section .top-grid-cell[data-top-cell-item="logo"] {
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+        /* Filter row exception (Item 7): inactive 'Clear' / empty filter slots come and go with Pencil OFF */
+        body:not(.card-edit-mode) .top-grid-row.is-filter-row .top-grid-cell.is-empty-slot {
             display: none !important;
         }
-        /* While pencil is ON: dashed lines around rows, sections, stacks, and boxes; empty boxes stay visible & tappable */
-        body.card-edit-mode #master-header-inner.top-grid-active {
-            padding-top: 4px;
-            padding-bottom: 4px;
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell[data-top-cell-item="flt:__clear"].is-empty-slot {
+            display: none !important;
         }
+        /* While pencil is ON: zero-space dashed outlines around rows, sections, stacks, and boxes (0px jump) */
         body.card-edit-mode .top-grid-row {
-            padding: 1px;
-            border: 1px dashed rgba(148, 163, 184, 0.32);
+            outline: 1px dashed rgba(148, 163, 184, 0.35);
+            outline-offset: -1px;
             border-radius: 6px;
         }
         body.card-edit-mode .top-grid-section {
-            padding: 1px;
-            border: 1px dashed rgba(56, 189, 248, 0.50);
+            outline: 1px dashed rgba(56, 189, 248, 0.50);
+            outline-offset: -1px;
             border-radius: 5px;
             background: rgba(15, 23, 42, 0.35);
-            min-height: 22px;
         }
         body.card-edit-mode .top-grid-stack {
-            padding: 0;
-            border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
-            min-height: 24px;
-            width: 100%;
-        }
-        body.card-edit-mode .top-grid-stack:last-child {
-            border-bottom: none;
+            outline: 1px dashed rgba(148, 163, 184, 0.22);
+            outline-offset: -1px;
         }
         body.card-edit-mode .top-grid-cell {
-            min-width: 24px;
-            min-height: 24px;
-            padding: 1px;
-            border: 1px dashed rgba(148, 163, 184, 0.55);
-            border-radius: 5px;
-            cursor: pointer;
-            transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
-        }
-        body.card-edit-mode .top-grid-row.is-filter-row,
-        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-section,
-        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-stack,
-        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell {
-            padding: 0;
-            border: none;
-            min-height: 0;
-            min-width: 0;
-        }
-        body.card-edit-mode .top-grid-row.is-filter-row {
-            outline: 1px dashed rgba(148, 163, 184, 0.35);
-            outline-offset: -1px;
-        }
-        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-section {
-            outline: 1px dashed rgba(56, 189, 248, 0.45);
-            outline-offset: -1px;
-        }
-        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell {
             outline: 1px dashed rgba(148, 163, 184, 0.55);
             outline-offset: -1px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: outline-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
         }
         body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell.is-empty-slot {
             min-width: 24px;
             min-height: 24px;
-        }
-        @media (max-width: 767px) {
-            body.card-edit-mode .top-grid-row { padding: 0; border: none; outline: 1px dashed rgba(148, 163, 184, 0.35); outline-offset: -1px; }
-            body.card-edit-mode .top-grid-section { padding: 0; border: none; outline: 1px dashed rgba(56, 189, 248, 0.50); outline-offset: -1px; min-height: 0; }
-            body.card-edit-mode .top-grid-stack { padding: 0; border-bottom: none; min-height: 0; }
-            body.card-edit-mode .top-grid-cell { padding: 0; border: none; outline: 1px dashed rgba(148, 163, 184, 0.55); outline-offset: -1px; min-width: 0; min-height: 0; }
-            body.card-edit-mode .top-grid-cell.is-empty-slot { min-width: 24px; min-height: 24px; }
         }
         body.card-edit-mode .top-grid-cell.is-empty-slot {
             background: rgba(30, 41, 59, 0.45);
@@ -2974,50 +2958,53 @@
         }
         body.card-edit-mode .top-grid-cell.is-empty-slot::after {
             content: '+';
-            font-size: 11px;
+            font-size: 10px;
             line-height: 1;
             opacity: 0.65;
             pointer-events: none;
         }
         body.card-edit-mode .top-grid-cell:hover {
-            border-color: rgba(56, 189, 248, 0.85);
+            outline-color: rgba(56, 189, 248, 0.85);
             background: rgba(56, 189, 248, 0.12);
         }
         body.card-edit-mode .top-grid-cell.is-picked {
-            border: 2px solid #22d3ee !important;
+            outline: 2px solid #22d3ee !important;
+            outline-offset: -2px;
             background: rgba(34, 211, 238, 0.16) !important;
             box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.28);
         }
         body.card-edit-mode .top-grid-cell.is-move-target {
-            border: 2px dashed #34d399 !important;
+            outline: 2px dashed #34d399 !important;
+            outline-offset: -2px;
             background: rgba(16, 185, 129, 0.16) !important;
         }
         body.card-edit-mode .top-grid-cell.is-move-source {
-            border: 2px solid #fbbf24 !important;
+            outline: 2px solid #fbbf24 !important;
+            outline-offset: -2px;
             background: rgba(251, 191, 36, 0.18) !important;
         }
         /* Daylight theme overrides for top grid edit outlines */
         body.light-theme.card-edit-mode .top-grid-row {
-            border-color: rgba(100, 116, 139, 0.35);
+            outline-color: rgba(100, 116, 139, 0.35);
         }
         body.light-theme.card-edit-mode .top-grid-section {
-            border-color: rgba(2, 132, 199, 0.55);
+            outline-color: rgba(2, 132, 199, 0.55);
             background: rgba(241, 245, 249, 0.65);
         }
         body.light-theme.card-edit-mode .top-grid-cell {
-            border-color: rgba(71, 85, 105, 0.45);
+            outline-color: rgba(71, 85, 105, 0.45);
         }
         body.light-theme.card-edit-mode .top-grid-cell.is-empty-slot {
             background: rgba(226, 232, 240, 0.65);
             color: #475569;
         }
         body.light-theme.card-edit-mode .top-grid-cell.is-picked {
-            border-color: #0284c7 !important;
+            outline-color: #0284c7 !important;
             background: rgba(2, 132, 199, 0.14) !important;
             box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.24);
         }
         body.light-theme.card-edit-mode .top-grid-cell.is-move-target {
-            border-color: #059669 !important;
+            outline-color: #059669 !important;
             background: rgba(5, 150, 105, 0.14) !important;
         }
         /* Filter row auto-wrap styling (Stage 2: 0px diff with Pencil OFF, crisp dashed boxes with Pencil ON) */
@@ -3085,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.50.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.51.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3361,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.50.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.51.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11584,7 +11571,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.50.00',
+                appVersion: 'v10.51.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11778,7 +11765,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.50.00_${stamp}.json`;
+                `platts_config_v10.51.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -39150,7 +39137,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.50.00',
+                appVersion: 'v10.51.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -39160,7 +39147,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.50.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.51.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -39184,7 +39171,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.50.00',
+                appVersion: 'v10.51.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -39193,7 +39180,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.50.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.51.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -50830,7 +50817,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.50.00';
+            const APP_VERSION = 'v10.51.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -51140,7 +51127,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.50.00';
+            const APP_VERSION = 'v10.51.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -53476,7 +53463,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.50.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.51.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -54145,7 +54132,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.50.00',
+                version: 'v10.51.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -54222,7 +54209,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.50.00';
+            const APP_VERSION = 'v10.51.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
