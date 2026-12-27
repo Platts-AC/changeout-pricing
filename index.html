@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.51.00 · 2026-12-27 09:15 | Prompts no. 94 Stage 1: The Calm Header -->
+<!-- Changeout Lookup v10.52.00 · 2026-12-27 09:39 | Prompts no. 94 Stage 2: Header & Filter Row Faults + Top-Only Speed -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.51.00</title>
+    <title>Changeout Lookup v10.52.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.51.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.52.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.51.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.52.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11571,7 +11571,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.51.00',
+                appVersion: 'v10.52.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11765,7 +11765,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.51.00_${stamp}.json`;
+                `platts_config_v10.52.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -28296,6 +28296,7 @@
         window.setFilterBarItemPlace = function (key, place) {
             if (place !== 'bar' && place !== 'logo' && place !== 'off') return;
             const dev = window.getFilterBarDeviceKind();
+            if (typeof window.pushCardEditUndoSnapshot === 'function') window.pushCardEditUndoSnapshot();
             window._saveResolvedFilterBarState(draft => {
                 draft.places[key] = place;
             }, dev, true);
@@ -28304,6 +28305,7 @@
             }
             if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
             window.renderCompactFilterBar(null, { force: true });
+            if (window.CARD_EDIT_MODE && typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
         };
 
         window.moveFilterBarItem = function (key, delta) {
@@ -28320,6 +28322,7 @@
 
         window.resetFilterBarToSheet = function () {
             const dev = window.getFilterBarDeviceKind();
+            if (typeof window.pushCardEditUndoSnapshot === 'function') window.pushCardEditUndoSnapshot();
             if (window.LayoutStore && typeof window.LayoutStore.resetFilterBarLayout === 'function') {
                 window.LayoutStore.resetFilterBarLayout(dev);
             }
@@ -28328,6 +28331,7 @@
             }
             if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
             window.renderCompactFilterBar(null, { force: true });
+            if (window.CARD_EDIT_MODE && typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
         };
         window.resetFilterBarPins = window.resetFilterBarToSheet;
 
@@ -28857,16 +28861,49 @@
                 ? window.HVAC_COLORS_WARNINGS
                 : [];
 
-            // Prompts no. 82 Stage 2 Item 8: skip rebuilding filter bar DOM if nothing affecting it changed!
+            // Prompts no. 82 Stage 2 Item 8 + no. 94 Item 16: skip rebuilding filter bar DOM if nothing affecting the filter row changed!
             const devNow = window.getFilterBarDeviceKind();
-            const topGridDev = (appState && appState.topGridLayout && appState.topGridLayout[devNow]) || null;
+            const resolvedTopCfg = (window.TopGrid && typeof window.TopGrid.resolveConfig === 'function')
+                ? window.TopGrid.resolveConfig(devNow, appState, { silent: true, fastRead: true })
+                : null;
+            let topGridFilterSlice = null;
+            if (resolvedTopCfg) {
+                const fltRowIds = new Set();
+                const fltRows = [];
+                (resolvedTopCfg.rows || []).forEach((r, rIdx) => {
+                    if (!r || r.kind !== 'filters') return;
+                    fltRows.push({
+                        rIdx,
+                        kind: r.kind,
+                        sections: (r.sections || []).map(sec => ({
+                            align: sec.align || 'left',
+                            shrink: !!sec.shrink,
+                            flexWeight: sec.flexWeight || 1,
+                            pills: (sec.pills || []).map(pl => ({
+                                wrapRow: !!pl.wrapRow,
+                                heightWeight: pl.heightWeight || 1,
+                                subs: (pl.subdivisions || []).map(sb => {
+                                    if (sb && sb.item) fltRowIds.add(sb.item);
+                                    return sb ? [sb.item || '', sb.flexWeight || 1, sb.rowSpan || 1, sb.colSpan || 1, sb.mergedInto ? 1 : 0] : null;
+                                })
+                            }))
+                        }))
+                    });
+                });
+                const fltItems = {};
+                const srcItems = resolvedTopCfg.items || {};
+                Object.keys(srcItems).forEach(k => {
+                    if (k.startsWith('flt:') || fltRowIds.has(k)) fltItems[k] = srcItems[k];
+                });
+                topGridFilterSlice = { gap: Number.isFinite(Number(resolvedTopCfg.gap)) ? Number(resolvedTopCfg.gap) : 6, rows: fltRows, items: fltItems };
+            }
             const fbFp = JSON.stringify({
                 dev: devNow,
                 edit: !!window.CARD_EDIT_MODE,
                 light: document.body.classList.contains('light-theme'),
                 collapsed: !!st.collapsed,
                 items: st.items.map(it => [it.key, it.place, it.label, it.choices ? it.choices.length : 0]),
-                topGridDev,
+                topGridFilterSlice,
                 activeMap,
                 activeModes,
                 issuesOn,
@@ -29982,16 +30019,24 @@
                 }
                 cfg.rows = cleanRows;
 
-                // Ensure at least one header row exists
+                // Ensure at least one header row exists and all header rows stay above the filter row (Item 11)
                 if (!cfg.rows.some(r => r.kind !== 'filters')) {
                     const starterHdr = buildStarter(dev).rows[0];
                     cfg.rows.unshift(starterHdr);
                     repaired = true;
                     broken = true;
                 }
+                const hdrRowsOrd = cfg.rows.filter(r => r.kind !== 'filters');
+                const fltRowsOrd = cfg.rows.filter(r => r.kind === 'filters');
+                const orderedRows = hdrRowsOrd.concat(fltRowsOrd);
+                if (orderedRows.some((r, idx) => r !== cfg.rows[idx])) {
+                    cfg.rows = orderedRows;
+                    repaired = true;
+                }
 
                 // Deduplicate placed items (every item at most once!)
                 const seen = new Set();
+                const rescuedLocked = [];
                 iterCells(cfg, c => {
                     if (!c.sub.item) return;
                     if (seen.has(c.sub.item)) {
@@ -30002,14 +30047,32 @@
                     }
                 });
 
-                // Guarantee locked items (pencil, cart, name) are NEVER hidden and ALWAYS placed in a box!
+                // Rescue any locked item (Pencil, Cart, Name) that ended up in the filter row (Item 9)
+                iterCells(cfg, c => {
+                    if (c.row.kind === 'filters' && c.sub.item && isLocked(c.sub.item)) {
+                        const lockId = c.sub.item;
+                        c.sub.item = '';
+                        const empty = findFirstEmpty(cfg, null, 'header');
+                        if (empty) {
+                            empty.sub.item = lockId;
+                        } else {
+                            const hdrRow = cfg.rows.find(r => r.kind !== 'filters') || cfg.rows[0];
+                            const lastSec = hdrRow.sections[hdrRow.sections.length - 1];
+                            lastSec.pills.push(makePill([lockId]));
+                        }
+                        rescuedLocked.push(lockId);
+                        repaired = true;
+                    }
+                });
+
+                // Guarantee locked items (pencil, cart, name) are NEVER hidden and ALWAYS placed in a header box!
                 window.TOP_BAR_LOCKED_IDS.forEach(lockId => {
                     if (cfg.items[lockId] && cfg.items[lockId].hidden) {
                         delete cfg.items[lockId].hidden;
                         repaired = true;
                     }
                     if (!seen.has(lockId)) {
-                        const empty = findFirstEmpty(cfg, null, 'header') || findFirstEmpty(cfg);
+                        const empty = findFirstEmpty(cfg, null, 'header');
                         if (empty) {
                             empty.sub.item = lockId;
                         } else {
@@ -30023,7 +30086,7 @@
                     }
                 });
 
-                return { cfg, repaired, broken };
+                return { cfg, repaired, broken, rescuedLocked };
             }
 
             // Resolve active grid config for `dev` from `stateObj` (does NOT mutate `topBarLayout`)
@@ -30045,6 +30108,12 @@
                             if (typeof showToast === 'function') {
                                 showToast('Your saved header could not be read, so the starter header was loaded.');
                             }
+                        }
+                    } else if (res.rescuedLocked && res.rescuedLocked.length) {
+                        st.topGridLayout[d] = res.cfg;
+                        if (!(opts && opts.silent) && typeof showToast === 'function') {
+                            const names = res.rescuedLocked.map(id => { const m = getMeta(id); return m ? m.label : id; }).join(', ');
+                            showToast(`Moved ${names} back to the header so it cannot get lost.`);
                         }
                     }
                     return res.cfg;
@@ -30097,12 +30166,24 @@
                 return list;
             }
 
+            function _lockedFilterReason(itemId) {
+                const m = getMeta(itemId);
+                const lbl = m ? m.label : 'This item';
+                return `${lbl} stays in the header so it cannot be hidden with the filter bar.`;
+            }
+
             // ---- Safe grid mutations (all preserve invariants + locked items) ----
             function moveOrSwap(cfg, src, dst) {
                 const a = getCell(cfg, src.r, src.sec, src.p, src.s);
                 const b = getCell(cfg, dst.r, dst.sec, dst.p, dst.s);
                 if (!a || !b) return { ok: false, reason: 'Box not found' };
                 if (a.r === b.r && a.sec === b.sec && a.p === b.p && a.s === b.s) return { ok: false, reason: 'Same box' };
+                if (a.sub.item && isLocked(a.sub.item) && b.row.kind === 'filters') {
+                    return { ok: false, reason: _lockedFilterReason(a.sub.item) };
+                }
+                if (b.sub.item && isLocked(b.sub.item) && a.row.kind === 'filters') {
+                    return { ok: false, reason: _lockedFilterReason(b.sub.item) };
+                }
                 const tmp = a.sub.item || '';
                 a.sub.item = b.sub.item || '';
                 b.sub.item = tmp;
@@ -30197,10 +30278,18 @@
             function addRow(cfg, r, where, dev) {
                 const lim = getLimits(dev);
                 if (!cfg || !Array.isArray(cfg.rows)) return { ok: false, reason: 'Header not ready' };
+                const targetRow = cfg.rows[r];
+                if (targetRow && targetRow.kind === 'filters' && where === 'below') {
+                    return { ok: false, reason: 'New rows go above the filters' };
+                }
                 if (cfg.rows.length >= lim.rows) {
                     return { ok: false, reason: `Max ${lim.rows} rows on ${dev === 'phone' ? 'phone' : 'computer'}` };
                 }
-                const insertAt = where === 'above' ? Math.max(0, r) : Math.min(cfg.rows.length, r + 1);
+                let insertAt = where === 'above' ? Math.max(0, r) : Math.min(cfg.rows.length, r + 1);
+                const firstFltIdx = cfg.rows.findIndex(x => x && x.kind === 'filters');
+                if (firstFltIdx >= 0 && insertAt > firstFltIdx) {
+                    return { ok: false, reason: 'New rows go above the filters' };
+                }
                 cfg.rows.splice(insertAt, 0, makeRow([makeSection([makePill([''])], { align: 'left', flexWeight: 1 })], { kind: 'header' }));
                 return { ok: true, pos: { r: insertAt, sec: 0, p: 0, s: 0 } };
             }
@@ -30256,14 +30345,18 @@
                 return { ok: true, removed };
             }
 
-            function placeItem(cfg, itemId, pos, dev) {
+            function placeItem(cfg, itemId, pos, dev, opts) {
+                const dryRun = !!(opts && opts.dryRun);
                 if (!getMeta(itemId) || !isItemPermitted(itemId)) return { ok: false, reason: 'Item not available' };
                 const prev = findItem(cfg, itemId);
                 let target = pos ? getCell(cfg, pos.r, pos.sec, pos.p, pos.s) : null;
+                if (isLocked(itemId) && target && target.row.kind === 'filters') {
+                    return { ok: false, reason: _lockedFilterReason(itemId) };
+                }
                 if (!target) {
                     target = isFilterItem(itemId)
                         ? (findFirstEmpty(cfg, null, 'filters') || findFirstEmpty(cfg))
-                        : (findFirstEmpty(cfg, null, 'header') || findFirstEmpty(cfg));
+                        : (isLocked(itemId) ? findFirstEmpty(cfg, null, 'header') : (findFirstEmpty(cfg, null, 'header') || findFirstEmpty(cfg)));
                 }
                 if (!target) {
                     const targetRow = isFilterItem(itemId)
@@ -30273,16 +30366,16 @@
                     const lastSec = targetRow.sections[targetRow.sections.length - 1];
                     lastSec.pills.push(makePill([itemId]));
                     if (prev) prev.sub.item = '';
-                    if (isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
+                    if (!dryRun && isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
                         window.setFilterBarPlaceSilent(filterKeyOf(itemId), 'bar', dev);
                     }
                     return { ok: true, pos: { r: targetRIdx, sec: targetRow.sections.length - 1, p: lastSec.pills.length - 1, s: 0 } };
                 }
                 if (target.sub.item && isLocked(target.sub.item) && !prev) {
-                    const alt = findFirstEmpty(cfg);
+                    const alt = findFirstEmpty(cfg, null, 'header');
                     if (!alt) return { ok: false, reason: 'Pick an empty box — locked items stay on screen' };
                     alt.sub.item = itemId;
-                    if (isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
+                    if (!dryRun && isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
                         window.setFilterBarPlaceSilent(filterKeyOf(itemId), 'bar', dev);
                     }
                     return { ok: true, pos: { r: alt.r, sec: alt.sec, p: alt.p, s: alt.s } };
@@ -30291,14 +30384,15 @@
                     return moveOrSwap(cfg, prev, target);
                 }
                 target.sub.item = itemId;
-                if (isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
+                if (!dryRun && isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
                     window.setFilterBarPlaceSilent(filterKeyOf(itemId), 'bar', dev);
                 }
                 return { ok: true, pos: { r: target.r, sec: target.sec, p: target.p, s: target.s } };
             }
 
             // Remove box(es), NEVER losing locked items (btn_pencil, cart, userPill)
-            function removeCell(cfg, pos, dev) {
+            function removeCell(cfg, pos, dev, opts) {
+                const dryRun = !!(opts && opts.dryRun);
                 const cur = getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
                 if (!cur) return { ok: false, reason: 'Pick a box first' };
 
@@ -30321,19 +30415,19 @@
                 let movedLockedLabel = '';
                 if (cur.sub.item && isLocked(cur.sub.item)) {
                     const lockId = cur.sub.item;
-                    const empty = findFirstEmpty(cfg, cur);
+                    const empty = findFirstEmpty(cfg, cur, 'header');
                     if (empty) {
                         empty.sub.item = lockId;
                         cur.sub.item = '';
                         const m = getMeta(lockId);
                         movedLockedLabel = m ? m.label : lockId;
                     } else {
-                        return { ok: false, reason: 'No empty box to move locked item into — add an empty box first' };
+                        return { ok: false, reason: 'No empty header box to move locked item into — add an empty box first' };
                     }
                 } else if (cur.sub.item && isFilterItem(cur.sub.item) && !isFilterCtrl(cur.sub.item)) {
                     const k = filterKeyOf(cur.sub.item);
                     cur.sub.item = '';
-                    if (typeof window.setFilterBarPlaceSilent === 'function') {
+                    if (!dryRun && typeof window.setFilterBarPlaceSilent === 'function') {
                         window.setFilterBarPlaceSilent(k, 'off', dev);
                     }
                 } else {
@@ -30365,8 +30459,77 @@
                 return { ok: true, movedLockedLabel, pos: { r: cur.r, sec: cur.sec, p: res.p || 0, s: res.s || 0 } };
             }
 
+            // Remove one OR several picked boxes atomically (Item 13)
+            function removeCells(cfg, cells, dev, opts) {
+                if (!Array.isArray(cells) || !cells.length) return { ok: false, reason: 'Pick a box first' };
+                const uniqKeys = [];
+                const seenK = new Set();
+                cells.forEach(c => {
+                    if (!c) return;
+                    const k = `${c.r}:${c.sec}:${c.p}:${c.s}`;
+                    if (!seenK.has(k)) { seenK.add(k); uniqKeys.push({ r: c.r, sec: c.sec, p: c.p, s: c.s }); }
+                });
+                if (uniqKeys.length === 1) return removeCell((opts && opts.dryRun) ? _clone(cfg) : cfg, uniqKeys[0], dev, opts);
+
+                const runOn = (targetCfg, isDry) => {
+                    const resolved = uniqKeys.map(pos => getCell(targetCfg, pos.r, pos.sec, pos.p, pos.s)).filter(Boolean);
+                    if (!resolved.length) return { ok: false, reason: 'Pick a box first' };
+                    // Assign/capture stable sub IDs before removal (ColumnGridMerge clones subs while preserving id)
+                    const targetIds = resolved.map(c => {
+                        if (!c.sub.id) c.sub.id = _nextId('tsub');
+                        return c.sub.id;
+                    });
+                    const targetIdSet = new Set(targetIds);
+
+                    // First relocate any locked items inside the picked boxes to empty header boxes OUTSIDE the picked set
+                    const movedLockedLabels = [];
+                    for (let i = 0; i < resolved.length; i++) {
+                        const c = resolved[i];
+                        if (c.sub.item && isLocked(c.sub.item)) {
+                            let emptyDst = null;
+                            iterCells(targetCfg, cand => {
+                                if (!emptyDst && cand.row.kind !== 'filters' && !cand.sub.item && !targetIdSet.has(cand.sub.id)) {
+                                    emptyDst = cand;
+                                }
+                            });
+                            if (!emptyDst) {
+                                return { ok: false, reason: 'No empty header box to move locked item into — add an empty box first' };
+                            }
+                            const lockId = c.sub.item;
+                            emptyDst.sub.item = lockId;
+                            c.sub.item = '';
+                            const m = getMeta(lockId);
+                            movedLockedLabels.push(m ? m.label : lockId);
+                        }
+                    }
+
+                    // Remove each target sub by stable id (immune to index shifts and sub clones!)
+                    let lastPos = { r: 0, sec: 0, p: 0, s: 0 };
+                    for (let i = targetIds.length - 1; i >= 0; i--) {
+                        const tid = targetIds[i];
+                        let found = null;
+                        iterCells(targetCfg, cand => {
+                            if (!found && cand.sub && cand.sub.id === tid) found = cand;
+                        });
+                        if (!found) continue;
+                        const rOne = removeCell(targetCfg, found, dev, { dryRun: isDry });
+                        if (!rOne || !rOne.ok) return rOne || { ok: false, reason: 'Cannot remove boxes' };
+                        if (rOne.pos) lastPos = rOne.pos;
+                    }
+                    return { ok: true, pos: lastPos, movedLockedLabels, movedLockedLabel: movedLockedLabels.join(', '), removedCount: targetIds.length };
+                };
+
+                // Dry-run on clone first so a partial failure leaves cfg untouched!
+                const dryRes = runOn(_clone(cfg), true);
+                if (!dryRes || !dryRes.ok) return dryRes;
+                if (opts && opts.dryRun) return dryRes;
+                return runOn(cfg, false);
+            }
+
             // Join selected boxes inside one section (same ColumnGridMerge engine as cards!)
-            function joinCells(cfg, cells) {
+            function joinCells(cfg, cells, opts) {
+                const o = opts || {};
+                const dev = o.dev || ((typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
                 if (!Array.isArray(cells) || cells.length < 2) return { ok: false, reason: 'Pick 2 or more touching boxes in one section to join' };
                 const r0 = cells[0].r, sec0 = cells[0].sec;
                 if (!cells.every(c => c.r === r0 && c.sec === sec0)) {
@@ -30381,23 +30544,46 @@
 
                 const resolved = cells.map(c => getCell(cfg, c.r, c.sec, c.p, c.s)).filter(Boolean);
                 const filled = resolved.filter(c => c.sub && c.sub.item);
-                const keepItem = filled.length ? filled[0].sub.item : '';
-                const dropSet = new Set(resolved.map(c => `${c.r}:${c.sec}:${c.p}:${c.s}`));
-                const relocations = [];
-                for (let i = 1; i < filled.length; i++) {
-                    const ex = filled[i];
-                    if (isLocked(ex.sub.item)) {
-                        let empty = null;
-                        iterCells(cfg, c => {
-                            if (!empty && !c.sub.item && !dropSet.has(`${c.r}:${c.sec}:${c.p}:${c.s}`) && !relocations.some(rl => rl.dst.sub === c.sub)) {
-                                empty = c;
-                            }
-                        });
-                        if (!empty) return { ok: false, reason: 'Locked item needs an empty box outside the join' };
-                        relocations.push({ id: ex.sub.item, dst: empty });
-                    }
+                const lockedFilled = filled.filter(c => isLocked(c.sub.item));
+                if (lockedFilled.length >= 2) {
+                    return { ok: false, reason: 'Pencil, Cart, and Name cannot be joined together.' };
                 }
-                relocations.forEach(rl => { rl.dst.sub.item = rl.id; });
+
+                let keepItem = '';
+                if (lockedFilled.length === 1) {
+                    keepItem = lockedFilled[0].sub.item;
+                } else if (filled.length > 1) {
+                    if (o.keepItemId && filled.some(c => c.sub.item === o.keepItemId)) {
+                        keepItem = o.keepItemId;
+                    } else if (o.requireChoice) {
+                        return {
+                            ok: false,
+                            needsChoice: true,
+                            choices: filled.map(c => {
+                                const m = getMeta(c.sub.item);
+                                return { itemId: c.sub.item, name: m ? m.label : c.sub.item, key: `${c.r}:${c.sec}:${c.p}:${c.s}` };
+                            })
+                        };
+                    } else {
+                        keepItem = filled[0].sub.item;
+                    }
+                } else if (filled.length === 1) {
+                    keepItem = filled[0].sub.item;
+                }
+
+                // Non-chosen filled items go to 'Not shown'; filters return to their place (Off)
+                filled.forEach(ex => {
+                    if (ex.sub.item === keepItem) return;
+                    const dropped = ex.sub.item;
+                    if (isFilterItem(dropped) && !isFilterCtrl(dropped)) {
+                        const k = filterKeyOf(dropped);
+                        if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
+                        cfg.filterHome[k] = { r: ex.r, sec: ex.sec, p: ex.p, s: ex.s };
+                        if (!o.dryRun && typeof window.setFilterBarPlaceSilent === 'function') {
+                            window.setFilterBarPlaceSilent(k, 'off', dev);
+                        }
+                    }
+                });
                 resolved.forEach(c => { c.sub.item = ''; });
                 if (resolved[0]) resolved[0].sub.item = keepItem;
 
@@ -30411,7 +30597,7 @@
                 if (!res || !res.ok) return { ok: false, reason: (res && res.reason) || 'Cannot join boxes' };
                 const joinedCell = getCell(cfg, r0, sec0, res.p || 0, res.s || 0);
                 if (joinedCell) joinedCell.sub.item = keepItem;
-                return { ok: true, pos: { r: r0, sec: sec0, p: res.p || 0, s: res.s || 0 } };
+                return { ok: true, pos: { r: r0, sec: sec0, p: res.p || 0, s: res.s || 0 }, keepItem };
             }
 
             function divideCell(cfg, pos, axis, dev) {
@@ -30587,7 +30773,7 @@
                 iterCells, findItem, findFirstEmpty, getCell,
                 validateAndRepair, resolveConfig, ensureEditableConfig, getUnplacedItems,
                 moveOrSwap, moveArrow, addSection, addRow, addBox,
-                takeOutItem, placeItem, removeCell, joinCells, divideCell,
+                takeOutItem, placeItem, removeCell, removeCells, joinCells, divideCell,
                 rescueHeaderItemsFrom, renderFilterRowInto
             };
         })();
@@ -30798,6 +30984,7 @@
             const inner = document.getElementById('master-header-inner');
             const tray = document.getElementById('page1-top-item-tray');
             if (!inner || !window.TopGrid) return;
+            if (window.__gridPerfStats) window.__gridPerfStats.headerDraws = (window.__gridPerfStats.headerDraws || 0) + 1;
 
             const cfg = window.TopGrid.resolveConfig(dev, appState);
             const itemsCfg = (cfg && cfg.items && typeof cfg.items === 'object') ? cfg.items : {};
@@ -30849,8 +31036,9 @@
                     const secEl = document.createElement('div');
                     secEl.className = `top-grid-section align-${section.align || 'left'}`;
                     secEl.setAttribute('data-top-section', `${rIdx}:${secIdx}`);
+                    const hasMerges = !!(cgm && typeof cgm.hasMerges === 'function' && cgm.hasMerges(section));
                     if (row.sections.length > 1) {
-                        if (section.shrink) {
+                        if (section.shrink && !hasMerges) {
                             secEl.style.flex = '0 0 auto';
                         } else {
                             const fw = Number(section.flexWeight) > 0 ? Number(section.flexWeight) : 1;
@@ -30860,7 +31048,6 @@
                         secEl.style.flex = '1 1 100%';
                     }
 
-                    const hasMerges = !!(cgm && typeof cgm.hasMerges === 'function' && cgm.hasMerges(section));
                     if (hasMerges && cgm && typeof cgm.compute === 'function') {
                         const mg = cgm.compute(section, {});
                         if (mg && mg.hasMerges) {
@@ -30974,7 +31161,7 @@
         window.CARD_EDIT_MODE = false;
 
         (function () {
-            const UNDO_LIMIT = 60;
+            const UNDO_LIMIT = 350;
             const GRID_LINES_STORAGE_KEY = 'changeout_edit_grid_lines_v1';
             let _initGridLines = true;
             try {
@@ -31190,14 +31377,23 @@
                 return cols;
             }
 
+            function _readFilterBarLayoutsForUndo() {
+                if (!window.LayoutStore || typeof window.LayoutStore.loadFilterBarLayout !== 'function') return null;
+                return {
+                    desktop: window.LayoutStore.loadFilterBarLayout('desktop'),
+                    phone: window.LayoutStore.loadFilterBarLayout('phone')
+                };
+            }
+
             function _snapshotLayoutForUndo() {
                 const activeProfileMeta = (window.LayoutStore && typeof window.LayoutStore.getActiveProfileMeta === 'function')
                     ? window.LayoutStore.getActiveProfileMeta()
                     : null;
+                const filterBarLayouts = _readFilterBarLayoutsForUndo();
                 if (window.LayoutSettings && typeof window.LayoutSettings.snapshotState === 'function') {
-                    return JSON.stringify(window.LayoutSettings.snapshotState(appState, { activeProfileMeta }));
+                    return JSON.stringify(window.LayoutSettings.snapshotState(appState, { activeProfileMeta, filterBarLayouts }));
                 }
-                return JSON.stringify({ columns: appState.columns, colCount: appState.colCount, activeProfileMeta });
+                return JSON.stringify({ columns: appState.columns, colCount: appState.colCount, activeProfileMeta, filterBarLayouts });
             }
 
             window.resetCardEditSessionState = function () {
@@ -31207,6 +31403,7 @@
                 cewState.arrangeMsg = '';
                 cewState.topArrangeMsg = '';
                 cewState.pendingJoin = null;
+                cewState.pendingTopJoin = null;
                 cewState.pendingDrop = null;
                 cewState.moveToSource = null;
                 cewState.topMoveSource = null;
@@ -31226,6 +31423,12 @@
                     cewState.undoStack.shift();
                 }
             }
+            window.pushCardEditUndoSnapshot = _pushUndoSnapshot;
+            window._testPushRawUndoSnapshot = function (raw) {
+                if (typeof raw !== 'string') return;
+                cewState.undoStack.push(raw);
+                cewState.redoStack = [];
+            };
 
             function _runOrCoalesceHoldCommit(commitFn, quickUiFn) {
                 if (!cewState.inHoldRepeat) {
@@ -31258,6 +31461,25 @@
                         window.scrollTo(prevX, prevY);
                     }
                     if (!skipRenderWindow && !isHolding) window.refreshCardEditWindowUI();
+                };
+                _runOrCoalesceHoldCommit(run);
+            }
+
+            // Top-only commit (Prompts no. 94 Item 16): redraws ONLY header / filter row + sticky offsets; NEVER calls renderGrid or fitGridCellsToBoxes!
+            function _commitTopLayoutChange(skipRenderWindow) {
+                const run = (isHolding) => {
+                    const prevY = window.scrollY;
+                    const prevX = window.scrollX;
+                    if (!isHolding && typeof saveAppState === 'function') saveAppState();
+                    if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
+                    if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
+                        window.scrollTo(prevX, prevY);
+                    }
+                    if (!skipRenderWindow && !isHolding) {
+                        const win = document.getElementById('card-edit-window');
+                        const body = win ? win.querySelector('#cew-body') : null;
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
+                    }
                 };
                 _runOrCoalesceHoldCommit(run);
             }
@@ -35387,7 +35609,7 @@
                     const next = isExact ? Math.round(Number(delta)) : Math.round(cur + delta);
                     if (!Number.isFinite(next)) return;
                     cfg.gap = Math.max(0, Math.min(24, next));
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     return;
                 }
                 if (!ids.length) return;
@@ -35416,7 +35638,7 @@
                         if (Number.isFinite(ni)) ic.iconPx = Math.max(9, Math.min(48, ni));
                     }
                 });
-                _commitLayoutChange();
+                _commitTopLayoutChange();
             }
             function _startTopMoveTo() {
                 if (cewState.topMoveSource) {
@@ -35439,6 +35661,23 @@
                 window.syncCardEditSelectionHighlights();
                 window.refreshCardEditWindowUI();
             }
+            // Dry-run validate on disposable clone of read-only config BEFORE forking starter or pushing Undo (Item 14)
+            function _runTopGridMutator(dev, fn) {
+                if (!window.TopGrid) return { ok: false, reason: 'Header not ready' };
+                const preCfg = window.TopGrid.resolveConfig(dev, appState, { silent: true });
+                const dryClone = JSON.parse(JSON.stringify(preCfg));
+                const dryRes = fn(dryClone, true);
+                if (!dryRes || !dryRes.ok) {
+                    return dryRes || { ok: false };
+                }
+                _pushUndoSnapshot();
+                const cfg = _ensureTopDevCfg(dev);
+                const res = fn(cfg, false);
+                if (!res || !res.ok) {
+                    cewState.undoStack.pop();
+                }
+                return res;
+            }
             function _executeTopMoveTo(r, sec, p, s) {
                 const src = cewState.topMoveSource;
                 if (!src || !window.TopGrid) return false;
@@ -35450,19 +35689,16 @@
                 const preCfg = window.TopGrid.resolveConfig(dev, appState, { silent: true });
                 const dstBefore = window.TopGrid.getCell(preCfg, r, sec, p, s);
                 const hadTargetItem = !!(dstBefore && dstBefore.sub && dstBefore.sub.item);
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.moveOrSwap(cfg, src, { r, sec, p, s });
+                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.moveOrSwap(cfg, src, { r, sec, p, s }));
                 cewState.topMoveSource = null;
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                     if (typeof showToast === 'function') showToast(hadTargetItem ? 'Swapped boxes' : 'Moved item');
                     return true;
                 }
-                cewState.undoStack.pop();
                 cewState.topArrangeMsg = (res && res.reason) || 'Could not move';
                 window.syncCardEditSelectionHighlights();
                 window.refreshCardEditWindowUI();
@@ -35473,16 +35709,13 @@
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0];
                 if (!first || !window.TopGrid) return;
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.moveArrow(cfg, first, dir, dev);
+                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.moveArrow(cfg, first, dir, dev));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Cannot move further';
                     window.refreshCardEditWindowUI();
                 }
@@ -35492,17 +35725,14 @@
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0];
                 if (!first || !window.TopGrid) return;
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.addSection(cfg, first.r, first.sec, side, dev);
+                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.addSection(cfg, first.r, first.sec, side, dev));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Cannot add section';
                     window.refreshCardEditWindowUI();
                 }
@@ -35512,17 +35742,14 @@
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0] || { r: 0, sec: 0, p: 0, s: 0 };
                 if (!window.TopGrid) return;
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.addRow(cfg, first.r, where, dev);
+                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.addRow(cfg, first.r, where, dev));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Cannot add row';
                     window.refreshCardEditWindowUI();
                 }
@@ -35532,36 +35759,67 @@
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0];
                 if (!first || !window.TopGrid) return;
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.addBox(cfg, first, dir, dev);
+                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.addBox(cfg, first, dir, dev));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Cannot add box';
                     window.refreshCardEditWindowUI();
                 }
             }
-            function _applyTopJoin() {
+            function _applyTopJoin(keepItemId) {
                 const dev = _devKind();
-                const cells = _ensureTopPickedCellsValid();
+                const cells = (keepItemId && cewState.pendingTopJoin && Array.isArray(cewState.pendingTopJoin.cells))
+                    ? cewState.pendingTopJoin.cells
+                    : _ensureTopPickedCellsValid();
                 if (!window.TopGrid) return;
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.joinCells(cfg, cells);
+                // Dry-run check on read-only config first (never mutates or forks starter if chooser needed or invalid!)
+                const preCfg = window.TopGrid.resolveConfig(dev, appState, { silent: true });
+                const preResolved = cells.map(c => window.TopGrid.getCell(preCfg, c.r, c.sec, c.p, c.s)).filter(Boolean);
+                const preFilled = preResolved.filter(c => c.sub && c.sub.item);
+                const preLocked = preFilled.filter(c => window.TopGrid.isLocked(c.sub.item));
+                if (preLocked.length >= 2) {
+                    cewState.pendingTopJoin = null;
+                    cewState.topArrangeMsg = 'Pencil, Cart, and Name cannot be joined together.';
+                    window.refreshCardEditWindowUI();
+                    return;
+                }
+                if (!keepItemId && preLocked.length === 0 && preFilled.length > 1) {
+                    const r0 = cells[0].r, sec0 = cells[0].sec;
+                    const secObj = preCfg.rows[r0] && preCfg.rows[r0].sections[sec0];
+                    const ev = (secObj && cells.every(c => c.r === r0 && c.sec === sec0) && window.ColumnGridMerge)
+                        ? window.ColumnGridMerge.evaluateRectSelection(secObj, cells.map(c => ({ p: c.p, s: c.s })))
+                        : null;
+                    if (!ev || !ev.ok) {
+                        cewState.pendingTopJoin = null;
+                        cewState.topArrangeMsg = (ev && ev.reason) || 'Pick 2 or more touching boxes in one section to join';
+                        window.refreshCardEditWindowUI();
+                        return;
+                    }
+                    cewState.pendingTopJoin = {
+                        cells: cells.map(c => ({ r: c.r, sec: c.sec, p: c.p, s: c.s })),
+                        choices: preFilled.map(c => {
+                            const m = _getTopMeta(c.sub.item);
+                            return { itemId: c.sub.item, name: m ? m.label : c.sub.item };
+                        })
+                    };
+                    cewState.topArrangeMsg = '';
+                    window.refreshCardEditWindowUI();
+                    return;
+                }
+                cewState.pendingTopJoin = null;
+                const res = _runTopGridMutator(dev, (cfg, isDry) => window.TopGrid.joinCells(cfg, cells, { keepItemId: keepItemId || '', dev, dryRun: isDry }));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Pick 2 or more touching boxes in one section to join';
                     window.refreshCardEditWindowUI();
                 }
@@ -35569,22 +35827,18 @@
             function _applyTopRemoveBox() {
                 const dev = _devKind();
                 const cells = _ensureTopPickedCellsValid();
-                const first = cells[0];
-                if (!first || !window.TopGrid) return;
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = window.TopGrid.removeCell(cfg, first, dev);
+                if (!cells.length || !window.TopGrid) return;
+                const res = _runTopGridMutator(dev, (cfg, isDry) => window.TopGrid.removeCells(cfg, cells, dev, { dryRun: isDry }));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                     if (res.movedLockedLabel && typeof showToast === 'function') {
                         showToast(`${res.movedLockedLabel} moved to the next empty box.`);
                     }
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Cannot remove this box';
                     if (typeof showToast === 'function') showToast(cewState.topArrangeMsg);
                     window.refreshCardEditWindowUI();
@@ -35614,7 +35868,7 @@
                 removable.forEach(c => { window.TopGrid.takeOutItem(cfg, c, dev); });
                 cewState.topArrangeMsg = '';
                 _pruneEmptyTopBarCfg(dev);
-                _commitLayoutChange();
+                _commitTopLayoutChange();
                 window.syncCardEditSelectionHighlights();
             }
             function _applyTopPlaceItem(itemId) {
@@ -35622,18 +35876,15 @@
                 if (!window.TopGrid || !itemId) return;
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0];
-                _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
                 const targetPos = (first && !first.itemId) ? first : null;
-                const res = window.TopGrid.placeItem(cfg, itemId, targetPos, dev);
+                const res = _runTopGridMutator(dev, (cfg, isDry) => window.TopGrid.placeItem(cfg, itemId, targetPos, dev, { dryRun: isDry }));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
                     cewState.topPickedCells = [res.pos];
-                    _commitLayoutChange();
+                    _commitTopLayoutChange();
                     window.syncCardEditSelectionHighlights();
                 } else {
-                    cewState.undoStack.pop();
                     cewState.topArrangeMsg = (res && res.reason) || 'Could not place item';
                     window.refreshCardEditWindowUI();
                 }
@@ -35650,7 +35901,7 @@
                 appState.topGridLayout[dev] = window.TopGrid.convertLegacyTopBarToGrid(legacyDev, dev);
                 cewState.topArrangeMsg = '';
                 cewState.topPickedCells = [];
-                _commitLayoutChange();
+                _commitTopLayoutChange();
                 window.syncCardEditSelectionHighlights();
                 if (typeof showToast === 'function') showToast('Brought back your old header in boxes.');
             }
@@ -35662,7 +35913,7 @@
                 cewState.topArrangeMsg = '';
                 cewState.topMoveSource = null;
                 cewState.topPickedCells = [];
-                _commitLayoutChange();
+                _commitTopLayoutChange();
                 window.syncCardEditSelectionHighlights();
             }
             function _resetTopSettingToBaseline(key) {
@@ -35676,12 +35927,41 @@
                     topIds: _ensureTopPickedValid()
                 });
                 cewState.topMoveSource = null;
-                _commitLayoutChange();
+                _commitTopLayoutChange();
                 window.syncCardEditSelectionHighlights();
             }
 
             function _getMiniBarSpec() {
                 const dev = _devKind();
+                if (cewState.editArea === 'top') {
+                    const topIds = _ensureTopPickedValid();
+                    if (!topIds.length) {
+                        return {
+                            label: 'Empty box', unit: 'px', step: 1, val: '', mixed: false, disabled: true,
+                            onMinus: () => {}, onPlus: () => {}, onExact: () => {}
+                        };
+                    }
+                    const curMetrics = topIds.map(id => _getTopItemMetrics(id, dev, appState));
+                    if (topIds.every(id => id === 'logo')) {
+                        const uH = _uniformOrMixed(curMetrics.map(m => m.h));
+                        return {
+                            label: 'Logo height (px)', unit: 'px', step: 2,
+                            val: uH.mixed ? '' : String(uH.value), mixed: uH.mixed,
+                            onMinus: () => _applyTopAct('h', -2, false),
+                            onPlus: () => _applyTopAct('h', 2, false),
+                            onExact: (v) => _applyTopAct('h', v, true)
+                        };
+                    }
+                    const nonLogo = topIds.map((id, i) => ({ id, m: curMetrics[i] })).filter(x => x.id !== 'logo');
+                    const uIcon = _uniformOrMixed(nonLogo.map(x => x.m.iconPx));
+                    return {
+                        label: 'Icon / text size (px)', unit: 'px', step: 1,
+                        val: uIcon.mixed ? '' : String(uIcon.value), mixed: uIcon.mixed,
+                        onMinus: () => _applyTopAct('iconPx', -1, false),
+                        onPlus: () => _applyTopAct('iconPx', 1, false),
+                        onExact: (v) => _applyTopAct('iconPx', v, true)
+                    };
+                }
                 const subs = _getTargetSubs();
                 const lines = _getTargetLines();
                 const cols = _getTargetCols();
@@ -36249,13 +36529,44 @@
                     const snap = JSON.parse(raw);
                     if (snap && Array.isArray(snap.columns)) {
                         const dev = _devKind();
-                        const inPlaceDiff = _diffInPlaceLayoutSnapshots(appState, snap, dev);
+                        const hasSnapFilters = !!(snap.filterBarLayouts && typeof snap.filterBarLayouts === 'object');
+                        const prevFilterStr = hasSnapFilters ? JSON.stringify(_readFilterBarLayoutsForUndo()) : '';
+                        const nextFilterStr = hasSnapFilters ? JSON.stringify(snap.filterBarLayouts) : '';
+                        const filterBarChanged = hasSnapFilters && prevFilterStr !== nextFilterStr;
+
+                        // Diff card fields vs top/filter fields so Undo/Redo draws ONLY the changed area (Item 16)
+                        let cardsChanged = false;
+                        const snapFields = (window.LayoutSettings && window.LayoutSettings.SNAPSHOT_TOP_FIELDS) || [];
+                        for (let i = 0; i < snapFields.length; i++) {
+                            const f = snapFields[i];
+                            if (f.key === 'topGridLayout' || f.key === 'topBarLayout') continue;
+                            const va = appState[f.key];
+                            const vb = snap[f.key];
+                            if (f.type === 'json') {
+                                if (JSON.stringify(va || null) !== JSON.stringify(vb || null)) { cardsChanged = true; break; }
+                            } else if (va !== vb) {
+                                cardsChanged = true; break;
+                            }
+                        }
+                        const topChanged = filterBarChanged
+                            || JSON.stringify(appState.topGridLayout || null) !== JSON.stringify(snap.topGridLayout || null)
+                            || JSON.stringify(appState.topBarLayout || null) !== JSON.stringify(snap.topBarLayout || null);
+
+                        const inPlaceDiff = (!cardsChanged || topChanged) ? null : _diffInPlaceLayoutSnapshots(appState, snap, dev);
                         window.LayoutSettings.applyState(appState, snap);
+                        if (hasSnapFilters && window.LayoutStore && typeof window.LayoutStore.saveFilterBarLayout === 'function') {
+                            ['desktop', 'phone'].forEach(d => {
+                                if (snap.filterBarLayouts[d] && typeof snap.filterBarLayouts[d] === 'object') {
+                                    window.LayoutStore.saveFilterBarLayout(d, snap.filterBarLayouts[d]);
+                                }
+                            });
+                        }
                         cewState.textUndoPending = false;
                         if (cewState.textUndoTimer) { clearTimeout(cewState.textUndoTimer); cewState.textUndoTimer = null; }
                         cewState.arrangeMsg = '';
                         cewState.topArrangeMsg = '';
                         cewState.pendingJoin = null;
+                        cewState.pendingTopJoin = null;
                         cewState.pendingDrop = null;
                         cewState.moveToSource = null;
                         cewState.topMoveSource = null;
@@ -36265,7 +36576,7 @@
                             const profDd = document.getElementById('profileSelectDropdown');
                             if (profDd) profDd.value = (snap.activeProfileMeta && snap.activeProfileMeta.name) ? snap.activeProfileMeta.name : '';
                         }
-                        if (typeof sanitizeAppState === 'function') sanitizeAppState();
+                        if (cardsChanged && typeof sanitizeAppState === 'function') sanitizeAppState();
                         const ccEl = document.getElementById('colCountValue');
                         if (ccEl) ccEl.textContent = `${appState.colCount} cols`;
                         const topCcEl = document.getElementById('topColCount');
@@ -36273,7 +36584,13 @@
                         if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                         _ensureValidPicked();
 
-                        if (inPlaceDiff && typeof window.applyCellFontInPlace === 'function') {
+                        if (!cardsChanged && topChanged) {
+                            _commitTopLayoutChange();
+                            if (filterBarChanged && typeof window.renderCompactFilterBar === 'function') {
+                                window.renderCompactFilterBar(null, { force: true });
+                            }
+                            window.syncCardEditSelectionHighlights();
+                        } else if (inPlaceDiff && typeof window.applyCellFontInPlace === 'function') {
                             const prevY = window.scrollY;
                             const prevX = window.scrollX;
                             if (typeof saveAppState === 'function') saveAppState();
@@ -36299,7 +36616,7 @@
                             window.syncCardEditSelectionHighlights();
                         } else {
                             _commitLayoutChange();
-                            if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
+                            if (filterBarChanged && typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar(null, { force: true });
                             window.syncCardEditSelectionHighlights();
                         }
                     }
@@ -36375,7 +36692,7 @@
 
                 if (cewState.mini) {
                     const spec = _getMiniBarSpec();
-                    const shrinkNote = (cewState.activeMiniKey === 'fontSize') ? _getPhoneShrinkNote() : '';
+                    const shrinkNote = (cewState.editArea !== 'top' && cewState.activeMiniKey === 'fontSize') ? _getPhoneShrinkNote() : '';
                     if (pickersEl) pickersEl.innerHTML = '';
                     if (footerEl) footerEl.innerHTML = '';
                     body.innerHTML = `
@@ -36385,9 +36702,9 @@
                                 ${shrinkNote ? `<span data-cew-phone-shrink="1" class="text-[10px] font-bold text-amber-400">${_esc(shrinkNote)}</span>` : ''}
                             </div>
                             <div class="flex items-center justify-center gap-2">
-                                <button type="button" id="cew-mini-minus" class="cew-step-btn flex-1 text-base">&minus;</button>
-                                <input type="number" id="cew-mini-input" class="cew-num-input" step="${spec.step}" value="${_esc(spec.val)}" placeholder="${spec.mixed ? '—' : ''}" aria-label="${_esc(spec.label)}">
-                                <button type="button" id="cew-mini-plus" class="cew-step-btn flex-1 text-base">+</button>
+                                <button type="button" id="cew-mini-minus" class="cew-step-btn flex-1 text-base" ${spec.disabled ? 'disabled' : ''}>&minus;</button>
+                                <input type="number" id="cew-mini-input" class="cew-num-input" step="${spec.step}" value="${_esc(spec.val)}" placeholder="${spec.mixed ? '—' : ''}" aria-label="${_esc(spec.label)}" ${spec.disabled ? 'disabled' : ''}>
+                                <button type="button" id="cew-mini-plus" class="cew-step-btn flex-1 text-base" ${spec.disabled ? 'disabled' : ''}>+</button>
                             </div>
                         </div>
                     `;
@@ -36533,34 +36850,29 @@
                     const addSecReason = canAddSec ? '' : `Max ${lim.sections} sections on ${dev === 'phone' ? 'phone' : 'computer'}`;
                     const canAddRow = !!(curDevCfg.rows && curDevCfg.rows.length < lim.rows);
                     const addRowReason = canAddRow ? '' : `Max ${lim.rows} rows on ${dev === 'phone' ? 'phone' : 'computer'}`;
+                    const isFilterRowPicked = !!(curRowObj && curRowObj.kind === 'filters');
+                    const canAddRowAbove = canAddRow;
+                    const canAddRowBelow = canAddRow && !isFilterRowPicked;
+                    const addRowBelowReason = !canAddRow ? addRowReason : (isFilterRowPicked ? 'New rows go above the filters' : '');
                     const canAddBeside = !!(curPillObj && curPillObj.subdivisions.length < maxSplitsHere);
                     const addBesideReason = canAddBeside ? '' : `Max ${maxSplitsHere} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}`;
                     const canAddStack = !!(curSecObj && curSecObj.pills.length < lim.stacks);
                     const addStackReason = canAddStack ? '' : `Max ${lim.stacks} stacks tall on ${dev === 'phone' ? 'phone' : 'computer'}`;
-                    let totalCells = 0;
-                    if (window.TopGrid) window.TopGrid.iterCells(curDevCfg, () => { totalCells++; });
-                    let secCellsHere = 0;
-                    if (curSecObj && Array.isArray(curSecObj.pills)) {
-                        curSecObj.pills.forEach(pl => (pl.subdivisions || []).forEach(sb => { if (sb && !sb.mergedInto) secCellsHere++; }));
-                    }
-                    let canRemoveBox = totalCells > (window.TOP_BAR_LOCKED_IDS ? window.TOP_BAR_LOCKED_IDS.length : 3);
-                    let removeBoxReason = canRemoveBox ? '' : 'Keep enough boxes for Pencil, Cart, and Name';
-                    if (canRemoveBox && curRowObj && curRowObj.kind === 'filters' && secCellsHere <= 1 && curRowObj.sections.length <= 1) {
-                        canRemoveBox = false;
-                        removeBoxReason = 'Keep at least 1 box in the filter bar';
-                    }
-                    if (canRemoveBox && firstCell.itemId && window.TopGrid && window.TopGrid.isLocked(firstCell.itemId)) {
-                        const altEmpty = window.TopGrid.findFirstEmpty(curDevCfg, firstCell);
-                        if (!altEmpty) {
-                            canRemoveBox = false;
-                            removeBoxReason = 'Add an empty box first so this locked item has somewhere to move';
-                        }
+                    let canRemoveBox = false;
+                    let removeBoxReason = '';
+                    if (window.TopGrid && typeof window.TopGrid.removeCells === 'function' && pickedCells.length) {
+                        const remCheck = window.TopGrid.removeCells(curDevCfg, pickedCells, dev, { dryRun: true });
+                        canRemoveBox = !!(remCheck && remCheck.ok);
+                        removeBoxReason = canRemoveBox ? '' : ((remCheck && remCheck.reason) || 'Cannot remove picked box');
                     }
                     let canJoin = false;
                     let joinReason = 'Use Pick several to pick 2+ touching boxes in one section';
                     if (pickedCells.length >= 2 && window.TopGrid && window.ColumnGridMerge) {
+                        const lockedInPick = pickedCells.filter(c => c.itemId && window.TopGrid.isLocked(c.itemId));
                         const sameSec = pickedCells.every(c => c.r === firstCell.r && c.sec === firstCell.sec);
-                        if (!sameSec) {
+                        if (lockedInPick.length >= 2) {
+                            joinReason = 'Pencil, Cart, and Name cannot be joined together.';
+                        } else if (!sameSec) {
                             joinReason = 'Pick boxes in the same section to join';
                         } else if (curSecObj) {
                             const ev = window.ColumnGridMerge.evaluateRectSelection(curSecObj, pickedCells.map(c => ({ p: c.p, s: c.s })));
@@ -36708,11 +37020,11 @@
                                 <div class="grid grid-cols-2 gap-1.5">
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-top-add-sec="left" ${canAddSec ? '' : 'disabled'} title="${_esc(addSecReason || 'Add section to the left')}">+ Left</button>
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-top-add-sec="right" ${canAddSec ? '' : 'disabled'} title="${_esc(addSecReason || 'Add section to the right')}">+ Right</button>
-                                    <button type="button" class="cew-arrange-btn is-add" data-cew-top-add-row="above" ${canAddRow ? '' : 'disabled'} title="${_esc(addRowReason || 'Add new full-width row above')}">+ Above</button>
-                                    <button type="button" class="cew-arrange-btn is-add" data-cew-top-add-row="below" ${canAddRow ? '' : 'disabled'} title="${_esc(addRowReason || 'Add new full-width row below')}">+ Below</button>
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-top-add-row="above" ${canAddRowAbove ? '' : 'disabled'} title="${_esc(addRowReason || 'Add new full-width row above')}">+ Above</button>
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-top-add-row="below" ${canAddRowBelow ? '' : 'disabled'} title="${_esc(addRowBelowReason || 'Add new full-width row below')}">+ Below</button>
                                 </div>
                                 ${(!canAddSec && addSecReason) ? `<div class="text-[10px] text-slate-400">${_esc(addSecReason)}</div>` : ''}
-                                ${(!canAddRow && addRowReason) ? `<div class="text-[10px] text-slate-400">${_esc(addRowReason)}</div>` : ''}
+                                ${(!canAddRow && addRowReason) ? `<div class="text-[10px] text-slate-400" data-cew-add-row-reason="1">${_esc(addRowReason)}</div>` : ((!canAddRowBelow && addRowBelowReason) ? `<div class="text-[10px] text-slate-400" data-cew-add-row-reason="1">${_esc(addRowBelowReason)}</div>` : '')}
                             </div>
                             <div class="cew-card-sec">
                                 <span class="cew-sec-lbl">Boxes in this section</span>
@@ -36725,8 +37037,16 @@
                                     <button type="button" class="cew-arrange-btn flex-1" data-cew-top-join="1" ${canJoin ? '' : 'disabled'} title="${_esc(joinReason || 'Join picked boxes')}">Join boxes</button>
                                     <button type="button" class="cew-arrange-btn flex-1 is-danger" data-cew-top-remove-box="1" ${canRemoveBox ? '' : 'disabled'} title="${_esc(removeBoxReason || 'Remove picked box')}">Remove box</button>
                                 </div>
-                                ${(!canJoin && pickedCells.length >= 2) ? `<div class="text-[10px] text-slate-400">${_esc(joinReason)}</div>` : ''}
+                                ${(!canJoin && pickedCells.length >= 2) ? `<div class="text-[10px] text-slate-400" data-cew-top-join-reason="1">${_esc(joinReason)}</div>` : ''}
                                 ${(!canRemoveBox && removeBoxReason) ? `<div class="text-[10px] text-slate-400">${_esc(removeBoxReason)}</div>` : ''}
+                                ${cewState.pendingTopJoin && cewState.pendingTopJoin.choices && cewState.pendingTopJoin.choices.length ? `
+                                <div class="mt-1 p-2 rounded-lg border border-cyan-500/60 bg-cyan-950/35 flex flex-col gap-1.5" data-cew-join-chooser="1">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-200">Which box stays?</span>
+                                    <div class="flex flex-wrap gap-1">
+                                        ${cewState.pendingTopJoin.choices.map(ch => `<button type="button" class="cew-arrange-btn is-add" data-cew-top-join-keep="${_esc(ch.itemId)}" title="Keep ${_esc(ch.name)}">${_esc(ch.name)}</button>`).join('')}
+                                        <button type="button" class="cew-arrange-btn" data-cew-top-join-cancel="1">Cancel</button>
+                                    </div>
+                                </div>` : ''}
                             </div>
                             <div class="cew-card-sec">
                                 <div class="flex items-center justify-between gap-1">
@@ -36841,6 +37161,16 @@
                     });
                     const joinBtn = body.querySelector('[data-cew-top-join]');
                     if (joinBtn) joinBtn.addEventListener('click', () => _applyTopJoin());
+                    body.querySelectorAll('[data-cew-top-join-keep]').forEach(btn => {
+                        btn.addEventListener('click', () => _applyTopJoin(btn.getAttribute('data-cew-top-join-keep')));
+                    });
+                    const joinCancelBtn = body.querySelector('[data-cew-top-join-cancel]');
+                    if (joinCancelBtn) {
+                        joinCancelBtn.addEventListener('click', () => {
+                            cewState.pendingTopJoin = null;
+                            window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                        });
+                    }
                     const remBoxBtn = body.querySelector('[data-cew-top-remove-box]');
                     if (remBoxBtn) remBoxBtn.addEventListener('click', () => _applyTopRemoveBox());
                     const hideBtn = body.querySelector('#cew-top-hide-btn');
@@ -39137,7 +39467,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.51.00',
+                appVersion: 'v10.52.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -39147,7 +39477,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.51.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.52.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -39171,7 +39501,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.51.00',
+                appVersion: 'v10.52.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -39180,7 +39510,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.51.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.52.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -50817,7 +51147,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.51.00';
+            const APP_VERSION = 'v10.52.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -51127,7 +51457,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.51.00';
+            const APP_VERSION = 'v10.52.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -53463,7 +53793,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.51.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.52.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -54132,7 +54462,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.51.00',
+                version: 'v10.52.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -54209,7 +54539,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.51.00';
+            const APP_VERSION = 'v10.52.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
