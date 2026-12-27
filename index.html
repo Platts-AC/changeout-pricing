@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.07 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
+<!-- Changeout Lookup v10.44.08 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.07</title>
+    <title>Changeout Lookup v10.44.08</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2844,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.07</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.08</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3118,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.07</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.08</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11009,7 +11009,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.07',
+                appVersion: 'v10.44.08',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11203,7 +11203,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.07_${stamp}.json`;
+                `platts_config_v10.44.08_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -21255,10 +21255,12 @@
                 return { ok: true, p: loc.p, s: loc.s, count: n, mode, idMap: compiled.idMap, maxCount: ev.maxCount };
             }
 
-            // Prompts no. 75 (I-177): Unified recursive band-slicer for BOTH Height and Width.
-            // Rule: a box moves its whole edge together with every box sharing that edge; what it gains,
-            // neighbors on the other side lose. A side moves on its own iff none of its interior edges
-            // is shared with a box beside it. Never a hole, never an overlap; row height & column width stay 100%.
+            // Prompts no. 83 (I-182): Unified recursive side/stack slicer for BOTH Height and Width.
+            // Rule 1a/1b: Any straight vertical line running top-to-bottom through the column/region partitions
+            // it into independent SIDES (always independent in height, even when horizontal edges align).
+            // Inside one side, boxes split side-by-side in one stack still move together in height; rule recurses.
+            // Rule 1d: Width is the counterpart — a full-height line between two sides moves over the full height;
+            // inside a stack, only that stack changes. Never a hole, never an overlap; row height & col width stay 100%.
             function _sliceMembersLabel(members, fallback) {
                 const seen = [];
                 const sorted = members.slice().sort((a, b) => (Math.abs(a.y0 - b.y0) > EPS ? a.y0 - b.y0 : a.x0 - b.x0));
@@ -21267,7 +21269,26 @@
                     const raw = String((sb && (sb.label || (sb.mapping && sb.mapping !== 'unmapped' ? sb.mapping : ''))) || '').trim();
                     if (raw) seen.push(raw);
                 }
-                return seen.length ? seen.join(' + ') : fallback;
+                if (seen.length) return seen.join(' + ');
+                if (sorted.length && sorted.every(m => !m.sub || (!m.sub.label && (!m.sub.mapping || m.sub.mapping === 'unmapped')))) {
+                    return 'Empty';
+                }
+                return fallback;
+            }
+
+            function _findFullVertCuts(regRects, regX0, regX1) {
+                const candX = [regX0, regX1];
+                regRects.forEach(b => { candX.push(b.x0, b.x1); });
+                const uniqueX = _snapCuts(candX, 0.45);
+                const fullVert = [regX0];
+                for (let i = 1; i < uniqueX.length - 1; i++) {
+                    const x = uniqueX[i];
+                    if (x <= regX0 + EPS || x >= regX1 - EPS) continue;
+                    const crossed = regRects.some(b => b.x0 < x - EPS && b.x1 > x + EPS);
+                    if (!crossed) fullVert.push(x);
+                }
+                fullVert.push(regX1);
+                return fullVert;
             }
 
             function _computeHeightSlices(allRects, R, regX0, regX1, regY0, regY1, opts, depth) {
@@ -21276,41 +21297,21 @@
                     r.x0 >= regX0 - EPS && r.x1 <= regX1 + EPS &&
                     r.y0 >= regY0 - EPS && r.y1 <= regY1 + EPS
                 );
-                // 1) Expand horizontal band [bx0, bx1] starting from [R.x0, R.x1] over rects in regRects that:
-                //    (a) strictly horizontally overlap (bx0, bx1), OR
-                //    (b) share an interior horizontal edge (regY0 < y < regY1) with any rect in the band.
-                let bx0 = R.x0, bx1 = R.x1;
-                let grown = true;
-                while (grown) {
-                    grown = false;
-                    const inBand = regRects.filter(b => b.x0 >= bx0 - EPS && b.x1 <= bx1 + EPS);
-                    const interiorYs = [];
-                    for (let i = 0; i < inBand.length; i++) {
-                        if (inBand[i].y0 > regY0 + EPS && inBand[i].y0 < regY1 - EPS) interiorYs.push(inBand[i].y0);
-                        if (inBand[i].y1 > regY0 + EPS && inBand[i].y1 < regY1 - EPS) interiorYs.push(inBand[i].y1);
-                    }
-                    for (let i = 0; i < regRects.length; i++) {
-                        const b = regRects[i];
-                        const hOv = (Math.min(b.x1, bx1) - Math.max(b.x0, bx0)) > EPS;
-                        let sharedEdge = false;
-                        if (!hOv && interiorYs.length) {
-                            for (let yi = 0; yi < interiorYs.length; yi++) {
-                                const yy = interiorYs[yi];
-                                if (Math.abs(b.y0 - yy) <= EPS || Math.abs(b.y1 - yy) <= EPS) {
-                                    sharedEdge = true;
-                                    break;
-                                }
-                            }
-                        }
-                        if (hOv || sharedEdge) {
-                            if (b.x0 < bx0 - EPS) { bx0 = b.x0; grown = true; }
-                            if (b.x1 > bx1 + EPS) { bx1 = b.x1; grown = true; }
-                        }
+                // 1) Partition [regX0, regX1] by any straight top-to-bottom vertical lines (regX0 < x < regX1)
+                //    that NO rect in regRects strictly crosses. Pick the side [bx0, bx1] containing R.
+                //    Sides separated by a full-height vertical line are ALWAYS independent in height!
+                const fullVert = _findFullVertCuts(regRects, regX0, regX1);
+                let bx0 = regX0, bx1 = regX1;
+                for (let k = 0; k < fullVert.length - 1; k++) {
+                    if (R.x0 >= fullVert[k] - EPS && R.x1 <= fullVert[k + 1] + EPS) {
+                        bx0 = fullVert[k];
+                        bx1 = fullVert[k + 1];
+                        break;
                     }
                 }
                 const bandRects = regRects.filter(b => b.x0 >= bx0 - EPS && b.x1 <= bx1 + EPS);
 
-                // 2) Full-band horizontal cuts (regY0 < y < regY1) that NO rect in bandRects strictly crosses
+                // 2) Full-side horizontal cuts (regY0 < y < regY1) that NO rect in bandRects strictly crosses
                 const candY = [regY0, regY1];
                 bandRects.forEach(b => { candY.push(b.y0, b.y1); });
                 const uniqueY = _snapCuts(candY, 0.45);
@@ -21335,9 +21336,10 @@
                 const sliceY1 = fullCuts[sliceIdx + 1];
                 const spansFullSlice = Math.abs(R.y0 - sliceY0) <= EPS && Math.abs(R.y1 - sliceY1) <= EPS;
 
-                // 4) If R sits strictly inside a slice (e.g. Divide only this box or right side of a joined box),
+                // 4) If R sits strictly inside a slice (e.g. Divide only this box or side beside a joined box),
                 //    recurse into [bx0, bx1] x [sliceY0, sliceY1] unless pickedKeys already cover all sub-slices!
-                if (!spansFullSlice && d < 6) {
+                const shrunkRegion = (bx0 > regX0 + EPS || bx1 < regX1 - EPS || sliceY0 > regY0 + EPS || sliceY1 < regY1 - EPS);
+                if (!spansFullSlice && shrunkRegion && d < 6) {
                     const inner = _computeHeightSlices(allRects, R, bx0, bx1, sliceY0, sliceY1, opts, d + 1);
                     if (inner && inner.slices.length > 1) {
                         const pKeys = opts && opts.pickedKeys;
@@ -21381,7 +21383,7 @@
                 };
             }
 
-            // Item 2e + Prompts no. 75: Unified Stack height info & mutators (split stacks move together; true isolated sides move on their own!)
+            // Item 2e + Prompts no. 83 (I-182): Unified Stack height info & mutators (full-height sides always independent!)
             function getSideHeightInfo(col, p, s, opts) {
                 const info = toRects(col);
                 const R = info.rects.find(r => r.p === p && r.s === s);
@@ -21463,42 +21465,44 @@
                 return { ok: true, p: loc.p, s: loc.s, idMap: compiled.idMap };
             }
 
-            // Addition Item 8 + Prompts no. 75 Item 4: Recursive side-coupled width engine (moves whole shared vertical edge, including nested Divide-only parts!)
+            // Addition Item 8 + Prompts no. 83 (I-182, Rule 1d): Recursive side-coupled width engine.
+            // A straight top-to-bottom line between two sides ALWAYS moves over the full height (even when horizontal cuts align);
+            // inside a stack or sub-split inside a side, only that stack changes.
             function _computeWidthSlices(allRects, R, regX0, regX1, regY0, regY1, opts, depth) {
                 const d = depth || 0;
                 const regRects = allRects.filter(r =>
                     r.x0 >= regX0 - EPS && r.x1 <= regX1 + EPS &&
                     r.y0 >= regY0 - EPS && r.y1 <= regY1 + EPS
                 );
-                // Expand vertical band [by0, by1] to fixed point over all rects in regRects vertically overlapping (by0, by1)
-                let by0 = R.y0, by1 = R.y1;
-                let grown = true;
-                while (grown) {
-                    grown = false;
-                    for (let i = 0; i < regRects.length; i++) {
-                        const b = regRects[i];
-                        if ((Math.min(b.y1, by1) - Math.max(b.y0, by0)) > EPS) {
-                            if (b.y0 < by0 - EPS) { by0 = b.y0; grown = true; }
-                            if (b.y1 > by1 + EPS) { by1 = b.y1; grown = true; }
+
+                // 1) Check full-height vertical cuts across [regY0, regY1] FIRST (Rule 1d).
+                const fullVert = _findFullVertCuts(regRects, regX0, regX1);
+                let by0, by1, bandRects, fullCuts;
+                if (fullVert.length > 2) {
+                    by0 = regY0;
+                    by1 = regY1;
+                    bandRects = regRects;
+                    fullCuts = fullVert;
+                } else {
+                    // 2) No full-height side line in this region -> expand vertical band [by0, by1] over overlapping rects
+                    by0 = R.y0;
+                    by1 = R.y1;
+                    let grown = true;
+                    while (grown) {
+                        grown = false;
+                        for (let i = 0; i < regRects.length; i++) {
+                            const b = regRects[i];
+                            if ((Math.min(b.y1, by1) - Math.max(b.y0, by0)) > EPS) {
+                                if (b.y0 < by0 - EPS) { by0 = b.y0; grown = true; }
+                                if (b.y1 > by1 + EPS) { by1 = b.y1; grown = true; }
+                            }
                         }
                     }
+                    bandRects = regRects.filter(b => b.y0 >= by0 - EPS && b.y1 <= by1 + EPS);
+                    fullCuts = _findFullVertCuts(bandRects, regX0, regX1);
                 }
-                const bandRects = regRects.filter(b => b.y0 >= by0 - EPS && b.y1 <= by1 + EPS);
 
-                // Find full-band vertical cuts (regX0 < x < regX1) that NO rect in bandRects strictly crosses
-                const candX = [regX0, regX1];
-                bandRects.forEach(b => { candX.push(b.x0, b.x1); });
-                const uniqueX = _snapCuts(candX, 0.45);
-                const fullCuts = [regX0];
-                for (let i = 1; i < uniqueX.length - 1; i++) {
-                    const x = uniqueX[i];
-                    if (x <= regX0 + EPS || x >= regX1 - EPS) continue;
-                    const crossed = bandRects.some(b => b.x0 < x - EPS && b.x1 > x + EPS);
-                    if (!crossed) fullCuts.push(x);
-                }
-                fullCuts.push(regX1);
-
-                // Find slice [sliceX0, sliceX1] containing R
+                // 3) Find slice [sliceX0, sliceX1] containing R
                 let sliceIdx = 0;
                 for (let k = 0; k < fullCuts.length - 1; k++) {
                     if (R.x0 >= fullCuts[k] - EPS && R.x1 <= fullCuts[k + 1] + EPS) {
@@ -21510,8 +21514,10 @@
                 const sliceX1 = fullCuts[sliceIdx + 1];
                 const spansFullSlice = Math.abs(R.x0 - sliceX0) <= EPS && Math.abs(R.x1 - sliceX1) <= EPS;
 
-                // If R is nested inside a slice (e.g. sub-split or Divide-only inside a side), recurse into [sliceX0, sliceX1] x [by0, by1]!
-                if (!spansFullSlice && d < 6) {
+                // 4) If R is sub-split inside a side/slice (e.g. [Cap | Width] on top of Equip/Stage inside Left side),
+                //    recurse into [sliceX0, sliceX1] x [by0, by1] so only that stack changes width!
+                const shrunkRegion = (sliceX0 > regX0 + EPS || sliceX1 < regX1 - EPS || by0 > regY0 + EPS || by1 < regY1 - EPS);
+                if (!spansFullSlice && shrunkRegion && d < 6) {
                     const inner = _computeWidthSlices(allRects, R, sliceX0, sliceX1, by0, by1, opts, d + 1);
                     if (inner && inner.slices.length > 1) {
                         const pKeys = opts && opts.pickedKeys;
@@ -21537,7 +21543,7 @@
                         members,
                         rep,
                         label: members.length === 1
-                            ? (rep && (rep.sub.label || rep.sub.mapping || `Box ${k + 1}`))
+                            ? (rep && (rep.sub.label || (rep.sub.mapping && rep.sub.mapping !== 'unmapped' ? rep.sub.mapping : 'Empty') || `Box ${k + 1}`))
                             : `Side ${k + 1} (${members.length})`
                     });
                 }
@@ -25089,6 +25095,98 @@
                             }
                         }
 
+                        // Prompts no. 83 Item 2 (I-181): With >=2 visible badges in the price box, serve the price FIRST,
+                        // then badges get what is left! Compact/wrap/shrink badges down to their floor before touching priceEl.
+                        if (!forceLegacyFit) {
+                            const multiBadgePV = [];
+                            for (let i = 0; i < activePV.length; i++) {
+                                const it = activePV[i];
+                                const r = it.rep;
+                                if (!r.priceEl) continue;
+                                const visBdgs = [r.badgeBtn, r.coastalEl, r.newPriceEl, r.siteTagEl].filter(el =>
+                                    el && !el.classList.contains('cew-badge-hidden') && !el.classList.contains('hidden')
+                                );
+                                if (visBdgs.length >= 2) {
+                                    it.isMultiBadge = true;
+                                    multiBadgePV.push(it);
+                                }
+                            }
+                            if (multiBadgePV.length > 0) {
+                                for (let i = 0; i < multiBadgePV.length; i++) {
+                                    const r = multiBadgePV[i].rep;
+                                    if (_priceNeedsShrink(r)) {
+                                        _tryRowWrapIfFitsWidth(r.priceShell, r.body.clientWidth);
+                                    }
+                                }
+                                let mbWave = [];
+                                for (let i = 0; i < multiBadgePV.length; i++) {
+                                    const it = multiBadgePV[i];
+                                    const r = it.rep;
+                                    if (_priceNeedsShrink(r)) {
+                                        r.priceShell.style.gap = '1px';
+                                        r.priceShell.style.paddingTop = '0px';
+                                        if (r.newPriceEl) {
+                                            r.newPriceEl.style.lineHeight = '1.02';
+                                            r.newPriceEl.style.paddingTop = '0px';
+                                            r.newPriceEl.style.paddingBottom = '0px';
+                                        }
+                                        if (r.siteTagEl) {
+                                            r.siteTagEl.style.lineHeight = '1.02';
+                                            r.siteTagEl.style.paddingTop = '0px';
+                                            r.siteTagEl.style.paddingBottom = '0px';
+                                        }
+                                        mbWave.push(it);
+                                    }
+                                }
+                                let bScale = 0.88;
+                                for (let step = 0; step < 8 && mbWave.length > 0; step++) {
+                                    const still = [];
+                                    for (let i = 0; i < mbWave.length; i++) {
+                                        if (_priceNeedsShrink(mbWave[i].rep)) still.push(mbWave[i]);
+                                    }
+                                    if (!still.length) break;
+                                    let anyChanged = false;
+                                    for (let i = 0; i < still.length; i++) {
+                                        const it = still[i];
+                                        const r = it.rep;
+                                        if (r.labelSlot) {
+                                            const nl = Math.max(7, Math.round(it.baseLbl * bScale * 10) / 10);
+                                            if (nl < (parseFloat(r.labelSlot.style.fontSize) || it.baseLbl) - 0.05) { r.labelSlot.style.fontSize = nl + 'px'; anyChanged = true; }
+                                        }
+                                        if (r.badgeBtn) {
+                                            const nb = Math.max(6.5, Math.round(it.baseBdg * bScale * 10) / 10);
+                                            if (nb < (parseFloat(r.badgeBtn.style.fontSize) || it.baseBdg) - 0.05) { r.badgeBtn.style.fontSize = nb + 'px'; anyChanged = true; }
+                                        }
+                                        if (r.coastalEl) {
+                                            const nc = Math.max(6.5, Math.round(it.baseCst * bScale * 10) / 10);
+                                            if (nc < (parseFloat(r.coastalEl.style.fontSize) || it.baseCst) - 0.05) { r.coastalEl.style.fontSize = nc + 'px'; anyChanged = true; }
+                                        }
+                                        if (r.newPriceEl) {
+                                            const nn = Math.max(6.5, Math.round(it.baseNew * bScale * 10) / 10);
+                                            if (nn < (parseFloat(r.newPriceEl.style.fontSize) || it.baseNew) - 0.05) { r.newPriceEl.style.fontSize = nn + 'px'; anyChanged = true; }
+                                        }
+                                        if (r.siteTagEl) {
+                                            const ns = Math.max(6.5, Math.round(it.baseSite * bScale * 10) / 10);
+                                            if (ns < (parseFloat(r.siteTagEl.style.fontSize) || it.baseSite) - 0.05) { r.siteTagEl.style.fontSize = ns + 'px'; anyChanged = true; }
+                                        }
+                                    }
+                                    if (!anyChanged) break;
+                                    bScale *= 0.86;
+                                    mbWave = still;
+                                }
+                                // Refresh baselines for Phase 2 so badges stay at their compacted size if price still needs a small trim
+                                for (let i = 0; i < multiBadgePV.length; i++) {
+                                    const it = multiBadgePV[i];
+                                    const r = it.rep;
+                                    if (r.labelSlot) it.baseLbl = parseFloat(r.labelSlot.style.fontSize) || it.baseLbl;
+                                    if (r.badgeBtn) it.baseBdg = parseFloat(r.badgeBtn.style.fontSize) || it.baseBdg;
+                                    if (r.coastalEl) it.baseCst = parseFloat(r.coastalEl.style.fontSize) || it.baseCst;
+                                    if (r.newPriceEl) it.baseNew = parseFloat(r.newPriceEl.style.fontSize) || it.baseNew;
+                                    if (r.siteTagEl) it.baseSite = parseFloat(r.siteTagEl.style.fontSize) || it.baseSite;
+                                }
+                            }
+                        }
+
                         let scale = 0.90;
                         let wavePV = activePV;
                         for (let step = 0; step < 9 && wavePV.length > 0; step++) {
@@ -25104,9 +25202,9 @@
                                 if (r.dataSlot) r.dataSlot.style.fontSize = Math.max(7.5, Math.round(it.baseDat * scale * 10) / 10) + 'px';
                                 if (r.priceEl) r.priceEl.style.fontSize = Math.max(10, Math.round(it.basePrc * scale * 10) / 10) + 'px';
                                 if (r.badgeBtn) r.badgeBtn.style.fontSize = Math.max(6.5, Math.round(it.baseBdg * scale * 10) / 10) + 'px';
-                                if (r.coastalEl) r.coastalEl.style.fontSize = Math.max(7, Math.round(it.baseCst * scale * 10) / 10) + 'px';
+                                if (r.coastalEl) r.coastalEl.style.fontSize = Math.max(it.isMultiBadge ? 6.5 : 7, Math.round(it.baseCst * scale * 10) / 10) + 'px';
                                 if (r.newPriceEl) r.newPriceEl.style.fontSize = Math.max(6.5, Math.round(it.baseNew * scale * 10) / 10) + 'px';
-                                if (r.siteTagEl && siteUserSizedPhone) r.siteTagEl.style.fontSize = Math.max(6.5, Math.round(it.baseSite * scale * 10) / 10) + 'px';
+                                if (r.siteTagEl && (siteUserSizedPhone || it.isMultiBadge)) r.siteTagEl.style.fontSize = Math.max(6.5, Math.round(it.baseSite * scale * 10) / 10) + 'px';
                                 it.shrankSteps++;
                                 it.finalScale = scale * 0.88;
                             }
@@ -25395,11 +25493,23 @@
                                     moved = true;
                                 }
                                 if (r.priceEl && h.curPrc > 7 && (datOver || vOver)) {
-                                    const prcMin = prcWide ? 7 : 10;
-                                    if (h.curPrc > prcMin) {
-                                        h.curPrc = Math.max(prcMin, Math.round((h.curPrc * 0.90) * 10) / 10);
-                                        r.priceEl.style.fontSize = h.curPrc + 'px';
-                                        moved = true;
+                                    const visBdgs3b = [r.badgeBtn, r.coastalEl, r.newPriceEl, r.siteTagEl].filter(el =>
+                                        el && !el.classList.contains('cew-badge-hidden') && !el.classList.contains('hidden')
+                                    );
+                                    const multiBdg3b = visBdgs3b.length >= 2;
+                                    const bdgsAtFloor = !multiBdg3b || (
+                                        (!r.badgeBtn || h.curBdg <= 7.05) &&
+                                        (!r.coastalEl || h.curCst <= 7.05) &&
+                                        (!r.newPriceEl || h.curNew <= 7.05) &&
+                                        (!r.siteTagEl || !siteWide || h.curSite <= 6.55)
+                                    );
+                                    if (!multiBdg3b || prcWide || (vOver && bdgsAtFloor)) {
+                                        const prcMin = prcWide ? 7 : 10;
+                                        if (h.curPrc > prcMin) {
+                                            h.curPrc = Math.max(prcMin, Math.round((h.curPrc * 0.90) * 10) / 10);
+                                            r.priceEl.style.fontSize = h.curPrc + 'px';
+                                            moved = true;
+                                        }
                                     }
                                 }
                                 if (r.badgeBtn && h.curBdg > 7 && (datOver || vOver)) {
@@ -25565,6 +25675,149 @@
                                     sp.style.maxWidth = '100%';
                                     sp.style.lineHeight = '1.0';
                                 });
+                            }
+                        }
+                    }
+
+                    // 3c) Prompts no. 83 Item 2 (I-181): On unique reps ONLY:
+                    //     (a) If a non-price value wraps onto >=2 lines only because of reclaimable side/inline padding,
+                    //         unwrap it to 1 line at the EXACT SAME font size (e.g. 'STRAIGHT COOL', '3 TON').
+                    //     (b) If a value genuinely needs 2 lines, make sure line 2 never overflows or touches the strip below.
+                    const _countTextLines = (el) => {
+                        if (!el) return 0;
+                        const rng = document.createRange();
+                        rng.selectNodeContents(el);
+                        const rects = Array.from(rng.getClientRects()).filter(x => x.width > 0.5 && x.height > 0.5);
+                        const ys = [];
+                        for (let ri = 0; ri < rects.length; ri++) {
+                            if (!ys.some(y => Math.abs(y - rects[ri].top) < 3)) ys.push(rects[ri].top);
+                        }
+                        return ys.length;
+                    };
+                    const wrappedCands = [];
+                    for (let i = 0; i < reps.length; i++) {
+                        const r = reps[i];
+                        if (r.logoImg || r.priceEl || !r.dataSlot || r.hasManualNudge) continue;
+                        const sp = r.dataSlot.querySelector('span:not(.grid-price-value):not(.preserve-color), a');
+                        if (!sp) continue;
+                        const txt = (sp.textContent || '').trim();
+                        if (!txt || !/\s/.test(txt)) continue;
+                        const spH = sp.getBoundingClientRect().height;
+                        const curFs = parseFloat(getComputedStyle(sp).fontSize) || 12;
+                        if (spH > curFs * 1.45 && _countTextLines(sp) >= 2) {
+                            wrappedCands.push({
+                                rep: r, sp, curFs,
+                                prevBodyPadL: r.body.style.paddingLeft,
+                                prevBodyPadR: r.body.style.paddingRight,
+                                prevDatPadL: r.dataSlot.style.paddingLeft,
+                                prevDatPadR: r.dataSlot.style.paddingRight,
+                                prevLblLeft: r.labelSlot ? r.labelSlot.style.left : '',
+                                wasTight: !!r.body.dataset.narrowSideInset,
+                                appliedTight: false
+                            });
+                        }
+                    }
+                    if (wrappedCands.length > 0) {
+                        // Pass 3c-1: Try reclaiming wasted side/inline padding at the exact same font size
+                        for (let i = 0; i < wrappedCands.length; i++) {
+                            const c = wrappedCands[i];
+                            const r = c.rep;
+                            if (!c.wasTight && tightenNarrowSubCellPadMeta(r, 3)) c.appliedTight = true;
+                            r.body.style.paddingLeft = '0px';
+                            r.body.style.paddingRight = '0px';
+                            if (r.isInlineCenter && r.labelSlot) r.labelSlot.style.left = '1px';
+                        }
+                        const inlinePadWrites = [];
+                        for (let i = 0; i < wrappedCands.length; i++) {
+                            const r = wrappedCands[i].rep;
+                            if (r.isInlineCenter && r.labelSlot && r.dataSlot) {
+                                const br = r.body.getBoundingClientRect();
+                                const lr = _collectRenderedGlyphRects(r.labelSlot);
+                                if (lr.length) {
+                                    const lRight = Math.max(...lr.map(x => x.right));
+                                    inlinePadWrites.push({ ds: r.dataSlot, padL: Math.max(2, Math.ceil(lRight - br.left + 3)) + 'px' });
+                                }
+                            }
+                        }
+                        for (let i = 0; i < inlinePadWrites.length; i++) {
+                            inlinePadWrites[i].ds.style.paddingLeft = inlinePadWrites[i].padL;
+                            inlinePadWrites[i].ds.style.paddingRight = '1px';
+                        }
+                        const stillTwoLine = [];
+                        const toRevert3c = [];
+                        for (let i = 0; i < wrappedCands.length; i++) {
+                            const c = wrappedCands[i];
+                            const r = c.rep;
+                            const linesNow = _countTextLines(c.sp);
+                            const lblHit = !!(r.labelSlot && _checkLabelContentOverlap(r.labelSlot, c.sp));
+                            const hOverNow = isRepHorizOver(r, 0.5);
+                            const vOverNow = measureRepScrollH3b(r) > r.ch + 0.5;
+                            if (linesNow === 1 && !lblHit && !hOverNow && !vOverNow) {
+                                markRepMutated(r);
+                            } else {
+                                toRevert3c.push(c);
+                                stillTwoLine.push(c);
+                            }
+                        }
+                        for (let i = 0; i < toRevert3c.length; i++) {
+                            const c = toRevert3c[i];
+                            const r = c.rep;
+                            if (c.appliedTight) revertNarrowSubCellPadMeta(r);
+                            r.body.style.paddingLeft = c.prevBodyPadL;
+                            r.body.style.paddingRight = c.prevBodyPadR;
+                            r.dataSlot.style.paddingLeft = c.prevDatPadL;
+                            r.dataSlot.style.paddingRight = c.prevDatPadR;
+                            if (r.labelSlot) r.labelSlot.style.left = c.prevLblLeft;
+                        }
+
+                        // Pass 3c-2: For values that genuinely need 2 lines, ensure line 2 never clips or touches the strip below
+                        if (stillTwoLine.length > 0) {
+                            const clearWave = [];
+                            for (let i = 0; i < stillTwoLine.length; i++) {
+                                const c = stillTwoLine[i];
+                                const r = c.rep;
+                                const br = r.body.getBoundingClientRect();
+                                const spR = c.sp.getBoundingClientRect();
+                                if (measureRepScrollH3b(r) > r.ch + 0.5 || spR.bottom > br.bottom - 0.5) {
+                                    markRepMutated(r);
+                                    r.body.style.gap = '0px';
+                                    r.body.style.lineHeight = '0.98';
+                                    r.dataSlot.style.lineHeight = '0.98';
+                                    c.sp.style.lineHeight = '0.98';
+                                    if (r.labelSlot) r.labelSlot.style.lineHeight = '0.95';
+                                    clearWave.push({
+                                        rep: r, sp: c.sp,
+                                        fs: parseFloat(getComputedStyle(r.dataSlot).fontSize) || c.curFs,
+                                        lblFs: r.labelSlot ? (parseFloat(getComputedStyle(r.labelSlot).fontSize) || 8) : 0
+                                    });
+                                }
+                            }
+                            let cw = clearWave;
+                            for (let step = 0; step < 10 && cw.length > 0; step++) {
+                                const nextCw = [];
+                                for (let i = 0; i < cw.length; i++) {
+                                    const it = cw[i];
+                                    const r = it.rep;
+                                    const br = r.body.getBoundingClientRect();
+                                    const spR = it.sp.getBoundingClientRect();
+                                    const canStep = it.fs > 6.0 || (r.labelSlot && it.lblFs > 6.0);
+                                    if ((measureRepScrollH3b(r) > r.ch + 0.5 || spR.bottom > br.bottom - 0.5) && canStep) {
+                                        nextCw.push(it);
+                                    }
+                                }
+                                if (!nextCw.length) break;
+                                for (let i = 0; i < nextCw.length; i++) {
+                                    const it = nextCw[i];
+                                    if (it.fs > 6.0) {
+                                        it.fs = Math.max(6.0, Math.round((it.fs - 0.5) * 10) / 10);
+                                        it.rep.dataSlot.style.fontSize = it.fs + 'px';
+                                    }
+                                    if (it.rep.labelSlot && it.lblFs > 6.0) {
+                                        it.lblFs = Math.max(6.0, Math.round((it.lblFs - 0.5) * 10) / 10);
+                                        it.rep.labelSlot.style.fontSize = it.lblFs + 'px';
+                                    }
+                                }
+                                cw = nextCw;
                             }
                         }
                     }
@@ -29785,13 +30038,31 @@
                         const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
                         if (!hInfo || !hInfo.canStep) return;
                         const sk = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
-                        if (!byColSide.has(sk)) byColSide.set(sk, { c: pk.c, p: pk.p, s: pk.s, keys: new Set() });
-                        byColSide.get(sk).keys.add(`${pk.p}:${pk.s}`);
+                        const subObj = _getSub(pk.c, pk.p, pk.s);
+                        const sid = subObj && subObj.id;
+                        if (!byColSide.has(sk)) byColSide.set(sk, { c: pk.c, p: pk.p, s: pk.s, repId: sid, ids: new Set(), keys: new Set() });
+                        const entry = byColSide.get(sk);
+                        entry.keys.add(`${pk.p}:${pk.s}`);
+                        if (sid) entry.ids.add(sid);
                     });
                     if (byColSide.size > 0) {
-                        byColSide.forEach(({ c, p, s, keys }) => {
+                        byColSide.forEach(({ c, p, s, repId, ids, keys }) => {
                             const col = appState.columns[c];
-                            if (col) window.ColumnGridMerge.changeSideHeight(col, p, s, val, isExact, { pickedKeys: keys, makeFreshSub: mkFresh });
+                            if (!col) return;
+                            let rp = p, rs = s, resolvedKeys = keys;
+                            if (ids && ids.size > 0) {
+                                const freshKeys = new Set();
+                                (col.pills || []).forEach((pl, pi) => {
+                                    (pl.subdivisions || []).forEach((sb, si) => {
+                                        if (sb && !sb.mergedInto && sb.id && ids.has(sb.id)) {
+                                            freshKeys.add(`${pi}:${si}`);
+                                            if (sb.id === repId) { rp = pi; rs = si; }
+                                        }
+                                    });
+                                });
+                                if (freshKeys.size > 0) resolvedKeys = freshKeys;
+                            }
+                            window.ColumnGridMerge.changeSideHeight(col, rp, rs, val, isExact, { pickedKeys: resolvedKeys, makeFreshSub: mkFresh });
                         });
                         _relocatePickedByIds(savedIds);
                         _commitLayoutChange();
@@ -35114,7 +35385,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.07',
+                appVersion: 'v10.44.08',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35124,7 +35395,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.07.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.08.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35148,7 +35419,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.07',
+                appVersion: 'v10.44.08',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35157,7 +35428,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.07.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.08.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46506,7 +46777,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.07';
+            const APP_VERSION = 'v10.44.08';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -46816,7 +47087,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.07';
+            const APP_VERSION = 'v10.44.08';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -48948,7 +49219,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.07 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.44.08 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49617,7 +49888,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.07',
+                version: 'v10.44.08',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -49694,7 +49965,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.07';
+            const APP_VERSION = 'v10.44.08';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
