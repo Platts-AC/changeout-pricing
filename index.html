@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.46.00 · 2026-12-27 02:54 | Prompts no. 87: Box_Fields Sheet Contents Menu & Fault-Tolerant App_Wording -->
+<!-- Changeout Lookup v10.47.00 · 2026-12-27 05:05 | Prompts no. 90: Page 2 Repairs Round 1 (Prices, Crane, Warranty/Shield Included, Condenser/AH Only, ARC) -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.46.00</title>
+    <title>Changeout Lookup v10.47.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2844,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.46.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.47.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3118,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.46.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.47.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4910,15 +4910,56 @@
         let HVAC_DATABASE = [];
         window.HVAC_ENHANCEMENTS = [];
 
-        // Price Book (no. 21): add-on prices come from the book by its ID (the TEST script sends id + sizeBand with every
-        // Static_Enhancements row); today's numbers stay as the backup when a book row is missing or a script sends no ids.
-        window.bookPrice = function (id, backup) {
+        // Shared Page 2 user-facing wording (one place so it can move to App_Wording later)
+        window.PAGE2_UI_WORDS = {
+            price_missing_tag: 'price missing',
+            price_missing_tap: '{item} has no price in the Price Book. Ask Dan V or Randy to add it before using this item.',
+            price_missing_export_stop: 'Cannot save proposal \u2014 price missing in the Price Book for: {items}.',
+            no_price_change: 'No price change',
+            arc_modal_title: 'Additional Refrigerant Charge (ARC)',
+            arc_feet_label: 'Total line set length (feet)',
+            arc_rule_hint: 'Over 15 ft: charged per started 25 ft from the Price Book.',
+            arc_no_charge: '15 ft or less \u2014 no extra refrigerant charge.',
+            arc_charge_preview: '{feet} ft \u2192 +${fee}',
+            arc_included_condo: 'Additional Refrigerant Charge is already included by the building ({site}).',
+            arc_price_missing: 'Additional Refrigerant Charge has no price in the Price Book.',
+            arc_btn_ok: 'OK',
+            arc_btn_remove: 'Remove',
+            arc_btn_cancel: 'Cancel',
+            crane_required_site: 'Crane Services is required by the {site} site profile.',
+            condo_required_site: 'Condo Install is controlled by the active site profile.'
+        };
+        window.page2Word = function (key, vars) {
+            const fallback = (window.PAGE2_UI_WORDS && window.PAGE2_UI_WORDS[key]) || '';
+            let out = (typeof window.getAppWording === 'function')
+                ? window.getAppWording(key, fallback)
+                : fallback;
+            if (vars && typeof vars === 'object') {
+                Object.keys(vars).forEach(k => {
+                    out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k] === undefined || vars[k] === null ? '' : vars[k]));
+                });
+            }
+            return out;
+        };
+
+        window.HVAC_PRICE_LIST_LOADED = false;
+        window.isPriceListLoaded = function () { return window.HVAC_PRICE_LIST_LOADED === true; };
+
+        // Price Book (Prompts no. 90, F1): strict ID lookup with NO silent backup numbers.
+        // A numeric 0 in the Price Book is a valid price; blank, text, boolean, or a missing row returns null.
+        window.bookPrice = function (id) {
             const list = Array.isArray(window.HVAC_ENHANCEMENTS) ? window.HVAC_ENHANCEMENTS : [];
             const rows = list.filter(e => e && String(e.id || '').trim() === id);
             const row = rows.find(e => String(e.name || '').indexOf(' | ') < 0) || rows[0];      // the book's own row, not a page-name copy
-            if (!row || row.price === '' || row.price === null || row.price === undefined) return backup;
-            const n = Number(row.price);
-            return Number.isFinite(n) ? n : backup;
+            if (!row || row.price === '' || row.price === null || row.price === undefined || typeof row.price === 'boolean') return null;
+            if (typeof row.price === 'number') return Number.isFinite(row.price) ? row.price : null;
+            if (typeof row.price === 'string') {
+                const s = row.price.trim();
+                if (!s || !/^-?\d+(?:\.\d+)?$/.test(s)) return null;
+                const n = Number(s);
+                return Number.isFinite(n) ? n : null;
+            }
+            return null;
         };
         // the add-on lists (dummyEnhancements) take the book's prices; the labels stay as the page names them
         const BOOK_ADDON_IDS = {
@@ -4930,22 +4971,165 @@
         };
         // a coastal labor warranty = the standard warranty + the book's Coastal Add (straight cool ADD-019, heat pump ADD-020)
         const BOOK_COASTAL_WARRANTY = { '10-Year Labor Warranty (Coastal AC)': ['ADD-017', 'ADD-019'], '10-Year Labor Warranty (Coastal HP)': ['ADD-018', 'ADD-020'] };
-        const BOOK_BACKUP = {};
+
+        window.isScopeModeSwapItem = function (label) {
+            return label === 'Condenser Only Swap' || label === 'Air Handler Only Swap';
+        };
+        window.isProposalFlagItemActive = function (label) {
+            const app = window.proposalAppState || {};
+            return !!(
+                (app.addons && app.addons[label] !== undefined) ||
+                (app.deductions && app.deductions[label] !== undefined)
+            );
+        };
+
+        // Single authoritative price resolver for every checklist / Smart Scope item (Prompts no. 90, 1a-1f).
+        window.getItemBookPrice = function (label, opts) {
+            const loaded = window.isPriceListLoaded();
+            if (label === 'Non-Fused Disconnect Box') return { hasId: false, loaded: loaded, price: 96, missing: false, ids: [] };
+            if (label === 'Electrical Whip (High Voltage)') return { hasId: false, loaded: loaded, price: 109, missing: false, ids: [] };
+            if (label === 'Condenser Only Swap' || label === 'Air Handler Only Swap') return { hasId: false, loaded: loaded, price: 0, missing: false, ids: [] };
+            if (BOOK_ADDON_IDS[label]) {
+                const id = BOOK_ADDON_IDS[label];
+                const p = window.bookPrice(id);
+                return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: [id] };
+            }
+            if (BOOK_COASTAL_WARRANTY[label]) {
+                const ids = BOOK_COASTAL_WARRANTY[label].slice();
+                const w = window.bookPrice(ids[0]);
+                const add = window.bookPrice(ids[1]);
+                const p = (w !== null && add !== null) ? (w + add) : null;
+                return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: ids };
+            }
+            if (String(label || '').includes('Salt Shield')) {
+                const isHere = String(label).includes('Heresite');
+                const sysItem = opts && opts.item ? opts.item : null;
+                if (sysItem) {
+                    const style = String(sysItem.applicationStyle || sysItem.style || '');
+                    const pkg = typeof window.isPackageSystem === 'function' ? window.isPackageSystem(style, sysItem.systemType) : false;
+                    const id = pkg ? (isHere ? 'ADD-026' : 'ADD-028') : (isHere ? 'ADD-025' : 'ADD-027');
+                    const p = window.bookPrice(id);
+                    return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: [id] };
+                }
+                const neededIds = new Set();
+                if (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows) && selectedProposalRows.length > 0) {
+                    selectedProposalRows.forEach(rIdx => {
+                        const absIdx = (window.systemScratchpads && window.systemScratchpads[rIdx]) ? window.systemScratchpads[rIdx].absoluteIndex : rIdx;
+                        const sys = (typeof HVAC_DATABASE !== 'undefined') ? HVAC_DATABASE[absIdx] : null;
+                        if (!sys) return;
+                        const style = String(sys.applicationStyle || sys.style || '');
+                        const pkg = typeof window.isPackageSystem === 'function' ? window.isPackageSystem(style, sys.systemType) : false;
+                        neededIds.add(pkg ? (isHere ? 'ADD-026' : 'ADD-028') : (isHere ? 'ADD-025' : 'ADD-027'));
+                    });
+                }
+                if (neededIds.size === 0) neededIds.add(isHere ? 'ADD-025' : 'ADD-027');
+                const ids = Array.from(neededIds);
+                const vals = ids.map(id => window.bookPrice(id));
+                const anyMissing = vals.some(v => v === null);
+                return { hasId: true, loaded: loaded, price: anyMissing ? null : vals[0], missing: loaded && anyMissing, ids: ids };
+            }
+            return { hasId: false, loaded: loaded, price: null, missing: false, ids: [] };
+        };
+
         window.applyBookAddonPrices = function () {
             if (typeof dummyEnhancements === 'undefined') return 0;
             let changed = 0;
             ['outdoor', 'indoor', 'warranty'].forEach(g => (dummyEnhancements[g] || []).forEach(it => {
-                if (BOOK_BACKUP[it.label] === undefined) BOOK_BACKUP[it.label] = it.price;
-                const backup = BOOK_BACKUP[it.label];
-                let p = backup;
-                if (BOOK_ADDON_IDS[it.label]) p = window.bookPrice(BOOK_ADDON_IDS[it.label], backup);
-                else if (BOOK_COASTAL_WARRANTY[it.label]) {
-                    const w = window.bookPrice(BOOK_COASTAL_WARRANTY[it.label][0], NaN), add = window.bookPrice(BOOK_COASTAL_WARRANTY[it.label][1], NaN);
-                    if (Number.isFinite(w) && Number.isFinite(add)) p = w + add;
-                }
+                const res = window.getItemBookPrice(it.label);
+                const p = res.hasId ? res.price : it.price;
                 if (p !== it.price) { it.price = p; changed++; }
             }));
             return changed;
+        };
+
+        // Checks whether any item active on the current System quote is missing a price in the Price Book.
+        // Pinned saved proposals (priceResolutionMode === 'saved') keep their saved prices; manual floor charges count as valid.
+        window.findMissingPricesOnQuote = function () {
+            if (!window.isPriceListLoaded()) return [];
+            const app = window.proposalAppState || {};
+            if (app.proposalType === 'custom') return [];
+            const missing = [];
+            const addMiss = name => { if (name && missing.indexOf(name) < 0) missing.push(name); };
+            const rows = (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) ? selectedProposalRows : [];
+            const isPinnedSp = sp => !!(sp && sp.priceResolutionMode === 'saved' && sp.quotedPricing);
+            const allSavedPinned = rows.length > 0 && rows.every(rIdx => isPinnedSp(window.systemScratchpads && window.systemScratchpads[rIdx]));
+
+            // 1. Building / site crane
+            const site = app.activeSite || {};
+            if (site.craneSource === 'profile-required') {
+                const hasSavedCrane = allSavedPinned && Number.isFinite(Number(site.craneFee)) && site.craneFee !== null && Number(site.craneFee) >= 0 && !site.craneMissing;
+                if (!hasSavedCrane && (site.craneMissing || site.craneFee === null || site.craneFee === undefined || !Number.isFinite(Number(site.craneFee)))) {
+                    addMiss('Crane Services');
+                }
+            }
+            // 2. Building / site floor charge (unless typed by hand)
+            if (site.floorAllowanceMissing && !site.floorAllowanceManual) {
+                addMiss('Additional Refrigerant Charge');
+            }
+            // 3. Manual ARC
+            if (app.refrigerant && app.refrigerant.missing) {
+                addMiss('Additional Refrigerant Charge');
+            }
+            // 4. Quote-level addons / deductions (when no systems selected yet or null amount stored)
+            Object.entries(app.addons || {}).forEach(([lbl, val]) => {
+                if (val === null || val === undefined || !Number.isFinite(Number(val))) addMiss(lbl);
+            });
+            Object.entries(app.deductions || {}).forEach(([lbl, val]) => {
+                if (val === null || val === undefined || !Number.isFinite(Number(val))) addMiss(lbl);
+            });
+
+            // 5. Per-system checks
+            rows.forEach(rIdx => {
+                const sp = window.systemScratchpads && window.systemScratchpads[rIdx];
+                if (!sp) return;
+                const item = (typeof HVAC_DATABASE !== 'undefined') ? HVAC_DATABASE[sp.absoluteIndex] : null;
+                const removed = lbl => Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes(lbl);
+                const pinned = isPinnedSp(sp);
+                const hasPinDisplay = lbl => !!(pinned && sp.quotedPricing && sp.quotedPricing.display && Object.prototype.hasOwnProperty.call(sp.quotedPricing.display, lbl) && Number.isFinite(Number(sp.quotedPricing.display[lbl])));
+
+                // Condo install
+                if (sp.condo && sp.condo.required && !sp.condo.includedInBase) {
+                    const hasSavedCondo = pinned && !sp.condo.chargeMissing && sp.condo.charge !== null && sp.condo.charge !== undefined && Number.isFinite(Number(sp.condo.charge));
+                    if (!hasSavedCondo && (sp.condo.chargeMissing || sp.condo.charge === null || sp.condo.charge === undefined || !Number.isFinite(Number(sp.condo.charge)))) {
+                        addMiss('Condo Install');
+                    }
+                }
+                // Floor allowance
+                if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && sp.siteFloorAllowance.missing && !sp.siteFloorAllowance.manual) {
+                    addMiss('Additional Refrigerant Charge');
+                }
+                // Per-system ARC
+                if (sp.refrigerantMissing) {
+                    addMiss('Additional Refrigerant Charge');
+                }
+                // Per-system addons & deductions
+                Object.entries(sp.addons || {}).forEach(([lbl, val]) => {
+                    if (removed(lbl)) return;
+                    if (val === null || val === undefined || !Number.isFinite(Number(val))) addMiss(lbl);
+                });
+                Object.entries(sp.deductions || {}).forEach(([lbl, val]) => {
+                    if (removed(lbl)) return;
+                    if (val === null || val === undefined || !Number.isFinite(Number(val))) addMiss(lbl);
+                });
+                // Salt shields
+                const shieldsList = typeof window.getEffectiveSaltShields === 'function' ? window.getEffectiveSaltShields(sp) : (Array.isArray(sp.saltShield) ? sp.saltShield : []);
+                shieldsList.forEach(lbl => {
+                    if (removed(lbl) || (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(lbl))) return;
+                    if (hasPinDisplay(lbl)) return;
+                    const r = window.getItemBookPrice(lbl, { item: item });
+                    if (r.missing) addMiss(lbl.replace('Heresite', 'HereShield'));
+                });
+                // Labor warranties
+                const warsList = typeof window.getEffectiveLaborWarranties === 'function' ? window.getEffectiveLaborWarranties(sp) : [];
+                warsList.forEach(lbl => {
+                    if (removed(lbl) || (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(lbl))) return;
+                    if (item && typeof window.isWarrantyApplicableToSystem === 'function' && !window.isWarrantyApplicableToSystem(lbl, item, sp)) return;
+                    if (hasPinDisplay(lbl)) return;
+                    const r = window.getItemBookPrice(lbl);
+                    if (r.missing) addMiss(lbl);
+                });
+            });
+            return missing;
         };
         // NEW PRICE (no. 23, I-16): the TEST script sends the last approved price change per Price Book ID
         // ({ date, field 'Price' | 'New item', oldValue, newValue }). A card or add-on whose price changed in the last 30 days shows a
@@ -8108,6 +8292,7 @@
             });
             if (typeof window.clearCoastalTwinCache === 'function') window.clearCoastalTwinCache();
             window.HVAC_ENHANCEMENTS = Array.isArray(result.enhancements) ? result.enhancements : [];
+            window.HVAC_PRICE_LIST_LOADED = true;
             FURNACE_LISTING_AHRIS = null;
             window.applyBookAddonPrices();
             window.HVAC_PRICE_CHANGES = (result.priceChanges && typeof result.priceChanges === 'object' && !Array.isArray(result.priceChanges)) ? result.priceChanges : {};
@@ -8296,21 +8481,33 @@
         // --- AUTHORITATIVE UI STATE HELPERS ---
         function getActiveCraneState() {
             const active = ensureActiveSiteState();
-            let fee = Number(active.craneFee) || 0;
-            if (fee > 0) return { active: true, source: 'profile-required', fee: fee };
-            if (window.proposalAppState?.addons?.['Crane Services']) {
-                return { active: true, source: 'manual', fee: window.proposalAppState.addons['Crane Services'] };
+            if (active.craneSource === 'profile-required' || Number(active.craneFee) > 0) {
+                const missing = !!(active.craneMissing || active.craneFee === null || active.craneFee === undefined || !Number.isFinite(Number(active.craneFee)));
+                return { active: true, source: 'profile-required', fee: missing ? null : Number(active.craneFee), missing: missing };
+            }
+            if (window.proposalAppState?.addons && window.proposalAppState.addons['Crane Services'] !== undefined) {
+                const v = window.proposalAppState.addons['Crane Services'];
+                const missing = v === null || v === undefined || !Number.isFinite(Number(v));
+                return { active: true, source: 'manual', fee: missing ? null : Number(v), missing: missing };
             }
             return { active: false };
         }
 
         function getSelectedCondoSummary() {
-            if (!selectedProposalRows || selectedProposalRows.length === 0) return { active: false };
+            if (!selectedProposalRows || selectedProposalRows.length === 0) {
+                if (window.proposalAppState?.addons && window.proposalAppState.addons['Condo Install'] !== undefined) {
+                    const v = window.proposalAppState.addons['Condo Install'];
+                    const missing = v === null || v === undefined || !Number.isFinite(Number(v));
+                    return { active: true, source: 'manual', charge: missing ? null : Number(v), missing: missing, mix: false };
+                }
+                return { active: false };
+            }
 
             let requiredCount = 0;
             let includedCount = 0;
             let manualCount = 0;
             let maxCharge = 0;
+            let anyMissing = false;
 
             selectedProposalRows.forEach(rowIndex => {
                 const sp = window.systemScratchpads[rowIndex];
@@ -8318,12 +8515,18 @@
                 requiredCount++;
                 if (sp.condo.includedInBase) includedCount++;
                 if (sp.condo.source === 'manual') manualCount++;
-                if (Number(sp.condo.charge) > maxCharge) maxCharge = Number(sp.condo.charge);
+                if (!sp.condo.includedInBase && (sp.condo.chargeMissing || sp.condo.charge === null || sp.condo.charge === undefined || !Number.isFinite(Number(sp.condo.charge)))) {
+                    anyMissing = true;
+                } else if (Number(sp.condo.charge) > maxCharge) {
+                    maxCharge = Number(sp.condo.charge);
+                }
             });
 
             if (requiredCount === 0) {
-                if (window.proposalAppState?.addons?.['Condo Install']) {
-                    return { active: true, source: 'manual', charge: window.bookPrice('ADD-012', 225), mix: false };
+                if (window.proposalAppState?.addons && window.proposalAppState.addons['Condo Install'] !== undefined) {
+                    const v = window.proposalAppState.addons['Condo Install'];
+                    const missing = v === null || v === undefined || !Number.isFinite(Number(v));
+                    return { active: true, source: 'manual', charge: missing ? null : Number(v), missing: missing, mix: false };
                 }
                 return { active: false };
             }
@@ -8337,7 +8540,8 @@
             return {
                 active: true,
                 source: source,
-                charge: maxCharge,
+                charge: anyMissing ? null : maxCharge,
+                missing: anyMissing,
                 mix: (requiredCount < selectedProposalRows.length)
             };
         }
@@ -8394,9 +8598,11 @@
             active.condenserFloor = null;
             active.verticalTravel = 0;
             active.floorAllowance = 0;
+            active.floorAllowanceMissing = false;
             active.condoRequired = false;
             if (active.craneSource === 'profile-required') {
                 active.craneFee = 0;
+                active.craneMissing = false;
                 active.craneSource = 'none';
             }
             active.confirmed = false;
@@ -8609,10 +8815,13 @@
         <div><label class="block text-sm font-bold text-slate-200 mb-1">What floor is the unit on?</label><input type="number" inputmode="numeric" min="1" id="setup-custom-efloor" class="w-full bg-slate-900 border border-slate-600 rounded px-2 py-2 text-white text-base" value="${wasCustom ? num(active.equipmentFloor) : ''}" oninput="updateSiteSetupPreview()"></div>
         <div id="setup-travel-result" class="text-xs text-emerald-300 font-bold"></div>
         <div><label class="block text-xs font-bold text-slate-400 uppercase mb-1">Refrigerant charge ($)</label><input type="number" inputmode="decimal" min="0" id="setup-custom-allowance" data-manual="${wasCustom && active.floorAllowanceManual ? '1' : '0'}" class="w-full bg-slate-900 border border-slate-600 rounded px-2 py-1 text-white text-sm" value="${wasCustom && Number(active.floorAllowance) > 0 ? Number(active.floorAllowance) : ''}" oninput="this.dataset.manual='1'; updateSiteSetupPreview()">
-            <div id="setup-amount-mode" class="text-[11px] text-slate-400 mt-1"></div></div>
+            <div id="setup-amount-mode" class="text-[11px] text-slate-400 mt-1"></div></div>`;
+                const _cBook = window.bookPrice('ADD-012');
+                const _cLbl = _cBook !== null ? ('$' + _cBook.toLocaleString()) : (window.isPriceListLoaded() ? window.page2Word('price_missing_tag') : '...');
+                html += `
         <div class="flex items-center gap-4 mt-2">
-            <label class="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" id="setup-custom-condo" ${!wasCustom || active.condoRequired ? 'checked' : ''} onchange="updateSiteSetupPreview()"> Condo install ($225)</label>
-            <label class="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" id="setup-custom-crane" ${active.craneFee > 0 ? 'checked' : ''} onchange="updateSiteSetupPreview()"> Crane required</label>
+            <label class="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" id="setup-custom-condo" ${!wasCustom || active.condoRequired ? 'checked' : ''} onchange="updateSiteSetupPreview()"> Condo install (${_cLbl})</label>
+            <label class="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" id="setup-custom-crane" ${(active.craneSource === 'profile-required' || Number(active.craneFee) > 0) ? 'checked' : ''} onchange="updateSiteSetupPreview()"> Crane required</label>
         </div>
         `;
             }
@@ -8639,6 +8848,9 @@
             }
 
             summary.classList.remove('hidden');
+            const loaded = typeof window.isPriceListLoaded === 'function' ? window.isPriceListLoaded() : true;
+            const missTag = typeof window.page2Word === 'function' ? window.page2Word('price_missing_tag') : 'price missing';
+            const missSpan = `<span class="font-bold text-rose-400" data-price-missing="1">${missTag}</span>`;
             let content = '';
 
             if (val === 'oceana') {
@@ -8649,11 +8861,17 @@
                     const f = parseInt(floorStr);
                     const travel = 11 - f;
                     const allowance = getSiteFloorAllowance(BUILT_IN_SITE_PROFILES.oceana, f);
+                    const craneBook = window.bookPrice('ADD-021');
+                    const condoBook = window.bookPrice('ADD-012');
+                    const allowHtml = (allowance === null && loaded) ? missSpan : `<span class="font-bold text-emerald-400">+$${allowance || 0}</span>`;
+                    const craneHtml = (craneBook === null && loaded) ? `<span class="font-bold text-rose-400" data-price-missing="1">Required (${missTag})</span>` : `<span class="font-bold text-amber-400">Required${craneBook !== null ? ' (+$' + craneBook.toLocaleString() + ')' : ''}</span>`;
+                    const condoHtml = (condoBook === null && loaded) ? `<div class="flex justify-between"><span>Condo Install (non-Oceana):</span> ${missSpan}</div>` : '';
                     content = `
             <div class="flex justify-between"><span>Equipment Floor:</span> <span class="font-bold text-white">${f}</span></div>
             <div class="flex justify-between"><span>Vertical Travel:</span> <span class="font-bold text-white">${travel} Floors</span></div>
-            <div class="flex justify-between"><span>Additional Refrigerant Charge:</span> <span class="font-bold text-emerald-400">+$${allowance}</span></div>
-            <div class="flex justify-between"><span>Crane Services:</span> <span class="font-bold text-amber-400">Required</span></div>
+            <div class="flex justify-between"><span>Additional Refrigerant Charge:</span> ${allowHtml}</div>
+            <div class="flex justify-between"><span>Crane Services:</span> ${craneHtml}</div>
+            ${condoHtml}
             `;
                 }
             } else if (val === 'custom') {
@@ -8661,22 +8879,31 @@
                 const res = document.getElementById('setup-travel-result');
                 const mode = document.getElementById('setup-amount-mode');
                 const box = document.getElementById('setup-custom-allowance');
-                if (box && !q.manual) box.value = q.calc ? String(q.calc.fee) : '';
+                if (box && !q.manual) box.value = (q.calc && !q.calc.missing) ? String(q.calc.fee) : '';
                 if (res) {
                     if (!q.calc) res.textContent = 'Answer both questions to work out the refrigerant (or type an amount below).';
-                    else res.textContent = q.calc.travel + (q.calc.travel === 1 ? ' floor' : ' floors') + ' of travel \u2192 Additional refrigerant $' + q.calc.fee + ' (baked into the price)'
+                    else if (q.calc.missing && loaded) res.textContent = q.calc.travel + (q.calc.travel === 1 ? ' floor' : ' floors') + ' of travel \u2192 Additional refrigerant: ' + missTag
+                        + (q.manual ? ' \u00b7 Manual amount used: $' + q.amount : '');
+                    else res.textContent = q.calc.travel + (q.calc.travel === 1 ? ' floor' : ' floors') + ' of travel \u2192 Additional refrigerant $' + (q.calc.fee || 0) + ' (baked into the price)'
                         + (q.manual ? ' \u00b7 Manual amount used: $' + q.amount : '');
                 }
                 if (mode) {
                     mode.innerHTML = q.manual
-                        ? 'Manual \u00b7 <button type="button" id="setup-use-computed" class="underline text-blue-300" onclick="useComputedFloorCharge()">Use computed' + (q.calc ? ' ($' + q.calc.fee + ')' : '') + '</button>'
+                        ? 'Manual \u00b7 <button type="button" id="setup-use-computed" class="underline text-blue-300" onclick="useComputedFloorCharge()">Use computed' + (q.calc && !q.calc.missing ? ' ($' + q.calc.fee + ')' : '') + '</button>'
                         : 'Computed';
                 }
+                const condoBook = window.bookPrice('ADD-012');
+                const craneBook = window.bookPrice('ADD-021');
+                const needCrane = !!(document.getElementById('setup-custom-crane') && document.getElementById('setup-custom-crane').checked);
+                const refHtml = (!q.manual && q.calc && q.calc.missing && loaded) ? missSpan : `<span class="font-bold text-emerald-400">+$${q.amount || 0}${q.manual ? ' (manual)' : ''}</span>`;
+                const condoHtml = !q.condo ? `<span class="font-bold text-slate-500">No</span>` : ((condoBook === null && loaded) ? missSpan : `<span class="font-bold text-amber-400">+$${(condoBook || 0).toLocaleString()}</span>`);
+                const craneHtml = needCrane ? `<div class="flex justify-between"><span>Crane Services:</span> ${(craneBook === null && loaded) ? missSpan : `<span class="font-bold text-amber-400">+$${(craneBook || 0).toLocaleString()}</span>`}</div>` : '';
                 content = `
             <div class="flex justify-between"><span>Condensers:</span> <span class="font-bold text-white">${q.condenserFloor ? (q.loc === 'roof' ? 'Roof = floor ' + q.condenserFloor : q.loc === 'ground' ? 'Ground = floor 1' : 'Floor ' + q.condenserFloor) : '-'}</span></div>
             <div class="flex justify-between"><span>Unit floor:</span> <span class="font-bold text-white">${q.unit || '-'}</span></div>
-            <div class="flex justify-between"><span>Additional Refrigerant Charge:</span> <span class="font-bold text-emerald-400">+$${q.amount}${q.manual ? ' (manual)' : ''}</span></div>
-            <div class="flex justify-between"><span>Condo Install:</span> <span class="font-bold ${q.condo ? 'text-amber-400' : 'text-slate-500'}">${q.condo ? '+$' + window.bookPrice('ADD-012', 225).toLocaleString() : 'No'}</span></div>`;
+            <div class="flex justify-between"><span>Additional Refrigerant Charge:</span> ${refHtml}</div>
+            <div class="flex justify-between"><span>Condo Install:</span> ${condoHtml}</div>
+            ${craneHtml}`;
             }
 
             summaryContent.innerHTML = content;
@@ -8693,9 +8920,10 @@
             const calc = condenserFloor && unit ? floorsOfTravelCharge(condenserFloor, unit) : null;
             const box = document.getElementById('setup-custom-allowance');
             const manual = !!(box && box.dataset.manual === '1' && String(box.value).trim() !== '');
-            const amount = manual ? (Math.max(0, parseFloat(box.value)) || 0) : (calc ? calc.fee : 0);
+            const missing = !manual && !!(calc && calc.missing);
+            const amount = manual ? (Math.max(0, parseFloat(box.value)) || 0) : (calc ? (calc.missing ? null : calc.fee) : 0);
             const condoEl = document.getElementById('setup-custom-condo');
-            return { loc: loc || null, top: top, condenserFloor: condenserFloor, unit: unit, calc: calc, manual: manual, amount: amount, condo: !!(condoEl && condoEl.checked) };
+            return { loc: loc || null, top: top, condenserFloor: condenserFloor, unit: unit, calc: calc, manual: manual, missing: missing, amount: amount, condo: !!(condoEl && condoEl.checked) };
         }
         window.setQuickCondenserLocation = function (loc) {
             const hidden = document.getElementById('setup-cond-loc');
@@ -8731,12 +8959,14 @@
                 active.condenserFloor = null;
                 active.verticalTravel = 0;
                 active.floorAllowance = 0;
+                active.floorAllowanceMissing = false;
                 active.floorAllowanceManual = false;
                 active.condenserLocation = null;
                 active.topFloor = null;
                 active.condoRequired = false;
                 if (active.craneSource === 'profile-required') {
                     active.craneFee = 0;
+                    active.craneMissing = false;
                     active.craneSource = 'none';
                 }
                 active.confirmed = true;
@@ -8753,16 +8983,18 @@
                 active.equipmentFloor = f;
                 active.condenserFloor = 11;
                 active.verticalTravel = 11 - f;
-                active.floorAllowance = getSiteFloorAllowance(BUILT_IN_SITE_PROFILES.oceana, f);
+                const flAllow = getSiteFloorAllowance(BUILT_IN_SITE_PROFILES.oceana, f);
+                active.floorAllowance = flAllow === null ? null : flAllow;
+                active.floorAllowanceMissing = flAllow === null;
                 active.floorAllowanceManual = false;
                 active.condenserLocation = 'roof';
                 active.topFloor = 10;
                 active.condoRequired = true;
 
-                if (active.craneFee === 0) {
-                    active.craneFee = window.bookPrice('ADD-021', 900);
-                    active.craneSource = 'profile-required';
-                }
+                const craneVal = window.bookPrice('ADD-021');
+                active.craneFee = craneVal;
+                active.craneMissing = craneVal === null;
+                active.craneSource = 'profile-required';
                 active.confirmed = true;
             } else if (val === 'custom') {
                 active.profileId = 'custom';
@@ -8775,15 +9007,19 @@
                 active.condenserFloor = q.condenserFloor;
                 active.verticalTravel = q.calc ? q.calc.travel : 0;
                 active.floorAllowance = q.amount;
+                active.floorAllowanceMissing = !!q.missing;
                 active.floorAllowanceManual = q.manual;
                 active.condoRequired = q.condo;
 
                 const needCrane = document.getElementById('setup-custom-crane').checked;
-                if (needCrane && active.craneFee === 0) {
-                    active.craneFee = window.bookPrice('ADD-021', 900);
+                if (needCrane) {
+                    const craneVal = window.bookPrice('ADD-021');
+                    active.craneFee = craneVal;
+                    active.craneMissing = craneVal === null;
                     active.craneSource = 'profile-required';
-                } else if (!needCrane && active.craneSource === 'profile-required') {
+                } else if (active.craneSource === 'profile-required') {
                     active.craneFee = 0;
+                    active.craneMissing = false;
                     active.craneSource = 'none';
                 }
                 active.confirmed = true;
@@ -8814,19 +9050,22 @@
                 const isNativeOceana = (sp.nativeSite === 'Oceana');
 
                 // Apply Condo State
-                sp.condo = sp.condo || { required: false, includedInBase: false, charge: 0, locked: false, source: 'none' };
+                sp.condo = sp.condo || { required: false, includedInBase: false, charge: 0, chargeMissing: false, locked: false, source: 'none' };
 
                 if (active.profileId === 'oceana') {
                     if (isNativeOceana) {
                         sp.condo.required = true;
                         sp.condo.includedInBase = true;
                         sp.condo.charge = 0;
+                        sp.condo.chargeMissing = false;
                         sp.condo.locked = true;
                         sp.condo.source = 'native-site-price';
                     } else {
+                        const cVal = window.bookPrice('ADD-012');
                         sp.condo.required = true;
                         sp.condo.includedInBase = false;
-                        sp.condo.charge = window.bookPrice('ADD-012', 225);
+                        sp.condo.charge = cVal;
+                        sp.condo.chargeMissing = cVal === null;
                         sp.condo.locked = true;
                         sp.condo.source = 'site-profile-required';
                     }
@@ -8835,13 +9074,16 @@
                         sp.condo.required = true;
                         sp.condo.includedInBase = true;
                         sp.condo.charge = 0;
+                        sp.condo.chargeMissing = false;
                         sp.condo.locked = true;
                         sp.condo.source = 'native-site-price';
                     } else {
                         if (active.condoRequired) {
+                            const cVal = window.bookPrice('ADD-012');
                             sp.condo.required = true;
                             sp.condo.includedInBase = false;
-                            sp.condo.charge = window.bookPrice('ADD-012', 225);
+                            sp.condo.charge = cVal;
+                            sp.condo.chargeMissing = cVal === null;
                             sp.condo.locked = true;
                             sp.condo.source = 'site-profile-required';
                         } else {
@@ -8849,6 +9091,7 @@
                             if (sp.condo.source === 'site-profile-required') {
                                 sp.condo.required = false;
                                 sp.condo.charge = 0;
+                                sp.condo.chargeMissing = false;
                                 sp.condo.locked = false;
                                 sp.condo.source = 'none';
                             }
@@ -8860,12 +9103,14 @@
                         sp.condo.required = true;
                         sp.condo.includedInBase = true;
                         sp.condo.charge = 0;
+                        sp.condo.chargeMissing = false;
                         sp.condo.locked = true;
                         sp.condo.source = 'native-site-price';
                     } else {
                         if (sp.condo.source === 'site-profile-required') {
                             sp.condo.required = false;
                             sp.condo.charge = 0;
+                            sp.condo.chargeMissing = false;
                             sp.condo.locked = false;
                             sp.condo.source = 'none';
                         }
@@ -8879,15 +9124,43 @@
                     condenserFloor: active.condenserFloor,
                     verticalTravel: active.verticalTravel,
                     amount: active.floorAllowance,
+                    missing: !!active.floorAllowanceMissing && !active.floorAllowanceManual,
                     manual: !!active.floorAllowanceManual,
                     bakedIn: true
                 };
 
-                // Remove old duplicated addons
-                if (sp.addons && sp.addons['Crane Services']) {
-                    delete sp.addons['Crane Services'];
+                // Prompts no. 90 (F16): building floor charge wins over manual ARC (never both);
+                // when floor charge is 0 / absent, sync manual ARC to every selected system (including systems added later)
+                const hasSiteFloorCharge = Number(active.floorAllowance) > 0 || (!!active.floorAllowanceMissing && !active.floorAllowanceManual);
+                if (hasSiteFloorCharge) {
+                    if (window.proposalAppState) window.proposalAppState.refrigerant = { feet: 0, fee: 0, missing: false };
+                    sp.refrigerantFee = 0;
+                    sp.refrigerantFeet = 0;
+                    sp.refrigerantMissing = false;
+                } else {
+                    const ref = (window.proposalAppState && window.proposalAppState.refrigerant) || { feet: 0, fee: 0, missing: false };
+                    sp.refrigerantFee = ref.missing ? null : (Number(ref.fee) || 0);
+                    sp.refrigerantFeet = Number(ref.feet) || 0;
+                    sp.refrigerantMissing = !!ref.missing;
                 }
-                if (sp.addons && sp.addons['Condo Install'] && sp.condo.locked) {
+
+                // Sync Crane Services: building profile crane wins (never both); manual crane stays synced across systems & site resets
+                const profileCraneActive = !!(active.craneSource === 'profile-required' || Number(active.craneFee) > 0);
+                if (profileCraneActive) {
+                    if (sp.addons && sp.addons['Crane Services'] !== undefined) {
+                        delete sp.addons['Crane Services'];
+                    }
+                } else {
+                    const manualCraneVal = window.proposalAppState && window.proposalAppState.addons ? window.proposalAppState.addons['Crane Services'] : undefined;
+                    const isRemoved = Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes('Crane Services');
+                    if (manualCraneVal !== undefined && !isRemoved) {
+                        sp.addons = sp.addons || {};
+                        sp.addons['Crane Services'] = manualCraneVal;
+                    } else if (sp.addons && sp.addons['Crane Services'] !== undefined) {
+                        delete sp.addons['Crane Services'];
+                    }
+                }
+                if (sp.addons && sp.addons['Condo Install'] !== undefined && sp.condo.locked) {
                     delete sp.addons['Condo Install']; // Transferred to sp.condo
                 }
             });
@@ -8954,11 +9227,16 @@
                 // Inherit global universal checkboxes currently active on the Dashboard
                 if (window.proposalAppState && window.proposalAppState.addons) {
                     globalAddons = JSON.parse(JSON.stringify(window.proposalAppState.addons));
+                    delete globalAddons['Condenser Only Swap'];
+                    delete globalAddons['Air Handler Only Swap'];
                 }
                 if (window.proposalAppState && window.proposalAppState.deductions) {
                     globalDeductions = JSON.parse(JSON.stringify(window.proposalAppState.deductions));
+                    delete globalDeductions['Condenser Only Swap'];
+                    delete globalDeductions['Air Handler Only Swap'];
                 }
 
+                const _initRef = (window.proposalAppState && window.proposalAppState.refrigerant) || { feet: 0, fee: 0, missing: false };
                 const itemSite = (HVAC_DATABASE[rowIndex] && HVAC_DATABASE[rowIndex].site) ? HVAC_DATABASE[rowIndex].site : 'Standard';
                 window.systemScratchpads[rowIndex] = {
                     absoluteIndex: rowIndex,
@@ -8972,7 +9250,9 @@
                     saltShield: [],
                     laborWarranty: null,
                     travelFee: 0,
-                    refrigerantFee: 0,
+                    refrigerantFee: _initRef.missing ? null : (Number(_initRef.fee) || 0),
+                    refrigerantFeet: Number(_initRef.feet) || 0,
+                    refrigerantMissing: !!_initRef.missing,
                     coastalMatch: false,
                     site: itemSite,
                     nativeSite: itemSite,
@@ -9049,36 +9329,36 @@
         };
         const dummyEnhancements = {
             outdoor: [
-                { label: 'Crane Services', price: 900 },
+                { label: 'Crane Services', price: null },
                 { label: 'Condenser Only Swap', price: 0 },
-                { label: 'Condo Install', price: 225 },
-                { label: 'Overhead Copper Run', price: 470 },
-                { label: '100 ft Copper Line Set', price: 335 },
-                { label: 'Attic Installation', price: 525 },
-                { label: 'No Pad', price: -75 },
-                { label: 'Ground Rod', price: 225 },
+                { label: 'Condo Install', price: null },
+                { label: 'Overhead Copper Run', price: null },
+                { label: '100 ft Copper Line Set', price: null },
+                { label: 'Attic Installation', price: null },
+                { label: 'No Pad', price: null },
+                { label: 'Ground Rod', price: null },
                 { label: 'Non-Fused Disconnect Box', price: 96 },
                 { label: 'Electrical Whip (High Voltage)', price: 109 }
             ],
             indoor: [
                 { label: 'Air Handler Only Swap', price: 0 },
-                { label: 'No Copper', price: -450 },
-                { label: 'No Thermostat', price: -120 },
-                { label: 'UV Coil Bulb System', price: 330 },
-                { label: 'Whole House Sanitizer', price: 850 },
-                { label: '4-inch Merv 11 Filter Kit', price: 321 },
-                { label: 'Condensate Pump', price: 135 },
-                { label: 'Duct Sealing (Per Drop)', price: 48 },
-                { label: 'Emerson Wi-Fi Thermostat', price: 125 },
-                { label: 'Wi-Fi Thermostat Upgrade', price: 250 }
+                { label: 'No Copper', price: null },
+                { label: 'No Thermostat', price: null },
+                { label: 'UV Coil Bulb System', price: null },
+                { label: 'Whole House Sanitizer', price: null },
+                { label: '4-inch Merv 11 Filter Kit', price: null },
+                { label: 'Condensate Pump', price: null },
+                { label: 'Duct Sealing (Per Drop)', price: null },
+                { label: 'Emerson Wi-Fi Thermostat', price: null },
+                { label: 'Wi-Fi Thermostat Upgrade', price: null }
             ],
             warranty: [
-                { label: 'Salt Shield (Heresite)', price: 0 },
-                { label: 'Salt Shield (Infiniguard)', price: 0 },
-                { label: '10-Year Labor Warranty (Standard AC)', price: 1464 },
-                { label: '10-Year Labor Warranty (Coastal AC)', price: 1729 },
-                { label: '10-Year Labor Warranty (Standard HP)', price: 1837 },
-                { label: '10-Year Labor Warranty (Coastal HP)', price: 2167 }
+                { label: 'Salt Shield (Heresite)', price: null },
+                { label: 'Salt Shield (Infiniguard)', price: null },
+                { label: '10-Year Labor Warranty (Standard AC)', price: null },
+                { label: '10-Year Labor Warranty (Coastal AC)', price: null },
+                { label: '10-Year Labor Warranty (Standard HP)', price: null },
+                { label: '10-Year Labor Warranty (Coastal HP)', price: null }
             ]
         };
 
@@ -9135,8 +9415,7 @@
                 },
                 pricing: {
                     mode: 'deduction',
-                    amount: -450,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'installation-scope',
@@ -9163,8 +9442,7 @@
                 },
                 pricing: {
                     mode: 'deduction',
-                    amount: -120,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'installation-scope',
@@ -9191,8 +9469,7 @@
                 },
                 pricing: {
                     mode: 'deduction',
-                    amount: -75,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'installation-scope',
@@ -9218,8 +9495,7 @@
                 },
                 pricing: {
                     mode: 'addition',
-                    amount: 470,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'optional',
@@ -9245,8 +9521,7 @@
                 },
                 pricing: {
                     mode: 'addition',
-                    amount: 335,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'optional',
@@ -9272,8 +9547,7 @@
                 },
                 pricing: {
                     mode: 'addition',
-                    amount: 125,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'optional',
@@ -9299,8 +9573,7 @@
                 },
                 pricing: {
                     mode: 'addition',
-                    amount: 250,
-                    source: 'local-config'
+                    source: 'price-book'
                 },
                 proposal: {
                     defaultPlacement: 'optional',
@@ -9453,11 +9726,7 @@
         };
 
         window.isAddonPricingTreatmentEligible = function (sp, label) {
-            if (!sp || !sp.addons || sp.addons[label] === undefined) {
-                return false;
-            }
-
-            if (!(Number(sp.addons[label]) > 0)) {
+            if (!sp) {
                 return false;
             }
 
@@ -9466,6 +9735,25 @@
                 window.isIncludedAllowanceItem(label)
             ) {
                 return false;
+            }
+
+            const isLabor = String(label || '').includes('Labor');
+            const isShield = String(label || '').includes('Salt Shield');
+            if (isLabor) {
+                const effW = typeof window.getEffectiveLaborWarranties === 'function' ? window.getEffectiveLaborWarranties(sp) : [];
+                if (!effW.includes(label)) return false;
+                if (sp.infusedItems && sp.infusedItems.includes(label)) return false;
+            } else if (isShield) {
+                const effS = typeof window.getEffectiveSaltShields === 'function' ? window.getEffectiveSaltShields(sp) : [];
+                if (!effS.includes(label)) return false;
+                if (sp.infusedItems && sp.infusedItems.includes(label)) return false;
+            } else {
+                if (!sp.addons || sp.addons[label] === undefined) {
+                    return false;
+                }
+                if (!(Number(sp.addons[label]) > 0)) {
+                    return false;
+                }
             }
 
             const hasProposalRoute =
@@ -9853,10 +10141,12 @@
                 );
             }
 
+            const fallbackOptionalRoute =
+                (window.DEFAULT_PROPOSAL_ITEM_ROUTING && window.DEFAULT_PROPOSAL_ITEM_ROUTING[label]) || 'optional';
             const defaultRoute =
                 value === 'included-in-system-price'
                     ? 'installation-scope'
-                    : 'optional';
+                    : fallbackOptionalRoute;
 
             if (typeof setProposalItemRoute === 'function') {
                 setProposalItemRoute(
@@ -9891,16 +10181,13 @@
             window.refreshSmartScopeItemConfigModal();
         };
 
-        window.getSmartScopeConfiguredAmount = function (label, fallbackAmount = 0) {
-            const pricing = window.getSmartScopePricingDef(label);
-
-            if (
-                pricing &&
-                typeof pricing.amount === 'number' &&
-                Number.isFinite(pricing.amount)
-            ) {
-                return pricing.amount;
+        window.getSmartScopeConfiguredAmount = function (label, fallbackAmount = null) {
+            if (typeof window.getItemBookPrice === 'function') {
+                const res = window.getItemBookPrice(label);
+                if (res && res.hasId) return res.price;
             }
+
+            const pricing = window.getSmartScopePricingDef(label);
 
             if (
                 pricing &&
@@ -11047,7 +11334,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.46.00',
+                appVersion: 'v10.47.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11241,7 +11528,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.46.00_${stamp}.json`;
+                `platts_config_v10.47.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -11358,11 +11645,19 @@
                 let dFont = propSettings.descFont || 14;
                 let coastalNote = item.label.includes('Coastal') ? `<div class="smart-scope-secondary text-blue-400 italic font-normal mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Systems within 1 mile from Atlantic Coastline</div>` : '';
 
+                const loaded = typeof window.isPriceListLoaded === 'function' ? window.isPriceListLoaded() : true;
+                const bookRes = typeof window.getItemBookPrice === 'function' ? window.getItemBookPrice(item.label) : { hasId: false, loaded: loaded, price: item.price, missing: false };
+                const missTag = typeof window.page2Word === 'function' ? window.page2Word('price_missing_tag') : 'price missing';
+                let isPriceMissing = false;
+
                 // Dynamic Pricing UI Fix for Salt Shields
                 if (item.label.includes('Salt Shield')) {
-                    let sPriceDisplay = "(Dynamic Pricing)";
-                    if (typeof selectedProposalRows !== 'undefined' && selectedProposalRows.length > 0) {
+                    let sPriceDisplay = loaded ? "(Dynamic Pricing)" : "";
+                    if (!loaded) {
+                        sPriceDisplay = "";
+                    } else if (typeof selectedProposalRows !== 'undefined' && selectedProposalRows.length > 0) {
                         let prices = new Set();
+                        let anyMiss = false;
                         selectedProposalRows.forEach(rowIndex => {
                             const absIdx = window.systemScratchpads[rowIndex] ? window.systemScratchpads[rowIndex].absoluteIndex : rowIndex;
                             const sys = HVAC_DATABASE[absIdx];
@@ -11372,29 +11667,52 @@
                                 const sysStyle = String(sys.applicationStyle || sys.style || '');
                                 let shields = calculateSystemSaltShield(sysCap, sysSeer, sysStyle, sys.systemType);
                                 let val = item.label.includes('Heresite') ? shields.here : shields.infi;
-                                prices.add(val);
+                                if (val === null || val === undefined) anyMiss = true;
+                                else prices.add(val);
                             }
                         });
-                        if (prices.size === 1) sPriceDisplay = `(Add $${Array.from(prices).toLocaleString()})`;
+                        if (anyMiss) { isPriceMissing = true; sPriceDisplay = missTag; }
+                        else if (prices.size === 1) sPriceDisplay = `(Add $${Array.from(prices)[0].toLocaleString()})`;
                         else if (prices.size > 1) sPriceDisplay = `(Add $${Array.from(prices).map(v => v.toLocaleString()).join(' / $')})`;
+                    } else if (bookRes.missing) {
+                        isPriceMissing = true;
+                        sPriceDisplay = missTag;
                     }
                     priceText = sPriceDisplay;
-                    priceColor = "text-emerald-400";
+                    priceColor = isPriceMissing ? "text-rose-400" : "text-emerald-400";
                     if (window.proposalAppState.saltShield && window.proposalAppState.saltShield.includes(item.label)) isChecked = true;
                 } else if (item.label.includes('Floors')) {
-                    priceText = `(Add $${item.price})`;
-                    priceColor = "text-emerald-400";
+                    priceText = item.price !== null && item.price !== undefined ? `(Add $${item.price})` : (loaded ? missTag : '');
+                    isPriceMissing = loaded && (item.price === null || item.price === undefined);
+                    priceColor = isPriceMissing ? "text-rose-400" : "text-emerald-400";
                     if (window.proposalAppState.travelFee === item.price) isChecked = true;
                 } else if (item.label.includes('Labor')) {
                     window.normalizeLaborWarrantyState();
-                    priceText = `(Add $${item.price})`;
-                    priceColor = "text-emerald-400";
+                    if (!loaded && bookRes.price === null) {
+                        priceText = '';
+                        priceColor = 'text-slate-400';
+                    } else if (bookRes.missing || bookRes.price === null) {
+                        isPriceMissing = true;
+                        priceText = missTag;
+                        priceColor = "text-rose-400";
+                    } else {
+                        priceText = `(Add $${bookRes.price})`;
+                        priceColor = "text-emerald-400";
+                    }
                     if (window.proposalAppState.laborWarranties && window.proposalAppState.laborWarranties.includes(item.label)) isChecked = true;
                 } else if (item.label === 'Crane Services') {
                     const craneState = getActiveCraneState();
                     if (craneState.active) {
                         isChecked = true;
-                        if (craneState.source === 'profile-required') {
+                        if (craneState.missing) {
+                            isPriceMissing = true;
+                            priceText = missTag;
+                            priceColor = "text-rose-400";
+                            if (craneState.source === 'profile-required') {
+                                coastalNote = `<div class="smart-scope-secondary text-amber-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Required by site profile</div>`;
+                                isLocked = true;
+                            }
+                        } else if (craneState.source === 'profile-required') {
                             priceText = `(+$${craneState.fee} Necessary Fee)`;
                             priceColor = "text-amber-400";
                             coastalNote = `<div class="smart-scope-secondary text-amber-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Required by Oceana Profile</div>`;
@@ -11403,12 +11721,20 @@
                             priceText = `(Add $${craneState.fee})`;
                             priceColor = "text-emerald-400";
                         }
+                    } else if (!loaded && bookRes.price === null) {
+                        priceText = '';
+                        priceColor = 'text-slate-400';
+                    } else if (bookRes.missing || bookRes.price === null) {
+                        isPriceMissing = true;
+                        priceText = missTag;
+                        priceColor = "text-rose-400";
                     } else {
-                        priceText = `(Add $${item.price})`;
+                        priceText = `(Add $${bookRes.price})`;
                         priceColor = "text-emerald-400";
                     }
                 } else if (item.label === 'Condo Install') {
                     const condoSum = getSelectedCondoSummary();
+                    const condoBookPrice = window.bookPrice('ADD-012');
                     if (condoSum.active) {
                         isChecked = true;
                         if (condoSum.source === 'native-included') {
@@ -11416,6 +11742,14 @@
                             priceColor = "text-emerald-400";
                             coastalNote = `<div class="smart-scope-secondary text-emerald-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Included in Base Price</div>`;
                             isLocked = true;
+                        } else if (condoSum.missing) {
+                            isPriceMissing = true;
+                            priceText = missTag;
+                            priceColor = "text-rose-400";
+                            if (condoSum.source === 'profile-required') {
+                                coastalNote = `<div class="smart-scope-secondary text-amber-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Required by site profile</div>`;
+                                isLocked = true;
+                            }
                         } else if (condoSum.source === 'profile-required') {
                             priceText = `(+$${condoSum.charge})`;
                             priceColor = "text-amber-400";
@@ -11425,12 +11759,23 @@
                             priceText = `(Mixed)`;
                             priceColor = "text-amber-400";
                             coastalNote = `<div class="smart-scope-secondary text-amber-500 italic font-bold mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Included or charged by option</div>`;
+                        } else if (condoBookPrice === null) {
+                            isPriceMissing = loaded;
+                            priceText = loaded ? missTag : '';
+                            priceColor = "text-rose-400";
                         } else {
-                            priceText = `(Add $${window.bookPrice('ADD-012', 225).toLocaleString()})`;
+                            priceText = `(Add $${condoBookPrice.toLocaleString()})`;
                             priceColor = "text-emerald-400";
                         }
+                    } else if (!loaded && condoBookPrice === null) {
+                        priceText = '';
+                        priceColor = 'text-slate-400';
+                    } else if (condoBookPrice === null) {
+                        isPriceMissing = true;
+                        priceText = missTag;
+                        priceColor = "text-rose-400";
                     } else {
-                        priceText = `(Add $${window.bookPrice('ADD-012', 225).toLocaleString()})`;
+                        priceText = `(Add $${condoBookPrice.toLocaleString()})`;
                         priceColor = "text-emerald-400";
                     }
                 } else if (window.isIncludedAllowanceItem(item.label)) {
@@ -11446,19 +11791,39 @@
                         priceText = `Allowance Retained`;
                         priceColor = "text-slate-400";
                     }
-                } else if (item.price > 0) {
-                    priceText = `(Add $${item.price})`;
-                    priceColor = "text-emerald-400";
-                    if (window.proposalAppState.addons[item.label] !== undefined) isChecked = true;
-                } else {
-                    priceText = `(Deduct $${Math.abs(item.price)})`;
+                } else if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(item.label)) {
+                    priceText = typeof window.page2Word === 'function' ? window.page2Word('no_price_change') : 'No price change';
+                    priceColor = "text-slate-400";
+                    isChecked = typeof window.isProposalFlagItemActive === 'function' ? window.isProposalFlagItemActive(item.label) : false;
+                } else if (bookRes.hasId && !loaded && bookRes.price === null) {
+                    priceText = '';
+                    priceColor = 'text-slate-400';
+                } else if (bookRes.hasId && (bookRes.missing || bookRes.price === null)) {
+                    isPriceMissing = true;
+                    priceText = missTag;
                     priceColor = "text-rose-400";
-                    if (window.proposalAppState.deductions[item.label] !== undefined) isChecked = true;
+                    if (window.proposalAppState.addons[item.label] !== undefined || window.proposalAppState.deductions[item.label] !== undefined) isChecked = true;
+                } else {
+                    const effPrice = bookRes.hasId ? bookRes.price : item.price;
+                    const isDedItem = typeof window.isSmartScopeDeductionItem === 'function' && window.isSmartScopeDeductionItem(item.label);
+                    if (isDedItem || effPrice < 0) {
+                        priceText = `(Deduct $${Math.abs(effPrice)})`;
+                        priceColor = "text-rose-400";
+                        if (window.proposalAppState.deductions[item.label] !== undefined) isChecked = true;
+                    } else if (effPrice > 0 || bookRes.hasId) {
+                        priceText = `(Add $${effPrice})`;
+                        priceColor = "text-emerald-400";
+                        if (window.proposalAppState.addons[item.label] !== undefined) isChecked = true;
+                    } else {
+                        priceText = `(Deduct $${Math.abs(effPrice)})`;
+                        priceColor = "text-rose-400";
+                        if (window.proposalAppState.deductions[item.label] !== undefined) isChecked = true;
+                    }
                 }
 
                 let labelColor = item.label.includes('Coastal') ? 'text-blue-300' : 'text-slate-300';
                 const newPriceTag = typeof window.newPriceTagHtml === 'function' && typeof window.bookIdsForLabel === 'function' ? window.newPriceTagHtml(window.bookIdsForLabel(item.label)) : '';      // (no. 23) screen only
-                let disabledClass = isLocked ? 'opacity-50 cursor-not-allowed' : '';
+                let disabledClass = (isLocked || (isPriceMissing && !isChecked)) ? 'opacity-50 cursor-not-allowed' : '';
 
                 let displayLabel = window.escapePage2HeaderHtml(item.label).replace('Heresite', 'HereShield');      // escaped first; the AC / HP colour spans below are the app's own
                 if (activePropTab === 'warranty' || displayLabel.includes('Labor')) {
@@ -11643,6 +12008,7 @@
                             : '';
 
                     if (hasItemConfig) {
+                        const _cfgPriceExpr = (item.price === null || item.price === undefined) ? 'null' : String(item.price);
                         labelHtml = `
                     <div class="flex flex-col min-w-0">
                         <button
@@ -11650,7 +12016,7 @@
                             class="smart-scope-label font-semibold ${labelColor} ${propSettings.align === 'center' ? 'text-center' : propSettings.align === 'right' ? 'text-right' : 'text-left'} hover:underline decoration-dotted underline-offset-2 cursor-pointer"
                             style="font-size: ${propSettings.brandFont || 12}px"
                             title="Configure pricing and proposal placement"
-                            data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openSmartScopeItemConfig(this.dataset.label, ${item.price})"
+                            data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openSmartScopeItemConfig(this.dataset.label, ${_cfgPriceExpr})"
                         >
                             ${displayLabel}
                         </button>
@@ -11661,7 +12027,7 @@
                                 class="smart-scope-secondary text-slate-400 hover:text-blue-300 ${propSettings.align === 'center' ? 'text-center' : propSettings.align === 'right' ? 'text-right' : 'text-left'} leading-tight mt-0.5 cursor-pointer"
                                 style="font-size: ${dFont}px"
                                 title="Open Smart Scope configuration"
-                                data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openSmartScopeItemConfig(this.dataset.label, ${item.price})"
+                                data-label="${window.escapePage2HeaderHtml(item.label)}" onclick="event.preventDefault(); event.stopPropagation(); window.openSmartScopeItemConfig(this.dataset.label, ${_cfgPriceExpr})"
                             >
                                 ${configStatus}
                             </button>
@@ -11714,11 +12080,12 @@
                         ? 'ml-3 text-center'
                         : (propSettings.align === 'right' ? 'mr-auto text-left' : 'ml-auto text-right');
 
+                    const safeItemPriceExpr = (item.price === null || item.price === undefined) ? 'null' : String(item.price);
                     html += `
         ${modifiedRowOpenTag}
             <div class="flex items-start ${innerAlignCls} gap-3 w-full">
                 <div class="flex items-start gap-2 ${propSettings.align === 'right' ? 'flex-row-reverse' : ''}">
-                    <input type="checkbox" data-label="${window.escapePage2HeaderHtml(item.label)}" onchange="handleSmartScopeToggle(this, this.dataset.label, ${item.price})" ${isChecked ? 'checked' : ''} ${isLocked ? 'disabled' : ''} class="w-4 h-4 rounded border-slate-600 bg-slate-700 text-blue-500 focus:ring-blue-500 mt-0.5 ${disabledClass}">
+                    <input type="checkbox" data-label="${window.escapePage2HeaderHtml(item.label)}" ${isPriceMissing ? 'data-price-missing="1" aria-disabled="true"' : ''} onchange="handleSmartScopeToggle(this, this.dataset.label, ${safeItemPriceExpr})" ${isChecked ? 'checked' : ''} ${isLocked ? 'disabled' : ''} class="w-4 h-4 rounded border-slate-600 bg-slate-700 text-blue-500 focus:ring-blue-500 mt-0.5 ${disabledClass}">
                     <div class="flex flex-col ${propSettings.align === 'center' ? 'items-center' : propSettings.align === 'right' ? 'items-end' : 'items-start'}">
                         ${labelHtml}
                         ${coastalNote}${newPriceTag ? `<div class="mt-0.5" style="font-size: 16px;">${newPriceTag}</div>` : ''}
@@ -11727,6 +12094,7 @@
                 <span
                     class="smart-scope-price ${priceColor} font-bold whitespace-nowrap shrink-0 ${priceAlignCls}"
                     style="font-size: ${propSettings.priceFont || 16}px"
+                    ${isPriceMissing ? 'data-price-missing="1"' : ''}
                 >
                     ${priceText}
                 </span>
@@ -11811,7 +12179,15 @@
                 : (align === 'right' ? 'flex flex-col items-end min-w-0 flex-1' : 'flex flex-col items-start min-w-0 flex-1');
             const selectWrapCls = align === 'center' ? 'w-full max-w-[220px]' : 'flex-shrink-0 w-1/2 max-w-[180px]';
 
-            scopeDefs.forEach(def => {
+            const _isCondOnly = typeof window.isProposalFlagItemActive === 'function' && window.isProposalFlagItemActive('Condenser Only Swap');
+            const _isAhOnly = typeof window.isProposalFlagItemActive === 'function' && window.isProposalFlagItemActive('Air Handler Only Swap');
+            const visibleScopeDefs = scopeDefs.filter(def => {
+                if (_isAhOnly && def.key === 'pad') return false;
+                if (_isCondOnly && (def.key === 'platformTop' || def.key === 'ductwork' || def.key === 'ductTransitions')) return false;
+                return true;
+            });
+
+            visibleScopeDefs.forEach(def => {
                 const currentState = typeof window.getInstallationScopeState === 'function' ? window.getInstallationScopeState(def.key) : 'default';
                 let optionsHtml = '';
                 def.states.forEach(st => {
@@ -12734,6 +13110,41 @@
                 return;
             }
 
+            const bookCheck = typeof window.getItemBookPrice === 'function' ? window.getItemBookPrice(label) : { hasId: false, price: price, missing: false };
+            if (cb.checked && bookCheck && bookCheck.hasId && (bookCheck.missing || bookCheck.price === null)) {
+                cb.checked = false;
+                const msg = typeof window.page2Word === 'function'
+                    ? window.page2Word('price_missing_tap', { item: String(label).replace('Heresite', 'HereShield') })
+                    : (label + ' has no price in the Price Book.');
+                if (typeof showToast === 'function') showToast(msg);
+                return;
+            }
+            const resolvedPrice = (bookCheck && bookCheck.hasId) ? bookCheck.price : price;
+
+            if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(label)) {
+                const otherLabel = label === 'Condenser Only Swap' ? 'Air Handler Only Swap' : 'Condenser Only Swap';
+                window.proposalAppState.addons = window.proposalAppState.addons || {};
+                window.proposalAppState.deductions = window.proposalAppState.deductions || {};
+                delete window.proposalAppState.deductions[label];
+                delete window.proposalAppState.deductions[otherLabel];
+                if (cb.checked) {
+                    window.proposalAppState.addons[label] = 0;
+                    delete window.proposalAppState.addons[otherLabel];
+                } else {
+                    delete window.proposalAppState.addons[label];
+                }
+                if (typeof selectedProposalRows !== 'undefined') {
+                    selectedProposalRows.forEach(id => {
+                        const sp = window.systemScratchpads[id];
+                        if (!sp) return;
+                        if (sp.addons) { delete sp.addons[label]; delete sp.addons[otherLabel]; }
+                        if (sp.deductions) { delete sp.deductions[label]; delete sp.deductions[otherLabel]; }
+                    });
+                }
+                refreshSmartScopeSelectionUI();
+                return;
+            }
+
             if (label === 'Crane Services') {
                 const craneState = getActiveCraneState();
                 if (craneState.source === 'profile-required') {
@@ -12750,13 +13161,14 @@
                 }
 
                 if (cb.checked) {
-                    window.proposalAppState.addons[label] = price;
+                    const condoAmt = window.bookPrice('ADD-012');
+                    window.proposalAppState.addons[label] = condoAmt;
                     if (typeof selectedProposalRows !== 'undefined') {
                         selectedProposalRows.forEach(id => {
                             let sp = window.systemScratchpads[id];
                             if (sp) {
-                                sp.condo = { required: true, includedInBase: false, charge: window.bookPrice('ADD-012', 225), locked: false, source: 'manual' };
-                                if (sp.addons && sp.addons['Condo Install']) delete sp.addons['Condo Install'];
+                                sp.condo = { required: true, includedInBase: false, charge: condoAmt, chargeMissing: condoAmt === null, locked: false, source: 'manual' };
+                                if (sp.addons && sp.addons['Condo Install'] !== undefined) delete sp.addons['Condo Install'];
                             }
                         });
                     }
@@ -12766,7 +13178,7 @@
                         selectedProposalRows.forEach(id => {
                             let sp = window.systemScratchpads[id];
                             if (sp && sp.condo && sp.condo.source === 'manual') {
-                                sp.condo = { required: false, includedInBase: false, charge: 0, locked: false, source: 'none' };
+                                sp.condo = { required: false, includedInBase: false, charge: 0, chargeMissing: false, locked: false, source: 'none' };
                             }
                         });
                     }
@@ -12776,6 +13188,9 @@
                 if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
                 return;
             }
+
+            const isDedItem = typeof window.isSmartScopeDeductionItem === 'function' && window.isSmartScopeDeductionItem(label);
+            const isAddItem = typeof window.isSmartScopeAdditionItem === 'function' && window.isSmartScopeAdditionItem(label);
 
             if (label.includes('Salt Shield')) {
                 if (!window.proposalAppState.saltShield) window.proposalAppState.saltShield = [];
@@ -12798,35 +13213,21 @@
                 }
             } else if (label.includes('Floors')) {
                 if (cb.checked) {
-                    window.proposalAppState.travelFee = price;
+                    window.proposalAppState.travelFee = resolvedPrice;
                     window.proposalAppState.travelText = label.split('(')[0].trim();
                 } else {
                     window.proposalAppState.travelFee = 0;
                     window.proposalAppState.travelText = "";
                 }
-            } else if (price >= 0) {
-                const effectivePrice = window.isSmartScopeAdditionItem && window.isSmartScopeAdditionItem(label)
-                    ? window.getSmartScopeConfiguredAmount(label, price)
-                    : price;
-                if (cb.checked) window.proposalAppState.addons[label] = effectivePrice;
-                else delete window.proposalAppState.addons[label];
-            } else {
-                const effectivePrice = window.isSmartScopeDeductionItem && window.isSmartScopeDeductionItem(label)
-                    ? window.getSmartScopeConfiguredAmount(label, price)
-                    : price;
-                if (cb.checked) window.proposalAppState.deductions[label] = effectivePrice;
+            } else if (isDedItem || (!isAddItem && resolvedPrice < 0)) {
+                if (cb.checked) window.proposalAppState.deductions[label] = resolvedPrice;
                 else delete window.proposalAppState.deductions[label];
+            } else {
+                if (cb.checked) window.proposalAppState.addons[label] = resolvedPrice;
+                else delete window.proposalAppState.addons[label];
             }
 
-            const isRegisteredFinancialItem =
-                (
-                    typeof window.isSmartScopeAdditionItem === 'function' &&
-                    window.isSmartScopeAdditionItem(label)
-                ) ||
-                (
-                    typeof window.isSmartScopeDeductionItem === 'function' &&
-                    window.isSmartScopeDeductionItem(label)
-                );
+            const isRegisteredFinancialItem = isAddItem || isDedItem;
 
             const isSaltShield = String(label || '').includes('Salt Shield');
 
@@ -12848,6 +13249,17 @@
 
                 if (typeof updateProposalTerminal === 'function') {
                     updateProposalTerminal();
+                }
+
+                // Prompts no. 90 (5c): Ticking '100 ft Copper Line Set' opens ARC modal prefilled 100
+                // unless a building floor charge is active or ARC is already on with 100 ft or more.
+                if (cb.checked && label === '100 ft Copper Line Set' && typeof window.openArcModal === 'function') {
+                    const fl = typeof window.hasActiveFloorCharge === 'function' ? window.hasActiveFloorCharge() : { active: false };
+                    const curFeet = Number(window.proposalAppState?.refrigerant?.feet) || 0;
+                    const curFee = Number(window.proposalAppState?.refrigerant?.fee) || 0;
+                    if (!fl.active && !(curFeet >= 100 && curFee > 0)) {
+                        window.openArcModal({ prefillFeet: 100 });
+                    }
                 }
 
                 return;
@@ -12886,24 +13298,20 @@
                             }
                         } else if (label.includes('Floors')) {
                             if (cb.checked) {
-                                sp.travelFee = price;
+                                sp.travelFee = resolvedPrice;
                                 sp.travelText = label.split('(')[0].trim();
                             } else {
                                 sp.travelFee = 0;
                                 sp.travelText = "";
                             }
-                        } else if (price >= 0 && !label.includes('Salt Shield') && !label.includes('Labor')) {
-                            const effectivePrice = window.isSmartScopeAdditionItem && window.isSmartScopeAdditionItem(label)
-                                ? window.getSmartScopeConfiguredAmount(label, price)
-                                : price;
-                            if (cb.checked) sp.addons[label] = effectivePrice;
-                            else delete sp.addons[label];
-                        } else if (price < 0 && !label.includes('Salt Shield') && !label.includes('Labor')) {
-                            const effectivePrice = window.isSmartScopeDeductionItem && window.isSmartScopeDeductionItem(label)
-                                ? window.getSmartScopeConfiguredAmount(label, price)
-                                : price;
-                            if (cb.checked) sp.deductions[label] = effectivePrice;
-                            else delete sp.deductions[label];
+                        } else if (!label.includes('Salt Shield') && !label.includes('Labor')) {
+                            if (isDedItem || (!isAddItem && resolvedPrice < 0)) {
+                                if (cb.checked) sp.deductions[label] = resolvedPrice;
+                                else delete sp.deductions[label];
+                            } else {
+                                if (cb.checked) sp.addons[label] = resolvedPrice;
+                                else delete sp.addons[label];
+                            }
                         }
                     }
                 });
@@ -16327,15 +16735,21 @@
             </div>`;
                 };
 
+                const _missTag = typeof window.page2Word === 'function' ? window.page2Word('price_missing_tag') : 'price missing';
+                const _loaded = typeof window.isPriceListLoaded === 'function' ? window.isPriceListLoaded() : true;
+
                 // 1. Crane
-                let craneReq = Number(window.proposalAppState.activeSite?.craneFee) > 0;
+                let craneMissing = !!(window.proposalAppState.activeSite?.craneSource === 'profile-required' && window.proposalAppState.activeSite?.craneMissing);
+                let craneReq = craneMissing || Number(window.proposalAppState.activeSite?.craneFee) > 0;
                 let craneManual = window.proposalAppState.addons?.['Crane Services'] !== undefined;
                 let craneState = craneReq ? 'profile' : (craneManual ? 'manual' : 'inactive');
                 let craneAmtStr = null;
-                if (craneReq) {
+                if (craneMissing && _loaded) {
+                    craneAmtStr = _missTag;
+                } else if (craneReq) {
                     craneAmtStr = `+$${window.proposalAppState.activeSite.craneFee}`;
                 } else if (craneManual) {
-                    craneAmtStr = `+$${window.proposalAppState.addons['Crane Services']}`;
+                    craneAmtStr = window.proposalAppState.addons['Crane Services'] === null ? (_loaded ? _missTag : null) : `+$${window.proposalAppState.addons['Crane Services']}`;
                 }
                 let craneTooltip = craneReq ? "Required by active site profile" : (craneManual ? "Crane Services" : "Crane Services");
                 badgeHtml += createBadge('🏗️', 'CRANE', craneAmtStr, craneState, craneTooltip, "toggleFastAction('Crane Services')", 'crane');
@@ -16344,26 +16758,28 @@
                 let condoState = 'inactive';
                 let condoAmtStr = null;
                 let condoTooltip = "Condo Install";
-                let condoReq = false; let condoInc = false; let condoMan = false;
+                let condoReq = false; let condoInc = false; let condoMan = false; let condoMiss = false;
                 let condoAmts = new Set();
                 selectedProposalRows.forEach(rIdx => {
                     const sp = window.systemScratchpads[rIdx];
                     if (sp && sp.condo) {
                         if (sp.condo.required) {
                             if (sp.condo.includedInBase) condoInc = true;
+                            else if (sp.condo.chargeMissing || sp.condo.charge === null) { condoReq = true; condoMiss = true; }
                             else { condoReq = true; condoAmts.add(Number(sp.condo.charge) || 0); }
                         }
                     }
                 });
                 if (window.proposalAppState.addons?.['Condo Install'] !== undefined) {
                     condoMan = true;
-                    condoAmts.add(Number(window.proposalAppState.addons['Condo Install']) || 0);
+                    if (window.proposalAppState.addons['Condo Install'] === null) condoMiss = true;
+                    else condoAmts.add(Number(window.proposalAppState.addons['Condo Install']) || 0);
                 }
 
                 const condoCatalogGroups = Object.values(dummyEnhancements || {});
                 const condoCatalogItems = condoCatalogGroups.flatMap(group => Array.isArray(group) ? group : []);
                 const condoCatalogItem = condoCatalogItems.find(item => item.label === 'Condo Install');
-                const includedCondoDisplayPrice = Number(condoCatalogItem?.price) || 0;
+                const includedCondoDisplayPrice = (condoCatalogItem && condoCatalogItem.price !== null && Number.isFinite(Number(condoCatalogItem.price))) ? Number(condoCatalogItem.price) : 0;
 
                 if (condoInc && !condoReq && !condoMan) {
                     condoState = 'profile';
@@ -16377,14 +16793,20 @@
                     condoState = 'profile';
                     condoTooltip = "Condo Install required by active site profile";
                     if (condoMan || (condoReq && condoInc)) condoTooltip = "Condo Install included or required by selected systems";
-                    let posAmts = Array.from(condoAmts).filter(a => a > 0);
-                    if (posAmts.length === 1) condoAmtStr = `+$${posAmts[0]}`;
-                    else if (posAmts.length > 1) condoAmtStr = `VARIES`;
+                    if (condoMiss && _loaded) condoAmtStr = _missTag;
+                    else {
+                        let posAmts = Array.from(condoAmts).filter(a => a > 0);
+                        if (posAmts.length === 1) condoAmtStr = `+$${posAmts[0]}`;
+                        else if (posAmts.length > 1) condoAmtStr = `VARIES`;
+                    }
                 } else if (condoMan) {
                     condoState = 'manual';
-                    let posAmts = Array.from(condoAmts).filter(a => a > 0);
-                    if (posAmts.length === 1) condoAmtStr = `+$${posAmts[0]}`;
-                    else if (posAmts.length > 1) condoAmtStr = `VARIES`;
+                    if (condoMiss && _loaded) condoAmtStr = _missTag;
+                    else {
+                        let posAmts = Array.from(condoAmts).filter(a => a > 0);
+                        if (posAmts.length === 1) condoAmtStr = `+$${posAmts[0]}`;
+                        else if (posAmts.length > 1) condoAmtStr = `VARIES`;
+                    }
                 }
                 badgeHtml += createBadge('🏢', 'CONDO', condoAmtStr, condoState, condoTooltip, "toggleFastAction('Condo Install')", 'condo');
 
@@ -16416,8 +16838,9 @@
                 badgeHtml += createBadge('🪜', 'ATTIC', atticAmtStr, atticState, "Attic Installation", "toggleFastAction('Attic')", 'attic');
 
                 // 4. ARC
-                let arcManual = window.proposalAppState.refrigerant?.fee > 0;
+                let arcManual = window.proposalAppState.refrigerant?.fee > 0 || !!window.proposalAppState.refrigerant?.missing;
                 let arcOceana = false;
+                let arcMiss = !!(window.proposalAppState.activeSite?.floorAllowanceMissing && !window.proposalAppState.activeSite?.floorAllowanceManual) || !!window.proposalAppState.refrigerant?.missing;
                 let arcAmts = new Set();
                 selectedProposalRows.forEach(rIdx => {
                     const sp = window.systemScratchpads[rIdx];
@@ -16427,9 +16850,10 @@
                             arcManual = true;
                             rFee += sp.refrigerantFee;
                         }
-                        if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && sp.siteFloorAllowance.amount > 0) {
+                        if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && (sp.siteFloorAllowance.amount > 0 || sp.siteFloorAllowance.missing)) {
                             arcOceana = true;
-                            rFee += sp.siteFloorAllowance.amount;
+                            if (sp.siteFloorAllowance.missing && !sp.siteFloorAllowance.manual) arcMiss = true;
+                            else rFee += Number(sp.siteFloorAllowance.amount) || 0;
                         }
                         if (rFee > 0) arcAmts.add(rFee);
                     }
@@ -16441,13 +16865,19 @@
 
                 let arcState = arcOceana ? 'profile' : (arcManual ? 'manual' : 'inactive');
                 let arcAmtStr = null;
-                let posAmts = Array.from(arcAmts).filter(a => a > 0);
-                if (posAmts.length === 1) arcAmtStr = `+$${posAmts[0]}`;
-                else if (posAmts.length > 1) arcAmtStr = `VARIES`;
+                if (arcMiss && _loaded) {
+                    arcAmtStr = _missTag;
+                } else {
+                    let posAmts = Array.from(arcAmts).filter(a => a > 0);
+                    if (posAmts.length === 1) arcAmtStr = `+$${posAmts[0]}`;
+                    else if (posAmts.length > 1) arcAmtStr = `VARIES`;
+                }
 
                 let arcTooltip = "Additional Refrigerant Charge";
-                if (arcManual && arcOceana) arcTooltip = "Additional Refrigerant Charges included";
-                else if (arcOceana) arcTooltip = "Oceana Additional Refrigerant Charge included";
+                const _arcSiteNm = (window.proposalAppState.activeSite && window.proposalAppState.activeSite.name && window.proposalAppState.activeSite.name !== 'Standard')
+                    ? window.proposalAppState.activeSite.name : 'Building';
+                if (arcOceana) arcTooltip = _arcSiteNm + " Additional Refrigerant Charge included";
+                else if (arcManual && Number(window.proposalAppState.refrigerant?.feet) > 0) arcTooltip = `Additional Refrigerant Charge (${window.proposalAppState.refrigerant.feet} ft)`;
 
                 badgeHtml += createBadge('❄️', 'ARC', arcAmtStr, arcState, arcTooltip, "toggleFastAction('Refrigerant')", 'arc');
 
@@ -16487,8 +16917,12 @@
             if (!window.proposalAppState.textOverrides) window.proposalAppState.textOverrides = {};
 
             // --- The Wording Controller (Sentence Composer) ---
-            let isCondenserOnly = window.proposalAppState.addons['Condenser Only Swap'] || window.proposalAppState.deductions['Condenser Only Swap'];
-            let isAHOnly = window.proposalAppState.addons['Air Handler Only Swap'] || window.proposalAppState.deductions['Air Handler Only Swap'];
+            let isCondenserOnly = typeof window.isProposalFlagItemActive === 'function'
+                ? window.isProposalFlagItemActive('Condenser Only Swap')
+                : (window.proposalAppState.addons['Condenser Only Swap'] !== undefined || window.proposalAppState.deductions['Condenser Only Swap'] !== undefined);
+            let isAHOnly = typeof window.isProposalFlagItemActive === 'function'
+                ? window.isProposalFlagItemActive('Air Handler Only Swap')
+                : (window.proposalAppState.addons['Air Handler Only Swap'] !== undefined || window.proposalAppState.deductions['Air Handler Only Swap'] !== undefined);
 
             let firstSystemSpecs = "HVAC system";
             let newSystemSpecs = "system";
@@ -16679,22 +17113,43 @@
                     if (sp && sp.addons) {
                         Object.keys(sp.addons).forEach(lbl => allAddonLabels.add(lbl));
                     }
+                    if (sp && typeof window.getEffectiveSaltShields === 'function') {
+                        window.getEffectiveSaltShields(sp).forEach(lbl => allAddonLabels.add(lbl));
+                    }
+                    if (sp && typeof window.getEffectiveLaborWarranties === 'function') {
+                        window.getEffectiveLaborWarranties(sp).forEach(lbl => allAddonLabels.add(lbl));
+                    }
                 });
 
                 allAddonLabels.forEach(label => {
                     const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : null;
                     if (route !== 'installation-scope') return;
+                    const isShield = String(label || '').includes('Salt Shield');
+                    const isLabor = String(label || '').includes('Labor');
 
                     let isUniversal = true;
                     for (let i = 0; i < selectedProposalRows.length; i++) {
                         let sp = window.systemScratchpads[selectedProposalRows[i]];
                         if (!sp) { isUniversal = false; break; }
-                        const hasAddon = sp.addons && (sp.addons[label] !== undefined);
                         const isTagged = Array.isArray(sp.taggedItems) && sp.taggedItems.includes(label);
                         const isInfused = Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label);
                         const isRemoved = Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes(label);
+                        let hasItem = false;
+                        if (isShield) {
+                            const effS = typeof window.getEffectiveSaltShields === 'function' ? window.getEffectiveSaltShields(sp) : [];
+                            const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
+                            hasItem = effS.includes(label) && tr === 'included-in-system-price';
+                        } else if (isLabor) {
+                            const effW = typeof window.getEffectiveLaborWarranties === 'function' ? window.getEffectiveLaborWarranties(sp) : [];
+                            const dbItem = HVAC_DATABASE[sp.absoluteIndex];
+                            const fits = typeof window.isWarrantyApplicableToSystem === 'function' ? window.isWarrantyApplicableToSystem(label, dbItem, sp) : true;
+                            const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
+                            hasItem = effW.includes(label) && fits && tr === 'included-in-system-price';
+                        } else {
+                            hasItem = !!(sp.addons && (sp.addons[label] !== undefined));
+                        }
 
-                        if (!hasAddon || isTagged || isInfused || isRemoved) {
+                        if (!hasItem || isTagged || isInfused || isRemoved) {
                             isUniversal = false;
                             break;
                         }
@@ -17008,7 +17463,8 @@
                     }
                 }
 
-                if (sp.refrigerantFee > 0) {
+                const _hasBakedFloor = !!(sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && Number(sp.siteFloorAllowance.amount) > 0);
+                if (!_hasBakedFloor && sp.refrigerantFee > 0) {
                     bakedInTotal += sp.refrigerantFee;
                 }
                 if (sp.coastalMatch && sp.coastalPriceOverride > 0) {
@@ -17033,6 +17489,36 @@
                     bakedInTotal += Number(sp.siteFloorAllowance.amount);
                 }
 
+                // Prompts no. 90 (F8): Labor Warranties & Salt Shields set to 'Include in System Price' bake into matching systems
+                if (typeof window.getEffectiveSaltShields === 'function') {
+                    const _effS = window.getEffectiveSaltShields(sp);
+                    if (_effS.length > 0) {
+                        const _shP = calculateSystemSaltShield(capacity, seer2, appStyle, item.systemType);
+                        _effS.forEach(sLbl => {
+                            if ((sp.removedGlobals && sp.removedGlobals.includes(sLbl)) || (sp.infusedItems && sp.infusedItems.includes(sLbl))) return;
+                            const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, sLbl) : 'customer-optional';
+                            if (tr === 'included-in-system-price') {
+                                const rawS = sLbl.includes('Heresite') ? _shP.here : _shP.infi;
+                                const sVal = window.getQuotedDisplayPrice(sp, sLbl, rawS);
+                                if (sVal !== null && sVal !== undefined && Number.isFinite(Number(sVal))) bakedInTotal += Number(sVal);
+                            }
+                        });
+                    }
+                }
+                if (typeof window.getEffectiveLaborWarranties === 'function') {
+                    const _effW = window.getEffectiveLaborWarranties(sp);
+                    _effW.forEach(wLbl => {
+                        if (!window.isWarrantyApplicableToSystem(wLbl, item, sp)) return;
+                        if ((sp.removedGlobals && sp.removedGlobals.includes(wLbl)) || (sp.infusedItems && sp.infusedItems.includes(wLbl))) return;
+                        const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, wLbl) : 'customer-optional';
+                        if (tr === 'included-in-system-price') {
+                            const wIt = dummyEnhancements.warranty.find(x => x.label === wLbl);
+                            const wVal = window.getQuotedDisplayPrice(sp, wLbl, wIt ? wIt.price : null);
+                            if (wVal !== null && wVal !== undefined && Number.isFinite(Number(wVal))) bakedInTotal += Number(wVal);
+                        }
+                    });
+                }
+
                 let signedDeductions = 0;
                 if (sp.deductions) {
                     Object.entries(sp.deductions).forEach(([name, price]) => {
@@ -17052,7 +17538,8 @@
                         if (nm.includes('crane')) {
                             if (globalCrane > 0) return; // Prevent duplication
                             if (sp.addons && sp.addons[name] !== undefined) return;
-                            otdFinalPrice += price;
+                            if (sp.removedGlobals && sp.removedGlobals.includes(name)) return;
+                            otdFinalPrice += Number(price) || 0;
                         }
                     });
                 }
@@ -17311,9 +17798,12 @@
 
                         if (isInfused || isRemoved) return;
 
-                        const sPrice = window.getQuotedDisplayPrice(sp, label, label.includes('Heresite')
-                            ? Number(shieldPrices.here)
-                            : Number(shieldPrices.infi));
+                        const sTr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
+                        if (sTr === 'included-in-system-price') return;
+
+                        const rawS = label.includes('Heresite') ? shieldPrices.here : shieldPrices.infi;
+                        const sPrice = window.getQuotedDisplayPrice(sp, label, rawS);
+                        if (sPrice === null || sPrice === undefined || !Number.isFinite(Number(sPrice))) return;
 
                         const displayLabel =
                             typeof window.getSmartScopeProposalLabel === 'function'
@@ -17325,15 +17815,15 @@
                                 ? getProposalItemRoute(label) || 'protection'
                                 : 'protection';
 
-                        if (itemRoute === 'hidden') {
+                        if (itemRoute === 'hidden' || itemRoute === 'installation-scope') {
                             return;
                         }
 
                         if (isTagged) {
                             if (itemRoute === 'protection') {
-                                optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}\n        ${selectionMarker} Add ${displayLabel}: $${sPrice.toLocaleString()}`);
+                                optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}\n        ${selectionMarker} Add ${displayLabel}: $${Number(sPrice).toLocaleString()}`);
                             } else {
-                                optionEnhancementLines.push(`    ▪ Optional Enhancement for System Option ${index + 1}\n        ${selectionMarker} Add ${displayLabel}: $${sPrice.toLocaleString()}`);
+                                optionEnhancementLines.push(`    ▪ Optional Enhancement for System Option ${index + 1}\n        ${selectionMarker} Add ${displayLabel}: $${Number(sPrice).toLocaleString()}`);
                             }
                         } else {
                             const targetEngine =
@@ -17342,7 +17832,7 @@
                                     : placementEngine;
 
                             if (typeof addProposalPlacement === 'function') {
-                                addProposalPlacement(targetEngine, displayLabel, sPrice, index + 1);
+                                addProposalPlacement(targetEngine, displayLabel, Number(sPrice), index + 1);
                             }
                         }
                     });
@@ -17360,26 +17850,30 @@
 
                         if (isInfused || isRemoved) return;
 
+                        const wTr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, warrantyLabel) : 'customer-optional';
+                        if (wTr === 'included-in-system-price') return;
+
                         const warrantyItem = dummyEnhancements.warranty.find(
                             wItem => wItem.label === warrantyLabel
                         );
 
                         if (warrantyItem) {
-                            const wPrice = window.getQuotedDisplayPrice(sp, warrantyLabel, Number(warrantyItem.price));
+                            const wPrice = window.getQuotedDisplayPrice(sp, warrantyLabel, warrantyItem.price);
+                            if (wPrice === null || wPrice === undefined || !Number.isFinite(Number(wPrice))) return;
                             const itemRoute =
                                 typeof getProposalItemRoute === 'function'
                                     ? getProposalItemRoute(warrantyLabel) || 'protection'
                                     : 'protection';
 
-                            if (itemRoute === 'hidden') {
+                            if (itemRoute === 'hidden' || itemRoute === 'installation-scope') {
                                 return;
                             }
 
                             if (isTagged) {
                                 if (itemRoute === 'protection') {
-                                    optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyLabel}: $${wPrice.toLocaleString()}`);
+                                    optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyLabel}: $${Number(wPrice).toLocaleString()}`);
                                 } else {
-                                    optionEnhancementLines.push(`    ▪ Optional Enhancement for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyLabel}: $${wPrice.toLocaleString()}`);
+                                    optionEnhancementLines.push(`    ▪ Optional Enhancement for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyLabel}: $${Number(wPrice).toLocaleString()}`);
                                 }
                             } else {
                                 const targetEngine =
@@ -17388,7 +17882,7 @@
                                         : placementEngine;
 
                                 if (typeof addProposalPlacement === 'function') {
-                                    addProposalPlacement(targetEngine, warrantyLabel, wPrice, index + 1);
+                                    addProposalPlacement(targetEngine, warrantyLabel, Number(wPrice), index + 1);
                                 }
                             }
                         }
@@ -17427,6 +17921,26 @@
                         }
                     });
                 }
+                effectiveSaltShields.forEach(label => {
+                    if (universalScopeLabels.includes(label)) return;
+                    if ((Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes(label)) || (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label))) return;
+                    const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
+                    const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : 'protection';
+                    if (tr === 'included-in-system-price' && route !== 'hidden') {
+                        const displayLabel = typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : String(label).replace('Heresite', 'HereShield');
+                        if (!includedScopeItems.includes(displayLabel)) includedScopeItems.push(displayLabel);
+                    }
+                });
+                effectiveLaborWarranties.forEach(label => {
+                    if (!window.isWarrantyApplicableToSystem(label, item, sp)) return;
+                    if (universalScopeLabels.includes(label)) return;
+                    if ((Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes(label)) || (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label))) return;
+                    const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
+                    const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : 'protection';
+                    if (tr === 'included-in-system-price' && route !== 'hidden') {
+                        if (!includedScopeItems.includes(label)) includedScopeItems.push(label);
+                    }
+                });
 
                 const uniqueIncludedScopeItems =
                     includedScopeItems.length > 0
@@ -36354,7 +36868,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.46.00',
+                appVersion: 'v10.47.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -36364,7 +36878,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.46.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.47.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -36388,7 +36902,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.46.00',
+                appVersion: 'v10.47.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -36397,7 +36911,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.46.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.47.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -37095,14 +37609,14 @@
                 validEquipmentFloors: [2, 3, 4, 5, 6, 7, 8, 9, 10],
                 condenserFloor: 11,
                 condoRequired: true,
-                // Price Book (no. 21): crane ADD-021 and the R454b floor allowances ADD-024 / 023 / 022 from the book; today's numbers are the backup
+                // Price Book (Prompts no. 90, F1): strict IDs, no silent backups (null when missing in Price Book)
                 requiredUniversalFees: {
-                    get 'Crane Services'() { return window.bookPrice('ADD-021', 900); }
+                    get 'Crane Services'() { return window.bookPrice('ADD-021'); }
                 },
                 floorPricingTiers: [
-                    { minTravel: 1, maxTravel: 3, get fee() { return window.bookPrice('ADD-024', 232); } },
-                    { minTravel: 4, maxTravel: 6, get fee() { return window.bookPrice('ADD-023', 348); } },
-                    { minTravel: 7, maxTravel: 99, get fee() { return window.bookPrice('ADD-022', 464); } }
+                    { minTravel: 1, maxTravel: 3, get fee() { return window.bookPrice('ADD-024'); } },
+                    { minTravel: 4, maxTravel: 6, get fee() { return window.bookPrice('ADD-023'); } },
+                    { minTravel: 7, maxTravel: 99, get fee() { return window.bookPrice('ADD-022'); } }
                 ]
             }
         };
@@ -37111,18 +37625,22 @@
             if (!profile || !profile.floorPricingTiers) return 0;
             if (equipmentFloor === null || isNaN(equipmentFloor)) return 0;
             const travel = Math.abs(profile.condenserFloor - equipmentFloor);
+            if (travel <= 0) return 0;
             const tier = profile.floorPricingTiers.find(t => travel >= t.minTravel && travel <= t.maxTravel);
-            return tier ? tier.fee : 0;
+            if (!tier) return 0;
+            return tier.fee === null ? null : tier.fee;
         }
 
-        // (no. 13): any condo uses the same floors-of-travel tiers as Oceana (1-3 $232, 4-6 $348, 7+ $464 or the book's; same floor $0).
-        // condenserFloor: roof = top floor + 1, ground = 1. Returns { travel, fee } or null when a floor is missing.
+        // Any condo uses the same floors-of-travel tiers as Oceana (1-3 ADD-024, 4-6 ADD-023, 7+ ADD-022; same floor $0).
+        // condenserFloor: roof = top floor + 1, ground = 1. Returns { travel, fee, missing } or null when a floor is missing.
         function floorsOfTravelCharge(condenserFloor, unitFloor) {
             const c = Number(condenserFloor), u = Number(unitFloor);
             if (!(c >= 1) || !(u >= 1) || !Number.isFinite(c) || !Number.isFinite(u)) return null;
             const travel = Math.abs(Math.round(c) - Math.round(u));
+            if (travel <= 0) return { travel: 0, fee: 0, missing: false };
             const tier = BUILT_IN_SITE_PROFILES.oceana.floorPricingTiers.find(t => travel >= t.minTravel && travel <= t.maxTravel);
-            return { travel: travel, fee: tier ? tier.fee : 0 };
+            const fee = tier ? tier.fee : 0;
+            return { travel: travel, fee: fee, missing: fee === null };
         }
         window.floorsOfTravelCharge = floorsOfTravelCharge;
         // label of a baked-in floor charge: Oceana keeps its name; other condos say the floors of travel; a typed amount says (manual)
@@ -37527,7 +38045,14 @@
 
             if (mode === 'custom') {
                 window.proposalAppState.refrigerant = window.proposalAppState.refrigerant || {};
-                window.proposalAppState.refrigerant.fee = val > 15 ? Math.ceil((val - 15) / 25) * window.bookPrice('ADD-013', 120) : 0;
+                const unitRefFee = window.bookPrice('ADD-013');
+                if (val > 15 && unitRefFee === null) {
+                    window.proposalAppState.refrigerant.fee = null;
+                    window.proposalAppState.refrigerant.missing = true;
+                } else {
+                    window.proposalAppState.refrigerant.fee = val > 15 ? Math.ceil((val - 15) / 25) * unitRefFee : 0;
+                    window.proposalAppState.refrigerant.missing = false;
+                }
                 window.proposalAppState.refrigerant.feet = val;
                 window.proposalAppState.travelFee = 0;
                 window.proposalAppState.travelText = "";
@@ -37540,45 +38065,33 @@
                 let fee = 0;
                 if (val > 0) {
                     const tier = BUILT_IN_SITE_PROFILES.oceana.floorPricingTiers.find(t => travel >= t.minTravel && travel <= t.maxTravel);
-                    if (tier) fee = tier.fee;
+                    if (tier) fee = tier.fee === null ? 0 : tier.fee;
                 }
                 window.proposalAppState.travelFee = fee;
                 window.proposalAppState.travelText = val > 0 ? `${window.proposalAppState.siteData.name} ${val}th Floor` : "";
                 window.proposalAppState.refrigerant = window.proposalAppState.refrigerant || {};
                 window.proposalAppState.refrigerant.fee = 0;
                 window.proposalAppState.refrigerant.feet = 0;
+                window.proposalAppState.refrigerant.missing = false;
             }
 
-            let total = (window.proposalAppState.refrigerant.fee || 0) + (window.proposalAppState.travelFee || 0);
-            document.querySelectorAll('.ref-total-display').forEach(el => el.innerText = `+$${total.toLocaleString()}`);
+            let total = (Number(window.proposalAppState.refrigerant.fee) || 0) + (window.proposalAppState.travelFee || 0);
+            document.querySelectorAll('.ref-total-display').forEach(el => el.innerText = window.proposalAppState.refrigerant.missing ? window.page2Word('price_missing_tag') : `+$${total.toLocaleString()}`);
 
             if (typeof updateCalculatorTotal === 'function') updateCalculatorTotal();
         };
-        // Price Book (no. 21, D-10, R4-5 / R4-6): ONE coating price per size, no SEER bands. Split systems 1.5-5 ton: Heresite ADD-025
-        // ($829 backup), Infiniguard ADD-027 ($879). Package units (style PACKAGE / MOBILE HOME, or a package system type):
-        // Heresite ADD-026 ($979), Infiniguard ADD-028 ($1,059). Ductless coatings (ADD-029..036) are not used by this page yet.
-        // seer is kept in the call shape for the callers; it no longer changes the price.
+        // Price Book (Prompts no. 90, F1): strict IDs, no silent backups. Split systems 1.5-5 ton: Heresite ADD-025,
+        // Infiniguard ADD-027. Package units (style PACKAGE / MOBILE HOME, or a package system type): Heresite ADD-026,
+        // Infiniguard ADD-028. Returns null for any missing Price Book row.
         window.isPackageSystem = function (applicationStyle, systemType) {
             const st = String(applicationStyle || '').toUpperCase().trim();
             return st === 'PACKAGE' || st === 'MOBILE HOME' || /PACKAGE/.test(String(systemType || '').toUpperCase());
         };
         window.calculateSystemSaltShield = function (capacity, seer, applicationStyle = "", systemType = "") {
             const pkg = window.isPackageSystem(applicationStyle, systemType);
-            const band = pkg ? '1-4 Ton Package' : '1.5-5 Ton';
-            const byName = cat => {
-                const list = Array.isArray(window.HVAC_ENHANCEMENTS) ? window.HVAC_ENHANCEMENTS : [];
-                const hit = list.find(e => String(e.category).trim() === cat && String(e.name).trim() === band);
-                return hit && hit.price !== '' && Number.isFinite(Number(hit.price)) ? Number(hit.price) : null;
-            };
-            const pick = (id, cat, backup) => {
-                const v = window.bookPrice(id, null);
-                if (v !== null) return v;
-                const n = byName(cat);
-                return n !== null ? n : backup;
-            };
             return pkg
-                ? { here: pick('ADD-026', 'Salt Shield Heresite', 979), infi: pick('ADD-028', 'Salt Shield Infiniguard', 1059) }
-                : { here: pick('ADD-025', 'Salt Shield Heresite', 829), infi: pick('ADD-027', 'Salt Shield Infiniguard', 879) };
+                ? { here: window.bookPrice('ADD-026'), infi: window.bookPrice('ADD-028') }
+                : { here: window.bookPrice('ADD-025'), infi: window.bookPrice('ADD-027') };
         }
 
         function autoSelectWarranty(siteName) {
@@ -38184,11 +38697,175 @@
             if (modal) modal.classList.toggle('customer-view-active');
         }
 
+        // Prompts no. 90 Repair 5 (F16): Additional Refrigerant Charge (ARC) calculator, building-wins guard, and modal
+        window.computeArcCharge = function (feet) {
+            const f = Math.max(0, Number(feet) || 0);
+            if (f <= 15) return { feet: f, fee: 0, missing: false };
+            const unit = window.bookPrice('ADD-013');
+            if (unit === null) return { feet: f, fee: null, missing: true };
+            return { feet: f, fee: Math.ceil((f - 15) / 25) * unit, missing: false };
+        };
+
+        window.hasActiveFloorCharge = function () {
+            const app = window.proposalAppState || {};
+            const active = app.activeSite || {};
+            if (Number(active.floorAllowance) > 0 || (active.floorAllowanceMissing && !active.floorAllowanceManual)) {
+                return { active: true, siteName: active.name || 'this building', amount: active.floorAllowance, missing: !!active.floorAllowanceMissing };
+            }
+            if (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) {
+                for (let i = 0; i < selectedProposalRows.length; i++) {
+                    const sp = window.systemScratchpads && window.systemScratchpads[selectedProposalRows[i]];
+                    if (sp && sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn &&
+                        (Number(sp.siteFloorAllowance.amount) > 0 || (sp.siteFloorAllowance.missing && !sp.siteFloorAllowance.manual))) {
+                        const nm = (sp.siteFloorAllowance.profileId === 'oceana') ? 'Oceana' : (active.name || 'this building');
+                        return { active: true, siteName: nm, amount: sp.siteFloorAllowance.amount, missing: !!sp.siteFloorAllowance.missing };
+                    }
+                }
+            }
+            return { active: false, siteName: '', amount: 0, missing: false };
+        };
+
+        window.applyManualArcFeet = function (feet) {
+            const calc = window.computeArcCharge(feet);
+            window.proposalAppState = window.proposalAppState || {};
+            if (calc.feet <= 15) {
+                window.proposalAppState.refrigerant = { feet: 0, fee: 0, missing: false };
+            } else {
+                window.proposalAppState.refrigerant = { feet: calc.feet, fee: calc.fee, missing: !!calc.missing };
+            }
+            if (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) {
+                const fl = window.hasActiveFloorCharge();
+                selectedProposalRows.forEach(rowIndex => {
+                    const sp = window.systemScratchpads && window.systemScratchpads[rowIndex];
+                    if (!sp) return;
+                    if (fl.active) {
+                        sp.refrigerantFee = 0;
+                        sp.refrigerantFeet = 0;
+                        sp.refrigerantMissing = false;
+                    } else {
+                        sp.refrigerantFee = window.proposalAppState.refrigerant.missing ? null : (Number(window.proposalAppState.refrigerant.fee) || 0);
+                        sp.refrigerantFeet = Number(window.proposalAppState.refrigerant.feet) || 0;
+                        sp.refrigerantMissing = !!window.proposalAppState.refrigerant.missing;
+                    }
+                });
+            }
+            if (typeof updateChecklistCounters === 'function') updateChecklistCounters();
+            if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
+            if (typeof updateDynamicOutTheDoor === 'function') updateDynamicOutTheDoor();
+            const receiptModal = document.getElementById('sorter-breakdown-modal');
+            if (receiptModal && !receiptModal.classList.contains('hidden')) {
+                const idxStr = receiptModal.getAttribute('data-current-index');
+                if (idxStr !== null && typeof openReceiptModal === 'function') openReceiptModal(parseInt(idxStr, 10));
+            }
+        };
+
+        window.closeArcModal = function () {
+            const m = document.getElementById('arc-modal');
+            if (m) m.remove();
+        };
+
+        window.openArcModal = function (opts) {
+            const o = opts || {};
+            const fl = window.hasActiveFloorCharge();
+            if (fl.active) {
+                const msg = typeof window.page2Word === 'function'
+                    ? window.page2Word('arc_included_condo', { site: fl.siteName })
+                    : ('Additional Refrigerant Charge is already included by ' + fl.siteName + '.');
+                if (typeof showToast === 'function') showToast(msg);
+                return;
+            }
+            window.closeArcModal();
+            const esc = typeof window.escapePage2HeaderHtml === 'function' ? window.escapePage2HeaderHtml : (s => String(s || ''));
+            const w = (k, v) => (typeof window.page2Word === 'function' ? window.page2Word(k, v) : k);
+            const savedFeet = Number(window.proposalAppState?.refrigerant?.feet) || 0;
+            const hasSaved = savedFeet > 15 && (Number(window.proposalAppState?.refrigerant?.fee) > 0 || !!window.proposalAppState?.refrigerant?.missing);
+            const initFeet = (o.prefillFeet !== undefined && o.prefillFeet !== null) ? String(o.prefillFeet) : (hasSaved ? String(savedFeet) : '');
+
+            const overlay = document.createElement('div');
+            overlay.id = 'arc-modal';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.className = 'fixed inset-0 z-[9996] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3';
+            overlay.onclick = e => { if (e.target === overlay) window.closeArcModal(); };
+            overlay.innerHTML = `
+                <div id="arc-modal-panel" class="w-[92vw] max-w-sm bg-slate-900 border border-cyan-500/50 rounded-2xl shadow-2xl text-slate-100 flex flex-col overflow-hidden">
+                    <div id="arc-modal-header" class="bg-slate-950 border-b border-slate-800 px-4 py-3 flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 truncate">${esc(w('arc_modal_title'))}</span>
+                        <button type="button" onclick="window.closeArcModal()" class="text-slate-400 hover:text-white text-lg font-bold px-1.5 leading-none cursor-pointer">&times;</button>
+                    </div>
+                    <div class="p-4 flex flex-col gap-3">
+                        <label class="flex flex-col gap-1">
+                            <span class="text-xs font-bold text-slate-200">${esc(w('arc_feet_label'))}</span>
+                            <input id="arc-feet-input" type="number" inputmode="numeric" min="0" placeholder="e.g. 50" value="${esc(initFeet)}" class="w-full bg-slate-950 border border-slate-600 focus:border-cyan-400 rounded-lg px-3 py-2 text-base font-bold text-white outline-none">
+                        </label>
+                        <div class="text-[11px] text-slate-400 leading-snug">${esc(w('arc_rule_hint'))}</div>
+                        <div id="arc-charge-preview" class="rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-2 text-sm font-bold text-emerald-400"></div>
+                    </div>
+                    <div class="px-4 py-3 bg-slate-950/80 border-t border-slate-800 flex items-center justify-end gap-2 flex-wrap">
+                        ${hasSaved ? `<button type="button" id="arc-modal-remove" class="px-3 py-1.5 rounded-lg bg-rose-900/50 hover:bg-rose-700 border border-rose-500/50 text-rose-200 text-xs font-bold cursor-pointer mr-auto">${esc(w('arc_btn_remove'))}</button>` : ''}
+                        <button type="button" id="arc-modal-cancel" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer">${esc(w('arc_btn_cancel'))}</button>
+                        <button type="button" id="arc-modal-ok" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer">${esc(w('arc_btn_ok'))}</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(overlay);
+
+            const inp = document.getElementById('arc-feet-input');
+            const prev = document.getElementById('arc-charge-preview');
+            const okBtn = document.getElementById('arc-modal-ok');
+            const cancelBtn = document.getElementById('arc-modal-cancel');
+            const removeBtn = document.getElementById('arc-modal-remove');
+
+            const refreshPreview = () => {
+                const raw = String(inp.value || '').trim();
+                const ft = raw === '' ? 0 : Math.max(0, Number(raw) || 0);
+                const c = window.computeArcCharge(ft);
+                if (c.feet <= 15) {
+                    prev.className = 'rounded-lg bg-slate-950/80 border border-slate-800 px-3 py-2 text-xs font-bold text-slate-300';
+                    prev.textContent = w('arc_no_charge');
+                    okBtn.disabled = false;
+                    okBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else if (c.missing) {
+                    prev.className = 'rounded-lg bg-rose-950/50 border border-rose-500/50 px-3 py-2 text-xs font-bold text-rose-300';
+                    prev.textContent = w('arc_price_missing') + ' (' + w('price_missing_tag') + ')';
+                    okBtn.disabled = true;
+                    okBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                } else {
+                    prev.className = 'rounded-lg bg-slate-950/80 border border-emerald-500/40 px-3 py-2 text-sm font-bold text-emerald-400';
+                    prev.textContent = w('arc_charge_preview', { feet: c.feet, fee: c.fee.toLocaleString() });
+                    okBtn.disabled = false;
+                    okBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            };
+            inp.addEventListener('input', refreshPreview);
+            inp.addEventListener('keydown', e => {
+                if (e.key === 'Enter' && !okBtn.disabled) { e.preventDefault(); okBtn.click(); }
+                if (e.key === 'Escape') { e.preventDefault(); window.closeArcModal(); }
+            });
+            okBtn.addEventListener('click', () => {
+                const raw = String(inp.value || '').trim();
+                const ft = raw === '' ? 0 : Math.max(0, Number(raw) || 0);
+                const c = window.computeArcCharge(ft);
+                if (c.feet > 15 && c.missing) return;
+                window.applyManualArcFeet(ft);
+                window.closeArcModal();
+            });
+            cancelBtn.addEventListener('click', () => window.closeArcModal());
+            if (removeBtn) {
+                removeBtn.addEventListener('click', () => {
+                    window.applyManualArcFeet(0);
+                    window.closeArcModal();
+                });
+            }
+            refreshPreview();
+            try { inp.focus(); inp.select(); } catch (_) {}
+        };
+
         window.toggleFastAction = function (label) {
             if (label === 'Crane Services') {
                 const craneState = getActiveCraneState();
                 if (craneState.source === 'profile-required') {
-                    alert("Crane Services is required by the Oceana site profile.");
+                    const siteNm = (window.proposalAppState.activeSite && window.proposalAppState.activeSite.name) || 'active';
+                    alert(typeof window.page2Word === 'function' ? window.page2Word('crane_required_site', { site: siteNm }) : ("Crane Services is required by the " + siteNm + " site profile."));
                     return;
                 }
             }
@@ -38196,7 +38873,7 @@
             if (label === 'Condo Install') {
                 const condoSum = getSelectedCondoSummary();
                 if (condoSum.source === 'native-included' || condoSum.source === 'profile-required' || condoSum.source === 'mixed') {
-                    alert("Condo Install is controlled by the active site profile.");
+                    alert(typeof window.page2Word === 'function' ? window.page2Word('condo_required_site') : "Condo Install is controlled by the active site profile.");
                     return;
                 }
                 const active = window.proposalAppState.activeSite;
@@ -38207,35 +38884,17 @@
             }
 
             if (label === 'Refrigerant') {
-                let hasOceana = false;
-                if (typeof selectedProposalRows !== 'undefined') {
-                    hasOceana = selectedProposalRows.some(rIdx => {
-                        const sp = window.systemScratchpads[rIdx];
-                        return sp && sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn === true && Number(sp.siteFloorAllowance.amount) > 0;
-                    });
-                }
-                if (hasOceana) {
-                    if (typeof showToast === 'function') showToast("Oceana Additional Refrigerant Charge is already included.");
+                const fl = window.hasActiveFloorCharge();
+                if (fl.active) {
+                    const msg = typeof window.page2Word === 'function'
+                        ? window.page2Word('arc_included_condo', { site: fl.siteName })
+                        : ('Additional Refrigerant Charge is already included by the building (' + fl.siteName + ').');
+                    if (typeof showToast === 'function') showToast(msg);
                     updateProposalCartUI();
                     return;
                 }
-
-                const smartInput = document.getElementById('ref-smart-input');
-                if (smartInput) {
-                    let isAdding = !(window.proposalAppState.refrigerant && window.proposalAppState.refrigerant.fee > 0);
-                    smartInput.value = isAdding ? '40' : '';
-                    if (typeof window.handleSmartRefrigerant === 'function') window.handleSmartRefrigerant(smartInput);
-
-                    if (typeof selectedProposalRows !== 'undefined') {
-                        selectedProposalRows.forEach(rowIndex => {
-                            let sp = window.systemScratchpads[rowIndex];
-                            if (sp) {
-                                sp.refrigerantFee = isAdding ? window.bookPrice('ADD-013', 120) : 0;
-                                sp.refrigerantFeet = isAdding ? 40 : 0;
-                            }
-                        });
-                    }
-                }
+                window.openArcModal();
+                return;
             } else {
                 let isAdding = false;
                 let price = 0;
@@ -38250,15 +38909,23 @@
                 });
 
                 if (foundItem) {
-                    price = foundItem.price;
                     actualLabel = foundItem.label;
                 }
+                const _bRes = typeof window.getItemBookPrice === 'function' ? window.getItemBookPrice(actualLabel) : { hasId: false, price: foundItem ? foundItem.price : 0, missing: false };
+                price = (_bRes && _bRes.hasId) ? _bRes.price : (foundItem ? foundItem.price : 0);
 
                 if (!window.proposalAppState.addons) window.proposalAppState.addons = {};
                 if (window.proposalAppState.addons[actualLabel] !== undefined) {
                     delete window.proposalAppState.addons[actualLabel];
                     isAdding = false;
                 } else {
+                    if (_bRes && _bRes.hasId && (_bRes.missing || _bRes.price === null)) {
+                        const msg = typeof window.page2Word === 'function'
+                            ? window.page2Word('price_missing_tap', { item: actualLabel })
+                            : (actualLabel + ' has no price in the Price Book.');
+                        if (typeof showToast === 'function') showToast(msg);
+                        return;
+                    }
                     window.proposalAppState.addons[actualLabel] = price;
                     isAdding = true;
                 }
@@ -38475,6 +39142,7 @@
 
                 // (R1-1): an item marked Removed is not counted (same rule as the cart / proposal)
                 if (sp.removedGlobals && sp.removedGlobals.includes(name)) return;
+                if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(name)) return;
 
                 if (
                     nm.includes('salt shield') ||
@@ -38573,11 +39241,52 @@
                     visibleTravelFee = sp.travelFee;
                 }
             }
+            const _hasBakedFloorBd = !!(sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && (Number(sp.siteFloorAllowance.amount) > 0 || (sp.siteFloorAllowance.missing && !sp.siteFloorAllowance.manual)));
+            if (_hasBakedFloorBd) isRefrig = false;
             if (isRefrig) stealthTotal += sp.refrigerantFee;
 
             let rawBasePrice = basePrice;
             if (sp.coastalMatch && sp.coastalPriceOverride > 0) {
                 stealthTotal += (sp.coastalPriceOverride - rawBasePrice);
+            }
+            // Prompts no. 90 (F8): bake included-in-system-price Salt Shields & Labor Warranties into Price Breakdown
+            if (typeof window.getEffectiveSaltShields === 'function') {
+                const _effS = window.getEffectiveSaltShields(sp);
+                if (_effS.length > 0) {
+                    const _shP = calculateSystemSaltShield(capacity, seer2, appStyle, item.systemType);
+                    _effS.forEach(sLbl => {
+                        if ((sp.removedGlobals && sp.removedGlobals.includes(sLbl)) || (sp.infusedItems && sp.infusedItems.includes(sLbl))) return;
+                        const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, sLbl) : 'customer-optional';
+                        if (tr === 'included-in-system-price') {
+                            const rawS = sLbl.includes('Heresite') ? _shP.here : _shP.infi;
+                            const sVal = window.getQuotedDisplayPrice(sp, sLbl, rawS);
+                            if (sVal !== null && sVal !== undefined && Number.isFinite(Number(sVal))) {
+                                stealthTotal += Number(sVal);
+                                bakedEnhancementAddons[sLbl] = Number(sVal);
+                            } else {
+                                bakedEnhancementAddons[sLbl] = null;
+                            }
+                        }
+                    });
+                }
+            }
+            if (typeof window.getEffectiveLaborWarranties === 'function') {
+                const _effW = window.getEffectiveLaborWarranties(sp);
+                _effW.forEach(wLbl => {
+                    if (!window.isWarrantyApplicableToSystem(wLbl, item, sp)) return;
+                    if ((sp.removedGlobals && sp.removedGlobals.includes(wLbl)) || (sp.infusedItems && sp.infusedItems.includes(wLbl))) return;
+                    const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, wLbl) : 'customer-optional';
+                    if (tr === 'included-in-system-price') {
+                        const wIt = dummyEnhancements.warranty.find(x => x.label === wLbl);
+                        const wVal = window.getQuotedDisplayPrice(sp, wLbl, wIt ? wIt.price : null);
+                        if (wVal !== null && wVal !== undefined && Number.isFinite(Number(wVal))) {
+                            stealthTotal += Number(wVal);
+                            bakedEnhancementAddons[wLbl] = Number(wVal);
+                        } else {
+                            bakedEnhancementAddons[wLbl] = null;
+                        }
+                    }
+                });
             }
             basePrice += stealthTotal;
             let subtotal = basePrice;
@@ -38656,10 +39365,17 @@
             <span>$${resolution.effectiveRawBasePrice.toLocaleString()}</span>
         </div>`;
 
+            const _missTag = typeof window.page2Word === 'function' ? window.page2Word('price_missing_tag') : 'price missing';
+            const _loaded = typeof window.isPriceListLoaded === 'function' ? window.isPriceListLoaded() : true;
+            const _missHtml = `<span class="text-rose-400 font-bold" data-price-missing="1">${_missTag}</span>`;
+
             if (sp.condo && sp.condo.required) {
                 if (sp.condo.includedInBase) {
                     stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Included">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">INCLUDED</span></div>`;
                     breakdownHtml += `<div class="flex justify-between text-emerald-400/80 mb-1"><span>🏢 Condo Install</span><span>Included in Base Price</span></div>`;
+                } else if ((sp.condo.chargeMissing || sp.condo.charge === null) && _loaded) {
+                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install">🏢</span><span class="text-[9px] text-rose-400 font-bold salesman-math">${_missTag}</span></div>`;
+                    breakdownHtml += `<div class="flex justify-between text-rose-400 mb-1"><span>🏢 Condo Install</span>${_missHtml}</div>`;
                 } else {
                     let val = Number(sp.condo.charge) || 0;
                     stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${val.toLocaleString()}</span></div>`;
@@ -38668,11 +39384,15 @@
             } else if (isCondo) {
                 let val = 0;
                 Object.entries(sp.addons).forEach(([n, v]) => { if (n.toLowerCase().includes('condo')) val = v; });
-                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${val.toLocaleString()}</span></div>`;
-                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🏢 Condo Install</span><span>+$${val.toLocaleString()} (Baked In)</span></div>`;
+                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${(Number(val) || 0).toLocaleString()}</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🏢 Condo Install</span><span>+$${(Number(val) || 0).toLocaleString()} (Baked In)</span></div>`;
             }
 
-            if (sp.siteFloorAllowance && sp.siteFloorAllowance.amount > 0 && sp.siteFloorAllowance.bakedIn) {
+            if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && sp.siteFloorAllowance.missing && !sp.siteFloorAllowance.manual && _loaded) {
+                const refrigLabel = typeof window.floorChargeLabel === 'function' ? window.floorChargeLabel(sp.siteFloorAllowance) : 'Additional Refrigerant Charge';
+                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="${esc(refrigLabel)}">❄️</span><span class="text-[9px] text-rose-400 font-bold salesman-math">${_missTag}</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-rose-400 mb-1"><span>❄️ ${esc(refrigLabel)}</span>${_missHtml}</div>`;
+            } else if (sp.siteFloorAllowance && sp.siteFloorAllowance.amount > 0 && sp.siteFloorAllowance.bakedIn) {
                 stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Oceana Additional Refrigerant Charge Baked In">❄️</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${sp.siteFloorAllowance.amount.toLocaleString()}</span></div>`;
                 const refrigLabel = typeof window.floorChargeLabel === 'function' ? window.floorChargeLabel(sp.siteFloorAllowance) : 'Oceana Additional Refrigerant Charge';
                 breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>❄️ ${refrigLabel}</span><span>+$${sp.siteFloorAllowance.amount.toLocaleString()} (Baked In)</span></div>`;
@@ -38682,13 +39402,17 @@
                 let val = 0;
                 Object.entries(sp.addons).forEach(([n, v]) => { if (n.toLowerCase().includes('attic')) val = v; });
                 if (sp.travelText && sp.travelText.toLowerCase().includes('attic')) val = sp.travelFee;
-                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Attic Fee Baked In">🪜</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${val.toLocaleString()}</span></div>`;
-                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🪜 Attic Installation</span><span>+$${val.toLocaleString()} (Baked In)</span></div>`;
+                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Attic Fee Baked In">🪜</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${(Number(val) || 0).toLocaleString()}</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🪜 Attic Installation</span><span>+$${(Number(val) || 0).toLocaleString()} (Baked In)</span></div>`;
             }
 
-            if (isRefrig) {
+            if (!_hasBakedFloorBd && sp.refrigerantMissing && _loaded) {
+                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Additional Refrigerant Charge">❄️</span><span class="text-[9px] text-rose-400 font-bold salesman-math">${_missTag}</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-rose-400 mb-1"><span>❄️ Additional Refrigerant Charge</span>${_missHtml}</div>`;
+            } else if (isRefrig) {
+                const _arcFtLbl = Number(sp.refrigerantFeet) > 0 ? ` (${Number(sp.refrigerantFeet)} ft)` : '';
                 stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Refrigerant Extension Baked In">❄️</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${sp.refrigerantFee.toLocaleString()}</span></div>`;
-                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>❄️ Additional Refrigerant Charge</span><span>+$${sp.refrigerantFee.toLocaleString()} (Baked In)</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>❄️ Additional Refrigerant Charge${_arcFtLbl}</span><span>+$${sp.refrigerantFee.toLocaleString()} (Baked In)</span></div>`;
             }
             if (sp.coastalMatch && sp.coastalPriceOverride > 0) {
                 let coastalDiff = sp.coastalPriceOverride - rawBasePrice;
@@ -38852,7 +39576,16 @@
             let necessaryFeesHtml = '';
             let craneHandled = false;
 
-            if (window.proposalAppState.activeSite && Number(window.proposalAppState.activeSite.craneFee) > 0) {
+            if (window.proposalAppState.activeSite && window.proposalAppState.activeSite.craneSource === 'profile-required' && window.proposalAppState.activeSite.craneMissing && _loaded) {
+                craneHandled = true;
+                necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0">
+            <div class="flex flex-col min-w-0 flex-1 pr-2">
+                <span class="text-slate-300 text-xs break-words">Crane Services</span>
+                <span class="text-[9px] text-amber-500 italic font-bold">Required by ${esc(window.proposalAppState.activeSite.name || 'Site')} Profile</span>
+            </div>
+            ${_missHtml}
+        </div>`;
+            } else if (window.proposalAppState.activeSite && Number(window.proposalAppState.activeSite.craneFee) > 0) {
                 craneHandled = true;
                 let cFee = Number(window.proposalAppState.activeSite.craneFee);
                 necessaryTotal += cFee;
@@ -38867,9 +39600,30 @@
 
             if (Object.keys(necessaryFees).length > 0) {
                 Object.entries(necessaryFees).forEach(([name, val]) => {
-                    if (name.toLowerCase().includes('crane') && craneHandled) return;
-                    necessaryTotal += val;
-                    necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${val.toLocaleString()}</span></div>`;
+                    if (name.toLowerCase().includes('crane')) {
+                        if (craneHandled) return;
+                        craneHandled = true;
+                    }
+                    if (val === null || val === undefined || !Number.isFinite(Number(val))) {
+                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span>${_missHtml}</div>`;
+                        return;
+                    }
+                    necessaryTotal += Number(val);
+                    necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${Number(val).toLocaleString()}</span></div>`;
+                });
+            }
+
+            if (!craneHandled && window.proposalAppState && window.proposalAppState.addons) {
+                Object.entries(window.proposalAppState.addons).forEach(([name, val]) => {
+                    if (!name.toLowerCase().includes('crane') || craneHandled) return;
+                    if (sp.removedGlobals && sp.removedGlobals.includes(name)) return;
+                    craneHandled = true;
+                    if (val === null || val === undefined || !Number.isFinite(Number(val))) {
+                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span>${_missHtml}</div>`;
+                    } else {
+                        necessaryTotal += Number(val);
+                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${Number(val).toLocaleString()}</span></div>`;
+                    }
                 });
             }
 
@@ -38894,9 +39648,12 @@
                 const proposalRoute = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(name) : null;
                 const isProposalHidden = proposalRoute === 'hidden';
 
-                let priceClass = "text-emerald-400";
-                let priceDisplay = `+$${sPrice.toLocaleString()}`;
-                let checkboxHtml = `<input type="checkbox" data-price="${sPrice}" class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-slate-900 cursor-pointer shrink-0 mt-0.5 sm:mt-0" onclick="event.stopPropagation()" onchange="updateDynamicOutTheDoor()">`;
+                const isNullPrice = (sPrice === null || sPrice === undefined || !Number.isFinite(Number(sPrice)));
+                let priceClass = isNullPrice ? "text-rose-400" : "text-emerald-400";
+                let priceDisplay = isNullPrice ? _missTag : `+$${Number(sPrice).toLocaleString()}`;
+                let checkboxHtml = isNullPrice
+                    ? `<input type="checkbox" data-price="0" disabled class="w-4 h-4 rounded border-slate-600 bg-slate-800 opacity-50 cursor-not-allowed shrink-0 mt-0.5 sm:mt-0" onclick="event.stopPropagation()">`
+                    : `<input type="checkbox" data-price="${sPrice}" class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-slate-900 cursor-pointer shrink-0 mt-0.5 sm:mt-0" onclick="event.stopPropagation()" onchange="updateDynamicOutTheDoor()">`;
 
                 if (isRemoved) {
                     priceClass = "text-slate-500 line-through";
@@ -38906,8 +39663,8 @@
                     priceDisplay = "INCLUDED";
                     checkboxHtml = `<input type="checkbox" data-price="0" disabled checked class="w-4 h-4 rounded border-slate-600 bg-emerald-900/50 text-emerald-500 cursor-not-allowed shrink-0 mt-0.5 sm:mt-0" onclick="event.stopPropagation()">`;
                 } else if (isBaked) {
-                    priceClass = "text-amber-400 font-bold";
-                    priceDisplay = `+$${sPrice.toLocaleString()} (BAKED IN)`;
+                    priceClass = isNullPrice ? "text-rose-400 font-bold" : "text-amber-400 font-bold";
+                    priceDisplay = isNullPrice ? `${_missTag} (BAKED IN)` : `+$${Number(sPrice).toLocaleString()} (BAKED IN)`;
                     checkboxHtml = `<input type="checkbox" data-price="0" disabled class="w-4 h-4 rounded border-slate-600 bg-slate-800 opacity-50 cursor-not-allowed shrink-0 mt-0.5 sm:mt-0" onclick="event.stopPropagation()">`;
                 } else if (isProposalHidden) {
                     checkboxHtml = `<input type="checkbox" data-price="0" disabled class="w-4 h-4 rounded border-slate-600 bg-slate-800 opacity-50 cursor-not-allowed shrink-0 mt-0.5" onclick="event.stopPropagation()">`;
@@ -39032,6 +39789,7 @@
                 const sysStyle = String(itemObj.applicationStyle || itemObj.style || '');
                 let shields = calculateSystemSaltShield(capacity, seer2, sysStyle, itemObj.systemType);
                 effectiveSaltShieldsRows.forEach(shieldLabel => {
+                    if (Object.prototype.hasOwnProperty.call(bakedEnhancementAddons, shieldLabel)) return;
                     let sPrice = window.getQuotedDisplayPrice(sp, shieldLabel, shieldLabel.includes('Heresite') ? shields.here : shields.infi);
                     protectionHtml += renderOptionalEnhancementRow(shieldLabel, sPrice);      // (R1-4): label is made inside
                 });
@@ -39041,6 +39799,7 @@
             if (effectiveLaborWarranties.length > 0) {
                 effectiveLaborWarranties.forEach(warrantyLabel => {
                     if (!window.isWarrantyApplicableToSystem(warrantyLabel, item, sp)) return;
+                    if (Object.prototype.hasOwnProperty.call(bakedEnhancementAddons, warrantyLabel)) return;
                     let wItem = dummyEnhancements.warranty.find(w => w.label === warrantyLabel);
                     if (wItem) {
                         protectionHtml += renderOptionalEnhancementRow(warrantyLabel, window.getQuotedDisplayPrice(sp, warrantyLabel, wItem.price));
@@ -39203,7 +39962,13 @@
             let outHtml = '', inHtml = '', warHtml = '';
 
             // Updated to accept and format the price value
-            const makeRow = (name, val, isDeduct = false) => `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(name)}</span><span class="${isDeduct ? 'text-rose-400' : 'text-emerald-400'} text-[11px] font-bold tracking-wide">${isDeduct ? '-' : '+'}$${Math.abs(val).toLocaleString()}</span></div>`;
+            const makeRow = (name, val, isDeduct = false) => {
+                if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(name)) {
+                    const npc = typeof window.page2Word === 'function' ? window.page2Word('no_price_change') : 'No price change';
+                    return `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(name)}</span><span class="text-slate-400 text-[11px] font-bold tracking-wide">${esc(npc)}</span></div>`;
+                }
+                return `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(name)}</span><span class="${isDeduct ? 'text-rose-400' : 'text-emerald-400'} text-[11px] font-bold tracking-wide">${isDeduct ? '-' : '+'}$${Math.abs(Number(val) || 0).toLocaleString()}</span></div>`;
+            };
 
             let craneHandled = false;
             if (window.proposalAppState.activeSite && Number(window.proposalAppState.activeSite.craneFee) > 0) {
@@ -46534,6 +47299,16 @@
                 return;
             }
 
+            const missingQuoteItems = typeof window.findMissingPricesOnQuote === 'function' ? window.findMissingPricesOnQuote() : [];
+            if (missingQuoteItems.length > 0) {
+                const missMsg = typeof window.page2Word === 'function'
+                    ? window.page2Word('price_missing_export_stop', { items: missingQuoteItems.join(', ') })
+                    : ('Cannot save proposal \u2014 price missing in the Price Book for: ' + missingQuoteItems.join(', ') + '.');
+                showProposalExportStatus(missMsg, true);
+                if (typeof showToast === 'function') showToast(missMsg);
+                return;
+            }
+
             const bookSt = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', liveBook: 'old', isPreview: false };
             let finalFileName = pFileName;
             let finalProposalText = pText;
@@ -47640,6 +48415,15 @@
                     setStatus('Proposal Output is empty. Generate the proposal text before updating.', true);
                     return;
                 }
+                const missingQuoteItems = typeof window.findMissingPricesOnQuote === 'function' ? window.findMissingPricesOnQuote() : [];
+                if (missingQuoteItems.length > 0) {
+                    const missMsg = typeof window.page2Word === 'function'
+                        ? window.page2Word('price_missing_export_stop', { items: missingQuoteItems.join(', ') })
+                        : ('Cannot save proposal \u2014 price missing in the Price Book for: ' + missingQuoteItems.join(', ') + '.');
+                    setStatus(missMsg, true);
+                    if (typeof showToast === 'function') showToast(missMsg);
+                    return;
+                }
                 let builderState;
                 try {
                     builderState = JSON.parse(JSON.stringify({
@@ -47746,7 +48530,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.46.00';
+            const APP_VERSION = 'v10.47.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -48056,7 +48840,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.46.00';
+            const APP_VERSION = 'v10.47.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -48196,6 +48980,7 @@
                 const add = (bucket, kind, label, amount, extra) => { lines.push(Object.assign({ kind: kind, bucket: bucket, label: label, amount: amount }, extra || {})); };
                 Object.entries(sp.addons || {}).forEach(([name, rawPrice]) => {
                     if (removed(name)) return;
+                    if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(name)) return;
                     const price = Number(rawPrice) || 0;
                     const nm = name.toLowerCase();
                     if (nm.includes('condo')) { if (sp.condo && sp.condo.required) return; baked += price; add('baked', 'condoAddon', name, price); return; }      // (R1-2)
@@ -48215,7 +49000,8 @@
                         else { visible += sp.travelFee; add('visible', 'travel', sp.travelText || 'Travel Fee', sp.travelFee); }
                     }
                 }
-                if (sp.refrigerantFee > 0) { baked += sp.refrigerantFee; add('baked', 'refrigerant', 'Additional Refrigerant Charge', sp.refrigerantFee); }
+                const hasBakedFloor = !!(sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && Number(sp.siteFloorAllowance.amount) > 0);
+                if (!hasBakedFloor && sp.refrigerantFee > 0) { baked += sp.refrigerantFee; add('baked', 'refrigerant', 'Additional Refrigerant Charge', sp.refrigerantFee); }
                 if (sp.coastalMatch && sp.coastalPriceOverride > 0) { const d = sp.coastalPriceOverride - raw; baked += d; add('baked', 'coastalOverride', 'Coastal match price', d, { override: sp.coastalPriceOverride }); }
                 if (sp.condo && sp.condo.required && !sp.condo.includedInBase && Number(sp.condo.charge) > 0) { baked += Number(sp.condo.charge); add('baked', 'condoCharge', 'Condo Install', Number(sp.condo.charge)); }
                 if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && Number(sp.siteFloorAllowance.amount) > 0) {
@@ -48226,6 +49012,40 @@
                     if (removed(name)) return;
                     signedDeductions += Number(price) || 0;
                     add('deduction', 'deduction', name, Number(price) || 0);
+                });
+                const sh = shieldPrices(item);
+                const protDisplay = [];
+                effectiveShields(sp, app).forEach(label => {
+                    if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
+                    const route = routeOf(label) || 'protection';
+                    const liveRaw = label.includes('Heresite') ? sh.here : sh.infi;
+                    const live = (liveRaw !== null && liveRaw !== undefined && isFinite(Number(liveRaw))) ? Number(liveRaw) : 0;
+                    const pin = pinnedDisplay(sp, label);
+                    const amt = pin !== null ? pin : live;
+                    if (treatmentOf(sp, label) === 'included-in-system-price') {
+                        baked += amt;
+                        add('baked', 'saltShield', label, amt);
+                        return;
+                    }
+                    if (route === 'hidden' || route === 'installation-scope') return;
+                    protDisplay.push({ kind: 'saltShield', label: label, price: amt, route: route });
+                });
+                effectiveWarranties(sp, app).forEach(label => {
+                    if (typeof window.isWarrantyApplicableToSystem === 'function' && !window.isWarrantyApplicableToSystem(label, item, sp)) return;
+                    if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
+                    const w = (typeof dummyEnhancements !== 'undefined' ? dummyEnhancements.warranty : []).find(x => x.label === label);
+                    if (!w) return;
+                    const route = routeOf(label) || 'protection';
+                    const live = (w.price !== null && w.price !== undefined && isFinite(Number(w.price))) ? Number(w.price) : 0;
+                    const pin = pinnedDisplay(sp, label);
+                    const amt = pin !== null ? pin : live;
+                    if (treatmentOf(sp, label) === 'included-in-system-price') {
+                        baked += amt;
+                        add('baked', 'laborWarranty', label, amt);
+                        return;
+                    }
+                    if (route === 'hidden' || route === 'installation-scope') return;
+                    protDisplay.push({ kind: 'laborWarranty', label: label, price: amt, route: route });
                 });
                 const inflatedBase = raw + baked;
                 const investment = inflatedBase + visible + signedDeductions;
@@ -48250,25 +49070,7 @@
                     if (treatmentOf(sp, label) === 'included-in-system-price') return;
                     if (route === 'optional' || route === 'protection') display.push({ kind: route, label: label, price: Number(price) || 0 });
                 });
-                const sh = shieldPrices(item);
-                effectiveShields(sp, app).forEach(label => {
-                    if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
-                    const route = routeOf(label) || 'protection';
-                    if (route === 'hidden') return;
-                    const live = label.includes('Heresite') ? Number(sh.here) : Number(sh.infi);
-                    const pin = pinnedDisplay(sp, label);
-                    display.push({ kind: 'saltShield', label: label, price: pin !== null ? pin : live, route: route });
-                });
-                effectiveWarranties(sp, app).forEach(label => {
-                    if (typeof window.isWarrantyApplicableToSystem === 'function' && !window.isWarrantyApplicableToSystem(label, item, sp)) return;
-                    if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
-                    const w = (typeof dummyEnhancements !== 'undefined' ? dummyEnhancements.warranty : []).find(x => x.label === label);
-                    if (!w) return;
-                    const route = routeOf(label) || 'protection';
-                    if (route === 'hidden') return;
-                    const pin = pinnedDisplay(sp, label);
-                    display.push({ kind: 'laborWarranty', label: label, price: pin !== null ? pin : Number(w.price), route: route });
-                });
+                protDisplay.forEach(d => display.push(d));
                 return { raw: raw, resolution: res, lines: lines, display: display, baked: baked, visible: visible, deductions: signedDeductions, necessary: necessary, globalCrane: globalCrane, investment: investment, otd: otd };
             }
 
@@ -48313,6 +49115,7 @@
                             : (res.source === 'saved' ? 'database' : res.source);
                         const pinsDisplay = {};
                         calc.display.forEach(d => { if (d.kind === 'saltShield' || d.kind === 'laborWarranty') pinsDisplay[d.label] = d.price; });
+                        calc.lines.forEach(l => { if (l.kind === 'saltShield' || l.kind === 'laborWarranty') pinsDisplay[l.label] = l.amount; });
                         const printedInv = printed[i + 1];
                         snap.options[key] = {
                             index: i,
@@ -48337,17 +49140,30 @@
 
             // ---- current price resolvers (read-only; null = no authoritative current source) ----------------------------
             const enhancementPrice = label => {
+                if (typeof window.getItemBookPrice === 'function') {
+                    const r = window.getItemBookPrice(label);
+                    if (r && r.hasId) return r.price;
+                }
                 if (typeof dummyEnhancements === 'undefined') return null;
                 const all = [].concat(dummyEnhancements.outdoor || [], dummyEnhancements.indoor || [], dummyEnhancements.warranty || []);
                 const hit = all.find(x => x.label === label);
-                return hit ? Number(hit.price) : null;
+                return (hit && hit.price !== null && hit.price !== undefined && Number.isFinite(Number(hit.price))) ? Number(hit.price) : null;
             };
             function currentLinePrice(line, ctx) {
                 switch (line.kind) {
-                    case 'addon': case 'enhancement': case 'condoAddon': case 'atticAddon': case 'deduction': return enhancementPrice(line.label);
+                    case 'addon': case 'enhancement': case 'condoAddon': case 'atticAddon': case 'deduction': case 'laborWarranty': return enhancementPrice(line.label);
+                    case 'saltShield': {
+                        if (!ctx.item) return null;
+                        const sh = shieldPrices(ctx.item);
+                        const v = line.label.includes('Heresite') ? sh.here : sh.infi;
+                        return v === null || v === undefined ? null : Number(v);
+                    }
                     case 'crane': {
                         if (line.scope === 'site') {
-                            if (ctx.siteProfileId === 'oceana' && typeof BUILT_IN_SITE_PROFILES !== 'undefined') return Number(BUILT_IN_SITE_PROFILES.oceana.requiredUniversalFees['Crane Services']);
+                            if (ctx.siteProfileId === 'oceana' && typeof BUILT_IN_SITE_PROFILES !== 'undefined') {
+                                const cf = BUILT_IN_SITE_PROFILES.oceana.requiredUniversalFees['Crane Services'];
+                                return cf === null || cf === undefined ? null : Number(cf);
+                            }
                             return enhancementPrice('Crane Services');
                         }
                         return enhancementPrice(line.label);
@@ -48356,14 +49172,18 @@
                     case 'floorAllowance':
                         if (line.profileId === 'oceana' && typeof BUILT_IN_SITE_PROFILES !== 'undefined' && typeof getSiteFloorAllowance === 'function' && line.floor !== null && line.floor !== undefined) return getSiteFloorAllowance(BUILT_IN_SITE_PROFILES.oceana, line.floor);
                         // other condos with computed (not typed) amounts follow the same tiers
-                        if (line.profileId === 'custom' && !line.manual && typeof window.floorsOfTravelCharge === 'function') { const c = window.floorsOfTravelCharge(line.condenserFloor, line.floor); return c ? c.fee : null; }
+                        if (line.profileId === 'custom' && !line.manual && typeof window.floorsOfTravelCharge === 'function') { const c = window.floorsOfTravelCharge(line.condenserFloor, line.floor); return c && !c.missing ? c.fee : null; }
                         return null;
                     case 'coastalOverride': return line.override - ctx.currentBase;
                     default: return null;                       // travel and refrigerant are entered per job: no current source
                 }
             }
             function currentDisplayPrice(d, item) {
-                if (d.kind === 'saltShield') { const sh = shieldPrices(item); return d.label.includes('Heresite') ? Number(sh.here) : Number(sh.infi); }
+                if (d.kind === 'saltShield') {
+                    const sh = shieldPrices(item);
+                    const v = d.label.includes('Heresite') ? sh.here : sh.infi;
+                    return v === null || v === undefined ? null : Number(v);
+                }
                 if (d.kind === 'laborWarranty') return enhancementPrice(d.label);
                 return enhancementPrice(d.label);
             }
@@ -48409,7 +49229,7 @@
                     const curBase = curBaseRes.effectiveRawBasePrice;
                     const savedBase = so.base ? Number(so.base.effectiveRawBase) : 0;
                     const siteProfileId = isObj(app.activeSite) ? app.activeSite.profileId : null;
-                    const ctx = { currentBase: curBase, siteProfileId: siteProfileId };
+                    const ctx = { currentBase: curBase, siteProfileId: siteProfileId, item: item };
                     let dInvestment = curBase - savedBase, dOtd = curBase - savedBase;
                     opt.lines.push({ label: 'Base System', kind: 'base', scope: 'investment', saved: savedBase, current: curBase, delta: curBase - savedBase, comparable: true, mode: so.base && so.base.mode });
                     (so.lines || []).forEach(l => {
@@ -50188,7 +51008,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.46.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.47.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -50857,7 +51677,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.46.00',
+                version: 'v10.47.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -50934,7 +51754,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.46.00';
+            const APP_VERSION = 'v10.47.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
