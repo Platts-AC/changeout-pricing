@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.53.00 · 2026-12-27 12:33 | Prompts no. 100 Stage 1: No-Hassle Promise (Per-Option, Sheet-Driven) -->
+<!-- Changeout Lookup v10.54.00 · 2026-12-27 13:13 | Prompts no. 100 Stage 2: Every Quote Has Its Own Choices + Sheet-Ready Standards -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.53.00</title>
+    <title>Changeout Lookup v10.54.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.53.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.54.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.53.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.54.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -4218,11 +4218,16 @@
 
                 <div class="flex items-center justify-between gap-3">
                     <div>
-                        <div class="text-[11px] font-black text-white uppercase tracking-widest">
-                            Final Proposal Output
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-black text-white uppercase tracking-widest">
+                                Final Proposal Output
+                            </span>
+                            <span class="text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-900/60 border border-blue-500/50 text-blue-200">
+                                For this quote
+                            </span>
                         </div>
-                        <div class="text-[9px] text-slate-500 leading-relaxed mt-1">
-                            These controls affect only the Final Proposal Output and copied proposal text.
+                        <div class="text-[9px] text-slate-400 leading-relaxed mt-1">
+                            Section visibility, selection marker, and protection placement apply to this quote only. New quotes start with the standard.
                         </div>
                     </div>
 
@@ -4476,12 +4481,17 @@
                 <div class="space-y-3 pt-3 border-t border-slate-700">
 
                     <div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                            Default Proposal Wording
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                Default Proposal Wording
+                            </span>
+                            <span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-slate-300">
+                                Device Standard · Owner Only
+                            </span>
                         </div>
 
-                        <div class="text-[9px] text-slate-500 mt-1 leading-relaxed">
-                            Customize reusable proposal wording. Saved wording is used before the built-in default.
+                        <div id="terminal-template-owner-note" class="text-[9px] text-slate-500 mt-1 leading-relaxed">
+                            Owner-only device standard used for new quotes. Everyone can still edit text directly on the open quote.
                         </div>
                     </div>
 
@@ -4505,13 +4515,13 @@
 
                     <div class="grid grid-cols-2 gap-2">
 
-                        <button type="button" onclick="saveTerminalTemplateOverride()"
-                            class="bg-blue-600 hover:bg-blue-500 text-white text-[10px] font-bold uppercase tracking-wider rounded px-3 py-2 transition-colors">
+                        <button type="button" id="terminal-template-save-btn" onclick="saveTerminalTemplateOverride()"
+                            class="bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-[10px] font-bold uppercase tracking-wider rounded px-3 py-2 transition-colors">
                             Save Custom
                         </button>
 
-                        <button type="button" onclick="revertTerminalTemplateOverride()"
-                            class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider rounded px-3 py-2 transition-colors">
+                        <button type="button" id="terminal-template-revert-btn" onclick="revertTerminalTemplateOverride()"
+                            class="bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider rounded px-3 py-2 transition-colors">
                             Use Built-In
                         </button>
 
@@ -8384,7 +8394,12 @@
                 const cBtn = document.getElementById('pb-confirm-cancel');
                 const okBtn = document.getElementById('pb-confirm-ok');
                 if (xBtn) xBtn.onclick = () => done(false);
-                if (cBtn) cBtn.onclick = () => done(false);
+                if (cBtn) cBtn.onclick = () => {
+                    if (typeof o.onCancelButton === 'function') {
+                        try { o.onCancelButton(); } catch (e) { console.warn('confirm cancel callback failed:', e); }
+                    }
+                    done(false);
+                };
                 if (okBtn) okBtn.onclick = () => done(true);
             });
         };
@@ -10831,34 +10846,35 @@
                 lineHeight: 1.5,
                 blockGap: 8,
                 align: 'left',
-                selectionMarker: 'checkbox',
-                copySections: {
-                    customer: true,
-                    intro: true,
-                    options: true,
-                    fees: true,
-                    optional: true,
-                    protection: true,
-                    warranty: true
-                },
-                scopeOverrides: (function () {
-                    const r = {};
-                    ['ductwork', 'copper', 'drain', 'highVoltage', 'thermostat', 'pad', 'platformTop', 'floatSwitch', 'auxFloatSwitch', 'auxDrainPan', 'disconnect', 'whip', 'ductTransitions'].forEach(k => {
-                        r[k] = { state: 'default', source: 'default' };
-                    });
-                    return r;
-                })(),
                 pricingTreatmentDefaults: {},
                 itemRouting: {
                     ...window.DEFAULT_PROPOSAL_ITEM_ROUTING
                 },
-                protectionPlacement: 'grouped',
-                protectionPriceBehavior: 'ask',
-                protectionPriceOverrides: {},
                 templateOverrides: {},
                 notePresets: []
             }
         };
+
+        // Prompts no. 100 Stage 2 (K99 D1 / Item 11): Quote-level choices no longer live on the device.
+        // Capture any pre-update device choices in memory once so an open unfinished draft can take them over,
+        // then strip them permanently from localStorage.
+        const LEGACY_DEVICE_QUOTE_KEYS = [
+            'scopeOverrides',
+            'copySections',
+            'selectionMarker',
+            'protectionPlacement',
+            'protectionPriceBehavior',
+            'protectionPriceOverrides'
+        ];
+        const LEGACY_TEMPLATE_KEY_MAP = {
+            customerHeading: 'pt_cust_heading',
+            feesHeading: 'pt_fees_heading',
+            optionalHeading: 'pt_enh_heading',
+            protectionHeading: 'pt_prot_heading',
+            warrantyClosing: 'pt_closing',
+            customClosing: 'customClosing'
+        };
+        window._LEGACY_DEVICE_QUOTE_CHOICES = null;
 
         try {
             const storedProp = localStorage.getItem('changeout_prop_settings_v1');
@@ -10868,8 +10884,9 @@
                     delete propSettings.bareBones;
                 }
 
-                if (propSettings.terminal && propSettings.terminal.scopeOverrides) {
-                    const scopeKeys = ['ductwork', 'copper', 'drain', 'highVoltage', 'thermostat', 'pad', 'platformTop', 'floatSwitch', 'auxFloatSwitch', 'auxDrainPan', 'disconnect', 'whip', 'ductTransitions'];
+                const rawStoredTerm = (propSettings.terminal && typeof propSettings.terminal === 'object') ? propSettings.terminal : {};
+                const hadLegacyKeys = LEGACY_DEVICE_QUOTE_KEYS.some(k => Object.prototype.hasOwnProperty.call(rawStoredTerm, k));
+                if (hadLegacyKeys) {
                     const allowedStates = {
                         ductwork: ['default', 'existing', 'new', 'modify', 'notIncluded'],
                         copper: ['default', 'existing', 'new', 'notIncluded'],
@@ -10885,25 +10902,48 @@
                         whip: ['default', 'existing', 'new', 'notIncluded'],
                         ductTransitions: ['default', 'modify', 'new', 'notIncluded']
                     };
-                    scopeKeys.forEach(k => {
-                        let val = propSettings.terminal.scopeOverrides[k];
+                    const legacyInst = {};
+                    const oldOvr = (rawStoredTerm.scopeOverrides && typeof rawStoredTerm.scopeOverrides === 'object') ? rawStoredTerm.scopeOverrides : {};
+                    Object.keys(allowedStates).forEach(k => {
+                        let val = oldOvr[k];
+                        let st = 'default';
                         if (typeof val === 'string') {
                             if ((k === 'floatSwitch' || k === 'auxFloatSwitch') && val === 'install') val = 'new';
-                            if (val === 'auto') val = { state: 'default', source: 'default' };
-                            else if (val === 'new') val = { state: 'new', source: 'manual' };
-                            else if (val === 'existing') val = { state: 'existing', source: 'manual' };
-                            else val = { state: 'default', source: 'default' };
-                        } else if (typeof val === 'object' && val !== null) {
-                            if ((k === 'floatSwitch' || k === 'auxFloatSwitch') && val.state === 'install') val.state = 'new';
-                            if (!allowedStates[k]) return;
-                            if (!allowedStates[k].includes(val.state)) val.state = 'default';
-                            if (val.state === 'default') val.source = 'default';
-                            else if (val.source !== 'manual') val.source = 'manual';
-                        } else {
-                            val = { state: 'default', source: 'default' };
+                            st = val === 'auto' ? 'default' : val;
+                        } else if (val && typeof val === 'object' && typeof val.state === 'string') {
+                            st = ((k === 'floatSwitch' || k === 'auxFloatSwitch') && val.state === 'install') ? 'new' : val.state;
                         }
-                        propSettings.terminal.scopeOverrides[k] = val;
+                        if (allowedStates[k].includes(st) && st !== 'default') {
+                            legacyInst[k] = st;
+                        }
                     });
+                    const legacySections = {};
+                    const oldSec = (rawStoredTerm.copySections && typeof rawStoredTerm.copySections === 'object') ? rawStoredTerm.copySections : {};
+                    ['customer', 'intro', 'options', 'fees', 'optional', 'protection', 'warranty'].forEach(k => {
+                        if (oldSec[k] === false) legacySections[k] = false;
+                    });
+                    const legacyMarker = rawStoredTerm.selectionMarker === 'initial' ? 'initial' : undefined;
+                    const legacyPlacement = rawStoredTerm.protectionPlacement === 'under-option' ? 'under-option' : undefined;
+                    const legacyAsk = rawStoredTerm.protectionPriceBehavior === 'calculated' ? 'calculated' : undefined;
+                    const legacyPriceOverrides = (rawStoredTerm.protectionPriceOverrides && typeof rawStoredTerm.protectionPriceOverrides === 'object')
+                        ? JSON.parse(JSON.stringify(rawStoredTerm.protectionPriceOverrides))
+                        : {};
+                    const hasNonDefault = Object.keys(legacyInst).length > 0
+                        || Object.keys(legacySections).length > 0
+                        || !!legacyMarker
+                        || !!legacyPlacement
+                        || !!legacyAsk
+                        || Object.keys(legacyPriceOverrides).length > 0;
+                    window._LEGACY_DEVICE_QUOTE_CHOICES = {
+                        hadLegacyKeys: true,
+                        hasNonDefault: hasNonDefault,
+                        installation: legacyInst,
+                        sections: legacySections,
+                        marker: legacyMarker,
+                        placement: legacyPlacement,
+                        ask: legacyAsk,
+                        priceOverrides: legacyPriceOverrides
+                    };
                 }
 
                 propSettings.page2Header = {
@@ -10991,73 +11031,29 @@
                 };
 
                 const storedTerminalSettings = propSettings.terminal || {};
+                const normalizedTemplates = {};
+                const rawTemplates = (storedTerminalSettings.templateOverrides && typeof storedTerminalSettings.templateOverrides === 'object')
+                    ? storedTerminalSettings.templateOverrides
+                    : {};
+                Object.keys(rawTemplates).forEach(k => {
+                    if (typeof rawTemplates[k] !== 'string' || rawTemplates[k].trim() === '') return;
+                    const mapped = LEGACY_TEMPLATE_KEY_MAP[k] || k;
+                    if (!normalizedTemplates[mapped]) normalizedTemplates[mapped] = rawTemplates[k];
+                });
 
                 propSettings.terminal = {
-                    fontSize: 14,
-                    lineHeight: 1.5,
-                    blockGap: 8,
-                    align: 'left',
-                    selectionMarker: 'checkbox',
-                    ...storedTerminalSettings,
-
-                    copySections: {
-                        customer: true,
-                        intro: true,
-                        options: true,
-                        fees: true,
-                        optional: true,
-                        protection: true,
-                        warranty: true,
-                        ...(storedTerminalSettings.copySections || {})
-                    },
-
-                    scopeOverrides: (function () {
-                        const oldOvr = storedTerminalSettings.scopeOverrides || {};
-                        const nOvr = {};
-                        const keys = ['ductwork', 'copper', 'drain', 'highVoltage', 'thermostat', 'pad', 'platformTop', 'floatSwitch', 'auxFloatSwitch', 'auxDrainPan', 'disconnect', 'whip', 'ductTransitions'];
-                        keys.forEach(k => {
-                            let val = oldOvr[k];
-                            // Migrate Legacy values backward compat
-                            if (typeof val === 'string') {
-                                if ((k === 'floatSwitch' || k === 'auxFloatSwitch') && val === 'install') val = 'new';
-                                if (val === 'auto') val = 'default';
-                                nOvr[k] = { state: val, source: 'manual' };
-                            } else if (val && typeof val === 'object' && val.state !== undefined) {
-                                if ((k === 'floatSwitch' || k === 'auxFloatSwitch') && val.state === 'install') val.state = 'new';
-                                nOvr[k] = val;
-                            } else {
-                                nOvr[k] = { state: 'default', source: 'default' };
-                            }
-                        });
-                        return nOvr;
-                    })(),
-
+                    fontSize: Number.isFinite(Number(storedTerminalSettings.fontSize)) ? Number(storedTerminalSettings.fontSize) : 14,
+                    lineHeight: Number.isFinite(Number(storedTerminalSettings.lineHeight)) ? Number(storedTerminalSettings.lineHeight) : 1.5,
+                    blockGap: Number.isFinite(Number(storedTerminalSettings.blockGap)) ? Number(storedTerminalSettings.blockGap) : 8,
+                    align: ['left', 'center', 'right'].includes(storedTerminalSettings.align) ? storedTerminalSettings.align : 'left',
                     pricingTreatmentDefaults: {
                         ...(storedTerminalSettings.pricingTreatmentDefaults || {})
                     },
-
                     itemRouting: {
                         ...window.DEFAULT_PROPOSAL_ITEM_ROUTING,
                         ...(storedTerminalSettings.itemRouting || {})
                     },
-
-                    protectionPlacement:
-                        storedTerminalSettings.protectionPlacement === 'under-option'
-                            ? 'under-option'
-                            : 'grouped',
-
-                    protectionPriceBehavior:
-                        storedTerminalSettings.protectionPriceBehavior === 'calculated'
-                            ? 'calculated'
-                            : 'ask',
-
-                    protectionPriceOverrides: {
-                        ...(storedTerminalSettings.protectionPriceOverrides || {})
-                    },
-
-                    templateOverrides: {
-                        ...(storedTerminalSettings.templateOverrides || {})
-                    },
+                    templateOverrides: normalizedTemplates,
                     notePresets: Array.isArray(storedTerminalSettings.notePresets)
                         ? storedTerminalSettings.notePresets
                         : []
@@ -11066,6 +11062,13 @@
         } catch (e) { }
 
         function savePropSettings() {
+            if (propSettings && propSettings.terminal && typeof propSettings.terminal === 'object') {
+                LEGACY_DEVICE_QUOTE_KEYS.forEach(k => {
+                    if (Object.prototype.hasOwnProperty.call(propSettings.terminal, k)) {
+                        delete propSettings.terminal[k];
+                    }
+                });
+            }
             localStorage.setItem('changeout_prop_settings_v1', JSON.stringify(propSettings));
         }
 
@@ -11575,7 +11578,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.53.00',
+                appVersion: 'v10.54.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11769,7 +11772,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.53.00_${stamp}.json`;
+                `platts_config_v10.54.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -12352,10 +12355,12 @@
         }
 
         function getInstallationScopeActiveCount() {
-            if (!propSettings || !propSettings.terminal || !propSettings.terminal.scopeOverrides) return 0;
+            const inst = (typeof window.quoteOutput === 'function' ? window.quoteOutput().installation : null) || {};
             let count = 0;
-            Object.keys(propSettings.terminal.scopeOverrides).forEach(key => {
-                if (propSettings.terminal.scopeOverrides[key].state !== 'default') count++;
+            Object.keys(inst).forEach(key => {
+                const v = inst[key];
+                const st = (v && typeof v === 'object') ? v.state : v;
+                if (st && st !== 'default') count++;
             });
             return count;
         }
@@ -13308,14 +13313,9 @@
                         ? window.getSmartScopeProposalLabel(label)
                         : String(label || '').replace('Heresite', 'HereShield');
 
-                if (
-                    typeof propSettings !== 'undefined' &&
-                    propSettings.terminal &&
-                    propSettings.terminal.protectionPriceOverrides &&
-                    propSettings.terminal.protectionPriceOverrides[proposalDisplayLabel]
-                ) {
-                    delete propSettings.terminal.protectionPriceOverrides[proposalDisplayLabel];
-                    if (typeof savePropSettings === 'function') savePropSettings();
+                const out = typeof window.quoteOutput === 'function' ? window.quoteOutput() : null;
+                if (out && out.priceOverrides && out.priceOverrides[proposalDisplayLabel]) {
+                    delete out.priceOverrides[proposalDisplayLabel];
                 }
             }
 
@@ -15008,16 +15008,205 @@
             savePropSettings();
         }
 
-        function toggleTerminalSection(key, checked) {
-            if (!propSettings.terminal) return;
+        // === PROMPTS NO. 100 STAGE 2 (K99 D1 + POINT 13): ONE STANDARD READER & ONE QUOTE OUTPUT STATE ===
+        const QUOTE_WORD_KEY_TO_PT = Object.freeze({
+            customerHeading: 'pt_cust_heading',
+            feesHeading: 'pt_fees_heading',
+            optionalHeading: 'pt_enh_heading',
+            protectionHeading: 'pt_prot_heading',
+            warrantyClosing: 'pt_closing',
+            customClosing: 'customClosing',
+            pt_cust_heading: 'pt_cust_heading',
+            pt_fees_heading: 'pt_fees_heading',
+            pt_enh_heading: 'pt_enh_heading',
+            pt_prot_heading: 'pt_prot_heading',
+            pt_closing: 'pt_closing'
+        });
+        const QUOTE_PT_TO_LEGACY_WORD_KEY = Object.freeze({
+            pt_cust_heading: 'customerHeading',
+            pt_fees_heading: 'feesHeading',
+            pt_enh_heading: 'optionalHeading',
+            pt_prot_heading: 'protectionHeading',
+            pt_closing: 'warrantyClosing',
+            customClosing: 'customClosing'
+        });
+        const QUOTE_FIXED_WORD_KEYS = Object.freeze([
+            'pt_cust_heading',
+            'pt_fees_heading',
+            'pt_enh_heading',
+            'pt_prot_heading',
+            'pt_closing'
+        ]);
+        const QUOTE_SECTION_KEYS = Object.freeze([
+            'customer',
+            'intro',
+            'options',
+            'fees',
+            'optional',
+            'protection',
+            'warranty'
+        ]);
+        const QUOTE_INSTALL_ALLOWED_STATES = Object.freeze({
+            ductwork: ['default', 'existing', 'new', 'modify', 'notIncluded'],
+            copper: ['default', 'existing', 'new', 'notIncluded'],
+            drain: ['default', 'existing', 'new', 'notIncluded'],
+            highVoltage: ['default', 'existing', 'new', 'notIncluded'],
+            thermostat: ['default', 'existing', 'new', 'notIncluded'],
+            pad: ['default', 'existing', 'new', 'notIncluded'],
+            platformTop: ['default', 'replace', 'existing', 'notIncluded'],
+            floatSwitch: ['default', 'existing', 'new', 'notIncluded'],
+            auxFloatSwitch: ['default', 'existing', 'new', 'notIncluded'],
+            auxDrainPan: ['default', 'existing', 'new', 'notIncluded'],
+            disconnect: ['default', 'existing', 'new', 'notIncluded'],
+            whip: ['default', 'existing', 'new', 'notIncluded'],
+            ductTransitions: ['default', 'modify', 'new', 'notIncluded']
+        });
+        const QUOTE_BUILT_IN_WORDS = Object.freeze({
+            pt_cust_heading: 'Customer / Job Information:',
+            pt_fees_heading: 'Necessary Installation Fees:',
+            pt_enh_heading: 'Enhancement Options:',
+            pt_prot_heading: '■ Warranty & Protection',
+            pt_closing:
+                '■ Platt\'s Air and Heat has a 1-year workmanship warranty.\n' +
+                '■ 10 year manufacturer parts warranty on new equipment after new system is registered online by homeowner within 90 days of installation. (Follow links on plattsairandheat.com. Products/Product Registration)\n' +
+                '■ Financing option through FTL (Follow links on plattsairandheat.com. Financing)',
+            customClosing: ''
+        });
 
-            if (!propSettings.terminal.copySections) {
-                propSettings.terminal.copySections = {};
+        window.QUOTE_WORD_KEY_TO_PT = QUOTE_WORD_KEY_TO_PT;
+        window.QUOTE_FIXED_WORD_KEYS = QUOTE_FIXED_WORD_KEYS;
+
+        function _normalizeWordKey(key) {
+            return QUOTE_WORD_KEY_TO_PT[key] || String(key || '');
+        }
+
+        function _canEditDefaultProposalWording() {
+            if (typeof window.CHANGEOUT_USER !== 'undefined' && window.CHANGEOUT_USER && window.CHANGEOUT_USER.role) {
+                return window.CHANGEOUT_USER.role === 'Owner';
             }
+            return true;
+        }
 
-            propSettings.terminal.copySections[key] = checked === true;
+        // Point 13(c): every standard (marker, protection placement/prices, visible sections, headings, closing)
+        // is read through ONE function getQuoteStandard(key).
+        window.getQuoteStandard = function (key) {
+            if (key === 'marker') return 'checkbox';
+            if (key === 'placement') return 'grouped';
+            if (key === 'ask') return 'ask';
+            if (key === 'sections') {
+                return {
+                    customer: true,
+                    intro: true,
+                    options: true,
+                    fees: true,
+                    optional: true,
+                    protection: true,
+                    warranty: true
+                };
+            }
+            if (key === 'installation') return {};
+            const ptKey = _normalizeWordKey(key);
+            if (Object.prototype.hasOwnProperty.call(QUOTE_BUILT_IN_WORDS, ptKey)) {
+                const devOvr = (typeof propSettings !== 'undefined' && propSettings && propSettings.terminal && propSettings.terminal.templateOverrides) || null;
+                if (devOvr) {
+                    const legacyAlias = QUOTE_PT_TO_LEGACY_WORD_KEY[ptKey];
+                    const savedVal = (typeof devOvr[ptKey] === 'string' && devOvr[ptKey].trim() !== '')
+                        ? devOvr[ptKey]
+                        : (legacyAlias && typeof devOvr[legacyAlias] === 'string' && devOvr[legacyAlias].trim() !== '' ? devOvr[legacyAlias] : '');
+                    if (savedVal) return savedVal;
+                }
+                return QUOTE_BUILT_IN_WORDS[ptKey];
+            }
+            return '';
+        };
 
-            savePropSettings();
+        window.createFreshQuoteOutput = function () {
+            return {
+                v: 1,
+                installation: {},
+                sections: {},
+                words: {},
+                priceOverrides: {}
+            };
+        };
+
+        window.normalizeQuoteOutput = function (raw) {
+            const out = window.createFreshQuoteOutput();
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+            if (raw.installation && typeof raw.installation === 'object' && !Array.isArray(raw.installation)) {
+                Object.keys(QUOTE_INSTALL_ALLOWED_STATES).forEach(k => {
+                    const v = raw.installation[k];
+                    let st = (v && typeof v === 'object') ? v.state : v;
+                    if ((k === 'floatSwitch' || k === 'auxFloatSwitch') && st === 'install') st = 'new';
+                    if (typeof st === 'string' && QUOTE_INSTALL_ALLOWED_STATES[k].includes(st) && st !== 'default') {
+                        out.installation[k] = st;
+                    }
+                });
+            }
+            if (raw.sections && typeof raw.sections === 'object' && !Array.isArray(raw.sections)) {
+                QUOTE_SECTION_KEYS.forEach(k => {
+                    if (typeof raw.sections[k] === 'boolean') out.sections[k] = raw.sections[k];
+                });
+            }
+            if (raw.words && typeof raw.words === 'object' && !Array.isArray(raw.words)) {
+                Object.keys(raw.words).forEach(k => {
+                    const val = raw.words[k];
+                    if (typeof val !== 'string') return;
+                    const ptKey = _normalizeWordKey(k);
+                    if (ptKey === 'customClosing') {
+                        out.words.customClosing = val;
+                    } else if (QUOTE_FIXED_WORD_KEYS.includes(ptKey) && val.trim() !== '') {
+                        out.words[ptKey] = val;
+                    }
+                });
+            }
+            if (raw.marker === 'checkbox' || raw.marker === 'initial') out.marker = raw.marker;
+            if (raw.placement === 'grouped' || raw.placement === 'under-option') out.placement = raw.placement;
+            if (raw.ask === 'ask' || raw.ask === 'calculated') out.ask = raw.ask;
+            if (raw.priceOverrides && typeof raw.priceOverrides === 'object' && !Array.isArray(raw.priceOverrides)) {
+                Object.keys(raw.priceOverrides).forEach(lbl => {
+                    const ov = raw.priceOverrides[lbl];
+                    if (ov && typeof ov === 'object' && !Array.isArray(ov)) {
+                        out.priceOverrides[lbl] = JSON.parse(JSON.stringify(ov));
+                    }
+                });
+            }
+            // Point 13(b): leave room in output for site (building rules) and validDays; preserve if present.
+            if (raw.site !== undefined) {
+                out.site = (raw.site && typeof raw.site === 'object') ? JSON.parse(JSON.stringify(raw.site)) : raw.site;
+            }
+            if (raw.validDays !== undefined) {
+                out.validDays = raw.validDays;
+            }
+            return out;
+        };
+
+        // Item 7 (K99 D1): ONE function for reading and writing this quote's output choices.
+        window.quoteOutput = function () {
+            if (!window.proposalAppState || typeof window.proposalAppState !== 'object') {
+                window.proposalAppState = {};
+            }
+            const cur = window.proposalAppState.output;
+            if (
+                cur &&
+                typeof cur === 'object' &&
+                !Array.isArray(cur) &&
+                cur.v === 1 &&
+                cur.installation && typeof cur.installation === 'object' &&
+                cur.sections && typeof cur.sections === 'object' &&
+                cur.words && typeof cur.words === 'object' &&
+                cur.priceOverrides && typeof cur.priceOverrides === 'object'
+            ) {
+                return cur;
+            }
+            window.proposalAppState.output = window.normalizeQuoteOutput(cur);
+            return window.proposalAppState.output;
+        };
+
+        function toggleTerminalSection(key, checked) {
+            if (!QUOTE_SECTION_KEYS.includes(key)) return;
+            const out = window.quoteOutput();
+            out.sections[key] = checked === true;
 
             if (typeof updateProposalTerminal === 'function') {
                 updateProposalTerminal();
@@ -15040,48 +15229,43 @@
                     ? { ...propSettings.terminal.pricingTreatmentDefaults }
                     : {};
 
+            const existingTemplateOverrides =
+                propSettings.terminal.templateOverrides &&
+                    typeof propSettings.terminal.templateOverrides === 'object'
+                    ? { ...propSettings.terminal.templateOverrides }
+                    : {};
+
             propSettings.terminal = {
                 fontSize: 14,
                 lineHeight: 1.5,
                 blockGap: 8,
                 align: 'left',
-                selectionMarker: 'checkbox',
-                copySections: {
-                    customer: true,
-                    intro: true,
-                    options: true,
-                    fees: true,
-                    optional: true,
-                    protection: true,
-                    warranty: true
-                },
-                scopeOverrides: (function () {
-                    const r = {};
-                    ['ductwork', 'copper', 'drain', 'highVoltage', 'thermostat', 'pad', 'platformTop', 'floatSwitch', 'auxFloatSwitch', 'auxDrainPan', 'disconnect', 'whip', 'ductTransitions'].forEach(k => {
-                        r[k] = { state: 'default', source: 'default' };
-                    });
-                    return r;
-                })(),
                 pricingTreatmentDefaults: existingPricingTreatmentDefaults,
                 itemRouting: {
                     ...window.DEFAULT_PROPOSAL_ITEM_ROUTING
                 },
-                protectionPlacement: 'grouped',
-                protectionPriceBehavior: 'ask',
-                protectionPriceOverrides: {},
-                templateOverrides: {},
+                templateOverrides: existingTemplateOverrides,
                 notePresets: existingNotePresets
             };
+
+            // Reset THIS quote's output choices to standard (preserving future site/validDays if present)
+            const prevOut = window.quoteOutput();
+            const freshOut = window.createFreshQuoteOutput();
+            if (prevOut.site !== undefined) freshOut.site = prevOut.site;
+            if (prevOut.validDays !== undefined) freshOut.validDays = prevOut.validDays;
+            window.proposalAppState.output = freshOut;
 
             savePropSettings();
             applyTerminalSettings();
 
+            if (typeof lazyRefreshCountBadge === 'function') lazyRefreshCountBadge();
+            if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
             if (typeof updateProposalTerminal === 'function') {
                 updateProposalTerminal();
             }
 
             if (typeof showToast === 'function') {
-                showToast('Proposal output settings reset.');
+                showToast('Proposal output settings reset for this quote.');
             }
         }
 
@@ -15124,41 +15308,33 @@
                 alignmentSelect.value = propSettings.terminal.align;
             }
 
-            const sectionKeys = [
-                'customer',
-                'intro',
-                'options',
-                'fees',
-                'optional',
-                'protection',
-                'warranty'
-            ];
+            const out = window.quoteOutput();
+            const stdSections = window.getQuoteStandard('sections');
 
-            sectionKeys.forEach(key => {
+            QUOTE_SECTION_KEYS.forEach(key => {
                 const checkbox = document.getElementById('term-copy-' + key);
 
-                if (
-                    checkbox &&
-                    propSettings.terminal.copySections
-                ) {
-                    checkbox.checked =
-                        propSettings.terminal.copySections[key] !== false;
+                if (checkbox) {
+                    const vis = out.sections[key] !== undefined ? out.sections[key] : stdSections[key];
+                    checkbox.checked = vis !== false;
                 }
             });
 
-            const keys = ['ductwork', 'copper', 'drain', 'highVoltage', 'thermostat', 'pad', 'platformTop', 'floatSwitch', 'auxFloatSwitch', 'auxDrainPan', 'disconnect', 'whip', 'ductTransitions'];
+            const keys = Object.keys(QUOTE_INSTALL_ALLOWED_STATES);
             keys.forEach(k => {
                 const el = document.getElementById('terminal-scope-' + k);
                 if (el) el.value = typeof getInstallationScopeState === 'function' ? getInstallationScopeState(k) : 'default';
             });
 
+            const smSel = document.getElementById('terminal-selection-marker');
+            if (smSel) {
+                smSel.value = (out.marker || window.getQuoteStandard('marker')) === 'initial' ? 'initial' : 'checkbox';
+            }
+
             const templateSelect =
                 document.getElementById('terminal-template-select');
 
-            if (
-                templateSelect &&
-                !templateSelect.dataset.initialized
-            ) {
+            if (templateSelect) {
                 templateSelect.dataset.initialized = 'true';
                 loadTerminalTemplateEditor(
                     templateSelect.value || 'customerHeading'
@@ -15171,8 +15347,9 @@
                 );
 
             if (protectionPlacementSelect) {
+                const effPlacement = out.placement || window.getQuoteStandard('placement');
                 protectionPlacementSelect.value =
-                    propSettings.terminal.protectionPlacement === 'under-option'
+                    effPlacement === 'under-option'
                         ? 'under-option'
                         : 'grouped';
             }
@@ -15183,8 +15360,9 @@
                 );
 
             if (protectionPriceBehaviorSelect) {
+                const effAsk = out.ask || window.getQuoteStandard('ask');
                 protectionPriceBehaviorSelect.value =
-                    propSettings.terminal.protectionPriceBehavior === 'calculated'
+                    effAsk === 'calculated'
                         ? 'calculated'
                         : 'ask';
             }
@@ -15198,47 +15376,31 @@
         }
 
         function getInstallationScopeState(key) {
-            if (!propSettings.terminal || !propSettings.terminal.scopeOverrides || !propSettings.terminal.scopeOverrides[key]) {
-                return 'default';
-            }
-            return propSettings.terminal.scopeOverrides[key].state || 'default';
+            const out = window.quoteOutput();
+            const raw = out.installation ? out.installation[key] : undefined;
+            const st = (raw && typeof raw === 'object') ? raw.state : raw;
+            return st || 'default';
         }
 
         function setInstallationScopeState(key, state, source = 'manual') {
-            if (!propSettings.terminal) return;
-            if (!propSettings.terminal.scopeOverrides) {
-                propSettings.terminal.scopeOverrides = {};
+            if (!QUOTE_INSTALL_ALLOWED_STATES[key]) return;
+            if (!QUOTE_INSTALL_ALLOWED_STATES[key].includes(state)) state = 'default';
+
+            const out = window.quoteOutput();
+            if (state === 'default') {
+                delete out.installation[key];
+            } else {
+                out.installation[key] = state;
             }
-
-            const allowedStates = {
-                ductwork: ['default', 'existing', 'new', 'modify', 'notIncluded'],
-                copper: ['default', 'existing', 'new', 'notIncluded'],
-                drain: ['default', 'existing', 'new', 'notIncluded'],
-                highVoltage: ['default', 'existing', 'new', 'notIncluded'],
-                thermostat: ['default', 'existing', 'new', 'notIncluded'],
-                pad: ['default', 'existing', 'new', 'notIncluded'],
-                platformTop: ['default', 'replace', 'existing', 'notIncluded'],
-                floatSwitch: ['default', 'existing', 'new', 'notIncluded'],
-                auxFloatSwitch: ['default', 'existing', 'new', 'notIncluded'],
-                auxDrainPan: ['default', 'existing', 'new', 'notIncluded'],
-                disconnect: ['default', 'existing', 'new', 'notIncluded'],
-                whip: ['default', 'existing', 'new', 'notIncluded'],
-                ductTransitions: ['default', 'modify', 'new', 'notIncluded']
-            };
-
-            if (!allowedStates[key]) return;
-            if (!allowedStates[key].includes(state)) state = 'default';
-            if (state === 'default') source = 'default';
-            else if (source !== 'manual') source = 'manual';
-
-            propSettings.terminal.scopeOverrides[key] = { state: state, source: source };
-            savePropSettings();
         }
 
         function setTerminalScopeOverride(key, value) {
-            const validKeys = ['ductwork', 'copper', 'drain', 'highVoltage', 'thermostat', 'pad', 'platformTop', 'floatSwitch', 'auxFloatSwitch', 'auxDrainPan', 'disconnect', 'whip', 'ductTransitions'];
-            if (!validKeys.includes(key)) return;
+            if (!QUOTE_INSTALL_ALLOWED_STATES[key]) return;
             setInstallationScopeState(key, value, 'manual');
+
+            if (typeof lazyRefreshCountBadge === 'function') {
+                lazyRefreshCountBadge();
+            }
 
             if (typeof updateProposalCartUI === 'function') {
                 updateProposalCartUI();
@@ -15250,39 +15412,22 @@
         }
 
         function getTerminalBuiltInTemplate(key) {
-            const templates = {
-                customerHeading:
-                    'Customer / Job Information:',
-
-                feesHeading:
-                    'Necessary Installation Fees:',
-
-                optionalHeading:
-                    'Enhancement Options:',
-
-                protectionHeading:
-                    '■ Warranty & Protection',
-
-                warrantyClosing:
-                    '■ Platt\'s Air and Heat has a 1-year workmanship warranty.\n' +
-                    '■ 10 year manufacturer parts warranty on new equipment after new system is registered online by homeowner within 90 days of installation. (Follow links on plattsairandheat.com. Products/Product Registration)\n' +
-                    '■ Financing option through FTL (Follow links on plattsairandheat.com. Financing)'
-            };
-
-            return templates[key] || '';
+            const ptKey = _normalizeWordKey(key);
+            return QUOTE_BUILT_IN_WORDS[ptKey] || '';
         }
 
         function getTerminalTemplateValue(key) {
-            if (
-                propSettings.terminal &&
-                propSettings.terminal.templateOverrides &&
-                typeof propSettings.terminal.templateOverrides[key] === 'string' &&
-                propSettings.terminal.templateOverrides[key].trim() !== ''
-            ) {
-                return propSettings.terminal.templateOverrides[key];
+            const ptKey = _normalizeWordKey(key);
+            const out = window.quoteOutput();
+            if (out.words) {
+                if (ptKey === 'customClosing' && Object.prototype.hasOwnProperty.call(out.words, 'customClosing')) {
+                    return String(out.words.customClosing || '');
+                }
+                if (typeof out.words[ptKey] === 'string' && out.words[ptKey].trim() !== '') {
+                    return out.words[ptKey];
+                }
             }
-
-            return getTerminalBuiltInTemplate(key);
+            return window.getQuoteStandard(ptKey);
         }
 
         function loadTerminalTemplateEditor(key) {
@@ -15295,38 +15440,63 @@
             const status =
                 document.getElementById('terminal-template-status');
             const smSel = document.getElementById('terminal-selection-marker');
-            if (smSel) smSel.value = propSettings.terminal && propSettings.terminal.selectionMarker ? propSettings.terminal.selectionMarker : 'checkbox';
+            const out = window.quoteOutput();
+            if (smSel) smSel.value = (out.marker || window.getQuoteStandard('marker')) === 'initial' ? 'initial' : 'checkbox';
 
+            const canEditDefault = _canEditDefaultProposalWording();
+            const saveBtn = document.getElementById('terminal-template-save-btn');
+            const revBtn = document.getElementById('terminal-template-revert-btn');
+            const ownerNote = document.getElementById('terminal-template-owner-note');
+            if (saveBtn) saveBtn.disabled = !canEditDefault;
+            if (revBtn) revBtn.disabled = !canEditDefault;
+            if (editor) editor.readOnly = !canEditDefault;
+            if (ownerNote) {
+                ownerNote.textContent = canEditDefault
+                    ? 'Owner-only device standard used for new quotes. Saving also updates the open quote. Everyone can still edit text directly on the open quote.'
+                    : 'Only the Owner can change Default Proposal Wording. You can still edit any block directly on the open quote.';
+            }
 
             if (!editor) return;
 
             const activeKey =
                 key ||
                 (select ? select.value : 'customerHeading');
+            const ptKey = _normalizeWordKey(activeKey);
 
             editor.value =
                 getTerminalTemplateValue(activeKey);
 
-            const hasCustom =
-                propSettings.terminal &&
-                propSettings.terminal.templateOverrides &&
-                typeof propSettings.terminal.templateOverrides[activeKey] === 'string' &&
-                propSettings.terminal.templateOverrides[activeKey].trim() !== '';
+            const hasQuoteWord =
+                out.words &&
+                typeof out.words[ptKey] === 'string' &&
+                out.words[ptKey].trim() !== '' &&
+                out.words[ptKey] !== getTerminalBuiltInTemplate(ptKey);
+
+            const devOvr = (propSettings.terminal && propSettings.terminal.templateOverrides) || {};
+            const hasDeviceCustom =
+                (typeof devOvr[ptKey] === 'string' && devOvr[ptKey].trim() !== '') ||
+                (typeof devOvr[activeKey] === 'string' && devOvr[activeKey].trim() !== '');
 
             if (status) {
                 status.textContent =
-                    hasCustom
-                        ? 'Custom Saved Default'
-                        : 'Built-In Default';
+                    hasDeviceCustom
+                        ? 'Custom Saved Default (Device Standard)'
+                        : (hasQuoteWord ? 'Saved With This Quote' : 'Built-In Default');
 
                 status.className =
-                    hasCustom
+                    (hasDeviceCustom || hasQuoteWord)
                         ? 'text-[9px] text-blue-400 font-bold'
                         : 'text-[9px] text-slate-500';
             }
         }
 
         function saveTerminalTemplateOverride() {
+            if (!_canEditDefaultProposalWording()) {
+                if (typeof showToast === 'function') {
+                    showToast('Only the Owner can change Default Proposal Wording. Edit the block directly for this quote.');
+                }
+                return;
+            }
             const select =
                 document.getElementById('terminal-template-select');
 
@@ -15336,6 +15506,7 @@
             if (!select || !editor) return;
 
             const key = select.value;
+            const ptKey = _normalizeWordKey(key);
             const value = editor.value.trim();
 
             if (!value) {
@@ -15352,7 +15523,15 @@
                 propSettings.terminal.templateOverrides = {};
             }
 
-            propSettings.terminal.templateOverrides[key] = value;
+            const legacyAlias = QUOTE_PT_TO_LEGACY_WORD_KEY[ptKey];
+            if (legacyAlias && legacyAlias !== ptKey) {
+                delete propSettings.terminal.templateOverrides[legacyAlias];
+            }
+            propSettings.terminal.templateOverrides[ptKey] = value;
+
+            // Also apply to the open quote's output.words (Item 8 / K99 D1)
+            const out = window.quoteOutput();
+            out.words[ptKey] = value;
 
             savePropSettings();
 
@@ -15367,23 +15546,38 @@
             }
 
             if (typeof showToast === 'function') {
-                showToast('Proposal wording template saved.');
+                showToast('Default proposal wording saved.');
             }
         }
 
         function revertTerminalTemplateOverride() {
+            if (!_canEditDefaultProposalWording()) {
+                if (typeof showToast === 'function') {
+                    showToast('Only the Owner can change Default Proposal Wording. Edit the block directly for this quote.');
+                }
+                return;
+            }
             const select =
                 document.getElementById('terminal-template-select');
 
             if (!select) return;
 
             const key = select.value;
+            const ptKey = _normalizeWordKey(key);
+            const legacyAlias = QUOTE_PT_TO_LEGACY_WORD_KEY[ptKey];
 
             if (
                 propSettings.terminal &&
                 propSettings.terminal.templateOverrides
             ) {
-                delete propSettings.terminal.templateOverrides[key];
+                delete propSettings.terminal.templateOverrides[ptKey];
+                if (legacyAlias) delete propSettings.terminal.templateOverrides[legacyAlias];
+            }
+
+            const out = window.quoteOutput();
+            if (out.words) {
+                delete out.words[ptKey];
+                if (legacyAlias) delete out.words[legacyAlias];
             }
 
             savePropSettings();
@@ -15522,10 +15716,7 @@
                 return;
             }
 
-            propSettings.terminal.protectionPlacement =
-                value;
-
-            savePropSettings();
+            window.quoteOutput().placement = value;
 
             if (typeof updateProposalCartUI === 'function') {
                 updateProposalCartUI();
@@ -15539,10 +15730,7 @@
                 return;
             }
 
-            propSettings.terminal.protectionPriceBehavior =
-                value;
-
-            savePropSettings();
+            window.quoteOutput().ask = value;
 
             if (typeof updateProposalCartUI === 'function') {
                 updateProposalCartUI();
@@ -15550,9 +15738,7 @@
         }
 
         function clearProtectionPriceOverrides() {
-            propSettings.terminal.protectionPriceOverrides = {};
-
-            savePropSettings();
+            window.quoteOutput().priceOverrides = {};
 
             if (typeof updateProposalCartUI === 'function') {
                 updateProposalCartUI();
@@ -15619,8 +15805,6 @@
         window.pendingProtectionPriceConflict = null;
 
         // (R1-12): every quote has an id in proposalAppState (kept with the working draft; new on New Quote / Clear).
-        // A protection price override is saved with that id and only applies to the same quote, so it never carries
-        // to another customer (new tab, new session, or no New Quote). Overrides saved by have no id: ignored.
         window.getChangeoutQuoteId = function () {
             if (!window.proposalAppState) window.proposalAppState = {};
             if (!window.proposalAppState.quoteId) {
@@ -15635,12 +15819,8 @@
         };
 
         function getProtectionPriceOverride(label) {
-            const overrides =
-                propSettings.terminal
-                    .protectionPriceOverrides || {};
-
-            const o = overrides[label] || null;
-            return o && o.quoteId === window.getChangeoutQuoteId() ? o : null;
+            const overrides = window.quoteOutput().priceOverrides || {};
+            return overrides[label] || null;
         }
 
         function getProtectionDisplayGroups(
@@ -15689,7 +15869,11 @@
                         const rowIndex = typeof selectedProposalRows !== 'undefined' ? selectedProposalRows[idx] : undefined;
                         let ident = String(rowIndex);
                         if (rowIndex !== undefined && typeof HVAC_DATABASE !== 'undefined' && HVAC_DATABASE[rowIndex]) {
-                            ident = String(HVAC_DATABASE[rowIndex].ahri || rowIndex);
+                            const item = HVAC_DATABASE[rowIndex];
+                            const bookId = (window.catalogMatch && typeof window.catalogMatch.bookIdOf === 'function')
+                                ? window.catalogMatch.bookIdOf(item)
+                                : (item.sourceRow ? String(item.sourceRow).trim() : '');
+                            ident = String(bookId || item.ahri || rowIndex);
                         }
                         entries.push(`${ident}:${Math.round(price)}`);
                     });
@@ -15703,10 +15887,9 @@
             label,
             placement
         ) {
-            if (
-                propSettings.terminal.protectionPriceBehavior !==
-                'ask'
-            ) {
+            const out = window.quoteOutput();
+            const effAsk = out.ask || window.getQuoteStandard('ask');
+            if (effAsk !== 'ask') {
                 return;
             }
 
@@ -15716,19 +15899,15 @@
                 return;
             }
 
-            const overrides =
-                propSettings.terminal
-                    .protectionPriceOverrides || {};
-
+            const overrides = out.priceOverrides;
             const currentSignature = getProtectionConflictSignature(label, placement);
             const override = overrides[label];
 
             if (override) {
-                if (override.signature === currentSignature && override.quoteId === window.getChangeoutQuoteId()) {      // (R1-12)
+                if (override.signature === currentSignature) {
                     return;
                 } else {
                     delete overrides[label];
-                    if (typeof savePropSettings === 'function') savePropSettings();
                 }
             }
 
@@ -15871,29 +16050,15 @@
                 override = {
                     mode: 'single',
                     price: value,
-                    signature: conflict.signature,
-                    quoteId: window.getChangeoutQuoteId()
+                    signature: conflict.signature
                 };
 
             } else {
                 return;
             }
 
-            if (
-                !propSettings.terminal
-                    .protectionPriceOverrides
-            ) {
-                propSettings.terminal
-                    .protectionPriceOverrides = {};
-            }
-
-            override.quoteId = window.getChangeoutQuoteId();      // (R1-12): every kind of override belongs to this quote
-            propSettings.terminal
-                .protectionPriceOverrides[
-                conflict.label
-            ] = override;
-
-            savePropSettings();
+            override.quoteId = window.getChangeoutQuoteId();
+            window.quoteOutput().priceOverrides[conflict.label] = override;
 
             closeProtectionPriceResolutionModal();
 
@@ -17927,8 +18092,10 @@
                 let optionEnhancementLines = [];
                 let optionProtectionLines = [];
 
+                const effProtPlacement = (typeof window.quoteOutput === 'function' && window.quoteOutput().placement)
+                    || (typeof window.getQuoteStandard === 'function' ? window.getQuoteStandard('placement') : 'grouped');
                 const protectionPlacement =
-                    propSettings.terminal.protectionPlacement === 'under-option'
+                    effProtPlacement === 'under-option'
                         ? 'under-option'
                         : 'grouped';
 
@@ -18298,6 +18465,7 @@
             if (activeCraneState.active && Number(activeCraneState.fee) > 0) {
                 globalNecessaryFees.set('Crane Services', Number(activeCraneState.fee));
             }
+            window._lastActiveNecessaryFees = Array.from(globalNecessaryFees.entries()).map(([name, amount]) => ({ name: String(name), amount: Number(amount) || 0 }));
 
             if (globalNecessaryFees.size > 0) {
                 const feesOverride = window.proposalAppState.textOverrides && window.proposalAppState.textOverrides['Fees'];
@@ -18359,8 +18527,11 @@
                 }
             }
 
+            const groupedProtPlacement = (typeof window.quoteOutput === 'function' && window.quoteOutput().placement)
+                || (typeof window.getQuoteStandard === 'function' ? window.getQuoteStandard('placement') : 'grouped');
+
             if (
-                propSettings.terminal.protectionPlacement !== 'under-option' &&
+                groupedProtPlacement !== 'under-option' &&
                 Object.keys(protectionPlacementEngine).length > 0
             ) {
                 const protectionOverride =
@@ -18450,24 +18621,18 @@
         }
 
         window.getProposalSelectionMarker = function () {
-            const terminal =
-                propSettings &&
-                    propSettings.terminal
-                    ? propSettings.terminal
-                    : {};
+            const m = (typeof window.quoteOutput === 'function' && window.quoteOutput().marker)
+                || (typeof window.getQuoteStandard === 'function' ? window.getQuoteStandard('marker') : 'checkbox');
 
-            return terminal.selectionMarker === 'initial'
+            return m === 'initial'
                 ? '____'
                 : '☐';
         };
 
         window.setTerminalSelectionMarker = function (value) {
-            propSettings.terminal.selectionMarker =
-                value === 'initial'
-                    ? 'initial'
-                    : 'checkbox';
-
-            savePropSettings();
+            if (typeof window.quoteOutput === 'function') {
+                window.quoteOutput().marker = value === 'initial' ? 'initial' : 'checkbox';
+            }
 
             if (typeof window.updateProposalTerminal === 'function') {
                 window.updateProposalTerminal();
@@ -18829,47 +18994,18 @@
             // Explicit clipboard Initialization
             window.pureCopyText = "";
 
+            const activeSectionVisibility = typeof window.getProposalSectionVisibility === 'function'
+                ? window.getProposalSectionVisibility()
+                : { customer: true, intro: true, options: true, fees: true, optional: true, protection: true, warranty: true };
+
             window.lastRenderedBlocks.forEach((b, idx) => {
-                const sectionVisibility =
-                    (
-                        propSettings.terminal &&
-                        propSettings.terminal.copySections
-                    ) || {
-                        customer: true,
-                        intro: true,
-                        options: true,
-                        fees: true,
-                        optional: true,
-                        warranty: true
-                    };
-
-                let sectionKey = null;
-
-                if (b.target === 'Customer Information') {
-                    sectionKey = 'customer';
-                } else if (b.target === 'Intro') {
-                    sectionKey = 'intro';
-                } else if (b.target.startsWith('Option')) {
-                    sectionKey = 'options';
-                } else if (b.target === 'Fees') {
-                    sectionKey = 'fees';
-                } else if (b.target === 'Upgrades') {
-                    sectionKey = 'optional';
-                } else if (b.target === 'Protection') {
-                    sectionKey = 'protection';
-                } else if (b.target === 'Boilerplate') {
-                    sectionKey = 'warranty';
-                } else if (b.target === 'Custom Intro') {
-                    sectionKey = 'intro';
-                } else if (b.target === 'Custom Closing') {
-                    sectionKey = 'warranty';
-                } else if (b.target.startsWith('Custom ')) {
-                    sectionKey = 'options';
-                }
+                const sectionKey = typeof window.getProposalBlockSectionKey === 'function'
+                    ? window.getProposalBlockSectionKey(b.target)
+                    : null;
 
                 if (
                     sectionKey &&
-                    sectionVisibility[sectionKey] === false
+                    activeSectionVisibility[sectionKey] === false
                 ) {
                     return;
                 }
@@ -18919,6 +19055,214 @@
             bindTerminalControls(terminal);
             if (typeof lucide !== 'undefined') lucide.createIcons();
             if (typeof applyTerminalSettings === 'function') applyTerminalSettings();
+        };
+
+        // === PROMPTS NO. 100 STAGE 2: QUOTE WORDS SNAPSHOT, SENT DIFF, AND HIDDEN NECESSARY FEE CHECK ===
+        window.LEGACY_QUOTE_WORDS_WARNING = 'This proposal was saved before its words were kept. Prices are the saved ones. Installation choices, hidden sections and own headings can differ from the PDF: compare before you update.';
+
+        window.getProposalBlockSectionKey = function (target) {
+            const t = String(target || '');
+            if (t === 'Customer Information') return 'customer';
+            if (t === 'Intro' || t === 'Custom Intro') return 'intro';
+            if (t.startsWith('Option') || t.startsWith('Custom ')) {
+                if (t === 'Custom Closing') return 'warranty';
+                return 'options';
+            }
+            if (t === 'Fees') return 'fees';
+            if (t === 'Upgrades') return 'optional';
+            if (t === 'Protection') return 'protection';
+            if (t === 'Boilerplate' || t === 'Custom Closing') return 'warranty';
+            return null;
+        };
+
+        window.getProposalSectionVisibility = function () {
+            const std = typeof window.getQuoteStandard === 'function'
+                ? window.getQuoteStandard('sections')
+                : { customer: true, intro: true, options: true, fees: true, optional: true, protection: true, warranty: true };
+            const out = typeof window.quoteOutput === 'function' ? window.quoteOutput() : null;
+            const ovr = (out && out.sections && typeof out.sections === 'object') ? out.sections : {};
+            return Object.assign({}, std, ovr);
+        };
+
+        window.getVisibleNonInjectionProposalBlocks = function () {
+            const vis = window.getProposalSectionVisibility();
+            const list = Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks : [];
+            const out = [];
+            list.forEach(b => {
+                if (!b || b.isInjection) return;
+                const sk = window.getProposalBlockSectionKey(b.target);
+                if (sk && vis[sk] === false) return;
+                out.push({ t: String(b.target || ''), x: String(b.text || '') });
+            });
+            return out;
+        };
+
+        // Item 9 + Point 13(a)(b): Called at Create (29) and Update (31), for both System and Custom proposals.
+        window.attachQuoteWords = function (builderState) {
+            if (!builderState || typeof builderState !== 'object') return builderState;
+            if (!builderState.proposalAppState || typeof builderState.proposalAppState !== 'object') {
+                builderState.proposalAppState = {};
+            }
+            const liveOut = typeof window.quoteOutput === 'function'
+                ? window.quoteOutput()
+                : { v: 1, installation: {}, sections: {}, words: {}, priceOverrides: {} };
+            const isCustom = builderState.proposalAppState.proposalType === 'custom';
+            const vis = window.getProposalSectionVisibility();
+            const fixedKeys = Array.isArray(window.QUOTE_FIXED_WORD_KEYS)
+                ? window.QUOTE_FIXED_WORD_KEYS
+                : ['pt_cust_heading', 'pt_fees_heading', 'pt_enh_heading', 'pt_prot_heading', 'pt_closing'];
+            const words = {};
+            fixedKeys.forEach(ptKey => {
+                words[ptKey] = typeof getTerminalTemplateValue === 'function'
+                    ? String(getTerminalTemplateValue(ptKey) || '')
+                    : '';
+            });
+            const customClosingVal = typeof getTerminalTemplateValue === 'function'
+                ? String(getTerminalTemplateValue('customClosing') || '')
+                : '';
+            if (isCustom || customClosingVal.trim() !== '') {
+                words.customClosing = customClosingVal;
+            }
+            const savedOut = {
+                v: 1,
+                installation: JSON.parse(JSON.stringify(liveOut.installation || {})),
+                sections: JSON.parse(JSON.stringify(vis)),
+                words: words,
+                marker: liveOut.marker || (typeof window.getQuoteStandard === 'function' ? window.getQuoteStandard('marker') : 'checkbox'),
+                placement: liveOut.placement || (typeof window.getQuoteStandard === 'function' ? window.getQuoteStandard('placement') : 'grouped'),
+                ask: liveOut.ask || (typeof window.getQuoteStandard === 'function' ? window.getQuoteStandard('ask') : 'ask'),
+                priceOverrides: JSON.parse(JSON.stringify(liveOut.priceOverrides || {}))
+            };
+            // Point 13(b): preserve future sheet fields site & validDays only when already present
+            if (liveOut.site !== undefined) {
+                savedOut.site = (liveOut.site && typeof liveOut.site === 'object') ? JSON.parse(JSON.stringify(liveOut.site)) : liveOut.site;
+            }
+            if (liveOut.validDays !== undefined) {
+                savedOut.validDays = liveOut.validDays;
+            }
+            builderState.proposalAppState.output = savedOut;
+            builderState.sent = {
+                v: 1,
+                blocks: window.getVisibleNonInjectionProposalBlocks()
+            };
+            return builderState;
+        };
+
+        window.isLegacyQuoteWithoutWords = function (builderState) {
+            if (!builderState || typeof builderState !== 'object') return true;
+            const pas = builderState.proposalAppState;
+            const hasOutput = !!(pas && typeof pas === 'object' && pas.output && typeof pas.output === 'object' && !Array.isArray(pas.output));
+            const hasSent = !!(builderState.sent && typeof builderState.sent === 'object' && Array.isArray(builderState.sent.blocks));
+            // K99 H: 'output' without 'sent' also counts as an old save
+            return !hasOutput || !hasSent;
+        };
+
+        function _friendlyProposalBlockName(target) {
+            const t = String(target || '');
+            if (t === 'Customer Information') return 'Customer Information';
+            if (t === 'Intro' || t === 'Custom Intro') return 'Introduction';
+            if (t === 'Fees') return 'Necessary Installation Fees';
+            if (t === 'Upgrades') return 'Enhancement Options';
+            if (t === 'Protection') return 'Warranty & Protection';
+            if (t === 'Boilerplate' || t === 'Custom Closing') return 'Closing';
+            return t;
+        }
+
+        window.diffLoadedBlocksVsSent = function (sent) {
+            if (!sent || typeof sent !== 'object' || !Array.isArray(sent.blocks)) {
+                return { diffBlocks: [], warning: '' };
+            }
+            const curBlocks = window.getVisibleNonInjectionProposalBlocks();
+            const sentMap = new Map();
+            const curMap = new Map();
+            const order = [];
+            sent.blocks.forEach(b => {
+                if (!b || typeof b.t !== 'string') return;
+                sentMap.set(b.t, String(b.x || ''));
+                if (!order.includes(b.t)) order.push(b.t);
+            });
+            curBlocks.forEach(b => {
+                curMap.set(b.t, String(b.x || ''));
+                if (!order.includes(b.t)) order.push(b.t);
+            });
+            const diffNames = [];
+            order.forEach(t => {
+                if (sentMap.get(t) !== curMap.get(t)) {
+                    const label = _friendlyProposalBlockName(t);
+                    if (!diffNames.includes(label)) diffNames.push(label);
+                }
+            });
+            return {
+                diffBlocks: diffNames,
+                warning: diffNames.length ? ('reads differently from what was sent: ' + diffNames.join(', ')) : ''
+            };
+        };
+
+        // Item 12: detect charged necessary fees (Crane Services or any necessary fee > 0) while the Fees section is hidden
+        window.findHiddenNecessaryFees = function () {
+            const vis = window.getProposalSectionVisibility();
+            if (vis.fees !== false) return [];
+            const isCustom = window.proposalAppState && window.proposalAppState.proposalType === 'custom';
+            if (isCustom) return [];
+            const feeMap = new Map();
+            const addFee = (name, amt) => {
+                const n = String(name || '').trim();
+                const v = Number(amt) || 0;
+                if (!n || !(v > 0)) return;
+                const prev = feeMap.get(n) || 0;
+                if (v > prev) feeMap.set(n, v);
+            };
+            if (Array.isArray(window._lastActiveNecessaryFees)) {
+                window._lastActiveNecessaryFees.forEach(f => addFee(f.name, f.amount));
+            }
+            if (typeof getActiveCraneState === 'function') {
+                const cs = getActiveCraneState();
+                if (cs && cs.active && Number(cs.fee) > 0) addFee('Crane Services', Number(cs.fee));
+            }
+            if (typeof window.priceOption === 'function' && typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) {
+                selectedProposalRows.forEach(rowIdx => {
+                    try {
+                        const sp = (window.systemScratchpads && window.systemScratchpads[rowIdx]) || null;
+                        const priced = window.priceOption(rowIdx, sp);
+                        if (priced && Array.isArray(priced.lines)) {
+                            priced.lines.forEach(ln => {
+                                if (ln && ln.bucket === 'necessary' && Number(ln.amount) > 0) {
+                                    addFee(ln.label || 'Necessary Fee', Number(ln.amount));
+                                }
+                            });
+                        }
+                    } catch (e) { /* keep other checks */ }
+                });
+            }
+            return Array.from(feeMap.entries()).map(([name, amount]) => ({ name, amount }));
+        };
+
+        window.confirmHiddenNecessaryFeesBeforeSend = async function () {
+            const hiddenFees = window.findHiddenNecessaryFees();
+            if (!hiddenFees.length) return true;
+            const parts = hiddenFees.map(f => `${f.name} $${Math.round(f.amount).toLocaleString()}`);
+            const body = hiddenFees.length === 1
+                ? `${parts[0]} is not printed. Send anyway?`
+                : `${parts.join(', ')} are not printed. Send anyway?`;
+            const showFees = () => {
+                if (typeof toggleTerminalSection === 'function') toggleTerminalSection('fees', true);
+                else {
+                    window.quoteOutput().sections.fees = true;
+                    if (typeof updateProposalTerminal === 'function') updateProposalTerminal();
+                }
+                if (typeof applyTerminalSettings === 'function') applyTerminalSettings();
+                if (typeof showToast === 'function') showToast('Necessary Installation Fees section is now shown.');
+            };
+            if (typeof window.showPriceBookConfirmModal === 'function') {
+                return await window.showPriceBookConfirmModal({
+                    title: 'Hidden Necessary Fee',
+                    body: body,
+                    cancelLabel: 'Show it',
+                    confirmLabel: 'Send anyway',
+                    onCancelButton: showFees
+                });
+            }
+            return window.confirm(body);
         };
 
         // the terminal's block controls (Insert Below, Edit Block, Revert, Delete, drag and drop) are handled by ONE set of delegated listeners, bound once per terminal element
@@ -40351,7 +40695,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.53.00',
+                appVersion: 'v10.54.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -40361,7 +40705,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.53.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.54.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -40385,7 +40729,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.53.00',
+                appVersion: 'v10.54.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -40394,7 +40738,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.53.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.54.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41172,7 +41516,10 @@
             siteData: { name: "Standard", isCustom: false },
             refrigerant: { feet: 0, fee: 0 },
             customLines: [],
-            baseSite: "Standard"
+            baseSite: "Standard",
+            output: typeof window.createFreshQuoteOutput === 'function'
+                ? window.createFreshQuoteOutput()
+                : { v: 1, installation: {}, sections: {}, words: {}, priceOverrides: {} }
         };
 
         window.toggleInjectorPrice = function () {
@@ -41840,15 +42187,6 @@
         }
 
         function masterNewQuote() {
-            if (
-                typeof propSettings !== 'undefined' &&
-                propSettings.terminal &&
-                propSettings.terminal.protectionPriceOverrides
-            ) {
-                propSettings.terminal.protectionPriceOverrides = {};
-                if (typeof savePropSettings === 'function') savePropSettings();
-            }
-
             window.proposalAppState = {
                 textOverrides: {},
                 manualTextOverrides: { Upgrades: false, Fees: false },
@@ -41873,7 +42211,10 @@
                     fee: 0
                 },
                 customLines: [],
-                baseSite: 'Standard'
+                baseSite: 'Standard',
+                output: typeof window.createFreshQuoteOutput === 'function'
+                    ? window.createFreshQuoteOutput()
+                    : { v: 1, installation: {}, sections: {}, words: {}, priceOverrides: {} }
             };
 
             selectedProposalRows = [];
@@ -41900,6 +42241,8 @@
             if (badge) badge.innerText = 0;
 
             if (typeof renderProposalItemRoutingSettings === 'function') renderProposalItemRoutingSettings();
+            if (typeof applyTerminalSettings === 'function') applyTerminalSettings();
+            if (typeof lazyRefreshCountBadge === 'function') lazyRefreshCountBadge();
             refreshSiteDependentUI();
             if (typeof window.syncAllCardSelectionUI === 'function') {
                 window.syncAllCardSelectionUI();
@@ -50824,6 +51167,11 @@
                 }
             }
 
+            if (typeof window.confirmHiddenNecessaryFeesBeforeSend === 'function') {
+                const okHiddenFee = await window.confirmHiddenNecessaryFeesBeforeSend();
+                if (!okHiddenFee) return;
+            }
+
             btnEl.disabled = true;
             btnEl.innerHTML = "Creating...";
             btnEl.classList.remove("bg-emerald-700", "hover:bg-emerald-600");
@@ -50847,6 +51195,7 @@
                     builderState.proposalAppState.noHassleVersion = 2;
                 }
                 if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
+                if (typeof window.attachQuoteWords === 'function') window.attachQuoteWords(builderState);
 
                 attemptBuilderState = builderState;
 
@@ -51357,6 +51706,15 @@
                 state.refrigerant = Object.assign({ feet: 0, fee: 0 }, state.refrigerant);
                 state.manualTextOverrides = Object.assign({ Upgrades: false, Fees: false }, state.manualTextOverrides);
                 state.itemRouting = isObj(state.itemRouting) ? state.itemRouting : {};
+                if (isObj(pas) && isObj(pas.output)) {
+                    state.output = typeof window.normalizeQuoteOutput === 'function'
+                        ? window.normalizeQuoteOutput(pas.output)
+                        : JSON.parse(JSON.stringify(pas.output));
+                } else {
+                    state.output = typeof window.createFreshQuoteOutput === 'function'
+                        ? window.createFreshQuoteOutput()
+                        : { v: 1, installation: {}, sections: {}, words: {}, priceOverrides: {} };
+                }
                 // an older proposal has neither key and is left exactly as it was (a System proposal); when present they go through the one Custom sanitizer
                 const customNotes = [];
                 if (Object.prototype.hasOwnProperty.call(state, 'proposalType') || Object.prototype.hasOwnProperty.call(state, 'customProposal')) {
@@ -51440,6 +51798,8 @@
                 if (typeof renderProposalItemRoutingSettings === 'function') renderProposalItemRoutingSettings();
                 const badge = $('cartCounterBadge');
                 if (badge) badge.innerText = selectedProposalRows.length;
+                if (typeof applyTerminalSettings === 'function') applyTerminalSettings();
+                if (typeof lazyRefreshCountBadge === 'function') lazyRefreshCountBadge();
                 if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
                 if (typeof renderGrid === 'function') renderGrid();
             }
@@ -51454,8 +51814,16 @@
                 const legacyInfo = typeof window.inferLegacyQuoteTreatmentsAndRoutes === 'function'
                     ? window.inferLegacyQuoteTreatmentsAndRoutes(bs, true)
                     : null;
+                const isLegacyNoWords = typeof window.isLegacyQuoteWithoutWords === 'function'
+                    ? window.isLegacyQuoteWithoutWords(bs)
+                    : true;
                 const norm = window.normalizeLoadedProposalAppState(bs.proposalAppState);
                 const candidateProposalAppState = norm.state;
+                if (isLegacyNoWords) {
+                    candidateProposalAppState.output = typeof window.createFreshQuoteOutput === 'function'
+                        ? window.createFreshQuoteOutput()
+                        : { v: 1, installation: {}, sections: {}, words: {}, priceOverrides: {} };
+                }
                 const candidateSystemScratchpads = bs.systemScratchpads;
                 const candidateSelectedProposalRows = bs.selectedProposalRows.slice();
                 const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
@@ -51463,7 +51831,6 @@
                 if (idr) idr.apply(candidateSystemScratchpads, candidateSelectedProposalRows);
                 const loadedBuilderState = JSON.parse(JSON.stringify(resp.builderState));
 
-                const hasTerminal = typeof propSettings !== 'undefined' && propSettings && propSettings.terminal;
                 // References, not clones: the previous objects are never mutated while applying.
                 const snapshot = {
                     proposalAppState: window.proposalAppState,
@@ -51471,8 +51838,7 @@
                     selectedProposalRows: selectedProposalRows,
                     retestLoadedProposal: window.retestLoadedProposal,
                     currentBasePrice: currentBasePrice,
-                    currentSystemObj: currentSystemObj,
-                    protectionPriceOverrides: hasTerminal ? propSettings.terminal.protectionPriceOverrides : undefined
+                    currentSystemObj: currentSystemObj
                 };
 
                 try {
@@ -51481,10 +51847,6 @@
                     });
                     currentBasePrice = 0;
                     currentSystemObj = null;
-                    if (hasTerminal) {
-                        propSettings.terminal.protectionPriceOverrides = {};
-                        if (typeof savePropSettings === 'function') savePropSettings();
-                    }
 
                     window.proposalAppState = candidateProposalAppState;
                     if (typeof ensureActiveSiteState === 'function') ensureActiveSiteState();      // older custom condo $ -> manual
@@ -51495,6 +51857,11 @@
                     const noHassleInfo = (window.NoHasslePolicy && typeof window.NoHasslePolicy.analyzeLoadedProposal === 'function')
                         ? window.NoHasslePolicy.analyzeLoadedProposal(resp.builderState)
                         : { changed: false, warnings: [] };
+                    const sentDiffInfo = (!isLegacyNoWords && typeof window.diffLoadedBlocksVsSent === 'function')
+                        ? window.diffLoadedBlocksVsSent(resp.builderState.sent)
+                        : { diffBlocks: [], warning: '' };
+                    const sentDiffWarnings = sentDiffInfo && sentDiffInfo.warning ? [sentDiffInfo.warning] : [];
+                    const legacyWordsWarnings = isLegacyNoWords && window.LEGACY_QUOTE_WORDS_WARNING ? [window.LEGACY_QUOTE_WORDS_WARNING] : [];
                     const files = resp.currentFiles || {};
                     window.retestLoadedProposal = {
                         proposalId: resp.proposalId,
@@ -51509,10 +51876,12 @@
                         legacyPricingUncertain: !!(legacyInfo && legacyInfo.uncertain),
                         legacyNoSnapshot: !!(legacyInfo && legacyInfo.noSnapshot),
                         legacyNoHassle: !!(noHassleInfo && noHassleInfo.changed),
+                        legacyNoOutputOrSent: isLegacyNoWords,
+                        sentDiffWarnings: sentDiffWarnings,
                         savedOptionTotals: (legacyInfo && legacyInfo.savedOptionTotals) || {}
                     };
                     window.updateLoadedProposalIndicator();
-                    return { ok: true, warnings: check.warnings.concat(norm.warnings, (legacyInfo && legacyInfo.warnings) || [], (noHassleInfo && noHassleInfo.warnings) || []) };
+                    return { ok: true, warnings: check.warnings.concat(norm.warnings, (legacyInfo && legacyInfo.warnings) || [], (noHassleInfo && noHassleInfo.warnings) || [], legacyWordsWarnings, sentDiffWarnings) };
                 } catch (err) {
                     console.error('Managed proposal Load failed; restoring previous proposal.', err);
                     window.proposalAppState = snapshot.proposalAppState;
@@ -51523,10 +51892,6 @@
                     currentSystemObj = snapshot.currentSystemObj;
                     let restoreNote = '';
                     try {
-                        if (hasTerminal) {
-                            propSettings.terminal.protectionPriceOverrides = snapshot.protectionPriceOverrides;
-                            if (typeof savePropSettings === 'function') savePropSettings();
-                        }
                         redrawBuilder();
                         window.updateLoadedProposalIndicator();
                     } catch (restoreErr) {
@@ -51623,8 +51988,10 @@
                     ? window.normalizeLoadedProposalAppState(bs.proposalAppState).warnings : [];
                 const noHassleWarnings = (validation.ok && !cpSum && window.NoHasslePolicy && typeof window.NoHasslePolicy.analyzeLoadedProposal === 'function')
                     ? (window.NoHasslePolicy.analyzeLoadedProposal(bs).warnings || []) : [];
+                const legacyWordsWarnings = (validation.ok && typeof window.isLegacyQuoteWithoutWords === 'function' && window.isLegacyQuoteWithoutWords(bs) && window.LEGACY_QUOTE_WORDS_WARNING)
+                    ? [window.LEGACY_QUOTE_WORDS_WARNING] : [];
                 if (validation.errors.length) box.appendChild(noticeList(validation.errors, 'text-rose-400', 'Load blocked'));
-                const warnings = [].concat(Array.isArray(json.warnings) ? json.warnings : [], validation.warnings, normWarnings, noHassleWarnings)
+                const warnings = [].concat(Array.isArray(json.warnings) ? json.warnings : [], validation.warnings, normWarnings, noHassleWarnings, legacyWordsWarnings)
                     .map(String);
                 if (warnings.length) box.appendChild(noticeList(warnings, 'text-amber-300', 'Warnings'));
 
@@ -51798,12 +52165,16 @@
                     return;
                 }
                 const lp = window.retestLoadedProposal;
-                const statusText = `Loaded ${lp.baseName} · Rev ${lp.currentRevision}`;
+                const diffSuffix = (lp && Array.isArray(lp.sentDiffWarnings) && lp.sentDiffWarnings.length)
+                    ? (' · ' + lp.sentDiffWarnings.join(' · '))
+                    : '';
+                const statusText = `Loaded ${lp.baseName} · Rev ${lp.currentRevision}${diffSuffix}`;
                 window.closeManagedProposalLoad();
                 showProposalExportStatus(statusText, false);
                 showLoadedLinks(lp.currentFiles, statusText);
                 if (typeof showToast === 'function') {
-                    showToast(typeof window.customProposalSummary === 'function' && window.customProposalSummary(resp.builderState) ? 'Loaded ' + lp.baseName + ' (custom proposal, typed prices).' : typeof window.pricingLoadedToast === 'function' ? window.pricingLoadedToast(lp.baseName, resp.builderState) : 'Loaded ' + lp.baseName + ' (re-priced from the current catalog).');
+                    const baseToast = typeof window.customProposalSummary === 'function' && window.customProposalSummary(resp.builderState) ? 'Loaded ' + lp.baseName + ' (custom proposal, typed prices).' : typeof window.pricingLoadedToast === 'function' ? window.pricingLoadedToast(lp.baseName, resp.builderState) : 'Loaded ' + lp.baseName + ' (re-priced from the current catalog).';
+                    showToast(diffSuffix ? (baseToast + ' ' + lp.sentDiffWarnings.join(' ')) : baseToast);
                 }
                 if (result.warnings.length) console.warn('Managed proposal Load warnings:', result.warnings);
             }
@@ -51887,6 +52258,9 @@
                 const legacyNoHassleWarn = (lp && lp.legacyNoHassle && window.NoHasslePolicy)
                     ? window.NoHasslePolicy.LEGACY_CHANGED_NOTE
                     : null;
+                const legacyWordsWarn = (lp && lp.legacyNoOutputOrSent)
+                    ? (window.LEGACY_QUOTE_WORDS_WARNING || 'This proposal was saved before its words were kept. Prices are the saved ones. Installation choices, hidden sections and own headings can differ from the PDF: compare before you update.')
+                    : null;
                 const bookSt = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', isPreview: false };
                 const isPrev = !!bookSt.isPreview;
                 const typeWarning = byId('mpu-type-warning');
@@ -51895,6 +52269,7 @@
                     if (typeChange) msgs.push(window.managedProposalTypeChangeText(typeChange));
                     if (legacyTotalWarn) msgs.push(legacyTotalWarn);
                     if (legacyNoHassleWarn) msgs.push(legacyNoHassleWarn);
+                    if (legacyWordsWarn) msgs.push(legacyWordsWarn);
                     if (isPrev) {
                         const bLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(bookSt.activeBook) : 'New Book';
                         const tpl = typeof window.getAppWording === 'function'
@@ -51905,8 +52280,8 @@
                     typeWarning.textContent = msgs.join(' ');
                     typeWarning.classList.toggle('hidden', !msgs.length);
                 }
-                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : ((typeChange || legacyTotalWarn || legacyNoHassleWarn) ? 'Continue Update' : 'Save New Revision');
-                modal.setAttribute('data-type-change', (typeChange || legacyTotalWarn || legacyNoHassleWarn || isPrev) ? '1' : '0');
+                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : ((typeChange || legacyTotalWarn || legacyNoHassleWarn || legacyWordsWarn) ? 'Continue Update' : 'Save New Revision');
+                modal.setAttribute('data-type-change', (typeChange || legacyTotalWarn || legacyNoHassleWarn || legacyWordsWarn || isPrev) ? '1' : '0');
                 modal.setAttribute('data-total-change-warning', legacyTotalWarn ? '1' : '0');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
@@ -51936,6 +52311,10 @@
                     if (typeof showToast === 'function') showToast(missMsg);
                     return;
                 }
+                if (typeof window.confirmHiddenNecessaryFeesBeforeSend === 'function') {
+                    const okHiddenFee = await window.confirmHiddenNecessaryFeesBeforeSend();
+                    if (!okHiddenFee) return;
+                }
                 let builderState;
                 try {
                     builderState = JSON.parse(JSON.stringify({
@@ -51948,6 +52327,7 @@
                         builderState.proposalAppState.noHassleVersion = 2;
                     }
                     if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
+                    if (typeof window.attachQuoteWords === 'function') window.attachQuoteWords(builderState);
                 } catch (err) {
                     setStatus('Could not capture Builder State: ' + err.message, true);
                     return;
@@ -51997,6 +52377,8 @@
                     lp.legacyPricingUncertain = false;
                     lp.legacyNoSnapshot = false;
                     lp.legacyNoHassle = false;
+                    lp.legacyNoOutputOrSent = false;
+                    lp.sentDiffWarnings = [];
                     window.updateLoadedProposalIndicator();
                     const message = 'Updated ' + lp.baseName + ' · Rev ' + lp.currentRevision;
                     showProposalExportStatus(message, false);
@@ -52048,7 +52430,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.53.00';
+            const APP_VERSION = 'v10.54.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -52176,10 +52558,42 @@
                 if (typeof window.hydrateJobDataForm === 'function') window.hydrateJobDataForm();
                 const badge = $('cartCounterBadge');
                 if (badge) badge.innerText = currentRows().length;
+                if (typeof applyTerminalSettings === 'function') applyTerminalSettings();
+                if (typeof lazyRefreshCountBadge === 'function') lazyRefreshCountBadge();
                 if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
                 if (typeof renderGrid === 'function') renderGrid();
                 if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
                 if (typeof window.updateJobDataFromForm === 'function') window.updateJobDataFromForm();   // customer block + proposal output, exactly as typing would
+            }
+            // Item 11 (K99 D1): On first opening after update, an open unfinished draft takes over legacy device choices once,
+            // then those quote-level keys are deleted permanently from the device.
+            function consumeLegacyDeviceQuoteChoices(draftOrNull) {
+                const legacy = window._LEGACY_DEVICE_QUOTE_CHOICES;
+                if (!legacy) return;
+                if (
+                    draftOrNull &&
+                    isObj(draftOrNull.proposalAppState) &&
+                    !isObj(draftOrNull.proposalAppState.output) &&
+                    legacy.hasNonDefault
+                ) {
+                    const seed = {
+                        v: 1,
+                        installation: legacy.installation || {},
+                        sections: legacy.sections || {},
+                        words: {},
+                        priceOverrides: legacy.priceOverrides || {}
+                    };
+                    if (legacy.marker) seed.marker = legacy.marker;
+                    if (legacy.placement) seed.placement = legacy.placement;
+                    if (legacy.ask) seed.ask = legacy.ask;
+                    draftOrNull.proposalAppState.output = typeof window.normalizeQuoteOutput === 'function'
+                        ? window.normalizeQuoteOutput(seed)
+                        : seed;
+                }
+                window._LEGACY_DEVICE_QUOTE_CHOICES = null;
+                if (legacy.hadLegacyKeys && typeof savePropSettings === 'function') {
+                    try { savePropSettings(); } catch (e) { /* ignore storage errors */ }
+                }
             }
             function reject(why, errors) {
                 st.restore = { status: 'rejected', rows: 0, warnings: [], errors: errors || [why], derivedFrom: null };
@@ -52210,12 +52624,13 @@
             function arm() { st.armed = true; saveNow('arm'); }
             function doRestore() {
                 const raw = lsGet(DRAFT_KEY);
-                if (raw === null) { st.restore = { status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null }; arm(); return st.restore; }
+                if (raw === null) { consumeLegacyDeviceQuoteChoices(null); st.restore = { status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null }; arm(); return st.restore; }
                 st.stored = true;
                 let d = null;
-                try { d = JSON.parse(raw); } catch (e) { reject('the saved draft is unreadable', ['Unreadable JSON.']); arm(); return st.restore; }
+                try { d = JSON.parse(raw); } catch (e) { consumeLegacyDeviceQuoteChoices(null); reject('the saved draft is unreadable', ['Unreadable JSON.']); arm(); return st.restore; }
                 const v = validateDraft(d);
-                if (!v.ok) { reject('it no longer matches the equipment catalog or is invalid', v.errors); arm(); return st.restore; }
+                if (!v.ok) { consumeLegacyDeviceQuoteChoices(null); reject('it no longer matches the equipment catalog or is invalid', v.errors); arm(); return st.restore; }
+                consumeLegacyDeviceQuoteChoices(d);
                 const res = applyDraft(d, v);
                 if (!res.ok) { reject('applying it failed', [res.error]); arm(); return st.restore; }
                 st.carried = d.derivedFrom || null;
@@ -52230,7 +52645,7 @@
                 return st.restore;
             }
             function restoreWhenReady() {
-                if (lsGet(DRAFT_KEY) === null) { st.restore = { status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null }; arm(); return; }
+                if (lsGet(DRAFT_KEY) === null) { consumeLegacyDeviceQuoteChoices(null); st.restore = { status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null }; arm(); return; }
                 const tick = () => {
                     if (catalogOk()) { doRestore(); return; }
                     st.waitedMs += st.waitedMs < 30000 ? 200 : 2000;
@@ -52358,7 +52773,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.53.00';
+            const APP_VERSION = 'v10.54.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -54694,7 +55109,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.53.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.54.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -55363,7 +55778,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.53.00',
+                version: 'v10.54.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -55440,7 +55855,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.53.00';
+            const APP_VERSION = 'v10.54.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
