@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.52.01 · 2026-12-27 11:26 | Prompts no. 96: Area List (Cards Only) -->
+<!-- Changeout Lookup v10.53.00 · 2026-12-27 12:33 | Prompts no. 100 Stage 1: No-Hassle Promise (Per-Option, Sheet-Driven) -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.52.01</title>
+    <title>Changeout Lookup v10.53.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.52.01</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.53.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.52.01</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.53.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -8524,6 +8524,10 @@
                 return it;
             });
             if (typeof window.clearCoastalTwinCache === 'function') window.clearCoastalTwinCache();
+            window.HVAC_NO_HASSLE_WARNINGS = [];
+            if (window.NoHasslePolicy && typeof window.NoHasslePolicy.refreshOwnerNotes === 'function') {
+                window.NoHasslePolicy.refreshOwnerNotes();
+            }
             window.HVAC_ENHANCEMENTS = Array.isArray(result.enhancements) ? result.enhancements : [];
             window.HVAC_PRICE_LIST_LOADED = true;
             FURNACE_LISTING_AHRIS = null;
@@ -11571,7 +11575,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.52.01',
+                appVersion: 'v10.53.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11765,7 +11769,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.52.01_${stamp}.json`;
+                `platts_config_v10.53.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18253,7 +18257,15 @@
                 if (window.proposalAppState.textOverrides && window.proposalAppState.textOverrides[optKey]) optText = window.proposalAppState.textOverrides[optKey];
                 window.proposalBlocks.push({ target: optKey, text: optText + ` Investment: $${systemSubtotal.toLocaleString()}` });
 
-
+                if (window.NoHasslePolicy && typeof window.NoHasslePolicy.resolveForSystem === 'function') {
+                    const nh = window.NoHasslePolicy.resolveForSystem(item);
+                    if (nh && nh.line) {
+                        window.proposalBlocks.push({
+                            target: `Option ${index + 1} No-Hassle`,
+                            text: `    ■ ${nh.line}`
+                        });
+                    }
+                }
 
                 if (uniqueIncludedScopeItems.length > 0) {
                     window.proposalBlocks.push({
@@ -18466,6 +18478,263 @@
             }
         };
 
+        // Prompts no. 100 Stage 1 (Ideas I-202): Model-family No-Hassle promise, controlled by App_Wording with safe start values
+        window.NoHasslePolicy = (function () {
+            const FAMILY_DEFAULTS = Object.freeze({
+                C5A8T: '10 years', C5A1V: '10 years', C5H8T: '10 years', C5H0V: '10 years', C5H3V: '10 years',
+                FTMA5: '10 years', FCMA5: '10 years', G80CTL: '10 years',
+                C5A6S: '5 years', C5H6S: '5 years', D5CUHA: '5 years', D5FUHA: '5 years', FHMA5: '5 years', F5MA5: '5 years',
+                N80MSN: 'none', EVD5X: 'none'
+            });
+            const TEXT_DEFAULTS = Object.freeze({
+                air_handler: 'Your Comfortmaker Mainline System also comes with a No-Hassle unit swap that covers the condenser for {outdoor} and the air handler for {indoor}.',
+                furnace: 'Your Comfortmaker Mainline System also comes with a No-Hassle unit swap that covers the condenser for {outdoor} and the furnace for {indoor}.',
+                outdoor: 'Your Comfortmaker Mainline System also comes with a No-Hassle unit swap that covers the condenser for {outdoor}.'
+            });
+            const LEGACY_CHANGED_NOTE = "The No-Hassle line now shows the maker's years for each option. It read differently when this was sent.";
+            const EDITED_CLOSING_NOTE = 'Your edited closing text still mentions No-Hassle, and each Mainline option now has its own No-Hassle line. Check the closing text so the promise does not stand there twice.';
+
+            function isMainLineSystem(item) {
+                if (!item || typeof item !== 'object') return false;
+                const brand = String(item.brand || '').trim().toUpperCase();
+                const series = String(item.seriesTier || '').trim().toUpperCase();
+                return brand === 'COMFORTMAKER' && (series === 'MAIN LINE' || series === 'MAINLINE');
+            }
+
+            function parseSwapYears(raw) {
+                if (typeof raw !== 'string') return null;
+                const s = raw.trim().toLowerCase();
+                if (!s) return null;
+                if (s === 'none') return 'none';
+                const m = /^(\d{1,2})(?:\s+years?)?$/.exec(s);
+                if (!m) return null;
+                const n = parseInt(m[1], 10);
+                if (!Number.isFinite(n) || n < 1 || n > 99) return null;
+                return n === 1 ? '1 year' : (n + ' years');
+            }
+
+            function readSheetConfig() {
+                const families = Object.assign({}, FAMILY_DEFAULTS);
+                const texts = Object.assign({}, TEXT_DEFAULTS);
+                const warnings = [];
+                const src = (window.HVAC_WORDING && typeof window.HVAC_WORDING === 'object') ? window.HVAC_WORDING : {};
+
+                Object.keys(src).forEach(k => {
+                    if (!k.startsWith('swap_')) return;
+                    const rawVal = src[k];
+                    if (rawVal === null || rawVal === undefined || String(rawVal).trim() === '') return;
+                    if (k === 'swap_text_air_handler') {
+                        const s = String(rawVal).trim();
+                        if (s.includes('{outdoor}') && s.includes('{indoor}')) texts.air_handler = s;
+                        else warnings.push('App_Wording (swap_text_air_handler): must include {outdoor} and {indoor} — using built-in words');
+                        return;
+                    }
+                    if (k === 'swap_text_furnace') {
+                        const s = String(rawVal).trim();
+                        if (s.includes('{outdoor}') && s.includes('{indoor}')) texts.furnace = s;
+                        else warnings.push('App_Wording (swap_text_furnace): must include {outdoor} and {indoor} — using built-in words');
+                        return;
+                    }
+                    if (k === 'swap_text_outdoor') {
+                        const s = String(rawVal).trim();
+                        if (s.includes('{outdoor}')) texts.outdoor = s;
+                        else warnings.push('App_Wording (swap_text_outdoor): must include {outdoor} — using built-in words');
+                        return;
+                    }
+                    const fam = k.slice(5).trim().toUpperCase();
+                    if (!fam) return;
+                    const parsed = parseSwapYears(String(rawVal));
+                    if (parsed) {
+                        families[fam] = parsed;
+                    } else {
+                        warnings.push(`App_Wording (${k}): invalid years value — using built-in setting`);
+                    }
+                });
+
+                const sortedFamilies = Object.keys(families).sort((a, b) => b.length - a.length);
+                return { families, sortedFamilies, texts, warnings };
+            }
+
+            function lookupFamily(model, cfg) {
+                const m = String(model || '').trim().toUpperCase();
+                if (!m) return { found: false, family: '', value: '' };
+                for (let i = 0; i < cfg.sortedFamilies.length; i++) {
+                    const fam = cfg.sortedFamilies[i];
+                    if (m.startsWith(fam)) {
+                        return { found: true, family: fam, value: cfg.families[fam] };
+                    }
+                }
+                return { found: false, family: '', value: '' };
+            }
+
+            function getModelsForSystem(item) {
+                const pbId = item && item.sourceRow ? String(item.sourceRow).trim() : '';
+                const ex = (pbId && window.HVAC_EXTRA_FIELDS_BY_ID && window.HVAC_EXTRA_FIELDS_BY_ID[pbId]) || {};
+                const outdoorModel = String(ex.outdoorModel || (item && item.outdoorModel) || '').trim();
+                const in1 = String(ex.indoorModel || (item && item.indoorModel) || '').trim();
+                const in2 = String(ex.indoor2Model || (item && item.indoor2Model) || '').trim();
+                const indoorModels = [in1, in2].filter(Boolean);
+                return { outdoorModel, indoorModels };
+            }
+
+            function resolveForSystem(item, cfgOpt) {
+                if (!isMainLineSystem(item)) {
+                    return { qualifies: false, line: '', missingModels: [], usedFallback: false };
+                }
+                const cfg = cfgOpt || readSheetConfig();
+                const { outdoorModel, indoorModels } = getModelsForSystem(item);
+
+                // Rule 5: No model at all (role or old save) -> stage & style fallback (identical across logins)
+                if (!outdoorModel && indoorModels.length === 0) {
+                    const stage = String(item.mechanicalStage || '').trim().toUpperCase();
+                    const style = String(item.applicationStyle || item.unitStyle || '').trim().toUpperCase();
+                    const eq = String(item.systemType || item.equipment || '').trim().toUpperCase();
+                    const isGasFurnace = eq.includes('FURNACE') || eq.includes('GAS');
+                    const isCrossover = style.includes('CROSSOVER');
+                    const isSingle = stage.includes('SINGLE') || stage === '1 STAGE' || stage === '1-STAGE';
+                    const yrs = (isSingle || isCrossover) ? '5 years' : '10 years';
+                    if (isGasFurnace) {
+                        return {
+                            qualifies: true,
+                            line: cfg.texts.outdoor.replace(/\{outdoor\}/g, yrs),
+                            missingModels: [],
+                            usedFallback: true
+                        };
+                    }
+                    return {
+                        qualifies: true,
+                        line: cfg.texts.air_handler.replace(/\{outdoor\}/g, yrs).replace(/\{indoor\}/g, yrs),
+                        missingModels: [],
+                        usedFallback: true
+                    };
+                }
+
+                // Models exist -> NEVER GUESS unknown families!
+                const missingModels = [];
+                let odHit = { found: false, value: '' };
+                if (outdoorModel) {
+                    odHit = lookupFamily(outdoorModel, cfg);
+                    if (!odHit.found) missingModels.push(outdoorModel);
+                } else {
+                    missingModels.push(String(item.sourceRow || 'Mainline system') + ' (missing outdoor model)');
+                }
+
+                let coveredIndoor = null;
+                let anyFurnaceModel = false;
+                indoorModels.forEach(im => {
+                    const imU = im.toUpperCase();
+                    const isFurn = imU.startsWith('G80') || imU.startsWith('N80');
+                    if (isFurn) anyFurnaceModel = true;
+                    const hit = lookupFamily(im, cfg);
+                    if (!hit.found) {
+                        missingModels.push(im);
+                    } else if (hit.value !== 'none') {
+                        coveredIndoor = { value: hit.value, isFurnace: isFurn };
+                    }
+                });
+
+                if (missingModels.length > 0) {
+                    return { qualifies: true, line: '', missingModels, usedFallback: false };
+                }
+                if (!odHit.found || odHit.value === 'none') {
+                    return { qualifies: true, line: '', missingModels: [], usedFallback: false };
+                }
+                if (coveredIndoor) {
+                    const tpl = (coveredIndoor.isFurnace || anyFurnaceModel) ? cfg.texts.furnace : cfg.texts.air_handler;
+                    return {
+                        qualifies: true,
+                        line: tpl.replace(/\{outdoor\}/g, odHit.value).replace(/\{indoor\}/g, coveredIndoor.value),
+                        missingModels: [],
+                        usedFallback: false
+                    };
+                }
+                return {
+                    qualifies: true,
+                    line: cfg.texts.outdoor.replace(/\{outdoor\}/g, odHit.value),
+                    missingModels: [],
+                    usedFallback: false
+                };
+            }
+
+            function refreshOwnerNotes() {
+                const isOwner = !!(window.CHANGEOUT_USER && window.CHANGEOUT_USER.role === 'Owner');
+                if (!isOwner) {
+                    window.HVAC_NO_HASSLE_WARNINGS = [];
+                    return [];
+                }
+                const cfg = readSheetConfig();
+                const out = cfg.warnings.slice();
+                const seenMissing = new Set();
+                if (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) {
+                    HVAC_DATABASE.forEach(item => {
+                        const res = resolveForSystem(item, cfg);
+                        if (res.missingModels && res.missingModels.length) {
+                            res.missingModels.forEach(m => {
+                                if (!seenMissing.has(m)) {
+                                    seenMissing.add(m);
+                                    out.push('No-Hassle years missing for model ' + m);
+                                }
+                            });
+                        }
+                    });
+                }
+                window.HVAC_NO_HASSLE_WARNINGS = out;
+                return out;
+            }
+
+            function proposalHasMainLine(bs) {
+                if (!bs || typeof bs !== 'object') return false;
+                const rows = Array.isArray(bs.selectedProposalRows) ? bs.selectedProposalRows : [];
+                const sps = (bs.systemScratchpads && typeof bs.systemScratchpads === 'object') ? bs.systemScratchpads : {};
+                let movedTo = {};
+                try {
+                    const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
+                    if (idr && Array.isArray(idr.moves)) idr.moves.forEach(mv => { movedTo[mv.key] = mv.to; });
+                } catch (e) { }
+                for (let i = 0; i < rows.length; i++) {
+                    const rawId = rows[i];
+                    const sp = sps[rawId] || sps[String(rawId)] || null;
+                    const idx = Object.prototype.hasOwnProperty.call(movedTo, String(rawId))
+                        ? movedTo[String(rawId)]
+                        : (sp && typeof sp.absoluteIndex === 'number' ? sp.absoluteIndex : rawId);
+                    const item = (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE[idx] : null;
+                    if (item && isMainLineSystem(item)) return true;
+                }
+                const snapOpts = bs.pricingSnapshot && Array.isArray(bs.pricingSnapshot.options) ? bs.pricingSnapshot.options : [];
+                for (let i = 0; i < snapOpts.length; i++) {
+                    if (isMainLineSystem(snapOpts[i])) return true;
+                }
+                return false;
+            }
+
+            function analyzeLoadedProposal(bs) {
+                const pas = (bs && bs.proposalAppState && typeof bs.proposalAppState === 'object') ? bs.proposalAppState : {};
+                const isCustom = typeof window.normalizeProposalType === 'function' && window.normalizeProposalType(pas.proposalType) === 'custom';
+                if (isCustom) return { changed: false, warnings: [], editedClosingMentionsNoHassle: false };
+                const alreadyNew = Number(pas.noHassleVersion) >= 2;
+                if (alreadyNew) return { changed: false, warnings: [], editedClosingMentionsNoHassle: false };
+                if (!proposalHasMainLine(bs)) return { changed: false, warnings: [], editedClosingMentionsNoHassle: false };
+                const warnings = [LEGACY_CHANGED_NOTE];
+                const bpEdit = pas.textOverrides && typeof pas.textOverrides.Boilerplate === 'string' ? pas.textOverrides.Boilerplate : '';
+                const editedClosingMentionsNoHassle = !!(bpEdit && /no-hassle/i.test(bpEdit));
+                if (editedClosingMentionsNoHassle) warnings.push(EDITED_CLOSING_NOTE);
+                return { changed: true, warnings, editedClosingMentionsNoHassle };
+            }
+
+            return {
+                FAMILY_DEFAULTS,
+                TEXT_DEFAULTS,
+                LEGACY_CHANGED_NOTE,
+                EDITED_CLOSING_NOTE,
+                isMainLineSystem,
+                parseSwapYears,
+                readSheetConfig,
+                resolveForSystem,
+                refreshOwnerNotes,
+                analyzeLoadedProposal
+            };
+        })();
+
         window.updateProposalTerminal = function () {
             const selectionMarker = window.getProposalSelectionMarker();
 
@@ -18495,20 +18764,6 @@
                 bpText = window.proposalAppState.textOverrides['Boilerplate'];
             } else {
                 let bpLines = [];
-                const hasMainLineSingle = selectedProposalRows.some(i => {
-                    const absIdx = window.systemScratchpads[i] ? window.systemScratchpads[i].absoluteIndex : i;
-                    const r = HVAC_DATABASE[absIdx];
-                    return r && String(r.brand || '').toUpperCase() === 'COMFORTMAKER' && String(r.seriesTier || '').toUpperCase() === 'MAIN LINE' && String(r.mechanicalStage || '').toUpperCase() === 'SINGLE STAGE';
-                });
-                const hasMainLineMulti = selectedProposalRows.some(i => {
-                    const absIdx = window.systemScratchpads[i] ? window.systemScratchpads[i].absoluteIndex : i;
-                    const r = HVAC_DATABASE[absIdx];
-                    return r && String(r.brand || '').toUpperCase() === 'COMFORTMAKER' && String(r.seriesTier || '').toUpperCase() === 'MAIN LINE' && String(r.mechanicalStage || '').toUpperCase() !== 'SINGLE STAGE';
-                });
-
-                if (hasMainLineSingle) bpLines.push("■ Your Comfortmaker Mainline System also comes with a No-Hassle unit swap that covers the condenser for 5 years and the air handler for 5 years.");
-                else if (hasMainLineMulti) bpLines.push("■ Your Comfortmaker Mainline System also comes with a No-Hassle unit swap that covers the condenser for 10 years and the air handler for 5 years.");
-
                 const warrantyClosing =
                     typeof getTerminalTemplateValue === 'function'
                         ? getTerminalTemplateValue('warrantyClosing')
@@ -18530,6 +18785,14 @@
                 // 1. Splice new blocks into memory so they never hit 999
                 window.lastRenderedBlocks.forEach(b => {
                     if (!window.proposalAppState.blockOrder.includes(b.target)) {
+                        const nhMatch = /^Option (\d+) No-Hassle$/.exec(b.target);
+                        if (nhMatch) {
+                            const parentIdx = window.proposalAppState.blockOrder.indexOf('Option ' + nhMatch[1]);
+                            if (parentIdx !== -1) {
+                                window.proposalAppState.blockOrder.splice(parentIdx + 1, 0, b.target);
+                                return;
+                            }
+                        }
                         if (b.target.startsWith('Option')) {
                             // Find the last known Option and splice this new one right after it
                             let lastOptIdx = -1;
@@ -28921,8 +29184,11 @@
             const bfWarns = (isOwner && !window._BOX_FIELDS_WARNINGS_DISMISSED && Array.isArray(window.HVAC_BOX_FIELDS_WARNINGS))
                 ? window.HVAC_BOX_FIELDS_WARNINGS
                 : [];
-            const wWarns = (isOwner && !window._WORDING_WARNINGS_DISMISSED && Array.isArray(window.HVAC_WORDING_WARNINGS))
-                ? window.HVAC_WORDING_WARNINGS
+            const wWarns = (isOwner && !window._WORDING_WARNINGS_DISMISSED)
+                ? [].concat(
+                    Array.isArray(window.HVAC_WORDING_WARNINGS) ? window.HVAC_WORDING_WARNINGS : [],
+                    Array.isArray(window.HVAC_NO_HASSLE_WARNINGS) ? window.HVAC_NO_HASSLE_WARNINGS : []
+                )
                 : [];
             const cWarns = (isOwner && !window._COLORS_WARNINGS_DISMISSED && Array.isArray(window.HVAC_COLORS_WARNINGS))
                 ? window.HVAC_COLORS_WARNINGS
@@ -40085,7 +40351,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.52.01',
+                appVersion: 'v10.53.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -40095,7 +40361,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.52.01.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.53.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -40119,7 +40385,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.52.01',
+                appVersion: 'v10.53.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -40128,7 +40394,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.52.01.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.53.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -50577,6 +50843,9 @@
                             : []
                 }));
 
+                if (builderState.proposalAppState && typeof builderState.proposalAppState === 'object') {
+                    builderState.proposalAppState.noHassleVersion = 2;
+                }
                 if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
 
                 attemptBuilderState = builderState;
@@ -51223,6 +51492,9 @@
                     selectedProposalRows = candidateSelectedProposalRows;
                     redrawBuilder();
 
+                    const noHassleInfo = (window.NoHasslePolicy && typeof window.NoHasslePolicy.analyzeLoadedProposal === 'function')
+                        ? window.NoHasslePolicy.analyzeLoadedProposal(resp.builderState)
+                        : { changed: false, warnings: [] };
                     const files = resp.currentFiles || {};
                     window.retestLoadedProposal = {
                         proposalId: resp.proposalId,
@@ -51236,10 +51508,11 @@
                         loadedBuilderState: loadedBuilderState,
                         legacyPricingUncertain: !!(legacyInfo && legacyInfo.uncertain),
                         legacyNoSnapshot: !!(legacyInfo && legacyInfo.noSnapshot),
+                        legacyNoHassle: !!(noHassleInfo && noHassleInfo.changed),
                         savedOptionTotals: (legacyInfo && legacyInfo.savedOptionTotals) || {}
                     };
                     window.updateLoadedProposalIndicator();
-                    return { ok: true, warnings: check.warnings.concat(norm.warnings, (legacyInfo && legacyInfo.warnings) || []) };
+                    return { ok: true, warnings: check.warnings.concat(norm.warnings, (legacyInfo && legacyInfo.warnings) || [], (noHassleInfo && noHassleInfo.warnings) || []) };
                 } catch (err) {
                     console.error('Managed proposal Load failed; restoring previous proposal.', err);
                     window.proposalAppState = snapshot.proposalAppState;
@@ -51348,8 +51621,10 @@
                 }
                 const normWarnings = validation.ok
                     ? window.normalizeLoadedProposalAppState(bs.proposalAppState).warnings : [];
+                const noHassleWarnings = (validation.ok && !cpSum && window.NoHasslePolicy && typeof window.NoHasslePolicy.analyzeLoadedProposal === 'function')
+                    ? (window.NoHasslePolicy.analyzeLoadedProposal(bs).warnings || []) : [];
                 if (validation.errors.length) box.appendChild(noticeList(validation.errors, 'text-rose-400', 'Load blocked'));
-                const warnings = [].concat(Array.isArray(json.warnings) ? json.warnings : [], validation.warnings, normWarnings)
+                const warnings = [].concat(Array.isArray(json.warnings) ? json.warnings : [], validation.warnings, normWarnings, noHassleWarnings)
                     .map(String);
                 if (warnings.length) box.appendChild(noticeList(warnings, 'text-amber-300', 'Warnings'));
 
@@ -51609,6 +51884,9 @@
                 // the proposal type changed since this proposal was loaded / last saved: say so and ask for an explicit "Continue Update"
                 const typeChange = typeof window.managedProposalTypeChange === 'function' ? window.managedProposalTypeChange() : null;
                 const legacyTotalWarn = typeof window.managedProposalLegacyTotalWarning === 'function' ? window.managedProposalLegacyTotalWarning(lp) : null;
+                const legacyNoHassleWarn = (lp && lp.legacyNoHassle && window.NoHasslePolicy)
+                    ? window.NoHasslePolicy.LEGACY_CHANGED_NOTE
+                    : null;
                 const bookSt = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', isPreview: false };
                 const isPrev = !!bookSt.isPreview;
                 const typeWarning = byId('mpu-type-warning');
@@ -51616,6 +51894,7 @@
                     const msgs = [];
                     if (typeChange) msgs.push(window.managedProposalTypeChangeText(typeChange));
                     if (legacyTotalWarn) msgs.push(legacyTotalWarn);
+                    if (legacyNoHassleWarn) msgs.push(legacyNoHassleWarn);
                     if (isPrev) {
                         const bLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(bookSt.activeBook) : 'New Book';
                         const tpl = typeof window.getAppWording === 'function'
@@ -51626,8 +51905,8 @@
                     typeWarning.textContent = msgs.join(' ');
                     typeWarning.classList.toggle('hidden', !msgs.length);
                 }
-                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : ((typeChange || legacyTotalWarn) ? 'Continue Update' : 'Save New Revision');
-                modal.setAttribute('data-type-change', (typeChange || legacyTotalWarn || isPrev) ? '1' : '0');
+                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : ((typeChange || legacyTotalWarn || legacyNoHassleWarn) ? 'Continue Update' : 'Save New Revision');
+                modal.setAttribute('data-type-change', (typeChange || legacyTotalWarn || legacyNoHassleWarn || isPrev) ? '1' : '0');
                 modal.setAttribute('data-total-change-warning', legacyTotalWarn ? '1' : '0');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
@@ -51665,6 +51944,9 @@
                         selectedProposalRows: typeof selectedProposalRows !== 'undefined' &&
                             Array.isArray(selectedProposalRows) ? selectedProposalRows : []
                     }));
+                    if (builderState.proposalAppState && typeof builderState.proposalAppState === 'object') {
+                        builderState.proposalAppState.noHassleVersion = 2;
+                    }
                     if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
                 } catch (err) {
                     setStatus('Could not capture Builder State: ' + err.message, true);
@@ -51714,6 +51996,7 @@
                     lp.loadedAt = new Date().toISOString();
                     lp.legacyPricingUncertain = false;
                     lp.legacyNoSnapshot = false;
+                    lp.legacyNoHassle = false;
                     window.updateLoadedProposalIndicator();
                     const message = 'Updated ' + lp.baseName + ' · Rev ' + lp.currentRevision;
                     showProposalExportStatus(message, false);
@@ -51765,7 +52048,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.52.01';
+            const APP_VERSION = 'v10.53.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -52075,7 +52358,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.52.01';
+            const APP_VERSION = 'v10.53.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -54411,7 +54694,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.52.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.53.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -55080,7 +55363,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.52.01',
+                version: 'v10.53.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -55157,7 +55440,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.52.01';
+            const APP_VERSION = 'v10.53.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
