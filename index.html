@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.44.08 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
+<!-- Changeout Lookup v10.45.00 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.44.08</title>
+    <title>Changeout Lookup v10.45.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2844,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.44.08</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.45.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3118,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.44.08</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.45.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11009,7 +11009,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.44.08',
+                appVersion: 'v10.45.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11203,7 +11203,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.44.08_${stamp}.json`;
+                `platts_config_v10.45.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18803,14 +18803,20 @@
         function loadAppState() {
             window.captureDefaultAppState();
             try {
-                const saved = (window.LayoutStore && typeof window.LayoutStore.loadGridState === 'function')
-                    ? window.LayoutStore.loadGridState()
-                    : localStorage.getItem('changeout_state_v1');
-                if (!saved && _DEFAULT_APP_STATE_SNAP) {
+                // Prompts no. 83 Item 7 (G10): Always start from a clean default appState before loading
+                // a saved layout so a second login in the same tab never inherits the previous user's
+                // nudges, colors, badge settings, attached columns, or top bar sizes.
+                if (_DEFAULT_APP_STATE_SNAP) {
                     const def = JSON.parse(_DEFAULT_APP_STATE_SNAP);
                     Object.keys(appState).forEach(k => delete appState[k]);
                     Object.assign(appState, def);
                 }
+                if (typeof window.resetCardEditSessionState === 'function') {
+                    window.resetCardEditSessionState();
+                }
+                const saved = (window.LayoutStore && typeof window.LayoutStore.loadGridState === 'function')
+                    ? window.LayoutStore.loadGridState()
+                    : localStorage.getItem('changeout_state_v1');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     Object.keys(parsed).forEach(key => {
@@ -18859,52 +18865,47 @@
                             appState[key] = parsed[key];
                         }
                     });
-                    sanitizeAppState();
-                    syncCoastalDiffToggleFromState();
-                    // Sync values to UI inputs
-                    const widthVal = document.getElementById("valCellWidth");
-                    if (widthVal) widthVal.textContent = `${appState.universalWidth}px`;
-                    const heightVal = document.getElementById("valCellHeight");
-                    if (heightVal) heightVal.textContent = `${appState.universalHeight}px`;
-                    const colGapVal = document.getElementById("valColGap");
-                    if (colGapVal) colGapVal.textContent = `${appState.colGap}px`;
-                    const inlineGapVal = document.getElementById("colGapValueInline");
-                    if (inlineGapVal) inlineGapVal.textContent = `${appState.colGap}px`;
-                    const rowGapVal = document.getElementById("valRowGap");
-                    if (rowGapVal) rowGapVal.textContent = `${appState.rowGap}px`;
-                    const stripHeightVal = document.getElementById("valIndicatorStripHeight");
-                    if (stripHeightVal) stripHeightVal.textContent = `${appState.indicatorStripHeight}px`;
-                    const colCountVal = document.getElementById("colCountValue");
-                    if (colCountVal) colCountVal.textContent = `${appState.colCount} cols`;
-                    const topCounter = document.getElementById('topColCount');
-                    if (topCounter) topCounter.textContent = appState.colCount + ' Cols';
-
-                    const stFontVal = document.getElementById("master-sitetag-font-val");
-                    if (stFontVal) stFontVal.textContent = `${appState.siteTagFont || 10}px`;
-                    const stPosVal = document.getElementById("master-sitetag-pos-val");
-                    if (stPosVal) stPosVal.value = appState.siteTagPos || 'inline-right';
-
-                    const coastalScaleEl = document.getElementById("coastalBadgeScaleValue");
-                    if (coastalScaleEl) {
-                        let scale = Number(appState.coastalDiffBadgeScale) || 0.55;
-                        if (scale < 0.25) scale = 0.25;
-                        if (scale > 0.80) scale = 0.80;
-                        coastalScaleEl.textContent = scale.toFixed(2) + 'x';
-                    }
-
-                    const chkHide = document.getElementById('chkHideFiltered');
-                    if (chkHide && appState.hideFiltered !== undefined) chkHide.checked = !!appState.hideFiltered;
-                    if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
-                    if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
                 } else {
                     appState.versionBadgeStyle = 'oneline';
-                    sanitizeAppState();
-                    syncCoastalDiffToggleFromState();
-                    const chkHide = document.getElementById('chkHideFiltered');
-                    if (chkHide && appState.hideFiltered !== undefined) chkHide.checked = !!appState.hideFiltered;
-                    if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
-                    if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
                 }
+                sanitizeAppState();
+                syncCoastalDiffToggleFromState();
+                // Sync values to UI inputs (both saved and fresh-default logins)
+                const widthVal = document.getElementById("valCellWidth");
+                if (widthVal) widthVal.textContent = `${appState.universalWidth}px`;
+                const heightVal = document.getElementById("valCellHeight");
+                if (heightVal) heightVal.textContent = `${appState.universalHeight}px`;
+                const colGapVal = document.getElementById("valColGap");
+                if (colGapVal) colGapVal.textContent = `${appState.colGap}px`;
+                const inlineGapVal = document.getElementById("colGapValueInline");
+                if (inlineGapVal) inlineGapVal.textContent = `${appState.colGap}px`;
+                const rowGapVal = document.getElementById("valRowGap");
+                if (rowGapVal) rowGapVal.textContent = `${appState.rowGap}px`;
+                const stripHeightVal = document.getElementById("valIndicatorStripHeight");
+                if (stripHeightVal) stripHeightVal.textContent = `${appState.indicatorStripHeight}px`;
+                const colCountVal = document.getElementById("colCountValue");
+                if (colCountVal) colCountVal.textContent = `${appState.colCount} cols`;
+                const topCounter = document.getElementById('topColCount');
+                if (topCounter) topCounter.textContent = appState.colCount + ' Cols';
+
+                const stFontVal = document.getElementById("master-sitetag-font-val");
+                if (stFontVal) stFontVal.textContent = `${appState.siteTagFont || 10}px`;
+                const stPosVal = document.getElementById("master-sitetag-pos-val");
+                if (stPosVal) stPosVal.value = appState.siteTagPos || 'inline-right';
+
+                const coastalScaleEl = document.getElementById("coastalBadgeScaleValue");
+                if (coastalScaleEl) {
+                    let scale = Number(appState.coastalDiffBadgeScale) || 0.55;
+                    if (scale < 0.25) scale = 0.25;
+                    if (scale > 0.80) scale = 0.80;
+                    coastalScaleEl.textContent = scale.toFixed(2) + 'x';
+                }
+
+                const chkHide = document.getElementById('chkHideFiltered');
+                if (chkHide && appState.hideFiltered !== undefined) chkHide.checked = !!appState.hideFiltered;
+                if (typeof window.updateVersionBadgeStyleUI === 'function') window.updateVersionBadgeStyleUI();
+                if (typeof window.renderVersionBadges === 'function') window.renderVersionBadges();
+                if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
             } catch (e) {
                 console.error("Failed to load appState from localStorage:", e);
                 sanitizeAppState();
@@ -24242,6 +24243,8 @@
                 for (let i = 0; i < measured.length; i++) {
                     const { img, availH, availW, hasNat, ar, maxFitH, sub, cIdx, pIdx, sIdx } = measured[i];
                     img.setAttribute('data-logo-max-h', maxFitH.toFixed(2));
+                    img.setAttribute('data-logo-avail-w', availW.toFixed(2));
+                    img.setAttribute('data-logo-avail-h', availH.toFixed(2));
                     if (hasNat && img.dataset) {
                         img.dataset.logoFittedNat = `${img.naturalWidth}x${img.naturalHeight}`;
                     }
@@ -24256,6 +24259,7 @@
                                 ? 100
                                 : Math.max(10, Math.min(100, Math.round((carrierCurH / carrierMaxH) * 100)));
                             sub.logoScalePct = initPct;
+                            sub._initLogoScalePct = initPct;
                             _syncConvertedLogoPctToActiveProfile(cIdx, pIdx, sIdx, initPct);
                             convertedAny = true;
                         }
@@ -24280,6 +24284,17 @@
                             img.style.height = (bkU === 'COMFORTMAKER') ? '2.0em' : '1.5em';
                             img.style.width = '';
                             img.removeAttribute('data-logo-pct');
+                        }
+                        if (!isDesktopExact && sub && sub.mapping === 'brand' && maxFitH > 0) {
+                            const oldMobFs = (typeof window.getSubFontSize === 'function')
+                                ? window.getSubFontSize(sub, 'value', 'phone')
+                                : (Number(sub.dataFontSize) || 14);
+                            const carrierMaxH = Math.max(6, Math.min(availH, availW / 2.41));
+                            const carrierCurH = 1.5 * oldMobFs;
+                            const autoMobPct = (carrierCurH >= carrierMaxH - 1)
+                                ? 100
+                                : Math.max(10, Math.min(100, Math.round((carrierCurH / carrierMaxH) * 100)));
+                            img.setAttribute('data-logo-auto-pct', String(autoMobPct));
                         }
                         img.style.maxHeight = Math.floor(availH) + 'px';
                         img.style.maxWidth = Math.floor(availW) + 'px';
@@ -28876,27 +28891,29 @@
             }
 
             function _snapshotLayoutForUndo() {
-                return JSON.stringify({
-                    columns: appState.columns,
-                    colCount: appState.colCount,
-                    universalWidth: appState.universalWidth,
-                    universalHeight: appState.universalHeight,
-                    colGap: appState.colGap,
-                    rowGap: appState.rowGap,
-                    indicatorStripHeight: appState.indicatorStripHeight,
-                    coastalDiffBadgeScale: appState.coastalDiffBadgeScale,
-                    siteTagPos: appState.siteTagPos,
-                    siteTagFont: appState.siteTagFont,
-                    showCoastalDiff: appState.showCoastalDiff,
-                    badgeSettings: appState.badgeSettings ? JSON.parse(JSON.stringify(appState.badgeSettings)) : null,
-                    topBarLayout: appState.topBarLayout || null,
-                    activeProfileMeta: (window.LayoutStore && typeof window.LayoutStore.getActiveProfileMeta === 'function')
-                        ? window.LayoutStore.getActiveProfileMeta()
-                        : null
-                });
+                const activeProfileMeta = (window.LayoutStore && typeof window.LayoutStore.getActiveProfileMeta === 'function')
+                    ? window.LayoutStore.getActiveProfileMeta()
+                    : null;
+                if (window.LayoutSettings && typeof window.LayoutSettings.snapshotState === 'function') {
+                    return JSON.stringify(window.LayoutSettings.snapshotState(appState, { activeProfileMeta }));
+                }
+                return JSON.stringify({ columns: appState.columns, colCount: appState.colCount, activeProfileMeta });
             }
 
+            window.resetCardEditSessionState = function () {
+                cewState.undoStack = [];
+                cewState.redoStack = [];
+                cewState.editStartBaseline = null;
+                cewState.arrangeMsg = '';
+                cewState.pendingJoin = null;
+                cewState.pendingDrop = null;
+                cewState.moveToSource = null;
+                cewState.justAddedSubId = null;
+            };
+
             function _pushUndoSnapshot() {
+                cewState.textUndoPending = false;
+                if (cewState.textUndoTimer) { clearTimeout(cewState.textUndoTimer); cewState.textUndoTimer = null; }
                 const snap = _snapshotLayoutForUndo();
                 if (cewState.undoStack.length > 0 && cewState.undoStack[cewState.undoStack.length - 1] === snap) {
                     return;
@@ -29774,110 +29791,1234 @@
                 };
                 return map[sp] || sp;
             }
-            function _countLayoutChanges(baseSt, dev) {
-                if (!baseSt || !Array.isArray(baseSt.columns)) return 0;
-                let n = 0;
-                if (Number(appState.universalHeight) !== Number(baseSt.universalHeight)) n++;
-                if (Number(appState.colGap) !== Number(baseSt.colGap)) n++;
-                if (Number(appState.rowGap) !== Number(baseSt.rowGap)) n++;
-                const curColP = _getColSharePcts(appState).formatted;
-                const baseColP = _getColSharePcts(baseSt).formatted;
-                if (curColP.length !== baseColP.length) n++;
-                else if (curColP.some((v, i) => Math.abs(v - baseColP[i]) > 0.25)) n++;
+            // =========================================================================
+            // Prompts no. 83 Stage 2 (v10.45.00): ONE LIST OF LAYOUT SETTINGS
+            // Single authoritative table for Undo snapshot, Undo/Redo restore, 'Back to saved',
+            // reset dots, amber 'saved ...' indicators, and the 'N changes' counter.
+            // Structured with gridArea ('card' | 'top' | 'both') so top-of-page grid boxes (I-163)
+            // can reuse the same row/column/stack/box/colors entries next with zero duplication.
+            // =========================================================================
+            const _cmpNumEq = (tol) => (a, b) => Math.abs((Number(a) || 0) - (Number(b) || 0)) <= (tol || 0);
+            const _cmpStrEq = (a, b) => String(a || '') === String(b || '');
+            const _cmpStrCiEq = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase();
+            const _cmpBoolEq = (a, b) => Boolean(a) === Boolean(b);
+            const _cmpNudgeEq = (a, b) => ((a && a.x) || 0) === ((b && b.x) || 0) && ((a && a.y) || 0) === ((b && b.y) || 0);
+            const _cmpJsonEq = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
 
-                const colLim = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
-                for (let c = 0; c < colLim; c++) {
-                    const col = appState.columns[c];
-                    const bCol = baseSt.columns[c];
-                    if (!col || !Array.isArray(col.pills)) continue;
-                    if (bCol && Array.isArray(bCol.pills)) {
-                        const cp = _formatPctsSum100(_weightsToRawPcts(col.pills.map(x => x.heightWeight)));
-                        const bp = _formatPctsSum100(_weightsToRawPcts(bCol.pills.map(x => x.heightWeight)));
-                        if (cp.length !== bp.length) n++;
-                        else if (cp.some((v, i) => Math.abs(v - bp[i]) > 0.25)) n++;
+            // Prompts no. 83 Item 5 (I-180): Resolve what the saved layout REALLY shows for brand logo %,
+            // so old saved layouts without logoScalePct / logoScalePctMobile open with 0 changes & 0 amber!
+            function _getResolvedBaselineLogoPct(curSub, baseSub, dev, cellKey) {
+                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                if (baseSub && Number.isFinite(Number(baseSub[lk]))) {
+                    return Math.max(10, Math.min(100, Math.round(Number(baseSub[lk]))));
+                }
+                if (dev === 'phone') {
+                    if (!curSub || !Number.isFinite(Number(curSub[lk]))) {
+                        return _getSubLogoPct(curSub, 'phone', cellKey);
                     }
-                    col.pills.forEach((pill, pIdx) => {
-                        if (!pill || !Array.isArray(pill.subdivisions)) return;
-                        const bPill = bCol && bCol.pills && bCol.pills[pIdx];
-                        if (bPill && Array.isArray(bPill.subdivisions)) {
-                            const sp = _formatPctsSum100(_weightsToRawPcts(pill.subdivisions.map(x => x.flexWeight)));
-                            const bsp = _formatPctsSum100(_weightsToRawPcts(bPill.subdivisions.map(x => x.flexWeight)));
-                            if (sp.length !== bsp.length) n++;
-                            else if (sp.some((v, i) => Math.abs(v - bsp[i]) > 0.25)) n++;
+                    const sel = cellKey ? `[data-edit-cell="${cellKey}"] img.grid-brand-logo` : 'img.grid-brand-logo';
+                    const img = document.querySelector(`#canvasGrid ${sel}`);
+                    const autoPct = img ? parseFloat(img.getAttribute('data-logo-auto-pct')) : NaN;
+                    if (Number.isFinite(autoPct) && autoPct >= 10 && autoPct <= 100) return Math.round(autoPct);
+                    return 100;
+                }
+                // Desktop: reproduce fitBrandLogos's exact initial percent for an old layout saved without logoScalePct
+                if (baseSub && baseSub.mapping === 'brand') {
+                    if (curSub && Number.isFinite(Number(curSub._initLogoScalePct))) {
+                        return Math.max(10, Math.min(100, Math.round(Number(curSub._initLogoScalePct))));
+                    }
+                    const sel = cellKey ? `[data-edit-cell="${cellKey}"] img.grid-brand-logo` : 'img.grid-brand-logo';
+                    const img = document.querySelector(`#canvasGrid ${sel}`) || document.querySelector('#canvasGrid img.grid-brand-logo');
+                    const availW = img ? parseFloat(img.getAttribute('data-logo-avail-w')) : NaN;
+                    const availH = img ? parseFloat(img.getAttribute('data-logo-avail-h')) : NaN;
+                    if (Number.isFinite(availW) && availW > 4 && Number.isFinite(availH) && availH > 4) {
+                        const oldFs = (typeof window.getSubFontSize === 'function')
+                            ? window.getSubFontSize(baseSub, 'value', 'desktop')
+                            : (Number(baseSub.dataFontSize) || 14);
+                        const carrierMaxH = Math.max(6, Math.min(availH, availW / 2.41));
+                        const carrierCurH = 1.5 * oldFs;
+                        return (carrierCurH >= carrierMaxH - 1)
+                            ? 100
+                            : Math.max(10, Math.min(100, Math.round((carrierCurH / carrierMaxH) * 100)));
+                    }
+                    if (curSub && Number.isFinite(Number(curSub[lk]))) {
+                        return Math.max(10, Math.min(100, Math.round(Number(curSub[lk]))));
+                    }
+                }
+                return 100;
+            }
+
+            function _getTopDevObj(st, dev) {
+                return (st && st.topBarLayout && st.topBarLayout[dev] && typeof st.topBarLayout[dev] === 'object')
+                    ? st.topBarLayout[dev]
+                    : null;
+            }
+            function _getTopItemMap(st, dev) {
+                const cfg = _getTopDevObj(st, dev);
+                return (cfg && cfg.items && typeof cfg.items === 'object') ? cfg.items : {};
+            }
+            function _isTopSquareSizePair(ci, bi) {
+                const cw = Number.isFinite(Number(ci && ci.w)) ? Number(ci.w) : null;
+                const ch = Number.isFinite(Number(ci && ci.h)) ? Number(ci.h) : null;
+                const bw = Number.isFinite(Number(bi && bi.w)) ? Number(bi.w) : null;
+                const bh = Number.isFinite(Number(bi && bi.h)) ? Number(bi.h) : null;
+                return cw !== null && ch !== null && cw === ch && cw !== bw && ch !== bh;
+            }
+
+            function _iterMappedSubs(curSt, baseSt, fn) {
+                const colLim = Math.min(
+                    curSt.colCount || curSt.columns.length,
+                    curSt.columns.length,
+                    (baseSt && Array.isArray(baseSt.columns)) ? (baseSt.colCount || baseSt.columns.length) : curSt.columns.length,
+                    (baseSt && Array.isArray(baseSt.columns)) ? baseSt.columns.length : curSt.columns.length
+                );
+                for (let c = 0; c < colLim; c++) {
+                    const col = curSt.columns[c];
+                    if (!col || !Array.isArray(col.pills)) continue;
+                    for (let p = 0; p < col.pills.length; p++) {
+                        const pill = col.pills[p];
+                        if (!pill || !Array.isArray(pill.subdivisions)) continue;
+                        for (let s = 0; s < pill.subdivisions.length; s++) {
+                            const sub = pill.subdivisions[s];
+                            if (!sub || sub.mergedInto) continue;
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (hit.isNew || !hit.sub) continue;
+                            fn({ c, p, s, col, sub, bCol: hit.col, bSub: hit.sub, bHit: hit });
                         }
-                        pill.subdivisions.forEach((sub, sIdx) => {
-                            if (!sub) return;
-                            const hit = _findBaselineSub(baseSt, c, pIdx, sIdx, sub);
-                            if (hit.isNew || !hit.sub) { n++; return; }
-                            const bs = hit.sub;
-                            const bc = hit.col;
-                            ['value', 'label', 'header'].forEach(part => {
-                                const cf = window.getSubFontSize(sub, part, dev);
-                                const bf = window.getSubFontSize(bs, part, dev);
-                                if (Math.abs(cf - bf) > 0.05) n++;
-                                const cn = window.getSubNudge(sub, part, dev);
-                                const bn = window.getSubNudge(bs, part, dev);
-                                if (cn.x !== bn.x || cn.y !== bn.y) n++;
-                                const cs = window.getSubSpot(col, sub, part);
-                                const bsp = window.getSubSpot(bc, bs, part);
-                                if (cs !== bsp) n++;
-                            });
-                            const cLblOn = getResolvedLabelPosition(col, sub) !== 'hidden';
-                            const bLblOn = getResolvedLabelPosition(bc, bs) !== 'hidden';
-                            if (cLblOn !== bLblOn) n++;
-                            if (String(sub.label || '') !== String(bs.label || '')) n++;
-                            if (String(sub.mapping || 'unmapped') !== String(bs.mapping || 'unmapped')) n++;
-                            if (String(sub.valueColor || '') !== String(bs.valueColor || '')) n++;
-                            if (String(sub.labelColor || '') !== String(bs.labelColor || '')) n++;
-                            if ((Number(sub.rowSpan) || 1) !== (Number(bs.rowSpan) || 1)) n++;
-                            if ((Number(sub.colSpan) || 1) !== (Number(bs.colSpan) || 1)) n++;
-                            if (sub.mapping === 'brand') {
-                                const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
-                                const cp = Number.isFinite(Number(sub[lk])) ? Number(sub[lk]) : 100;
-                                const bp = Number.isFinite(Number(bs[lk])) ? Number(bs[lk]) : 100;
-                                if (Math.abs(cp - bp) >= 0.5) n++;
+                    }
+                }
+            }
+
+            const _LAYOUT_SETTINGS_TABLE = [
+                // ---- ROW SETTINGS ----
+                {
+                    id: 'cardH',
+                    layoutKey: 'universalHeight',
+                    snapshotKey: 'universalHeight',
+                    snapshotType: 'number',
+                    belongsTo: 'row',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 155,
+                    screenLabel: 'Row height (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt) {
+                        return this.compare(curSt.universalHeight, baseSt.universalHeight) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        if (Number.isFinite(Number(baseSt.universalHeight))) curSt.universalHeight = Number(baseSt.universalHeight);
+                    }
+                },
+                {
+                    id: 'colGap',
+                    layoutKey: 'colGap',
+                    snapshotKey: 'colGap',
+                    snapshotType: 'number',
+                    belongsTo: 'row',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 12,
+                    screenLabel: 'Space between columns (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt) {
+                        return this.compare(curSt.colGap, baseSt.colGap) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        if (Number.isFinite(Number(baseSt.colGap))) curSt.colGap = Number(baseSt.colGap);
+                    }
+                },
+                {
+                    id: 'rowGap',
+                    layoutKey: 'rowGap',
+                    snapshotKey: 'rowGap',
+                    snapshotType: 'number',
+                    belongsTo: 'row',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 12,
+                    screenLabel: 'Space between rows (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt) {
+                        return this.compare(curSt.rowGap, baseSt.rowGap) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        if (Number.isFinite(Number(baseSt.rowGap))) curSt.rowGap = Number(baseSt.rowGap);
+                    }
+                },
+                {
+                    id: 'stripH',
+                    layoutKey: 'indicatorStripHeight',
+                    snapshotKey: 'indicatorStripHeight',
+                    snapshotType: 'number',
+                    belongsTo: 'row',
+                    gridArea: 'card',
+                    deviceSplit: false,
+                    defaultVal: 4,
+                    screenLabel: 'Thin strip height (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt) {
+                        const cVal = Number.isFinite(Number(curSt.indicatorStripHeight)) ? Number(curSt.indicatorStripHeight) : this.defaultVal;
+                        const bVal = Number.isFinite(Number(baseSt.indicatorStripHeight)) ? Number(baseSt.indicatorStripHeight) : this.defaultVal;
+                        return this.compare(cVal, bVal) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        if (Number.isFinite(Number(baseSt.indicatorStripHeight))) curSt.indicatorStripHeight = Number(baseSt.indicatorStripHeight);
+                        else curSt.indicatorStripHeight = this.defaultVal;
+                    }
+                },
+                {
+                    id: 'colCount',
+                    layoutKey: 'colCount',
+                    snapshotKey: 'colCount',
+                    snapshotType: 'number',
+                    belongsTo: 'row',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 3,
+                    screenLabel: 'Columns on row (1–8)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt) {
+                        const cCnt = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length);
+                        const bCnt = Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length);
+                        return this.compare(cCnt, bCnt) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        const bCnt = Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length);
+                        curSt.colCount = bCnt;
+                        if (curSt.columns.length > bCnt) {
+                            curSt.columns.length = bCnt;
+                        } else {
+                            while (curSt.columns.length < bCnt) {
+                                const idx = curSt.columns.length;
+                                curSt.columns.push(JSON.parse(JSON.stringify(baseSt.columns[idx])));
+                            }
+                        }
+                        for (let c = 0; c < bCnt; c++) {
+                            if (curSt.columns[c] && baseSt.columns[c]) {
+                                curSt.columns[c].flexWeight = Number(baseSt.columns[c].flexWeight) || 1;
+                                curSt.columns[c].offset = Number(baseSt.columns[c].offset) || 0;
+                            }
+                        }
+                        if (typeof sanitizeAppState === 'function') sanitizeAppState();
+                        _ensureValidPicked();
+                    }
+                },
+
+                // ---- COLUMN SETTINGS ----
+                {
+                    id: 'colPct',
+                    layoutKey: 'columns[].flexWeight',
+                    belongsTo: 'column',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 1,
+                    screenLabel: 'Column width (% of row)',
+                    compare: _cmpNumEq(0.25),
+                    countChanges(curSt, baseSt) {
+                        if (_isCardHorizScroll()) return 0;
+                        const curP = _getColSharePcts(curSt).formatted;
+                        const baseP = _getColSharePcts(baseSt).formatted;
+                        if (curP.length !== baseP.length) return 0; // colCount already accounts for column count change
+                        return curP.some((v, i) => !this.compare(v, baseP[i])) ? 1 : 0;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        const cnt = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length, baseSt.columns.length);
+                        for (let c = 0; c < cnt; c++) {
+                            if (curSt.columns[c] && baseSt.columns[c]) {
+                                curSt.columns[c].flexWeight = Number(baseSt.columns[c].flexWeight) || 1;
+                                curSt.columns[c].offset = Number(baseSt.columns[c].offset) || 0;
+                            }
+                        }
+                    }
+                },
+                {
+                    id: 'colPx',
+                    layoutKey: 'columns[].offset',
+                    belongsTo: 'column',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 0,
+                    screenLabel: 'Column width (px)',
+                    compare: _cmpNumEq(0.99),
+                    countChanges(curSt, baseSt) {
+                        if (!_isCardHorizScroll()) return 0;
+                        const lim = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length, baseSt.columns.length);
+                        let n = 0;
+                        for (let c = 0; c < lim; c++) {
+                            const curPx = Math.max(80, (Number(curSt.universalWidth) || 260) + (Number(curSt.columns[c] && curSt.columns[c].offset) || 0));
+                            const basPx = Math.max(80, (Number(baseSt.universalWidth) || 260) + (Number(baseSt.columns[c] && baseSt.columns[c].offset) || 0));
+                            if (!this.compare(curPx, basPx)) n++;
+                        }
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        _getTargetCols().forEach(({ c, col }) => {
+                            const bCol = baseSt.columns[c];
+                            if (bCol) col.offset = Number(bCol.offset) || 0;
+                        });
+                    }
+                },
+                {
+                    id: 'colTheme',
+                    layoutKey: 'columns[].theme',
+                    belongsTo: 'column',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 'dark',
+                    screenLabel: 'Column header color',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt) {
+                        const lim = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length, baseSt.columns.length);
+                        let n = 0;
+                        for (let c = 0; c < lim; c++) {
+                            const ct = (curSt.columns[c] && curSt.columns[c].theme) || this.defaultVal;
+                            const bt = (baseSt.columns[c] && baseSt.columns[c].theme) || this.defaultVal;
+                            if (!this.compare(ct, bt)) n++;
+                        }
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        _getTargetCols().forEach(({ c, col }) => {
+                            const bCol = baseSt.columns[c];
+                            col.theme = (bCol && bCol.theme) ? bCol.theme : this.defaultVal;
+                        });
+                    }
+                },
+                {
+                    id: 'colAttach',
+                    layoutKey: 'columns[].attachLeft / attachLeftMobile',
+                    belongsTo: 'column',
+                    gridArea: 'both',
+                    deviceSplit: true,
+                    defaultVal: false,
+                    screenLabel: 'Attach a column',
+                    compare: _cmpBoolEq,
+                    countChanges(curSt, baseSt, dev) {
+                        const prop = dev === 'phone' ? 'attachLeftMobile' : 'attachLeft';
+                        const lim = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length, baseSt.columns.length);
+                        let n = 0;
+                        for (let c = 1; c < lim; c++) {
+                            const ca = !!(curSt.columns[c] && curSt.columns[c][prop]);
+                            const ba = !!(baseSt.columns[c] && baseSt.columns[c][prop]);
+                            if (!this.compare(ca, ba)) n++;
+                        }
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const prop = dev === 'phone' ? 'attachLeftMobile' : 'attachLeft';
+                        const cnt = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length);
+                        const restoreIdx = (idx) => {
+                            if (idx <= 0 || idx >= cnt || !curSt.columns[idx]) return;
+                            const bCol = baseSt.columns[idx];
+                            if (bCol && bCol[prop]) curSt.columns[idx][prop] = true;
+                            else delete curSt.columns[idx][prop];
+                        };
+                        _getTargetCols().forEach(({ c }) => {
+                            restoreIdx(c);
+                            restoreIdx(c + 1);
+                        });
+                    }
+                },
+
+                // ---- STACK SETTINGS ----
+                {
+                    id: 'linePct',
+                    layoutKey: 'columns[].pills[].heightWeight',
+                    belongsTo: 'stack',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 1,
+                    screenLabel: 'Stack height (% of row)',
+                    compare: _cmpNumEq(0.25),
+                    countChanges(curSt, baseSt) {
+                        const lim = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length, baseSt.columns.length);
+                        let n = 0;
+                        for (let c = 0; c < lim; c++) {
+                            const col = curSt.columns[c], bCol = baseSt.columns[c];
+                            if (!col || !bCol || !Array.isArray(col.pills) || !Array.isArray(bCol.pills)) continue;
+                            const cp = _formatPctsSum100(_weightsToRawPcts(col.pills.map(x => x.heightWeight)));
+                            const bp = _formatPctsSum100(_weightsToRawPcts(bCol.pills.map(x => x.heightWeight)));
+                            if (cp.length !== bp.length || cp.some((v, i) => !this.compare(v, bp[i]))) n++;
+                        }
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        const picks = _ensureValidPicked();
+                        const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
+                        const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
+                        const done = new Set();
+                        picks.forEach(pk => {
+                            const col = curSt.columns[pk.c];
+                            const bCol = baseSt.columns[pk.c];
+                            if (!col || !bCol || !Array.isArray(col.pills) || !Array.isArray(bCol.pills)) return;
+                            const sub = _getSub(pk.c, pk.p, pk.s);
+                            if (window.ColumnGridMerge && typeof window.ColumnGridMerge.getSideHeightInfo === 'function') {
+                                const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s);
+                                if (hInfo && hInfo.canStep) {
+                                    const key = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
+                                    if (done.has(key)) return;
+                                    done.add(key);
+                                    if (hInfo.isFullColumn && col.pills.length === bCol.pills.length && !window.ColumnGridMerge.hasMerges(col) && !window.ColumnGridMerge.hasMerges(bCol)) {
+                                        col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
+                                        return;
+                                    }
+                                    const bHit = _findBaselineSub(baseSt, pk.c, pk.p, pk.s, sub);
+                                    const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min(bCol.pills.length - 1, pk.p);
+                                    const bSubLen = (bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
+                                    const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, pk.s);
+                                    const bInfo = window.ColumnGridMerge.getSideHeightInfo(bCol, bp, bsIdx);
+                                    if (bInfo && bInfo.rawPcts && bInfo.pickedIdx >= 0) {
+                                        window.ColumnGridMerge.changeSideHeight(col, pk.p, pk.s, bInfo.rawPcts[bInfo.pickedIdx], true, { makeFreshSub: mkFresh });
+                                    }
+                                    return;
+                                }
+                            }
+                            if (col.pills.length === bCol.pills.length && !done.has(String(pk.c))) {
+                                done.add(String(pk.c));
+                                col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
                             }
                         });
-                    });
-                }
-                const _normTopCfg = (raw) => {
-                    if (!raw || typeof raw !== 'object') return null;
-                    const out = {};
-                    if (Number.isFinite(Number(raw.gap))) out.gap = Number(raw.gap);
-                    if (raw.toolbarRows && raw.toolbarRows !== 'auto') out.toolbarRows = raw.toolbarRows;
-                    ['toolbarOrder', 'brandOrder', 'rightOrder', 'zoneOrder'].forEach(ok => {
-                        if (Array.isArray(raw[ok]) && raw[ok].length) out[ok] = raw[ok];
-                    });
-                    if (raw.items && typeof raw.items === 'object') {
-                        const itOut = {};
-                        Object.keys(raw.items).sort().forEach(k => {
-                            const v = raw.items[k];
-                            if (v && typeof v === 'object' && Object.keys(v).length) itOut[k] = v;
-                        });
-                        if (Object.keys(itOut).length) out.items = itOut;
+                        _relocatePickedByIds(savedIds);
                     }
-                    return Object.keys(out).length ? out : null;
-                };
-                const curTop = _normTopCfg(appState.topBarLayout && appState.topBarLayout[dev]);
-                const baseTop = _normTopCfg(baseSt.topBarLayout && baseSt.topBarLayout[dev]);
-                if (JSON.stringify(curTop) !== JSON.stringify(baseTop)) n++;
-                if (Array.isArray(window.BADGE_KINDS) && typeof window.getBadgeCfg === 'function') {
-                    window.BADGE_KINDS.forEach(k => {
-                        const meta = window.BADGE_META && window.BADGE_META[k];
-                        if (!meta) return;
-                        const cur = window.getBadgeCfg(k, dev, appState);
-                        const bas = window.getBadgeCfg(k, dev, baseSt);
-                        if (!cur || !bas) return;
-                        if (!!cur.show !== !!bas.show) n++;
-                        if (meta.hasSize && Math.abs((Number(cur.sizePx) || 0) - (Number(bas.sizePx) || 0)) > 0.05) n++;
-                        if (meta.hasPlace && cur.place !== bas.place) n++;
-                        if (meta.hasLines && cur.lines !== bas.lines) n++;
-                        const cn = cur.nudge || { x: 0, y: 0 };
-                        const bn = bas.nudge || { x: 0, y: 0 };
-                        if (cn.x !== bn.x || cn.y !== bn.y) n++;
-                    });
+                },
+
+                // ---- BOX SETTINGS ----
+                {
+                    id: 'boxPct',
+                    layoutKey: 'columns[].pills[].subdivisions[].flexWeight',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 1,
+                    screenLabel: 'Box width (% of stack)',
+                    compare: _cmpNumEq(0.25),
+                    countChanges(curSt, baseSt) {
+                        const lim = Math.min(curSt.colCount || curSt.columns.length, curSt.columns.length, baseSt.columns.length);
+                        let n = 0;
+                        for (let c = 0; c < lim; c++) {
+                            const col = curSt.columns[c], bCol = baseSt.columns[c];
+                            if (!col || !bCol || !Array.isArray(col.pills) || !Array.isArray(bCol.pills)) continue;
+                            for (let p = 0; p < col.pills.length; p++) {
+                                const pill = col.pills[p], bPill = bCol.pills[p];
+                                if (!pill || !bPill || !Array.isArray(pill.subdivisions) || !Array.isArray(bPill.subdivisions)) continue;
+                                const sp = _formatPctsSum100(_weightsToRawPcts(pill.subdivisions.map(x => x.flexWeight)));
+                                const bsp = _formatPctsSum100(_weightsToRawPcts(bPill.subdivisions.map(x => x.flexWeight)));
+                                if (sp.length !== bsp.length || sp.some((v, i) => !this.compare(v, bsp[i]))) n++;
+                            }
+                        }
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        const picks = _ensureValidPicked();
+                        const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
+                        const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
+                        const handledCols = new Set();
+                        if (window.ColumnGridMerge && typeof window.ColumnGridMerge.applyWidthChange === 'function') {
+                            _getTargetSubs().forEach(({ c, p, s, col, sub }) => {
+                                const bCol = baseSt.columns[c];
+                                if (!col || !bCol) return;
+                                const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s);
+                                if (wInfo && wInfo.canStep) {
+                                    const key = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}`;
+                                    if (handledCols.has(key)) return;
+                                    handledCols.add(key);
+                                    const bHit = _findBaselineSub(baseSt, c, p, s, sub);
+                                    const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min(bCol.pills.length - 1, p);
+                                    const bSubLen = (bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
+                                    const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, s);
+                                    const bWi = window.ColumnGridMerge.getWidthCouplingInfo(bCol, bp, bsIdx);
+                                    if (bWi && bWi.slices && bWi.slices[bWi.pickedSliceIdx]) {
+                                        window.ColumnGridMerge.applyWidthChange(col, p, s, bWi.slices[bWi.pickedSliceIdx].pct, true, { makeFreshSub: mkFresh });
+                                    }
+                                }
+                            });
+                        }
+                        if (handledCols.size === 0) {
+                            const lineKeys = new Set();
+                            _getTargetSubs().forEach(({ c, p, sub }) => {
+                                const rs = Math.max(1, Math.round(Number(sub && sub.rowSpan) || 1));
+                                for (let rr = 0; rr < rs; rr++) lineKeys.add(`${c}:${p + rr}`);
+                            });
+                            lineKeys.forEach(k => {
+                                const [c, p] = k.split(':').map(Number);
+                                const pill = curSt.columns[c] && curSt.columns[c].pills[p];
+                                const bPill = baseSt.columns[c] && baseSt.columns[c].pills[p];
+                                if (!pill || !bPill || pill.subdivisions.length !== bPill.subdivisions.length) return;
+                                pill.subdivisions.forEach((sb, idx) => { sb.flexWeight = Number(bPill.subdivisions[idx].flexWeight) || 1; });
+                            });
+                        }
+                        _relocatePickedByIds(savedIds);
+                    }
+                },
+                {
+                    id: 'font',
+                    layoutKey: 'sub.dataFontSize / inlineLabelFontSize / labelFontSize / phoneFontSizes',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: true,
+                    defaultVal: 14,
+                    screenLabel: 'Text size (px)',
+                    inPlaceKind: 'font',
+                    compare: _cmpNumEq(0.05),
+                    countChanges(curSt, baseSt, dev) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ sub, bSub }) => {
+                            ['value', 'label', 'header'].forEach(part => {
+                                if (!this.compare(window.getSubFontSize(sub, part, dev), window.getSubFontSize(bSub, part, dev))) n++;
+                            });
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const fPart = cewState.target === 'badge' ? 'value' : cewState.target;
+                        const cellKeys = [];
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (hit.sub) {
+                                window.setSubFontSize(sub, fPart, window.getSubFontSize(hit.sub, fPart, dev), dev);
+                                cellKeys.push(`${c}:${p}:${s}`);
+                            }
+                        });
+                        if (cellKeys.length && typeof window.applyCellFontInPlace === 'function') {
+                            _commitInPlaceChange(() => window.applyCellFontInPlace(cellKeys, fPart, dev));
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'logoPct',
+                    layoutKey: 'sub.logoScalePct / logoScalePctMobile',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: true,
+                    defaultVal: 100,
+                    screenLabel: 'Logo size (%)',
+                    inPlaceKind: 'logo',
+                    compare: _cmpNumEq(0.49),
+                    countChanges(curSt, baseSt, dev) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ c, p, s, sub, bSub }) => {
+                            if (sub.mapping !== 'brand') return;
+                            const ck = `${c}:${p}:${s}`;
+                            const cur = _getSubLogoPct(sub, dev, ck);
+                            const bas = _getResolvedBaselineLogoPct(sub, bSub, dev, ck);
+                            if (!this.compare(cur, bas)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
+                        const cellKeys = [];
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            if (!sub || sub.mapping !== 'brand') return;
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            const ck = `${c}:${p}:${s}`;
+                            if (hit.sub && Number.isFinite(Number(hit.sub[lk]))) {
+                                sub[lk] = Number(hit.sub[lk]);
+                            } else if (dev === 'phone') {
+                                delete sub[lk];
+                            } else {
+                                sub[lk] = _getResolvedBaselineLogoPct(sub, hit.sub, dev, ck);
+                            }
+                            cellKeys.push(ck);
+                        });
+                        if (cellKeys.length && typeof window.applyCellLogoInPlace === 'function') {
+                            _commitInPlaceChange(() => window.applyCellLogoInPlace(cellKeys, dev));
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'spot',
+                    layoutKey: 'sub.valueSpot / labelSpot / headerAlign / headerValign',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 'middle-center',
+                    screenLabel: 'Where it sits',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ col, sub, bCol, bSub }) => {
+                            ['value', 'label', 'header'].forEach(part => {
+                                if (!this.compare(window.getSubSpot(col, sub, part), window.getSubSpot(bCol, bSub, part))) n++;
+                            });
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (!hit.sub) return;
+                            const bsub = hit.sub;
+                            if (cewState.target === 'header') {
+                                sub.headerAlign = bsub.headerAlign;
+                                sub.headerValign = bsub.headerValign;
+                            } else if (cewState.target === 'label') {
+                                if (bsub.labelSpot !== undefined) sub.labelSpot = bsub.labelSpot; else delete sub.labelSpot;
+                                if (bsub.valueSpot !== undefined) sub.valueSpot = bsub.valueSpot; else delete sub.valueSpot;
+                                sub.labelPosition = bsub.labelPosition;
+                                sub.inlineLabelAlign = bsub.inlineLabelAlign;
+                                sub.inlineLabelValign = bsub.inlineLabelValign;
+                            } else {
+                                if (bsub.valueSpot !== undefined) sub.valueSpot = bsub.valueSpot; else delete sub.valueSpot;
+                                if (bsub.labelSpot !== undefined) sub.labelSpot = bsub.labelSpot; else delete sub.labelSpot;
+                                sub.dataAlign = bsub.dataAlign;
+                                sub.dataValign = bsub.dataValign;
+                            }
+                        });
+                    }
+                },
+                {
+                    id: 'nudge',
+                    layoutKey: 'sub.nudges[dev][part]',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: true,
+                    defaultVal: { x: 0, y: 0 },
+                    screenLabel: 'Nudge',
+                    inPlaceKind: 'nudge',
+                    compare: _cmpNudgeEq,
+                    countChanges(curSt, baseSt, dev) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ sub, bSub }) => {
+                            ['value', 'label', 'header'].forEach(part => {
+                                if (!this.compare(window.getSubNudge(sub, part, dev), window.getSubNudge(bSub, part, dev))) n++;
+                            });
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const nTarget = cewState.target;
+                        const cellKeys = [];
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (hit.sub) {
+                                const bn = window.getSubNudge(hit.sub, nTarget, dev);
+                                window.setSubNudge(sub, nTarget, bn.x, bn.y, dev);
+                                cellKeys.push(`${c}:${p}:${s}`);
+                            }
+                        });
+                        if (cellKeys.length && typeof window.applyCellNudgeInPlace === 'function') {
+                            _commitInPlaceChange(() => window.applyCellNudgeInPlace(cellKeys, nTarget, dev));
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'lblOn',
+                    layoutKey: 'sub.labelPosition',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: true,
+                    screenLabel: 'Label',
+                    compare: _cmpBoolEq,
+                    countChanges(curSt, baseSt) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ col, sub, bCol, bSub }) => {
+                            const cOn = getResolvedLabelPosition(col, sub) !== 'hidden';
+                            const bOn = getResolvedLabelPosition(bCol, bSub) !== 'hidden';
+                            if (!this.compare(cOn, bOn)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (hit.sub) {
+                                sub.labelPosition = hit.sub.labelPosition;
+                                if (hit.sub.labelSpot !== undefined) sub.labelSpot = hit.sub.labelSpot; else delete sub.labelSpot;
+                            }
+                        });
+                    }
+                },
+                {
+                    id: 'lblWords',
+                    layoutKey: 'sub.label',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: '',
+                    screenLabel: 'Label words',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ sub, bSub }) => {
+                            if (String(sub.mapping || 'unmapped') !== String(bSub.mapping || 'unmapped')) return; // shows owns mapping+label change
+                            if (!this.compare(sub.label, bSub.label)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (hit.sub) sub.label = hit.sub.label;
+                        });
+                    }
+                },
+                {
+                    id: 'shows',
+                    layoutKey: 'sub.mapping',
+                    belongsTo: 'box',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: 'unmapped',
+                    screenLabel: 'Shows',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ sub, bSub }) => {
+                            if (!this.compare(sub.mapping || 'unmapped', bSub.mapping || 'unmapped')) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            if (hit.sub) {
+                                sub.mapping = hit.sub.mapping;
+                                sub.label = hit.sub.label;
+                            }
+                        });
+                    }
+                },
+
+                // ---- COLORS ----
+                {
+                    id: 'boxColor',
+                    layoutKey: 'sub.valueColor / labelColor',
+                    belongsTo: 'colors',
+                    gridArea: 'both',
+                    deviceSplit: false,
+                    defaultVal: '',
+                    screenLabel: 'Color',
+                    compare: _cmpStrCiEq,
+                    countChanges(curSt, baseSt) {
+                        let n = 0;
+                        _iterMappedSubs(curSt, baseSt, ({ sub, bSub }) => {
+                            if (!this.compare(sub.valueColor, bSub.valueColor)) n++;
+                            if (!this.compare(sub.labelColor, bSub.labelColor)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt) {
+                        const colorKey = cewState.target === 'label' ? 'labelColor' : 'valueColor';
+                        _getTargetSubs().forEach(({ c, p, s, sub }) => {
+                            const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                            sub[colorKey] = (hit.sub && hit.sub[colorKey]) ? hit.sub[colorKey] : '';
+                        });
+                    }
+                },
+
+                // ---- BADGE SETTINGS ----
+                {
+                    id: 'badgeShow',
+                    layoutKey: 'badgeSettings[dev][kind].show',
+                    snapshotKey: 'badgeSettings',
+                    snapshotType: 'json',
+                    belongsTo: 'badge',
+                    gridArea: 'card',
+                    deviceSplit: true,
+                    defaultVal: true,
+                    screenLabel: 'Show / Hide badge',
+                    inPlaceKind: 'badge',
+                    compare: _cmpBoolEq,
+                    countChanges(curSt, baseSt, dev) {
+                        if (!Array.isArray(window.BADGE_KINDS) || typeof window.getBadgeCfg !== 'function') return 0;
+                        let n = 0;
+                        window.BADGE_KINDS.forEach(k => {
+                            const cur = window.getBadgeCfg(k, dev, curSt);
+                            const bas = window.getBadgeCfg(k, dev, baseSt);
+                            if (cur && bas && !this.compare(cur.show, bas.show)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const bKind = cewState.badgeKind || 'priceDiff';
+                        const curBs = window.ensureBadgeSettings(curSt);
+                        const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
+                        const basCfg = window.getBadgeCfg(bKind, dev, baseSt);
+                        if (curCfg && basCfg) {
+                            curCfg.show = !!basCfg.show;
+                            if (bKind === 'priceDiff') curSt.showCoastalDiff = !!basCfg.show;
+                            _commitBadgeChangeInPlace(bKind, { nudgeOnly: false });
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'badgeSize',
+                    layoutKey: 'badgeSettings[dev][kind].sizePx',
+                    belongsTo: 'badge',
+                    gridArea: 'card',
+                    deviceSplit: true,
+                    defaultVal: 11,
+                    screenLabel: 'Badge size (px)',
+                    inPlaceKind: 'badge',
+                    compare: _cmpNumEq(0.05),
+                    countChanges(curSt, baseSt, dev) {
+                        if (!Array.isArray(window.BADGE_KINDS) || typeof window.getBadgeCfg !== 'function') return 0;
+                        let n = 0;
+                        window.BADGE_KINDS.forEach(k => {
+                            const meta = window.BADGE_META && window.BADGE_META[k];
+                            if (!meta || !meta.hasSize) return;
+                            const cur = window.getBadgeCfg(k, dev, curSt);
+                            const bas = window.getBadgeCfg(k, dev, baseSt);
+                            if (cur && bas && !this.compare(cur.sizePx, bas.sizePx)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const bKind = cewState.badgeKind || 'priceDiff';
+                        const curBs = window.ensureBadgeSettings(curSt);
+                        const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
+                        const basCfg = window.getBadgeCfg(bKind, dev, baseSt);
+                        if (curCfg && basCfg) {
+                            curCfg.sizePx = basCfg.sizePx;
+                            if (basCfg.userSized) curCfg.userSized = true; else delete curCfg.userSized;
+                            _commitBadgeChangeInPlace(bKind, { nudgeOnly: false });
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'badgePlace',
+                    layoutKey: 'badgeSettings[dev][kind].place',
+                    belongsTo: 'badge',
+                    gridArea: 'card',
+                    deviceSplit: true,
+                    defaultVal: 'below',
+                    screenLabel: 'Badge place',
+                    inPlaceKind: 'badge',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt, dev) {
+                        if (!Array.isArray(window.BADGE_KINDS) || typeof window.getBadgeCfg !== 'function') return 0;
+                        let n = 0;
+                        window.BADGE_KINDS.forEach(k => {
+                            const meta = window.BADGE_META && window.BADGE_META[k];
+                            if (!meta || !meta.hasPlace) return;
+                            const cur = window.getBadgeCfg(k, dev, curSt);
+                            const bas = window.getBadgeCfg(k, dev, baseSt);
+                            if (cur && bas && !this.compare(cur.place, bas.place)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const bKind = cewState.badgeKind || 'priceDiff';
+                        const curBs = window.ensureBadgeSettings(curSt);
+                        const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
+                        const basCfg = window.getBadgeCfg(bKind, dev, baseSt);
+                        if (curCfg && basCfg) {
+                            curCfg.place = basCfg.place;
+                            if (basCfg.userPlaced) curCfg.userPlaced = true; else delete curCfg.userPlaced;
+                            _commitBadgeChangeInPlace(bKind, { nudgeOnly: false });
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'badgeLines',
+                    layoutKey: 'badgeSettings[dev][kind].lines',
+                    belongsTo: 'badge',
+                    gridArea: 'card',
+                    deviceSplit: true,
+                    defaultVal: 'auto',
+                    screenLabel: 'Badge lines',
+                    inPlaceKind: 'badge',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt, dev) {
+                        if (!Array.isArray(window.BADGE_KINDS) || typeof window.getBadgeCfg !== 'function') return 0;
+                        let n = 0;
+                        window.BADGE_KINDS.forEach(k => {
+                            const meta = window.BADGE_META && window.BADGE_META[k];
+                            if (!meta || !meta.hasLines) return;
+                            const cur = window.getBadgeCfg(k, dev, curSt);
+                            const bas = window.getBadgeCfg(k, dev, baseSt);
+                            if (cur && bas && !this.compare(cur.lines, bas.lines)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const bKind = cewState.badgeKind || 'priceDiff';
+                        const curBs = window.ensureBadgeSettings(curSt);
+                        const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
+                        const basCfg = window.getBadgeCfg(bKind, dev, baseSt);
+                        if (curCfg && basCfg) {
+                            curCfg.lines = basCfg.lines;
+                            _commitBadgeChangeInPlace(bKind, { nudgeOnly: false });
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+                {
+                    id: 'badgeNudge',
+                    layoutKey: 'badgeSettings[dev][kind].nudge',
+                    belongsTo: 'badge',
+                    gridArea: 'card',
+                    deviceSplit: true,
+                    defaultVal: { x: 0, y: 0 },
+                    screenLabel: 'Badge nudge',
+                    inPlaceKind: 'badgeNudge',
+                    compare: _cmpNudgeEq,
+                    countChanges(curSt, baseSt, dev) {
+                        if (!Array.isArray(window.BADGE_KINDS) || typeof window.getBadgeCfg !== 'function') return 0;
+                        let n = 0;
+                        window.BADGE_KINDS.forEach(k => {
+                            const cur = window.getBadgeCfg(k, dev, curSt);
+                            const bas = window.getBadgeCfg(k, dev, baseSt);
+                            if (cur && bas && !this.compare(cur.nudge, bas.nudge)) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev) {
+                        const bKind = cewState.badgeKind || 'priceDiff';
+                        const curBs = window.ensureBadgeSettings(curSt);
+                        const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
+                        const basCfg = window.getBadgeCfg(bKind, dev, baseSt);
+                        if (curCfg && basCfg) {
+                            curCfg.nudge = { x: basCfg.nudge ? basCfg.nudge.x : 0, y: basCfg.nudge ? basCfg.nudge.y : 0 };
+                            _commitBadgeChangeInPlace(bKind, { nudgeOnly: true });
+                            return { handledInPlace: true };
+                        }
+                    }
+                },
+
+                // ---- TOP OF PAGE SETTINGS (ready for I-163 grid boxes next!) ----
+                {
+                    id: 'top_size',
+                    layoutKey: 'topBarLayout[dev].items[id].w/h',
+                    snapshotKey: 'topBarLayout',
+                    snapshotType: 'json',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: null,
+                    screenLabel: 'Size (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt, dev) {
+                        const cItems = _getTopItemMap(curSt, dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        const ids = new Set([...Object.keys(cItems), ...Object.keys(bItems)]);
+                        let n = 0;
+                        ids.forEach(id => {
+                            if (_isTopSquareSizePair(cItems[id], bItems[id])) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        ctx.topIds.forEach(id => {
+                            if (!cfg.items[id]) cfg.items[id] = {};
+                            const bi = bItems[id] || {};
+                            if (Number.isFinite(Number(bi.w))) cfg.items[id].w = Number(bi.w); else delete cfg.items[id].w;
+                            if (Number.isFinite(Number(bi.h))) cfg.items[id].h = Number(bi.h); else delete cfg.items[id].h;
+                            if (Object.keys(cfg.items[id]).length === 0) delete cfg.items[id];
+                        });
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_w',
+                    layoutKey: 'topBarLayout[dev].items[id].w',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: null,
+                    screenLabel: 'Width (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt, dev) {
+                        const cItems = _getTopItemMap(curSt, dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        const ids = new Set([...Object.keys(cItems), ...Object.keys(bItems)]);
+                        let n = 0;
+                        ids.forEach(id => {
+                            if (_isTopSquareSizePair(cItems[id], bItems[id])) return;
+                            const cw = Number.isFinite(Number(cItems[id] && cItems[id].w)) ? Number(cItems[id].w) : null;
+                            const bw = Number.isFinite(Number(bItems[id] && bItems[id].w)) ? Number(bItems[id].w) : null;
+                            if (cw !== bw) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        ctx.topIds.forEach(id => {
+                            if (!cfg.items[id]) cfg.items[id] = {};
+                            const bi = bItems[id] || {};
+                            if (Number.isFinite(Number(bi.w))) cfg.items[id].w = Number(bi.w); else delete cfg.items[id].w;
+                            if (Object.keys(cfg.items[id]).length === 0) delete cfg.items[id];
+                        });
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_h',
+                    layoutKey: 'topBarLayout[dev].items[id].h',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: null,
+                    screenLabel: 'Height (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt, dev) {
+                        const cItems = _getTopItemMap(curSt, dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        const ids = new Set([...Object.keys(cItems), ...Object.keys(bItems)]);
+                        let n = 0;
+                        ids.forEach(id => {
+                            if (_isTopSquareSizePair(cItems[id], bItems[id])) return;
+                            const ch = Number.isFinite(Number(cItems[id] && cItems[id].h)) ? Number(cItems[id].h) : null;
+                            const bh = Number.isFinite(Number(bItems[id] && bItems[id].h)) ? Number(bItems[id].h) : null;
+                            if (ch !== bh) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        ctx.topIds.forEach(id => {
+                            if (!cfg.items[id]) cfg.items[id] = {};
+                            const bi = bItems[id] || {};
+                            if (Number.isFinite(Number(bi.h))) cfg.items[id].h = Number(bi.h); else delete cfg.items[id].h;
+                            if (Object.keys(cfg.items[id]).length === 0) delete cfg.items[id];
+                        });
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_iconPx',
+                    layoutKey: 'topBarLayout[dev].items[id].iconPx',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: null,
+                    screenLabel: 'Icon / text size (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt, dev) {
+                        const cItems = _getTopItemMap(curSt, dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        const ids = new Set([...Object.keys(cItems), ...Object.keys(bItems)]);
+                        let n = 0;
+                        ids.forEach(id => {
+                            const ci = Number.isFinite(Number(cItems[id] && cItems[id].iconPx)) ? Number(cItems[id].iconPx) : null;
+                            const bi = Number.isFinite(Number(bItems[id] && bItems[id].iconPx)) ? Number(bItems[id].iconPx) : null;
+                            if (ci !== bi) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        ctx.topIds.forEach(id => {
+                            if (!cfg.items[id]) cfg.items[id] = {};
+                            const bi = bItems[id] || {};
+                            if (Number.isFinite(Number(bi.iconPx))) cfg.items[id].iconPx = Number(bi.iconPx); else delete cfg.items[id].iconPx;
+                            if (Object.keys(cfg.items[id]).length === 0) delete cfg.items[id];
+                        });
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_gap',
+                    layoutKey: 'topBarLayout[dev].gap',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: 6,
+                    screenLabel: 'Space between (px)',
+                    compare: _cmpNumEq(0),
+                    countChanges(curSt, baseSt, dev) {
+                        const cCfg = _getTopDevObj(curSt, dev);
+                        const bCfg = _getTopDevObj(baseSt, dev);
+                        const cg = (cCfg && Number.isFinite(Number(cCfg.gap))) ? Number(cCfg.gap) : this.defaultVal;
+                        const bg = (bCfg && Number.isFinite(Number(bCfg.gap))) ? Number(bCfg.gap) : this.defaultVal;
+                        return this.compare(cg, bg) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bCfg = _getTopDevObj(baseSt, dev);
+                        if (bCfg && Number.isFinite(Number(bCfg.gap))) cfg.gap = Number(bCfg.gap);
+                        else delete cfg.gap;
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_order',
+                    layoutKey: 'topBarLayout[dev].toolbarOrder/brandOrder/rightOrder/zoneOrder',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: null,
+                    screenLabel: 'Move picked item',
+                    compare: _cmpJsonEq,
+                    countChanges(curSt, baseSt, dev) {
+                        const cCfg = _getTopDevObj(curSt, dev) || {};
+                        const bCfg = _getTopDevObj(baseSt, dev) || {};
+                        const keys = ['toolbarOrder', 'brandOrder', 'rightOrder', 'zoneOrder'];
+                        return keys.some(k => !this.compare(
+                            Array.isArray(cCfg[k]) && cCfg[k].length ? cCfg[k] : null,
+                            Array.isArray(bCfg[k]) && bCfg[k].length ? bCfg[k] : null
+                        )) ? 1 : 0;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bCfg = _getTopDevObj(baseSt, dev);
+                        ['toolbarOrder', 'brandOrder', 'rightOrder', 'zoneOrder'].forEach(ok => {
+                            if (bCfg && Array.isArray(bCfg[ok]) && bCfg[ok].length) cfg[ok] = bCfg[ok].slice();
+                            else delete cfg[ok];
+                        });
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_rows',
+                    layoutKey: 'topBarLayout[dev].toolbarRows',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: 'auto',
+                    screenLabel: 'Buttons rows',
+                    compare: _cmpStrEq,
+                    countChanges(curSt, baseSt, dev) {
+                        const cCfg = _getTopDevObj(curSt, dev);
+                        const bCfg = _getTopDevObj(baseSt, dev);
+                        const cr = (cCfg && cCfg.toolbarRows) ? cCfg.toolbarRows : this.defaultVal;
+                        const br = (bCfg && bCfg.toolbarRows) ? bCfg.toolbarRows : this.defaultVal;
+                        return this.compare(cr, br) ? 0 : 1;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bCfg = _getTopDevObj(baseSt, dev);
+                        if (bCfg && bCfg.toolbarRows && bCfg.toolbarRows !== 'auto') cfg.toolbarRows = bCfg.toolbarRows;
+                        else delete cfg.toolbarRows;
+                        ctx.pruneTopBar(dev);
+                    }
+                },
+                {
+                    id: 'top_hide',
+                    layoutKey: 'topBarLayout[dev].items[id].hidden',
+                    belongsTo: 'top',
+                    gridArea: 'top',
+                    deviceSplit: true,
+                    defaultVal: false,
+                    screenLabel: 'Show / Hide',
+                    compare: _cmpBoolEq,
+                    countChanges(curSt, baseSt, dev) {
+                        const cItems = _getTopItemMap(curSt, dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        const ids = new Set([...Object.keys(cItems), ...Object.keys(bItems)]);
+                        let n = 0;
+                        ids.forEach(id => {
+                            if (!this.compare(!!(cItems[id] && cItems[id].hidden), !!(bItems[id] && bItems[id].hidden))) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        const cfg = ctx.ensureTopDevCfg(dev);
+                        const bItems = _getTopItemMap(baseSt, dev);
+                        ctx.topIds.forEach(id => {
+                            if (!cfg.items[id]) cfg.items[id] = {};
+                            const bi = bItems[id] || {};
+                            if (bi.hidden) cfg.items[id].hidden = true; else delete cfg.items[id].hidden;
+                            if (Object.keys(cfg.items[id]).length === 0) delete cfg.items[id];
+                        });
+                        ctx.pruneTopBar(dev);
+                    }
                 }
-                return n;
+            ];
+
+            // Top-level state fields derived directly from the table + structural/legacy compat fields
+            const _SNAPSHOT_TOP_FIELDS = [
+                { key: 'columns', type: 'json' },
+                ..._LAYOUT_SETTINGS_TABLE.filter(e => e.snapshotKey).map(e => ({ key: e.snapshotKey, type: e.snapshotType || 'raw' })),
+                { key: 'universalWidth', type: 'number' },
+                { key: 'coastalDiffBadgeScale', type: 'raw' },
+                { key: 'siteTagPos', type: 'string' },
+                { key: 'siteTagFont', type: 'number' },
+                { key: 'showCoastalDiff', type: 'raw' }
+            ];
+            const _TABLE_BY_ID = new Map(_LAYOUT_SETTINGS_TABLE.map(e => [e.id, e]));
+
+            window.LAYOUT_SETTINGS_TABLE = _LAYOUT_SETTINGS_TABLE;
+            window.LayoutSettings = {
+                TABLE: _LAYOUT_SETTINGS_TABLE,
+                SNAPSHOT_TOP_FIELDS: _SNAPSHOT_TOP_FIELDS,
+                getById(id) { return _TABLE_BY_ID.get(id) || null; },
+                forArea(area) {
+                    return _LAYOUT_SETTINGS_TABLE.filter(e => e.gridArea === area || e.gridArea === 'both');
+                },
+                getResolvedBaselineLogoPct: _getResolvedBaselineLogoPct,
+                snapshotState(st, extra) {
+                    const out = {};
+                    for (let i = 0; i < _SNAPSHOT_TOP_FIELDS.length; i++) {
+                        const f = _SNAPSHOT_TOP_FIELDS[i];
+                        const v = st[f.key];
+                        if (f.type === 'json') out[f.key] = v ? JSON.parse(JSON.stringify(v)) : null;
+                        else out[f.key] = v;
+                    }
+                    if (extra && typeof extra === 'object') Object.assign(out, extra);
+                    return out;
+                },
+                applyState(targetSt, sourceSt) {
+                    if (!targetSt || !sourceSt || !Array.isArray(sourceSt.columns)) return;
+                    for (let i = 0; i < _SNAPSHOT_TOP_FIELDS.length; i++) {
+                        const f = _SNAPSHOT_TOP_FIELDS[i];
+                        const v = sourceSt[f.key];
+                        if (f.key === 'columns') {
+                            targetSt.columns = JSON.parse(JSON.stringify(v));
+                        } else if (f.type === 'json') {
+                            targetSt[f.key] = v ? JSON.parse(JSON.stringify(v)) : null;
+                        } else if (f.type === 'number') {
+                            if (Number.isFinite(Number(v))) targetSt[f.key] = Number(v);
+                        } else if (f.type === 'string') {
+                            if (v) targetSt[f.key] = v;
+                        } else if (v !== undefined) {
+                            targetSt[f.key] = v;
+                        }
+                    }
+                },
+                countChanges(curSt, baseSt, dev) {
+                    if (!curSt || !baseSt || !Array.isArray(curSt.columns) || !Array.isArray(baseSt.columns)) return 0;
+                    let n = 0;
+                    for (let i = 0; i < _LAYOUT_SETTINGS_TABLE.length; i++) {
+                        n += _LAYOUT_SETTINGS_TABLE[i].countChanges(curSt, baseSt, dev);
+                    }
+                    // Structural box additions/merges inside existing columns
+                    const colLim = Math.min(
+                        curSt.colCount || curSt.columns.length,
+                        curSt.columns.length,
+                        baseSt.colCount || baseSt.columns.length,
+                        baseSt.columns.length
+                    );
+                    for (let c = 0; c < colLim; c++) {
+                        const col = curSt.columns[c];
+                        if (!col || !Array.isArray(col.pills)) continue;
+                        for (let p = 0; p < col.pills.length; p++) {
+                            const pill = col.pills[p];
+                            if (!pill || !Array.isArray(pill.subdivisions)) continue;
+                            for (let s = 0; s < pill.subdivisions.length; s++) {
+                                const sub = pill.subdivisions[s];
+                                if (!sub || sub.mergedInto) continue;
+                                const hit = _findBaselineSub(baseSt, c, p, s, sub);
+                                if (hit.isNew || !hit.sub) { n++; continue; }
+                                if ((Number(sub.rowSpan) || 1) !== (Number(hit.sub.rowSpan) || 1)) n++;
+                                if ((Number(sub.colSpan) || 1) !== (Number(hit.sub.colSpan) || 1)) n++;
+                            }
+                        }
+                    }
+                    return n;
+                },
+                resetSetting(resetKey, curSt, baseSt, dev, ctx) {
+                    const entry = _TABLE_BY_ID.get(resetKey);
+                    if (!entry || typeof entry.resetToBaseline !== 'function') return null;
+                    return entry.resetToBaseline(curSt, baseSt, dev, ctx || {});
+                }
+            };
+
+            function _countLayoutChanges(baseSt, dev) {
+                return window.LayoutSettings.countChanges(appState, baseSt, dev);
             }
 
             // ---- Edit mutations (all preserve scrollY and support multi-pick relative changes!) ----
@@ -30471,234 +31612,8 @@
                 const bs = base.state;
                 const dev = _devKind();
                 _pushUndoSnapshot();
-                if (resetKey === 'cardH') {
-                    if (Number.isFinite(Number(bs.universalHeight))) appState.universalHeight = Number(bs.universalHeight);
-                } else if (resetKey === 'colGap') {
-                    if (Number.isFinite(Number(bs.colGap))) appState.colGap = Number(bs.colGap);
-                } else if (resetKey === 'rowGap') {
-                    if (Number.isFinite(Number(bs.rowGap))) appState.rowGap = Number(bs.rowGap);
-                } else if (resetKey === 'font') {
-                    const fPart = cewState.target === 'badge' ? 'value' : cewState.target;
-                    const cellKeys = [];
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) {
-                            window.setSubFontSize(sub, fPart, window.getSubFontSize(hit.sub, fPart, dev), dev);
-                            cellKeys.push(`${c}:${p}:${s}`);
-                        }
-                    });
-                    if (cellKeys.length && typeof window.applyCellFontInPlace === 'function') {
-                        _commitInPlaceChange(() => window.applyCellFontInPlace(cellKeys, fPart, dev));
-                        return;
-                    }
-                } else if (resetKey === 'spot') {
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (!hit.sub) return;
-                        const bsub = hit.sub;
-                        if (cewState.target === 'header') {
-                            sub.headerAlign = bsub.headerAlign;
-                            sub.headerValign = bsub.headerValign;
-                        } else if (cewState.target === 'label') {
-                            if (bsub.labelSpot !== undefined) sub.labelSpot = bsub.labelSpot; else delete sub.labelSpot;
-                            if (bsub.valueSpot !== undefined) sub.valueSpot = bsub.valueSpot; else delete sub.valueSpot;
-                            sub.labelPosition = bsub.labelPosition;
-                            sub.inlineLabelAlign = bsub.inlineLabelAlign;
-                            sub.inlineLabelValign = bsub.inlineLabelValign;
-                        } else {
-                            if (bsub.valueSpot !== undefined) sub.valueSpot = bsub.valueSpot; else delete sub.valueSpot;
-                            if (bsub.labelSpot !== undefined) sub.labelSpot = bsub.labelSpot; else delete sub.labelSpot;
-                            sub.dataAlign = bsub.dataAlign;
-                            sub.dataValign = bsub.dataValign;
-                        }
-                    });
-                } else if (resetKey === 'nudge') {
-                    const nTarget = cewState.target;
-                    const cellKeys = [];
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) {
-                            const bn = window.getSubNudge(hit.sub, nTarget, dev);
-                            window.setSubNudge(sub, nTarget, bn.x, bn.y, dev);
-                            cellKeys.push(`${c}:${p}:${s}`);
-                        }
-                    });
-                    if (cellKeys.length && typeof window.applyCellNudgeInPlace === 'function') {
-                        _commitInPlaceChange(() => window.applyCellNudgeInPlace(cellKeys, nTarget, dev));
-                        return;
-                    }
-                } else if (resetKey === 'lblOn') {
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) {
-                            sub.labelPosition = hit.sub.labelPosition;
-                            if (hit.sub.labelSpot !== undefined) sub.labelSpot = hit.sub.labelSpot; else delete sub.labelSpot;
-                        }
-                    });
-                } else if (resetKey === 'lblWords') {
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) sub.label = hit.sub.label;
-                    });
-                } else if (resetKey === 'shows') {
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) {
-                            sub.mapping = hit.sub.mapping;
-                            sub.label = hit.sub.label;
-                        }
-                    });
-                } else if (resetKey === 'linePct') {
-                    const picks = _ensureValidPicked();
-                    const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
-                    const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
-                    const done = new Set();
-                    picks.forEach(pk => {
-                        const col = appState.columns[pk.c];
-                        const bCol = bs.columns[pk.c];
-                        if (!col || !bCol || !Array.isArray(col.pills) || !Array.isArray(bCol.pills)) return;
-                        const sub = _getSub(pk.c, pk.p, pk.s);
-                        if (window.ColumnGridMerge && typeof window.ColumnGridMerge.getSideHeightInfo === 'function') {
-                            const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s);
-                            if (hInfo && hInfo.canStep) {
-                                const key = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
-                                if (done.has(key)) return;
-                                done.add(key);
-                                if (hInfo.isFullColumn && col.pills.length === bCol.pills.length && !window.ColumnGridMerge.hasMerges(col) && !window.ColumnGridMerge.hasMerges(bCol)) {
-                                    col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
-                                    return;
-                                }
-                                const bHit = _findBaselineSub(bs, pk.c, pk.p, pk.s, sub);
-                                const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min(bCol.pills.length - 1, pk.p);
-                                const bSubLen = (bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
-                                const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, pk.s);
-                                const bInfo = window.ColumnGridMerge.getSideHeightInfo(bCol, bp, bsIdx);
-                                if (bInfo && bInfo.rawPcts && bInfo.pickedIdx >= 0) {
-                                    window.ColumnGridMerge.changeSideHeight(col, pk.p, pk.s, bInfo.rawPcts[bInfo.pickedIdx], true, { makeFreshSub: mkFresh });
-                                }
-                                return;
-                            }
-                        }
-                        if (col.pills.length === bCol.pills.length && !done.has(String(pk.c))) {
-                            done.add(String(pk.c));
-                            col.pills.forEach((pl, idx) => { pl.heightWeight = Number(bCol.pills[idx].heightWeight) || 1; });
-                        }
-                    });
-                    _relocatePickedByIds(savedIds);
-                } else if (resetKey === 'boxPct') {
-                    const picks = _ensureValidPicked();
-                    const savedIds = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
-                    const mkFresh = () => { const f = _makeFreshSub(); delete f._isNew; return f; };
-                    const handledCols = new Set();
-                    if (window.ColumnGridMerge && typeof window.ColumnGridMerge.applyWidthChange === 'function') {
-                        _getTargetSubs().forEach(({ c, p, s, col, sub }) => {
-                            const bCol = bs.columns[c];
-                            if (!col || !bCol) return;
-                            const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s);
-                            if (wInfo && wInfo.canStep) {
-                                const key = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}`;
-                                if (handledCols.has(key)) return;
-                                handledCols.add(key);
-                                const bHit = _findBaselineSub(bs, c, p, s, sub);
-                                const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min(bCol.pills.length - 1, p);
-                                const bSubLen = (bCol.pills[bp] && bCol.pills[bp].subdivisions) ? bCol.pills[bp].subdivisions.length : 1;
-                                const bsIdx = (bHit && bHit.sub && Number.isFinite(bHit.s)) ? bHit.s : Math.min(bSubLen - 1, s);
-                                const bWi = window.ColumnGridMerge.getWidthCouplingInfo(bCol, bp, bsIdx);
-                                if (bWi && bWi.slices && bWi.slices[bWi.pickedSliceIdx]) {
-                                    window.ColumnGridMerge.applyWidthChange(col, p, s, bWi.slices[bWi.pickedSliceIdx].pct, true, { makeFreshSub: mkFresh });
-                                }
-                            }
-                        });
-                    }
-                    if (handledCols.size === 0) {
-                        const lineKeys = new Set();
-                        _getTargetSubs().forEach(({ c, p, sub }) => {
-                            const rs = Math.max(1, Math.round(Number(sub && sub.rowSpan) || 1));
-                            for (let rr = 0; rr < rs; rr++) lineKeys.add(`${c}:${p + rr}`);
-                        });
-                        lineKeys.forEach(k => {
-                            const [c, p] = k.split(':').map(Number);
-                            const pill = appState.columns[c] && appState.columns[c].pills[p];
-                            const bPill = bs.columns[c] && bs.columns[c].pills[p];
-                            if (!pill || !bPill || pill.subdivisions.length !== bPill.subdivisions.length) return;
-                            pill.subdivisions.forEach((sb, idx) => { sb.flexWeight = Number(bPill.subdivisions[idx].flexWeight) || 1; });
-                        });
-                    }
-                    _relocatePickedByIds(savedIds);
-                } else if (resetKey === 'colPct') {
-                    const cnt = Math.min(appState.colCount || appState.columns.length, appState.columns.length, bs.columns.length);
-                    for (let c = 0; c < cnt; c++) {
-                        if (appState.columns[c] && bs.columns[c]) {
-                            appState.columns[c].flexWeight = Number(bs.columns[c].flexWeight) || 1;
-                            appState.columns[c].offset = Number(bs.columns[c].offset) || 0;
-                        }
-                    }
-                } else if (resetKey === 'colPx') {
-                    _getTargetCols().forEach(({ c, col }) => {
-                        const bCol = bs.columns[c];
-                        if (bCol) col.offset = Number(bCol.offset) || 0;
-                    });
-                } else if (resetKey === 'stripH') {
-                    if (Number.isFinite(Number(bs.indicatorStripHeight))) appState.indicatorStripHeight = Number(bs.indicatorStripHeight);
-                } else if (resetKey === 'colTheme') {
-                    _getTargetCols().forEach(({ c, col }) => {
-                        const bCol = bs.columns[c];
-                        if (bCol && bCol.theme) col.theme = bCol.theme;
-                    });
-                } else if (resetKey === 'colLblPos') {
-                    _getTargetCols().forEach(({ c, col }) => {
-                        const bCol = bs.columns[c];
-                        if (bCol && bCol.masterLabelPos) col.masterLabelPos = bCol.masterLabelPos;
-                    });
-                } else if (resetKey === 'coastalScale') {
-                    if (bs.coastalDiffBadgeScale !== undefined) appState.coastalDiffBadgeScale = bs.coastalDiffBadgeScale;
-                } else if (resetKey === 'siteTagPos') {
-                    if (bs.siteTagPos) appState.siteTagPos = bs.siteTagPos;
-                } else if (resetKey === 'siteTagFont') {
-                    if (Number.isFinite(Number(bs.siteTagFont))) appState.siteTagFont = Number(bs.siteTagFont);
-                } else if (resetKey === 'boxColor') {
-                    const colorKey = cewState.target === 'label' ? 'labelColor' : 'valueColor';
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub) sub[colorKey] = hit.sub[colorKey] || '';
-                        else sub[colorKey] = '';
-                    });
-                } else if (resetKey === 'logoPct') {
-                    const lk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
-                    const cellKeys = [];
-                    _getTargetSubs().forEach(({ c, p, s, sub }) => {
-                        if (!sub || sub.mapping !== 'brand') return;
-                        const hit = _findBaselineSub(bs, c, p, s, sub);
-                        if (hit.sub && Number.isFinite(Number(hit.sub[lk]))) sub[lk] = Number(hit.sub[lk]);
-                        else if (dev === 'phone') delete sub[lk];
-                        else sub[lk] = 100;
-                        cellKeys.push(`${c}:${p}:${s}`);
-                    });
-                    if (cellKeys.length && typeof window.applyCellLogoInPlace === 'function') {
-                        _commitInPlaceChange(() => window.applyCellLogoInPlace(cellKeys, dev));
-                        return;
-                    }
-                } else if (resetKey === 'badgeSize' || resetKey === 'badgeShow' || resetKey === 'badgePlace' || resetKey === 'badgeLines' || resetKey === 'badgeNudge') {
-                    const bKind = cewState.badgeKind || 'priceDiff';
-                    const curBs = window.ensureBadgeSettings(appState);
-                    const curCfg = curBs && curBs[dev] && curBs[dev][bKind];
-                    const basCfg = window.getBadgeCfg(bKind, dev, bs);
-                    if (curCfg && basCfg) {
-                        if (resetKey === 'badgeSize') {
-                            curCfg.sizePx = basCfg.sizePx;
-                            if (basCfg.userSized) curCfg.userSized = true; else delete curCfg.userSized;
-                        } else if (resetKey === 'badgeShow') {
-                            curCfg.show = !!basCfg.show;
-                            if (bKind === 'priceDiff') appState.showCoastalDiff = !!basCfg.show;
-                        } else if (resetKey === 'badgePlace') {
-                            curCfg.place = basCfg.place;
-                            if (basCfg.userPlaced) curCfg.userPlaced = true; else delete curCfg.userPlaced;
-                        } else if (resetKey === 'badgeLines') curCfg.lines = basCfg.lines;
-                        else if (resetKey === 'badgeNudge') curCfg.nudge = { x: basCfg.nudge ? basCfg.nudge.x : 0, y: basCfg.nudge ? basCfg.nudge.y : 0 };
-                        _commitBadgeChangeInPlace(bKind, { nudgeOnly: resetKey === 'badgeNudge' });
-                        return;
-                    }
-                }
+                const res = window.LayoutSettings.resetSetting(resetKey, appState, bs, dev);
+                if (res && res.handledInPlace) return;
                 _commitLayoutChange();
             }
 
@@ -30706,20 +31621,7 @@
                 const base = _getBaselineInfo();
                 if (!base.state || !Array.isArray(base.state.columns)) return;
                 _pushUndoSnapshot();
-                const clone = JSON.parse(JSON.stringify(base.state));
-                appState.columns = clone.columns;
-                if (Number.isFinite(Number(clone.colCount))) appState.colCount = Number(clone.colCount);
-                if (Number.isFinite(Number(clone.universalWidth))) appState.universalWidth = Number(clone.universalWidth);
-                if (Number.isFinite(Number(clone.universalHeight))) appState.universalHeight = Number(clone.universalHeight);
-                if (Number.isFinite(Number(clone.colGap))) appState.colGap = Number(clone.colGap);
-                if (Number.isFinite(Number(clone.rowGap))) appState.rowGap = Number(clone.rowGap);
-                if (Number.isFinite(Number(clone.indicatorStripHeight))) appState.indicatorStripHeight = Number(clone.indicatorStripHeight);
-                if (clone.coastalDiffBadgeScale !== undefined) appState.coastalDiffBadgeScale = clone.coastalDiffBadgeScale;
-                if (clone.siteTagPos) appState.siteTagPos = clone.siteTagPos;
-                if (Number.isFinite(Number(clone.siteTagFont))) appState.siteTagFont = Number(clone.siteTagFont);
-                if (clone.showCoastalDiff !== undefined) appState.showCoastalDiff = clone.showCoastalDiff;
-                appState.badgeSettings = clone.badgeSettings ? JSON.parse(JSON.stringify(clone.badgeSettings)) : null;
-                appState.topBarLayout = clone.topBarLayout ? JSON.parse(JSON.stringify(clone.topBarLayout)) : null;
+                window.LayoutSettings.applyState(appState, base.state);
                 cewState.arrangeMsg = '';
                 cewState.justAddedSubId = null;
                 if (typeof sanitizeAppState === 'function') sanitizeAppState();
@@ -31877,11 +32779,6 @@
                 _getTargetCols().forEach(({ col }) => { col.theme = theme; });
                 _commitLayoutChange();
             }
-            function _applyColLabelPos(pos) {
-                _pushUndoSnapshot();
-                _getTargetCols().forEach(({ col }) => { col.masterLabelPos = pos; });
-                _commitLayoutChange();
-            }
 
             // === STAGE 3 (no. 68, Item 9): Top-of-Page-1 Editing Helpers ===
             function _getTopMeta(id) {
@@ -32098,42 +32995,13 @@
             function _resetTopSettingToBaseline(key) {
                 const dev = _devKind();
                 const base = _getBaselineInfo();
-                const bCfg = (base && base.state && base.state.topBarLayout && base.state.topBarLayout[dev]) ? base.state.topBarLayout[dev] : null;
-                const bItems = (bCfg && bCfg.items) ? bCfg.items : {};
+                const bs = (base && base.state) ? base.state : {};
                 _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const ids = _ensureTopPickedValid();
-                if (key === 'top_gap') {
-                    if (bCfg && Number.isFinite(Number(bCfg.gap))) cfg.gap = Number(bCfg.gap);
-                    else delete cfg.gap;
-                } else if (key === 'top_rows') {
-                    if (bCfg && bCfg.toolbarRows && bCfg.toolbarRows !== 'auto') cfg.toolbarRows = bCfg.toolbarRows;
-                    else delete cfg.toolbarRows;
-                } else if (key === 'top_order') {
-                    ['toolbarOrder', 'brandOrder', 'rightOrder', 'zoneOrder'].forEach(ok => {
-                        if (bCfg && Array.isArray(bCfg[ok]) && bCfg[ok].length) cfg[ok] = bCfg[ok].slice();
-                        else delete cfg[ok];
-                    });
-                } else {
-                    ids.forEach(id => {
-                        if (!cfg.items[id]) cfg.items[id] = {};
-                        const bi = bItems[id] || {};
-                        if (key === 'top_size') {
-                            if (Number.isFinite(Number(bi.w))) cfg.items[id].w = Number(bi.w); else delete cfg.items[id].w;
-                            if (Number.isFinite(Number(bi.h))) cfg.items[id].h = Number(bi.h); else delete cfg.items[id].h;
-                        } else if (key === 'top_w') {
-                            if (Number.isFinite(Number(bi.w))) cfg.items[id].w = Number(bi.w); else delete cfg.items[id].w;
-                        } else if (key === 'top_h') {
-                            if (Number.isFinite(Number(bi.h))) cfg.items[id].h = Number(bi.h); else delete cfg.items[id].h;
-                        } else if (key === 'top_iconPx') {
-                            if (Number.isFinite(Number(bi.iconPx))) cfg.items[id].iconPx = Number(bi.iconPx); else delete cfg.items[id].iconPx;
-                        } else if (key === 'top_hide') {
-                            if (bi.hidden) cfg.items[id].hidden = true; else delete cfg.items[id].hidden;
-                        }
-                        if (Object.keys(cfg.items[id]).length === 0) delete cfg.items[id];
-                    });
-                }
-                _pruneEmptyTopBarCfg(dev);
+                window.LayoutSettings.resetSetting(key, appState, bs, dev, {
+                    ensureTopDevCfg: _ensureTopDevCfg,
+                    pruneTopBar: _pruneEmptyTopBarCfg,
+                    topIds: _ensureTopPickedValid()
+                });
                 _commitLayoutChange();
             }
 
@@ -32590,16 +33458,18 @@
                 try {
                     if (!prevSt || !nextSt || !Array.isArray(prevSt.columns) || !Array.isArray(nextSt.columns)) return null;
                     if (prevSt.columns.length !== nextSt.columns.length) return null;
-                    if (Number(prevSt.colCount) !== Number(nextSt.colCount)) return null;
-                    if (Number(prevSt.universalWidth) !== Number(nextSt.universalWidth)) return null;
-                    if (Number(prevSt.universalHeight) !== Number(nextSt.universalHeight)) return null;
-                    if (Number(prevSt.colGap) !== Number(nextSt.colGap)) return null;
-                    if (Number(prevSt.rowGap) !== Number(nextSt.rowGap)) return null;
-                    if (Number(prevSt.indicatorStripHeight) !== Number(nextSt.indicatorStripHeight)) return null;
-                    if (JSON.stringify(prevSt.topBarLayout || null) !== JSON.stringify(nextSt.topBarLayout || null)) return null;
-                    if (prevSt.coastalDiffBadgeScale !== nextSt.coastalDiffBadgeScale) return null;
-                    if (prevSt.siteTagPos !== nextSt.siteTagPos) return null;
-                    if (Number(prevSt.siteTagFont || 0) !== Number(nextSt.siteTagFont || 0)) return null;
+                    const topFields = (window.LayoutSettings && window.LayoutSettings.SNAPSHOT_TOP_FIELDS) || [];
+                    for (let i = 0; i < topFields.length; i++) {
+                        const f = topFields[i];
+                        if (f.key === 'columns' || f.key === 'badgeSettings' || f.key === 'showCoastalDiff') continue;
+                        if (f.type === 'number') {
+                            if (Number(prevSt[f.key] || 0) !== Number(nextSt[f.key] || 0)) return null;
+                        } else if (f.type === 'json') {
+                            if (JSON.stringify(prevSt[f.key] || null) !== JSON.stringify(nextSt[f.key] || null)) return null;
+                        } else if (prevSt[f.key] !== nextSt[f.key]) {
+                            return null;
+                        }
+                    }
 
                     const badgesChanged = (JSON.stringify(prevSt.badgeSettings || null) !== JSON.stringify(nextSt.badgeSettings || null))
                         || ((prevSt.showCoastalDiff !== false) !== (nextSt.showCoastalDiff !== false));
@@ -32616,7 +33486,8 @@
                         const c1 = prevSt.columns[c], c2 = nextSt.columns[c];
                         if (!c1 || !c2) return null;
                         if (Number(c1.flexWeight) !== Number(c2.flexWeight) || Number(c1.offset || 0) !== Number(c2.offset || 0)) return null;
-                        if (c1.theme !== c2.theme || c1.masterLabelPos !== c2.masterLabelPos) return null;
+                        if ((c1.theme || 'dark') !== (c2.theme || 'dark')) return null;
+                        if (Boolean(c1.attachLeft) !== Boolean(c2.attachLeft) || Boolean(c1.attachLeftMobile) !== Boolean(c2.attachLeftMobile)) return null;
                         if (!Array.isArray(c1.pills) || !Array.isArray(c2.pills) || c1.pills.length !== c2.pills.length) return null;
                         for (let p = 0; p < c1.pills.length; p++) {
                             const p1 = c1.pills[p], p2 = c2.pills[p];
@@ -32657,19 +33528,9 @@
                     if (snap && Array.isArray(snap.columns)) {
                         const dev = _devKind();
                         const inPlaceDiff = _diffInPlaceLayoutSnapshots(appState, snap, dev);
-                        appState.columns = snap.columns;
-                        if (Number.isFinite(Number(snap.colCount))) appState.colCount = Number(snap.colCount);
-                        if (Number.isFinite(Number(snap.universalWidth))) appState.universalWidth = Number(snap.universalWidth);
-                        if (Number.isFinite(Number(snap.universalHeight))) appState.universalHeight = Number(snap.universalHeight);
-                        if (Number.isFinite(Number(snap.colGap))) appState.colGap = Number(snap.colGap);
-                        if (Number.isFinite(Number(snap.rowGap))) appState.rowGap = Number(snap.rowGap);
-                        if (Number.isFinite(Number(snap.indicatorStripHeight))) appState.indicatorStripHeight = Number(snap.indicatorStripHeight);
-                        if (snap.coastalDiffBadgeScale !== undefined) appState.coastalDiffBadgeScale = snap.coastalDiffBadgeScale;
-                        if (snap.siteTagPos) appState.siteTagPos = snap.siteTagPos;
-                        if (Number.isFinite(Number(snap.siteTagFont))) appState.siteTagFont = Number(snap.siteTagFont);
-                        if (snap.showCoastalDiff !== undefined) appState.showCoastalDiff = snap.showCoastalDiff;
-                        if (snap.badgeSettings !== undefined) appState.badgeSettings = snap.badgeSettings ? JSON.parse(JSON.stringify(snap.badgeSettings)) : null;
-                        appState.topBarLayout = snap.topBarLayout ? JSON.parse(JSON.stringify(snap.topBarLayout)) : null;
+                        window.LayoutSettings.applyState(appState, snap);
+                        cewState.textUndoPending = false;
+                        if (cewState.textUndoTimer) { clearTimeout(cewState.textUndoTimer); cewState.textUndoTimer = null; }
                         cewState.arrangeMsg = '';
                         cewState.pendingJoin = null;
                         cewState.pendingDrop = null;
@@ -33212,9 +34073,20 @@
                     const attR = window.ColumnGridAttach.isAttachedRight(appState.columns, cntAll, cIdx, dev);
                     const canL = cIdx > 0;
                     const canR = cIdx < cntAll - 1;
+                    const bCnt = baseSt ? Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length) : 0;
+                    const bAttL = baseSt ? window.ColumnGridAttach.isAttachedLeft(baseSt.columns, bCnt, cIdx, dev) : attL;
+                    const bAttR = baseSt ? window.ColumnGridAttach.isAttachedRight(baseSt.columns, bCnt, cIdx, dev) : attR;
+                    const attChanged = !!(baseSt && ((canL && attL !== bAttL) || (canR && attR !== bAttR)));
+                    const attAmberTxt = `${bWord} ${bAttL || bAttR ? 'attached' : 'separate'}`;
                     return `
-                        <div class="cew-card-sec" data-cew-attach-sec="1">
-                            <span class="cew-sec-lbl">Attach a column</span>
+                        <div class="cew-card-sec" data-cew-attach-sec="1" data-cew-setting-id="colAttach">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="cew-sec-lbl">Attach a column</span>
+                                <div class="flex items-center gap-1">
+                                    ${attChanged ? _amberBadge('colAttach', attAmberTxt) : ''}
+                                    ${attChanged ? _dotBtn('colAttach', true, `Back to ${attAmberTxt}`) : ''}
+                                </div>
+                            </div>
                             <div class="flex flex-col gap-1.5">
                                 <button type="button" class="cew-arrange-btn w-full justify-between ${attL ? 'is-add' : ''}" data-cew-attach="left" aria-pressed="${attL ? 'true' : 'false'}" ${canL ? '' : 'disabled'} title="${canL ? (attL ? 'Detach from the column on the left' : 'Attach to the column on the left (no gap or inner border)') : 'Already the leftmost column'}">
                                     <span>Attach to the column on the left</span>
@@ -33604,35 +34476,6 @@
                             </div>
                         `;
                     }
-
-                    if ((cewState.scope === 'column' || cewState.scope === 'card') && cols.length) {
-                        const uLblPos = _uniformOrMixed(cols.map(({ col }) => col.masterLabelPos || 'inline-left'));
-                        const bCol0 = baseSt && baseSt.columns[firstPick.c];
-                        const bLblPos = bCol0 ? (bCol0.masterLabelPos || 'inline-left') : null;
-                        const colLblPosChanged = cols.some(({ c, col }) => {
-                            const bc = baseSt && baseSt.columns[c];
-                            return !!(bc && (col.masterLabelPos || 'inline-left') !== (bc.masterLabelPos || 'inline-left'));
-                        });
-                        const lblPosAmberText = (!uLblPos.mixed && bLblPos !== null) ? `${bWord} ${bLblPos}` : 'changed';
-                        html += `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Column default label place</span>
-                                    <div class="flex items-center gap-1">
-                                        ${colLblPosChanged ? _amberBadge('colLblPos', lblPosAmberText) : ''}
-                                        ${colLblPosChanged ? _dotBtn('colLblPos', true, `Back to ${bWord} ${(!uLblPos.mixed && bLblPos) ? bLblPos : ''}`) : ''}
-                                    </div>
-                                </div>
-                                <select id="cew-sel-col-lblpos" class="w-full px-2 py-1.5 rounded-md border border-slate-600 bg-slate-900 text-xs font-bold text-slate-100 cursor-pointer" aria-label="Column default label place">
-                                    ${uLblPos.mixed ? `<option value="" selected>Mixed</option>` : ''}
-                                    <option value="stacked-top" ${!uLblPos.mixed && uLblPos.value === 'stacked-top' ? 'selected' : ''}>Above value</option>
-                                    <option value="inline-left" ${!uLblPos.mixed && uLblPos.value === 'inline-left' ? 'selected' : ''}>Left of value</option>
-                                    <option value="inline-right" ${!uLblPos.mixed && uLblPos.value === 'inline-right' ? 'selected' : ''}>Right of value</option>
-                                    <option value="hidden" ${!uLblPos.mixed && uLblPos.value === 'hidden' ? 'selected' : ''}>Hidden</option>
-                                </select>
-                            </div>
-                        `;
-                    }
                     html += `</div>`;
                 } else if (cewState.half === 'arrange') {
                     const cnt = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
@@ -33793,13 +34636,18 @@
                                 </div>
                             </div>
 
-                            <div class="cew-card-sec">
+                            <div class="cew-card-sec" data-cew-setting-id="colCount">
                                 <div class="flex items-center justify-between gap-1">
                                     <span class="cew-sec-lbl">Columns on row (1–8)</span>
-                                    <span class="text-[10px] text-slate-400 font-bold">${cnt} ${cnt === 1 ? 'column' : 'columns'}</span>
+                                    <div class="flex items-center gap-1">
+                                        ${(baseSt && cnt !== Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length))
+                                            ? _amberBadge('colCount', `${bWord} ${Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length)}`)
+                                            : `<span class="text-[10px] text-slate-400 font-bold">${cnt} ${cnt === 1 ? 'column' : 'columns'}</span>`}
+                                    </div>
                                 </div>
                                 <div class="flex items-center justify-center gap-2">
                                     <button type="button" class="cew-step-btn" data-cew-act="colCount" data-cew-delta="-1" ${cnt <= 1 ? 'disabled' : ''} title="${cnt <= 1 ? 'Keep at least 1 column' : 'One fewer column'}">-1</button>
+                                    ${_dotBtn('colCount', !!(baseSt && cnt !== Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length)), `Back to ${bWord} ${baseSt ? Math.min(baseSt.colCount || baseSt.columns.length, baseSt.columns.length) : cnt}`)}
                                     <span class="text-xs font-extrabold px-2">${cnt}</span>
                                     <button type="button" class="cew-step-btn" data-cew-act="colCount" data-cew-delta="1" ${cnt >= 8 ? 'disabled' : ''} title="${cnt >= 8 ? 'Maximum of 8 columns reached' : 'One more column'}">+1</button>
                                 </div>
@@ -33911,18 +34759,15 @@
                     let sizeSectionHtml = '';
                     if (isLogoSizeMode) {
                         const uLogoPct = _uniformOrMixed(subs.map(({ c, p, s, sub }) => _getSubLogoPct(sub, dev, `${c}:${p}:${s}`)));
-                        const bLk = dev === 'phone' ? 'logoScalePctMobile' : 'logoScalePct';
-                        const bLogoPct = (firstBaseHit.sub && Number.isFinite(Number(firstBaseHit.sub[bLk])))
-                            ? Math.max(10, Math.min(100, Math.round(Number(firstBaseHit.sub[bLk]))))
-                            : ((dev === 'phone' && !Number.isFinite(Number(firstSub && firstSub[bLk])) && !uLogoPct.mixed) ? uLogoPct.value : 100);
+                        const firstCk = `${firstPick.c}:${firstPick.p}:${firstPick.s}`;
+                        const bLogoPct = window.LayoutSettings.getResolvedBaselineLogoPct(firstSub, firstBaseHit.sub, dev, firstCk);
                         const logoPctChanged = subs.some(({ c, p, s, sub }) => {
                             const bh = _findBaselineSub(baseSt, c, p, s, sub);
                             if (!bh || bh.isNew || !bh.sub) return false;
-                            const cur = _getSubLogoPct(sub, dev, `${c}:${p}:${s}`);
-                            const bas = Number.isFinite(Number(bh.sub[bLk]))
-                                ? Math.max(10, Math.min(100, Math.round(Number(bh.sub[bLk]))))
-                                : ((dev === 'phone' && !Number.isFinite(Number(sub[bLk]))) ? cur : 100);
-                            return cur !== bas;
+                            const ck = `${c}:${p}:${s}`;
+                            const cur = _getSubLogoPct(sub, dev, ck);
+                            const bas = window.LayoutSettings.getResolvedBaselineLogoPct(sub, bh.sub, dev, ck);
+                            return Math.abs(cur - bas) >= 0.5;
                         });
                         const logoAmberText = (subs.length === 1 && !uLogoPct.mixed && !firstBaseHit.isNew) ? `${bWord} ${bLogoPct}%` : 'changed';
                         sizeSectionHtml = `
@@ -34438,10 +35283,6 @@
                 body.querySelectorAll('[data-cew-col-theme]').forEach(btn => {
                     btn.addEventListener('click', () => _applyColTheme(btn.getAttribute('data-cew-col-theme')));
                 });
-                const colLblSel = body.querySelector('#cew-sel-col-lblpos');
-                if (colLblSel) {
-                    colLblSel.addEventListener('change', () => { if (colLblSel.value) _applyColLabelPos(colLblSel.value); });
-                }
                 // Prompts no. 71 Items 1 & 2: Unlimited side/split counters
                 body.querySelectorAll('[data-cew-count-act]').forEach(btn => {
                     btn.addEventListener('click', () => {
@@ -34741,10 +35582,20 @@
                         clearTimeout(cewState.textUndoTimer);
                         cewState.textUndoTimer = setTimeout(() => { cewState.textUndoPending = false; }, 700);
                         const val = lblWordsInp.value;
+                        const selS = lblWordsInp.selectionStart;
+                        const selE = lblWordsInp.selectionEnd;
+                        const prevScroll = body ? body.scrollTop : cewState.scrollTop;
                         _getTargetSubs().forEach(({ sub }) => { sub.label = val; });
                         _commitLayoutChange(true);
-                        const tEl = win.querySelector('#cew-picked-title');
-                        if (tEl) tEl.textContent = _getSelectionTitle();
+                        window.refreshCardEditWindowUI({ preserveScrollTop: prevScroll });
+                        const nextInp = win.querySelector('#cew-inp-lblwords');
+                        if (nextInp) {
+                            nextInp.focus();
+                            try { if (typeof selS === 'number' && typeof selE === 'number') nextInp.setSelectionRange(selS, selE); } catch (e) { }
+                        }
+                    });
+                    lblWordsInp.addEventListener('change', () => {
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : cewState.scrollTop });
                     });
                 }
 
@@ -34997,6 +35848,11 @@
         function _cleanGridStateForProfile(srcState) {
             const st = JSON.parse(JSON.stringify(srcState || appState || {}));
             if (typeof sanitizeAppState === 'function') sanitizeAppState(st);
+            if (Array.isArray(st.columns)) {
+                st.columns.forEach(c => (c && c.pills || []).forEach(p => (p && p.subdivisions || []).forEach(s => {
+                    if (s && s._initLogoScalePct !== undefined) delete s._initLogoScalePct;
+                })));
+            }
             _LAYOUT_EXCLUDED_KEYS.forEach(k => delete st[k]);
             return st;
         }
@@ -35385,7 +36241,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.44.08',
+                appVersion: 'v10.45.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -35395,7 +36251,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.44.08.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.45.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -35419,7 +36275,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.44.08',
+                appVersion: 'v10.45.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -35428,7 +36284,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.44.08.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.45.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -46777,7 +47633,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.08';
+            const APP_VERSION = 'v10.45.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -47087,7 +47943,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.44.08';
+            const APP_VERSION = 'v10.45.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -49219,7 +50075,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.44.08 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.45.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -49888,7 +50744,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.44.08',
+                version: 'v10.45.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -49965,7 +50821,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.44.08';
+            const APP_VERSION = 'v10.45.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
