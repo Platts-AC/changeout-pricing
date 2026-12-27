@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.49.00 · 2026-12-27 06:48 | Prompts no. 92 Stage 2: Filter Grid Row + 4-Direction Cards -->
+<!-- Changeout Lookup v10.50.00 · 2026-12-27 07:54 | Prompts no. 92 Stage 3: Quote-Owned Pricing, Included Wording, Two Salt Shields -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.49.00</title>
+    <title>Changeout Lookup v10.50.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3085,7 +3085,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.49.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.50.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3361,7 +3361,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.49.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.50.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -9497,7 +9497,9 @@
                     taggedItems: [],
                     removedGlobals: [],
                     pricingTreatments: {},
-                    saltShield: [],
+                    saltShield: Array.isArray(window.proposalAppState && window.proposalAppState.saltShield)
+                        ? window.proposalAppState.saltShield.slice()
+                        : [],
                     laborWarranty: null,
                     travelFee: 0,
                     refrigerantFee: _initRef.missing ? null : (Number(_initRef.fee) || 0),
@@ -9893,16 +9895,14 @@
         };
 
         window.getGlobalAddonPricingTreatment = function (label) {
-            if (!propSettings.terminal) {
-                propSettings.terminal = {};
-            }
+            const defaults =
+                window.proposalAppState &&
+                window.proposalAppState.pricingTreatmentDefaults &&
+                typeof window.proposalAppState.pricingTreatmentDefaults === 'object'
+                    ? window.proposalAppState.pricingTreatmentDefaults
+                    : {};
 
-            if (!propSettings.terminal.pricingTreatmentDefaults) {
-                propSettings.terminal.pricingTreatmentDefaults = {};
-            }
-
-            const val =
-                propSettings.terminal.pricingTreatmentDefaults[label];
+            const val = defaults[label];
 
             if (
                 val === 'customer-optional' ||
@@ -9922,21 +9922,11 @@
                 return;
             }
 
-            if (!propSettings.terminal) {
-                propSettings.terminal = {};
-            }
-
-            if (!propSettings.terminal.pricingTreatmentDefaults) {
-                propSettings.terminal.pricingTreatmentDefaults = {};
-            }
-
-            propSettings.terminal.pricingTreatmentDefaults[label] =
-                treatment;
-
-            savePropSettings();
-
             if (window.proposalAppState) {
-                if (!window.proposalAppState.pricingTreatmentDefaults) {
+                if (
+                    !window.proposalAppState.pricingTreatmentDefaults ||
+                    typeof window.proposalAppState.pricingTreatmentDefaults !== 'object'
+                ) {
                     window.proposalAppState.pricingTreatmentDefaults = {};
                 }
 
@@ -10517,18 +10507,28 @@
         // from quote-level canonical state to every selected system.
         window.syncRegisteredSmartScopeItemToScratchpads = function (label) {
             if (String(label || '').includes('Salt Shield')) {
-                const globalShields = window.proposalAppState && window.proposalAppState.saltShield ? window.proposalAppState.saltShield : [];
+                const globalShields = window.proposalAppState && Array.isArray(window.proposalAppState.saltShield)
+                    ? window.proposalAppState.saltShield
+                    : [];
                 const isActive = globalShields.includes(label);
 
                 if (typeof selectedProposalRows !== 'undefined') {
                     selectedProposalRows.forEach(rowIndex => {
                         const sp = window.systemScratchpads[rowIndex];
                         if (!sp) return;
+                        const hadOwnShields = Array.isArray(sp.saltShield) && sp.saltShield.length > 0;
                         if (!Array.isArray(sp.saltShield)) sp.saltShield = [];
+                        const removed = Array.isArray(sp.removedGlobals) ? sp.removedGlobals : [];
+                        if (!hadOwnShields) {
+                            globalShields.forEach(gs => {
+                                if (!removed.includes(gs) && !sp.saltShield.includes(gs)) sp.saltShield.push(gs);
+                            });
+                        }
 
                         const isCoastalInfi = sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes('Salt Shield (Infiniguard)');
 
                         if (isActive) {
+                            if (Array.isArray(sp.removedGlobals)) sp.removedGlobals = sp.removedGlobals.filter(i => i !== label);
                             if (!sp.saltShield.includes(label)) sp.saltShield.push(label);
                         } else {
                             if (label === 'Salt Shield (Infiniguard)' && isCoastalInfi) {
@@ -11584,7 +11584,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.49.00',
+                appVersion: 'v10.50.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11778,7 +11778,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.49.00_${stamp}.json`;
+                `platts_config_v10.50.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -15413,16 +15413,16 @@
         }
 
         function getProposalItemRoute(label) {
-            if (!propSettings.terminal) {
-                return null;
-            }
-
             const routing =
-                propSettings.terminal.itemRouting || {};
+                window.proposalAppState &&
+                window.proposalAppState.itemRouting &&
+                typeof window.proposalAppState.itemRouting === 'object'
+                    ? window.proposalAppState.itemRouting
+                    : {};
 
             return (
                 routing[label] ||
-                window.DEFAULT_PROPOSAL_ITEM_ROUTING[label] ||
+                (window.DEFAULT_PROPOSAL_ITEM_ROUTING && window.DEFAULT_PROPOSAL_ITEM_ROUTING[label]) ||
                 null
             );
         }
@@ -15439,15 +15439,16 @@
                 return;
             }
 
-            if (!propSettings.terminal.itemRouting) {
-                propSettings.terminal.itemRouting = {
-                    ...window.DEFAULT_PROPOSAL_ITEM_ROUTING
-                };
+            if (window.proposalAppState) {
+                if (
+                    !window.proposalAppState.itemRouting ||
+                    typeof window.proposalAppState.itemRouting !== 'object'
+                ) {
+                    window.proposalAppState.itemRouting = {};
+                }
+
+                window.proposalAppState.itemRouting[label] = route;
             }
-
-            propSettings.terminal.itemRouting[label] = route;
-
-            savePropSettings();
 
             if (typeof updateProposalCartUI === 'function') {
                 updateProposalCartUI();
@@ -15469,7 +15470,11 @@
             if (!container) return;
 
             const routing =
-                propSettings.terminal.itemRouting || {};
+                (window.proposalAppState &&
+                    window.proposalAppState.itemRouting &&
+                    typeof window.proposalAppState.itemRouting === 'object')
+                    ? window.proposalAppState.itemRouting
+                    : {};
 
             const labels =
                 Object.keys(
@@ -17356,6 +17361,7 @@
             }
 
             // Collect universal installation-scope items
+            let universalIncludedProtectionItems = [];
             if (typeof selectedProposalRows !== 'undefined' && selectedProposalRows.length > 0) {
                 let allAddonLabels = new Set();
                 selectedProposalRows.forEach(rowIndex => {
@@ -17408,6 +17414,13 @@
                     if (isUniversal) {
                         universalScopeLabels.push(label);
                         let displayLabel = typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : label;
+                        if (isShield || isLabor) {
+                            if (isShield) displayLabel = String(displayLabel).replace('Heresite', 'HereShield');
+                            if (!universalIncludedProtectionItems.includes(displayLabel)) {
+                                universalIncludedProtectionItems.push(displayLabel);
+                            }
+                            return;
+                        }
                         if (displayLabel.trim().toLowerCase() === 'ground rod') displayLabel = 'ground rod';
 
                         // Semantic Deduplication Check
@@ -17494,6 +17507,9 @@
 
             if (includedScopeEndNotes.length > 0) {
                 introText += ' ' + includedScopeEndNotes.join(' ');
+            }
+            if (universalIncludedProtectionItems.length > 0) {
+                introText += ` Included in the price: ${formatList(universalIncludedProtectionItems)}.`;
             }
             if (includedScopeSeparateNotes.length > 0) {
                 introText += '\n\n' + includedScopeSeparateNotes.join('\n');
@@ -17856,8 +17872,11 @@
                 let activeSaltShield = false;
                 let activeShieldLabel = '';
                 let activeSaltShieldLabels = [];
-                if (sp.saltShield && sp.saltShield.length > 0) {
-                    let activeShields = sp.saltShield.filter(ss => !(sp.removedGlobals && sp.removedGlobals.includes(ss)));
+                const effSorterShields = typeof window.getEffectiveSaltShields === 'function'
+                    ? window.getEffectiveSaltShields(sp)
+                    : (Array.isArray(sp.saltShield) ? sp.saltShield : []);
+                if (effSorterShields.length > 0) {
+                    let activeShields = effSorterShields.filter(ss => !(sp.removedGlobals && sp.removedGlobals.includes(ss)));
                     activeShields.forEach(ss => {
                         if (!activeSaltShieldLabels.includes(ss)) activeSaltShieldLabels.push(ss);
                     });
@@ -18140,6 +18159,7 @@
                 }
 
                 let includedScopeItems = [];
+                let optionIncludedProtectionItems = [];
                 if (Array.isArray(sp.infusedItems)) {
                     sp.infusedItems.forEach(item => {
                         if (item === 'Salt Shield (Infiniguard)' && sp.coastalMatch === true) {
@@ -18178,7 +18198,7 @@
                     const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : 'protection';
                     if (tr === 'included-in-system-price' && route !== 'hidden') {
                         const displayLabel = typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : String(label).replace('Heresite', 'HereShield');
-                        if (!includedScopeItems.includes(displayLabel)) includedScopeItems.push(displayLabel);
+                        if (!optionIncludedProtectionItems.includes(displayLabel)) optionIncludedProtectionItems.push(displayLabel);
                     }
                 });
                 effectiveLaborWarranties.forEach(label => {
@@ -18188,13 +18208,17 @@
                     const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
                     const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : 'protection';
                     if (tr === 'included-in-system-price' && route !== 'hidden') {
-                        if (!includedScopeItems.includes(label)) includedScopeItems.push(label);
+                        if (!optionIncludedProtectionItems.includes(label)) optionIncludedProtectionItems.push(label);
                     }
                 });
 
                 const uniqueIncludedScopeItems =
                     includedScopeItems.length > 0
                         ? [...new Set(includedScopeItems)]
+                        : [];
+                const uniqueOptionIncludedProtectionItems =
+                    optionIncludedProtectionItems.length > 0
+                        ? [...new Set(optionIncludedProtectionItems)]
                         : [];
                 let optKey = `Option ${index + 1}`;
                 let printSysType = String(item.systemType || sysType || '').toLowerCase();
@@ -18248,6 +18272,12 @@
                     window.proposalBlocks.push({
                         target: `Option ${index + 1} Included Installation Scope`,
                         text: `    ■ Additional Installation Scope: ${uniqueIncludedScopeItems.join(', ')}`
+                    });
+                }
+                if (uniqueOptionIncludedProtectionItems.length > 0) {
+                    window.proposalBlocks.push({
+                        target: `Option ${index + 1} Included Protection`,
+                        text: `    ■ Included: ${uniqueOptionIncludedProtectionItems.join(', ')}`
                     });
                 }
 
@@ -39120,7 +39150,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.49.00',
+                appVersion: 'v10.50.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -39130,7 +39160,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.49.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.50.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -39154,7 +39184,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.49.00',
+                appVersion: 'v10.50.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -39163,7 +39193,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.49.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.50.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -39933,6 +39963,7 @@
             addons: {},
             includedAllowances: {},
             pricingTreatmentDefaults: {},
+            itemRouting: {},
             travelFee: 0,
             travelText: "",
             saltShield: [],
@@ -40625,6 +40656,7 @@
                 addons: {},
                 includedAllowances: {},
                 pricingTreatmentDefaults: {},
+                itemRouting: {},
                 travelFee: 0,
                 travelText: '',
                 saltShield: [],
@@ -40666,6 +40698,7 @@
             const badge = document.getElementById('cartCounterBadge');
             if (badge) badge.innerText = 0;
 
+            if (typeof renderProposalItemRoutingSettings === 'function') renderProposalItemRoutingSettings();
             refreshSiteDependentUI();
             if (typeof window.syncAllCardSelectionUI === 'function') {
                 window.syncAllCardSelectionUI();
@@ -41354,7 +41387,9 @@
                     taggedItems: [],
                     removedGlobals: [],
                     pricingTreatments: {},
-                    saltShield: [],
+                    saltShield: Array.isArray(window.proposalAppState && window.proposalAppState.saltShield)
+                        ? window.proposalAppState.saltShield.slice()
+                        : [],
                     laborWarranty: null,
                     travelFee: 0,
                     refrigerantFee: 0,
@@ -50117,6 +50152,7 @@
                 state.siteData = Object.assign({ name: 'Standard', isCustom: false }, state.siteData);
                 state.refrigerant = Object.assign({ feet: 0, fee: 0 }, state.refrigerant);
                 state.manualTextOverrides = Object.assign({ Upgrades: false, Fees: false }, state.manualTextOverrides);
+                state.itemRouting = isObj(state.itemRouting) ? state.itemRouting : {};
                 // an older proposal has neither key and is left exactly as it was (a System proposal); when present they go through the one Custom sanitizer
                 const customNotes = [];
                 if (Object.prototype.hasOwnProperty.call(state, 'proposalType') || Object.prototype.hasOwnProperty.call(state, 'customProposal')) {
@@ -50197,6 +50233,7 @@
             function redrawBuilder() {
                 if (typeof window.ensureProposalJobData === 'function') window.ensureProposalJobData();
                 if (typeof window.hydrateJobDataForm === 'function') window.hydrateJobDataForm();
+                if (typeof renderProposalItemRoutingSettings === 'function') renderProposalItemRoutingSettings();
                 const badge = $('cartCounterBadge');
                 if (badge) badge.innerText = selectedProposalRows.length;
                 if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
@@ -50210,6 +50247,9 @@
                 if (!check.ok) return { ok: false, error: 'Saved Builder State is invalid: ' + check.errors.join(' ') };
 
                 const bs = JSON.parse(JSON.stringify(resp.builderState));
+                const legacyInfo = typeof window.inferLegacyQuoteTreatmentsAndRoutes === 'function'
+                    ? window.inferLegacyQuoteTreatmentsAndRoutes(bs, true)
+                    : null;
                 const norm = window.normalizeLoadedProposalAppState(bs.proposalAppState);
                 const candidateProposalAppState = norm.state;
                 const candidateSystemScratchpads = bs.systemScratchpads;
@@ -50258,10 +50298,13 @@
                         updatedAt: resp.updatedAt || null,
                         currentFiles: JSON.parse(JSON.stringify(files)),
                         loadedAt: new Date().toISOString(),
-                        loadedBuilderState: loadedBuilderState
+                        loadedBuilderState: loadedBuilderState,
+                        legacyPricingUncertain: !!(legacyInfo && legacyInfo.uncertain),
+                        legacyNoSnapshot: !!(legacyInfo && legacyInfo.noSnapshot),
+                        savedOptionTotals: (legacyInfo && legacyInfo.savedOptionTotals) || {}
                     };
                     window.updateLoadedProposalIndicator();
-                    return { ok: true, warnings: check.warnings.concat(norm.warnings) };
+                    return { ok: true, warnings: check.warnings.concat(norm.warnings, (legacyInfo && legacyInfo.warnings) || []) };
                 } catch (err) {
                     console.error('Managed proposal Load failed; restoring previous proposal.', err);
                     window.proposalAppState = snapshot.proposalAppState;
@@ -50630,12 +50673,14 @@
                 setStatus('', false);
                 // the proposal type changed since this proposal was loaded / last saved: say so and ask for an explicit "Continue Update"
                 const typeChange = typeof window.managedProposalTypeChange === 'function' ? window.managedProposalTypeChange() : null;
+                const legacyTotalWarn = typeof window.managedProposalLegacyTotalWarning === 'function' ? window.managedProposalLegacyTotalWarning(lp) : null;
                 const bookSt = window.CHANGEOUT_BOOK_STATE || { activeBook: 'old', isPreview: false };
                 const isPrev = !!bookSt.isPreview;
                 const typeWarning = byId('mpu-type-warning');
                 if (typeWarning) {
                     const msgs = [];
                     if (typeChange) msgs.push(window.managedProposalTypeChangeText(typeChange));
+                    if (legacyTotalWarn) msgs.push(legacyTotalWarn);
                     if (isPrev) {
                         const bLbl = typeof window.bookDisplayLabel === 'function' ? window.bookDisplayLabel(bookSt.activeBook) : 'New Book';
                         const tpl = typeof window.getAppWording === 'function'
@@ -50646,8 +50691,9 @@
                     typeWarning.textContent = msgs.join(' ');
                     typeWarning.classList.toggle('hidden', !msgs.length);
                 }
-                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : (typeChange ? 'Continue Update' : 'Save New Revision');
-                modal.setAttribute('data-type-change', (typeChange || isPrev) ? '1' : '0');
+                confirmButton.textContent = isPrev ? 'Continue PREVIEW Update' : ((typeChange || legacyTotalWarn) ? 'Continue Update' : 'Save New Revision');
+                modal.setAttribute('data-type-change', (typeChange || legacyTotalWarn || isPrev) ? '1' : '0');
+                modal.setAttribute('data-total-change-warning', legacyTotalWarn ? '1' : '0');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
             };
@@ -50731,6 +50777,8 @@
                     lp.baseName = files.baseName;
                     lp.loadedBuilderState = builderState;
                     lp.loadedAt = new Date().toISOString();
+                    lp.legacyPricingUncertain = false;
+                    lp.legacyNoSnapshot = false;
                     window.updateLoadedProposalIndicator();
                     const message = 'Updated ' + lp.baseName + ' · Rev ' + lp.currentRevision;
                     showProposalExportStatus(message, false);
@@ -50782,7 +50830,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.49.00';
+            const APP_VERSION = 'v10.50.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -51092,7 +51140,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.49.00';
+            const APP_VERSION = 'v10.50.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -51203,8 +51251,22 @@
 
             // ---- the pricing engine's numbers, itemized (a faithful port of the customer-price math in updateProposalCartUI) ----
             const ROUTED = ['installation-scope', 'optional', 'protection', 'hidden'];
-            const routeOf = label => typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : null;
-            const treatmentOf = (sp, label) => typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
+            const routeOf = (label, app) => {
+                if (isObj(app) && isObj(app.itemRouting) && app.itemRouting[label]) return app.itemRouting[label];
+                if (isObj(window.DEFAULT_PROPOSAL_ITEM_ROUTING) && window.DEFAULT_PROPOSAL_ITEM_ROUTING[label]) return window.DEFAULT_PROPOSAL_ITEM_ROUTING[label];
+                return typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : null;
+            };
+            const treatmentOf = (sp, label, app) => {
+                if (isObj(sp) && isObj(sp.pricingTreatments)) {
+                    const localVal = sp.pricingTreatments[label];
+                    if (localVal === 'customer-optional' || localVal === 'included-in-system-price') return localVal;
+                }
+                if (isObj(app) && isObj(app.pricingTreatmentDefaults)) {
+                    const defVal = app.pricingTreatmentDefaults[label];
+                    if (defVal === 'customer-optional' || defVal === 'included-in-system-price') return defVal;
+                }
+                return 'customer-optional';
+            };
             function effectiveShields(sp, app) {
                 if (sp && Array.isArray(sp.saltShield) && sp.saltShield.length > 0) return sp.saltShield;
                 return Array.isArray(app.saltShield) ? app.saltShield : [];
@@ -51236,8 +51298,8 @@
                     const price = Number(rawPrice) || 0;
                     const nm = name.toLowerCase();
                     if (nm.includes('condo')) { if (sp.condo && sp.condo.required) return; baked += price; add('baked', 'condoAddon', name, price); return; }      // (R1-2)
-                    const route = routeOf(name);
-                    if (ROUTED.indexOf(route) >= 0 && treatmentOf(sp, name) === 'included-in-system-price') { baked += price; add('baked', 'enhancement', name, price); return; }
+                    const route = routeOf(name, app);
+                    if (ROUTED.indexOf(route) >= 0 && treatmentOf(sp, name, app) === 'included-in-system-price') { baked += price; add('baked', 'enhancement', name, price); return; }
                     if (ROUTED.indexOf(route) >= 0) return;
                     if (nm.includes('condo') || nm.includes('attic')) { baked += price; add('baked', nm.includes('condo') ? 'condoAddon' : 'atticAddon', name, price); }
                     else if (nm.includes('crane')) { if (globalCrane > 0) return; necessary += price; add('necessary', 'crane', name, price); }
@@ -51269,12 +51331,12 @@
                 const protDisplay = [];
                 effectiveShields(sp, app).forEach(label => {
                     if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
-                    const route = routeOf(label) || 'protection';
+                    const route = routeOf(label, app) || 'protection';
                     const liveRaw = label.includes('Heresite') ? sh.here : sh.infi;
                     const live = (liveRaw !== null && liveRaw !== undefined && isFinite(Number(liveRaw))) ? Number(liveRaw) : 0;
                     const pin = pinnedDisplay(sp, label);
                     const amt = pin !== null ? pin : live;
-                    if (treatmentOf(sp, label) === 'included-in-system-price') {
+                    if (treatmentOf(sp, label, app) === 'included-in-system-price') {
                         baked += amt;
                         add('baked', 'saltShield', label, amt);
                         return;
@@ -51287,11 +51349,11 @@
                     if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
                     const w = (typeof dummyEnhancements !== 'undefined' ? dummyEnhancements.warranty : []).find(x => x.label === label);
                     if (!w) return;
-                    const route = routeOf(label) || 'protection';
+                    const route = routeOf(label, app) || 'protection';
                     const live = (w.price !== null && w.price !== undefined && isFinite(Number(w.price))) ? Number(w.price) : 0;
                     const pin = pinnedDisplay(sp, label);
                     const amt = pin !== null ? pin : live;
-                    if (treatmentOf(sp, label) === 'included-in-system-price') {
+                    if (treatmentOf(sp, label, app) === 'included-in-system-price') {
                         baked += amt;
                         add('baked', 'laborWarranty', label, amt);
                         return;
@@ -51317,9 +51379,9 @@
                 Object.entries(sp.addons || {}).forEach(([label, price]) => {
                     if (label.includes('Salt Shield') || label.includes('Labor') || removed(label)) return;
                     if (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) return;
-                    const route = routeOf(label);
+                    const route = routeOf(label, app);
                     if (route === 'installation-scope' || !route || route === 'hidden') return;
-                    if (treatmentOf(sp, label) === 'included-in-system-price') return;
+                    if (treatmentOf(sp, label, app) === 'included-in-system-price') return;
                     if (route === 'optional' || route === 'protection') display.push({ kind: route, label: label, price: Number(price) || 0 });
                 });
                 protDisplay.forEach(d => display.push(d));
@@ -51440,17 +51502,167 @@
                 return enhancementPrice(d.label);
             }
 
+            // ---- infer item-pricing treatment & routing for proposals saved before quote-owned settings (v10.50.00) ----
+            window.inferLegacyQuoteTreatmentsAndRoutes = function (bs, applyInPlace) {
+                const out = { isLegacy: false, hadSnapshot: false, noSnapshot: false, inferred: false, uncertain: false, warnings: [], savedOptionTotals: {} };
+                if (!isObj(bs) || !isObj(bs.proposalAppState)) return out;
+                const appOrig = bs.proposalAppState;
+                if (appOrig.proposalType === 'custom') return out;
+                const rows = Array.isArray(bs.selectedProposalRows) ? bs.selectedProposalRows : [];
+                const spsOrig = isObj(bs.systemScratchpads) ? bs.systemScratchpads : {};
+                const snap = isObj(bs.pricingSnapshot) && bs.pricingSnapshot.schemaVersion === SNAPSHOT_VERSION && isObj(bs.pricingSnapshot.options)
+                    ? bs.pricingSnapshot : null;
+                out.hadSnapshot = !!snap;
+                out.noSnapshot = !snap;
+                rows.forEach(rowId => {
+                    const key = String(rowId);
+                    const so = snap ? snap.options[key] : null;
+                    const sp = spsOrig[key];
+                    if (so && isFinite(Number(so.investment))) out.savedOptionTotals[key] = Number(so.investment);
+                    else if (sp && sp.calcTotal !== undefined && sp.calcTotal !== null && sp.calcTotal !== '' && isFinite(Number(sp.calcTotal))) out.savedOptionTotals[key] = Number(sp.calcTotal);
+                });
+                // New saves (v10.50.00+) always store proposalAppState.itemRouting (even when empty {}).
+                if (isObj(appOrig.itemRouting)) return out;
+                out.isLegacy = true;
+
+                const target = applyInPlace ? bs : clone(bs);
+                const app = target.proposalAppState;
+                const sps = isObj(target.systemScratchpads) ? target.systemScratchpads : {};
+                if (!isObj(app.pricingTreatmentDefaults)) app.pricingTreatmentDefaults = {};
+                if (!isObj(app.itemRouting)) app.itemRouting = {};
+
+                if (!snap) {
+                    if (rows.length > 0) {
+                        out.uncertain = true;
+                        out.warnings.push('This older proposal was saved before item-pricing and placement settings were stored with the quote. Items will load as Customer Optional in their standard place; check totals against the saved PDF before updating.');
+                    }
+                    return out;
+                }
+
+                const bakedOn = {};
+                const optionalOn = {};
+                const displayRoutes = {};
+                const TREATABLE_KINDS = ['enhancement', 'saltShield', 'laborWarranty'];
+                rows.forEach(rowId => {
+                    const key = String(rowId);
+                    const so = snap.options[key];
+                    if (!so) return;
+                    (so.lines || []).forEach(l => {
+                        if (l && l.bucket === 'baked' && TREATABLE_KINDS.indexOf(l.kind) >= 0 && l.label) {
+                            if (!bakedOn[l.label]) bakedOn[l.label] = [];
+                            if (bakedOn[l.label].indexOf(key) < 0) bakedOn[l.label].push(key);
+                        }
+                    });
+                    (so.display || []).forEach(d => {
+                        if (!d || !d.label) return;
+                        if (!optionalOn[d.label]) optionalOn[d.label] = [];
+                        if (optionalOn[d.label].indexOf(key) < 0) optionalOn[d.label].push(key);
+                        const r = (d.route && ROUTED.indexOf(d.route) >= 0)
+                            ? d.route
+                            : ((d.kind === 'optional' || d.kind === 'protection') ? d.kind : null);
+                        if (r) displayRoutes[d.label] = r;
+                    });
+                });
+
+                Object.keys(bakedOn).forEach(label => {
+                    const bKeys = bakedOn[label];
+                    const oKeys = optionalOn[label] || [];
+                    if (oKeys.length === 0) {
+                        app.pricingTreatmentDefaults[label] = 'included-in-system-price';
+                        if (!app.itemRouting[label]) app.itemRouting[label] = 'installation-scope';
+                        out.inferred = true;
+                    } else {
+                        if (!app.pricingTreatmentDefaults[label]) app.pricingTreatmentDefaults[label] = 'customer-optional';
+                        bKeys.forEach(k => {
+                            if (isObj(sps[k])) {
+                                if (!isObj(sps[k].pricingTreatments)) sps[k].pricingTreatments = {};
+                                sps[k].pricingTreatments[label] = 'included-in-system-price';
+                            }
+                        });
+                        oKeys.forEach(k => {
+                            if (isObj(sps[k])) {
+                                if (!isObj(sps[k].pricingTreatments)) sps[k].pricingTreatments = {};
+                                sps[k].pricingTreatments[label] = 'customer-optional';
+                            }
+                        });
+                        out.inferred = true;
+                    }
+                });
+
+                Object.keys(displayRoutes).forEach(label => {
+                    if (app.pricingTreatmentDefaults[label] === 'included-in-system-price') return;
+                    const defR = isObj(window.DEFAULT_PROPOSAL_ITEM_ROUTING) ? window.DEFAULT_PROPOSAL_ITEM_ROUTING[label] : null;
+                    if (displayRoutes[label] && displayRoutes[label] !== defR) {
+                        app.itemRouting[label] = displayRoutes[label];
+                        out.inferred = true;
+                    }
+                });
+
+                // Verify whether inferred settings reproduce every matched option's saved Investment.
+                rows.forEach((rowId, i) => {
+                    const key = String(rowId);
+                    const so = snap.options[key];
+                    const sp = sps[key];
+                    if (!so || !isObj(sp)) return;
+                    const idn = so.identity || {};
+                    const m = matchPackage(idn, Number.isInteger(sp.absoluteIndex) ? sp.absoluteIndex : idn.absoluteIndex);
+                    if (m.status !== 'exact' && m.status !== 'remapped') return;
+                    const spLoad = clone(sp);
+                    spLoad.absoluteIndex = m.index;
+                    const wouldLoad = priceOption(spLoad, m.item, app);
+                    if (Math.round(wouldLoad.investment) !== Math.round(so.investment)) {
+                        out.uncertain = true;
+                        out.warnings.push('Option ' + (i + 1) + ': could not reproduce the saved total of ' + fmt(so.investment) + ' from this older save (shows ' + fmt(wouldLoad.investment) + '). Check item pricing before updating.');
+                    }
+                });
+                return out;
+            };
+
+            window.managedProposalLegacyTotalWarning = function (lp) {
+                if (!lp || !lp.legacyPricingUncertain) return null;
+                const savedTotals = isObj(lp.savedOptionTotals) ? lp.savedOptionTotals : {};
+                const rows = typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows) ? selectedProposalRows : [];
+                const printed = printedInvestments();
+                const diffs = [];
+                let anyKnown = false;
+                rows.forEach((rowId, i) => {
+                    const key = String(rowId);
+                    const saved = savedTotals[key];
+                    let cur = printed[i + 1];
+                    if (cur === undefined) {
+                        const sp = window.systemScratchpads && (window.systemScratchpads[rowId] || window.systemScratchpads[key]);
+                        const item = sp && Number.isInteger(sp.absoluteIndex) ? catalog()[sp.absoluteIndex] : null;
+                        if (sp && item) cur = priceOption(sp, item, window.proposalAppState || {}).investment;
+                    }
+                    if (saved !== undefined && isFinite(Number(saved)) && cur !== undefined && isFinite(Number(cur))) {
+                        anyKnown = true;
+                        if (Math.round(Number(cur)) !== Math.round(Number(saved))) {
+                            diffs.push('Option ' + (i + 1) + ': ' + fmt(saved) + ' -> ' + fmt(cur));
+                        }
+                    }
+                });
+                if (diffs.length) {
+                    return 'This older proposal did not save its item-pricing choices. Updating will change the option total (' + diffs.join('; ') + '). Check your items before continuing.';
+                }
+                if (lp.legacyNoSnapshot && !anyKnown) {
+                    return 'This older proposal was saved without saved prices or item-pricing settings. Updating may change the proposal total from the saved PDF. Check your totals before continuing.';
+                }
+                return null;
+            };
+
             // ---- evaluate a loaded Builder State against today -------------------------------------------------------
             // Returns null for a proposal without a snapshot (legacy path). Pure: nothing in the live state is touched.
             window.evaluateSavedPricing = function (bs) {
                 const snap = isObj(bs) ? bs.pricingSnapshot : null;
                 if (!isObj(snap) || snap.schemaVersion !== SNAPSHOT_VERSION || !isObj(snap.options)) return null;
-                const app = isObj(bs.proposalAppState) ? bs.proposalAppState : {};
+                const evalBs = clone(bs);
+                window.inferLegacyQuoteTreatmentsAndRoutes(evalBs, true);
+                const app = isObj(evalBs.proposalAppState) ? evalBs.proposalAppState : {};
                 const out = { snapshot: snap, options: [], anyChange: false, blocked: [], reproduction: [], identityProblems: 0 };
-                (Array.isArray(bs.selectedProposalRows) ? bs.selectedProposalRows : []).forEach((rowId, i) => {
+                (Array.isArray(evalBs.selectedProposalRows) ? evalBs.selectedProposalRows : []).forEach((rowId, i) => {
                     const key = String(rowId);
                     const so = snap.options[key];
-                    const sp = isObj(bs.systemScratchpads) ? bs.systemScratchpads[key] : null;
+                    const sp = isObj(evalBs.systemScratchpads) ? evalBs.systemScratchpads[key] : null;
                     const opt = { index: i, rowId: rowId, label: '', identity: null, lines: [], display: [], investment: null, otd: null, reproduces: null, noSnapshot: !so };
                     out.options.push(opt);
                     if (!so || !isObj(sp)) return;
@@ -51471,7 +51683,7 @@
                     spLoad.absoluteIndex = m.index;
                     const wouldLoad = priceOption(spLoad, item, app);
                     opt.reproduces = { ok: wouldLoad.investment === so.investment, saved: so.investment, wouldLoad: wouldLoad.investment };
-                    if (!opt.reproduces.ok) out.reproduction.push('Option ' + (i + 1) + ': loading would show ' + fmt(wouldLoad.investment) + ' instead of the saved ' + fmt(so.investment) + ' (pricing or routing settings changed on this device).');
+                    if (!opt.reproduces.ok) out.reproduction.push('Option ' + (i + 1) + ': loading would show ' + fmt(wouldLoad.investment) + ' instead of the saved ' + fmt(so.investment) + ' (could not reproduce the saved total from this proposal).');
                     // current equivalent: the saved contributors with today's price wherever an authoritative source exists
                     const spCur = clone(sp);
                     spCur.absoluteIndex = m.index;
@@ -51557,6 +51769,7 @@
                 wrap.setAttribute('data-pricing-review', '1');
                 const res = { node: wrap, errors: [], warnings: [] };
                 const job = isObj(bs && bs.proposalAppState && bs.proposalAppState.jobData) ? bs.proposalAppState.jobData : {};
+                const legacyInfo = window.inferLegacyQuoteTreatmentsAndRoutes(bs, false);
                 const ev = window.evaluateSavedPricing(bs);
                 const v = validityOf(job);
                 if (!ev) {
@@ -51564,6 +51777,9 @@
                     wrap.setAttribute('data-pr-status', 'legacy');
                     wrap.appendChild(el('div', 'font-bold uppercase text-[10px] tracking-wider text-slate-300', 'Pricing check'));
                     wrap.appendChild(el('div', 'text-slate-300 leading-relaxed', 'Historical comparison is limited: this proposal was saved before pricing snapshots existed, so there is no record of the individual prices that were quoted. It will be rebuilt from the current catalog and may differ from the saved PDF, and no exact component-level comparison can be shown. Use the saved files below as the record of what was quoted.'));
+                    if (legacyInfo && legacyInfo.uncertain && legacyInfo.warnings.length) {
+                        legacyInfo.warnings.forEach(w => res.warnings.push(w));
+                    }
                 } else if (ev.blocked.length) {
                     wrap.className += ' border-rose-500/60 bg-rose-900/20';
                     wrap.setAttribute('data-pr-status', 'identity');
@@ -51678,7 +51894,7 @@
 
             window.proposalPricing = {
                 version: APP_VERSION, snapshotVersion: SNAPSHOT_VERSION, withdrawDays: WITHDRAW_DAYS, priceOption: priceOption, matchPackage: matchPackage, identityOf: identityOf,
-                evaluate: window.evaluateSavedPricing, attach: window.attachPricingSnapshot, validity: validityOf, fmt: fmt
+                evaluate: window.evaluateSavedPricing, attach: window.attachPricingSnapshot, inferLegacy: window.inferLegacyQuoteTreatmentsAndRoutes, validity: validityOf, fmt: fmt
             };
         })();
     </script>
@@ -53260,7 +53476,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.49.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.50.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -53929,7 +54145,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.49.00',
+                version: 'v10.50.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -54006,7 +54222,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.49.00';
+            const APP_VERSION = 'v10.50.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
