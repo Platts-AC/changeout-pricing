@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.48.00 · 2026-12-27 06:30 | Prompts no. 92 Stage 1: Header Grid Boxes -->
+<!-- Changeout Lookup v10.49.00 · 2026-12-27 06:48 | Prompts no. 92 Stage 2: Filter Grid Row + 4-Direction Cards -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.48.00</title>
+    <title>Changeout Lookup v10.49.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2898,35 +2898,64 @@
             display: none !important;
         }
         /* While pencil is ON: dashed lines around rows, sections, stacks, and boxes; empty boxes stay visible & tappable */
+        body.card-edit-mode #master-header-inner.top-grid-active {
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
         body.card-edit-mode .top-grid-row {
-            padding: 3px;
+            padding: 1px;
             border: 1px dashed rgba(148, 163, 184, 0.32);
-            border-radius: 8px;
+            border-radius: 6px;
         }
         body.card-edit-mode .top-grid-section {
-            padding: 3px;
+            padding: 1px;
             border: 1px dashed rgba(56, 189, 248, 0.50);
-            border-radius: 7px;
+            border-radius: 5px;
             background: rgba(15, 23, 42, 0.35);
-            min-height: 32px;
+            min-height: 22px;
         }
         body.card-edit-mode .top-grid-stack {
-            padding: 1px;
+            padding: 0;
             border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
-            min-height: 28px;
+            min-height: 24px;
             width: 100%;
         }
         body.card-edit-mode .top-grid-stack:last-child {
             border-bottom: none;
         }
         body.card-edit-mode .top-grid-cell {
-            min-width: 28px;
-            min-height: 28px;
-            padding: 2px;
+            min-width: 24px;
+            min-height: 24px;
+            padding: 1px;
             border: 1px dashed rgba(148, 163, 184, 0.55);
-            border-radius: 6px;
+            border-radius: 5px;
             cursor: pointer;
             transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row,
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-section,
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-stack,
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell {
+            padding: 0;
+            border: none;
+            min-height: 0;
+            min-width: 0;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row {
+            outline: 1px dashed rgba(148, 163, 184, 0.35);
+            outline-offset: -1px;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-section {
+            outline: 1px dashed rgba(56, 189, 248, 0.45);
+            outline-offset: -1px;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell {
+            outline: 1px dashed rgba(148, 163, 184, 0.55);
+            outline-offset: -1px;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-cell.is-empty-slot {
+            min-width: 24px;
+            min-height: 24px;
         }
         @media (max-width: 767px) {
             body.card-edit-mode .top-grid-row { padding: 0; border: none; outline: 1px dashed rgba(148, 163, 184, 0.35); outline-offset: -1px; }
@@ -2991,13 +3020,37 @@
             border-color: #059669 !important;
             background: rgba(5, 150, 105, 0.14) !important;
         }
-        /* Filter row auto-wrap styling (Stage 2) */
-        .top-grid-row.is-filter-row .top-grid-stack {
+        /* Filter row auto-wrap styling (Stage 2: 0px diff with Pencil OFF, crisp dashed boxes with Pencil ON) */
+        body:not(.card-edit-mode) .top-grid-row.is-filter-row {
+            gap: 0;
+        }
+        body:not(.card-edit-mode) .top-grid-row.is-filter-row > .top-grid-section {
+            gap: 4px;
+            align-items: stretch;
+        }
+        body:not(.card-edit-mode) .top-grid-row.is-filter-row .top-grid-stack.is-filter-primary-stack {
+            gap: 6px;
+        }
+        .top-grid-row.is-filter-row .top-grid-stack:not(.is-filter-primary-stack) {
             flex-wrap: wrap;
             width: 100%;
         }
         .top-grid-row.is-filter-row .top-grid-cell {
             flex: 0 0 auto;
+        }
+        .top-grid-row.is-filter-row .top-grid-cell > .cfb-chip {
+            max-width: 100%;
+        }
+        .top-grid-row.is-filter-row .top-grid-cell > .cfb-chip > span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-section {
+            align-items: stretch;
+        }
+        body.card-edit-mode .top-grid-row.is-filter-row .top-grid-stack.is-filter-primary-stack {
+            flex-wrap: nowrap;
         }
 </style>
 </head>
@@ -3026,13 +3079,13 @@
                         PLATT'S AIR & HEAT
                     </div>
                 </div>
-                <h1 id="page1-title-el" data-top-item="title"
-                    class="text-sm md:text-base font-black font-display tracking-tight text-white leading-none pl-1 mt-1">
+                <h1 id="page1-title-el" data-top-item="title" onclick="toggleDrawer()" title="Menu"
+                    class="text-sm md:text-base font-black font-display tracking-tight text-white leading-none pl-1 mt-1 cursor-pointer">
                     Pricing Beta</h1>
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.48.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.49.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3308,7 +3361,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.48.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.49.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -6296,7 +6349,6 @@
             }
             function loadFilterBarLayout(deviceKind) {
                 const em = getActiveEmail();
-                if (em && !activeEmail) { activeEmail = em; migrateLegacyOnce(em); }
                 const dev = deviceKind === 'phone' ? 'phone' : 'desktop';
                 const k3 = keyFor('filter_bar_v3_' + dev, em);
                 const saved3 = readJson(k3, null);
@@ -11532,7 +11584,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.48.00',
+                appVersion: 'v10.49.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11726,7 +11778,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.48.00_${stamp}.json`;
+                `platts_config_v10.49.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -28104,9 +28156,9 @@
         };
 
         // Resolve EVERY allowed item with its single authoritative place ('bar' | 'logo' | 'off') & order for current device
-        window.resolveFilterBarItems = function () {
+        window.resolveFilterBarItems = function (devOverride) {
             const cfg = window.getActiveFilterBarConfig();
-            const dev = window.getFilterBarDeviceKind();
+            const dev = (devOverride === 'phone' || devOverride === 'desktop') ? devOverride : window.getFilterBarDeviceKind();
             const canSeeIssues = window.canShowIssuesFilterChip();
             const saved = (window.LayoutStore && typeof window.LayoutStore.loadFilterBarLayout === 'function')
                 ? window.LayoutStore.loadFilterBarLayout(dev)
@@ -28129,6 +28181,7 @@
                     key: k,
                     label: it.label || window.getFilterFieldLabel(k),
                     sheetPlace: normPlace,
+                    inSheet: true,
                     choices: Array.isArray(it.choices) ? it.choices.slice() : []
                 });
                 baseOrder.push(k);
@@ -28147,6 +28200,7 @@
                     key: k,
                     label: window.getFilterFieldLabel(k),
                     sheetPlace: 'off',
+                    inSheet: false,
                     choices: []
                 });
                 baseOrder.push(k);
@@ -28174,11 +28228,12 @@
                     label: entry.label,
                     place: place,
                     sheetPlace: entry.sheetPlace,
+                    inSheet: !!entry.inSheet,
                     choices: entry.choices
                 };
             });
 
-            return { deviceKind: dev, collapsed: !!saved.collapsed, custom: !!saved.custom, items: items };
+            return { deviceKind: dev, source: cfg.source || 'default', collapsed: !!saved.collapsed, custom: !!saved.custom, items: items };
         };
 
         window.getLogoDrawerItemCount = function () {
@@ -28186,8 +28241,8 @@
             return st.items.filter(it => it.place === 'logo').length;
         };
 
-        window._saveResolvedFilterBarState = function (mutator) {
-            const st = window.resolveFilterBarItems();
+        window._saveResolvedFilterBarState = function (mutator, devOverride, skipRender) {
+            const st = window.resolveFilterBarItems(devOverride);
             const places = {};
             const order = st.items.map(it => {
                 places[it.key] = it.place;
@@ -28198,7 +28253,14 @@
             if (window.LayoutStore && typeof window.LayoutStore.saveFilterBarLayout === 'function') {
                 window.LayoutStore.saveFilterBarLayout(st.deviceKind, draft);
             }
-            window.renderCompactFilterBar();
+            if (!skipRender) window.renderCompactFilterBar();
+        };
+
+        window.setFilterBarPlaceSilent = function (key, place, devOverride) {
+            if (place !== 'bar' && place !== 'logo' && place !== 'off') return;
+            window._saveResolvedFilterBarState(draft => {
+                draft.places[key] = place;
+            }, devOverride, true);
         };
 
         window.setFilterBarCollapsed = function (collapsed) {
@@ -28216,9 +28278,15 @@
 
         window.setFilterBarItemPlace = function (key, place) {
             if (place !== 'bar' && place !== 'logo' && place !== 'off') return;
+            const dev = window.getFilterBarDeviceKind();
             window._saveResolvedFilterBarState(draft => {
                 draft.places[key] = place;
-            });
+            }, dev, true);
+            if (window.TopGrid && typeof window.TopGrid.onFilterPlaceChanged === 'function') {
+                window.TopGrid.onFilterPlaceChanged(key, place, dev);
+            }
+            if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
+            window.renderCompactFilterBar(null, { force: true });
         };
 
         window.moveFilterBarItem = function (key, delta) {
@@ -28238,7 +28306,11 @@
             if (window.LayoutStore && typeof window.LayoutStore.resetFilterBarLayout === 'function') {
                 window.LayoutStore.resetFilterBarLayout(dev);
             }
-            window.renderCompactFilterBar();
+            if (window.TopGrid && typeof window.TopGrid.resetFilterRow === 'function') {
+                window.TopGrid.resetFilterRow(dev);
+            }
+            if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
+            window.renderCompactFilterBar(null, { force: true });
         };
         window.resetFilterBarPins = window.resetFilterBarToSheet;
 
@@ -28253,7 +28325,7 @@
             const st = window.resolveFilterBarItems();
             const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
 
-            st.items.forEach((item, idx) => {
+            st.items.forEach((item) => {
                 const key = item.key;
                 const row = document.createElement('div');
                 row.className = 'cfb-more-row flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg transition-colors';
@@ -28329,7 +28401,7 @@
                 };
                 row.appendChild(pickBtn);
 
-                // Middle: 3-place segmented selector (Bar | Logo | Off)
+                // Right: 3-place segmented selector (Bar | Logo | Off) — order is edited directly on the bar with Pencil (Prompts no. 92 Item 13)
                 const seg = document.createElement('div');
                 seg.className = 'cfb-place-seg';
                 seg.setAttribute('role', 'group');
@@ -28354,39 +28426,6 @@
                     seg.appendChild(pBtn);
                 });
                 row.appendChild(seg);
-
-                // Right: Up / Down reorder buttons
-                const ordWrap = document.createElement('div');
-                ordWrap.className = 'flex items-center gap-0.5 shrink-0';
-                const upBtn = document.createElement('button');
-                upBtn.type = 'button';
-                upBtn.className = 'cfb-ord-btn';
-                upBtn.setAttribute('data-move-up', key);
-                upBtn.setAttribute('aria-label', 'Move ' + item.label + ' up');
-                upBtn.title = 'Move up';
-                upBtn.textContent = '\u2191';
-                upBtn.disabled = idx === 0;
-                upBtn.onclick = (ev) => {
-                    ev.stopPropagation();
-                    window.moveFilterBarItem(key, -1);
-                    window._renderFilterBarMoreBody(bodyEl);
-                };
-                const dnBtn = document.createElement('button');
-                dnBtn.type = 'button';
-                dnBtn.className = 'cfb-ord-btn';
-                dnBtn.setAttribute('data-move-down', key);
-                dnBtn.setAttribute('aria-label', 'Move ' + item.label + ' down');
-                dnBtn.title = 'Move down';
-                dnBtn.textContent = '\u2193';
-                dnBtn.disabled = idx === st.items.length - 1;
-                dnBtn.onclick = (ev) => {
-                    ev.stopPropagation();
-                    window.moveFilterBarItem(key, 1);
-                    window._renderFilterBarMoreBody(bodyEl);
-                };
-                ordWrap.appendChild(upBtn);
-                ordWrap.appendChild(dnBtn);
-                row.appendChild(ordWrap);
 
                 bodyEl.appendChild(row);
             });
@@ -28430,7 +28469,7 @@
 
             const hint = document.createElement('div');
             hint.className = 'cfb-more-hint px-3 py-1.5 text-[10px] shrink-0';
-            hint.textContent = 'Pick one place per item (Bar, Logo, or Off) and use \u2191/\u2193 to reorder. Tap a name to use it now.';
+            hint.textContent = 'Pick one place per item (Bar, Logo, or Off). Turn Pencil on to move items on the bar. Tap a name to use it now.';
             pop.appendChild(hint);
 
             const body = document.createElement('div');
@@ -28713,6 +28752,68 @@
             return chip;
         }
 
+        window._buildFilterBarRenderContext = function () {
+            const st = window.resolveFilterBarItems();
+            const canSeeIssues = window.canShowIssuesFilterChip();
+            const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
+            const activeKeys = Object.keys(activeMap).filter(k =>
+                k !== 'taxCreditable' && k !== 'applicationStyle' && k !== 'application'
+                && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k])
+            );
+            const issuesOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
+            const approvedIssueCount = (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
+            const w = (k, fb) => (typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb);
+            const hasAnyActive = activeKeys.length > 0 || issuesOn || !!(appState && (appState.resultSort || appState.resultLimit));
+            const anyWord = w('filter_bar_any', 'Any');
+            return { st, canSeeIssues, activeMap, activeKeys, issuesOn, approvedIssueCount, w, hasAnyActive, anyWord };
+        };
+
+        // Shared factory used by TopGrid to render ANY filter/switch/+More/Clear/Collapse box in either filter row or header!
+        window.renderFilterGridItemElement = function (fltKey, ctxOverride) {
+            const c = ctxOverride || window._buildFilterBarRenderContext();
+            const { st, w, hasAnyActive } = c;
+            if (fltKey === '__more') {
+                const moreBtn = document.createElement('button');
+                moreBtn.id = 'filter-bar-more-btn';
+                moreBtn.type = 'button';
+                moreBtn.className = 'cfb-btn';
+                moreBtn.textContent = w('filter_bar_more_btn', '+ More');
+                moreBtn.title = 'Choose what shows on the bar or under the logo';
+                moreBtn.onclick = (ev) => window.openFilterBarMorePopover(ev);
+                return moreBtn;
+            }
+            if (fltKey === '__clear') {
+                if (!hasAnyActive && !window.CARD_EDIT_MODE) return null;
+                const clrBtn = document.createElement('button');
+                clrBtn.id = 'filter-bar-clear-btn';
+                clrBtn.type = 'button';
+                clrBtn.className = 'cfb-btn cfb-btn-clear' + (!hasAnyActive ? ' opacity-60' : '');
+                clrBtn.textContent = w('filter_bar_clear_btn', 'Clear');
+                clrBtn.title = hasAnyActive ? 'Clear all filters' : 'Clear (shows only when a filter is active)';
+                clrBtn.onclick = (ev) => { ev.stopPropagation(); if (hasAnyActive) clearAllFilters(); };
+                return clrBtn;
+            }
+            if (fltKey === '__collapse') {
+                const colBtn = document.createElement('button');
+                colBtn.id = 'filter-bar-collapse-btn';
+                colBtn.type = 'button';
+                colBtn.className = 'cfb-btn';
+                colBtn.title = w('filter_bar_collapse_title', 'Collapse filter bar');
+                colBtn.setAttribute('aria-expanded', 'true');
+                colBtn.textContent = '\u25b4';
+                colBtn.onclick = (ev) => { ev.stopPropagation(); window.setFilterBarCollapsed(true); };
+                return colBtn;
+            }
+            const hit = (st && Array.isArray(st.items)) ? st.items.find(it => it && it.key === fltKey) : null;
+            if (!hit) {
+                // Only render if it is an active filter or known field; removed sheet rows return null
+                const isAct = c.activeKeys && c.activeKeys.includes(fltKey);
+                if (!isAct) return null;
+                return _renderUnifiedFilterItem({ key: fltKey, label: window.getFilterFieldLabel(fltKey), place: 'bar', choices: [] }, c);
+            }
+            return _renderUnifiedFilterItem(hit, c);
+        };
+
         let lastFilterBarMatchInfo = { qualifying: 0, total: 0 };
         let _lastCompactFilterBarFp = '';
         window.renderCompactFilterBar = function (matchInfo, opts) {
@@ -28722,16 +28823,9 @@
                 lastFilterBarMatchInfo = matchInfo;
             }
 
-            const st = window.resolveFilterBarItems();
-            const canSeeIssues = window.canShowIssuesFilterChip();
-            const activeMap = (appState && appState.activeFilters) ? appState.activeFilters : {};
+            const ctx = window._buildFilterBarRenderContext();
+            const { st, canSeeIssues, activeMap, activeKeys, issuesOn, approvedIssueCount, w, hasAnyActive } = ctx;
             const activeModes = (appState && appState.activeFilterModes) ? appState.activeFilterModes : {};
-            const activeKeys = Object.keys(activeMap).filter(k =>
-                k !== 'taxCreditable' && k !== 'applicationStyle' && k !== 'application'
-                && (Array.isArray(activeMap[k]) ? activeMap[k].length > 0 : !!activeMap[k])
-            );
-            const issuesOn = !!(typeof changeoutIssuesOnly !== 'undefined' && changeoutIssuesOnly);
-            const approvedIssueCount = (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
             const isOwner = !!(window.CHANGEOUT_USER && window.CHANGEOUT_USER.role === 'Owner');
             const warns = (isOwner && !window._FILTER_BAR_WARNINGS_DISMISSED && Array.isArray(window.HVAC_FILTER_BAR_WARNINGS))
                 ? window.HVAC_FILTER_BAR_WARNINGS
@@ -28747,11 +28841,15 @@
                 : [];
 
             // Prompts no. 82 Stage 2 Item 8: skip rebuilding filter bar DOM if nothing affecting it changed!
+            const devNow = window.getFilterBarDeviceKind();
+            const topGridDev = (appState && appState.topGridLayout && appState.topGridLayout[devNow]) || null;
             const fbFp = JSON.stringify({
-                dev: window.getFilterBarDeviceKind(),
+                dev: devNow,
+                edit: !!window.CARD_EDIT_MODE,
                 light: document.body.classList.contains('light-theme'),
                 collapsed: !!st.collapsed,
                 items: st.items.map(it => [it.key, it.place, it.label, it.choices ? it.choices.length : 0]),
+                topGridDev,
                 activeMap,
                 activeModes,
                 issuesOn,
@@ -28781,11 +28879,6 @@
 
             window.applyFilterBarLookCss();
 
-            const w = (k, fb) => (typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb);
-            const hasAnyActive = activeKeys.length > 0 || issuesOn || !!(appState && (appState.resultSort || appState.resultLimit));
-            const anyWord = w('filter_bar_any', 'Any');
-            const ctx = { w, activeMap, issuesOn, approvedIssueCount, anyWord };
-
             // Partition items cleanly: every item belongs to AT MOST ONE surface (Bar or Logo)
             const barItems = [];
             const logoItems = [];
@@ -28801,17 +28894,20 @@
             });
 
             // Active filters set to 'off' still appear temporarily on Bar so an active filter is never invisible
+            const tempActiveKeys = [];
             activeKeys.forEach(k => {
                 if (!placedSet.has(k)) {
                     const hit = st.items.find(it => it.key === k) || { key: k, label: window.getFilterFieldLabel(k), place: 'bar', choices: [] };
                     barItems.push(hit);
                     placedSet.add(k);
+                    tempActiveKeys.push(k);
                 }
             });
             if (issuesOn && canSeeIssues && !placedSet.has('__issuesOnly')) {
                 const hit = st.items.find(it => it.key === '__issuesOnly') || { key: '__issuesOnly', label: w('chip_issues_only', 'Issues only'), place: 'bar', choices: [] };
                 barItems.push(hit);
                 placedSet.add('__issuesOnly');
+                tempActiveKeys.push('__issuesOnly');
             }
 
             // 1. Render Logo Drawer (#logo-drawer-items inside #top-ribbon-drawer)
@@ -28829,10 +28925,14 @@
             }
 
             // 2. Render Bar (#compact-filter-bar)
-            bar.setAttribute('data-collapsed', st.collapsed ? '1' : '0');
+            const showCollapsed = !!(st.collapsed && !window.CARD_EDIT_MODE);
+            bar.setAttribute('data-collapsed', showCollapsed ? '1' : '0');
+            if (window.TopGrid && typeof window.TopGrid.rescueHeaderItemsFrom === 'function') {
+                window.TopGrid.rescueHeaderItemsFrom(bar);
+            }
             bar.innerHTML = '';
 
-            if (st.collapsed) {
+            if (showCollapsed) {
                 const row = document.createElement('div');
                 row.className = 'flex items-center justify-between gap-2 w-full min-w-0';
 
@@ -28885,6 +28985,12 @@
 
                 row.appendChild(right);
                 bar.appendChild(row);
+            } else if (window.TopGrid && typeof window.TopGrid.renderFilterRowInto === 'function') {
+                // Prompts no. 92 Stage 2: Render filter bar as a unified row of TopGrid!
+                window.TopGrid.renderFilterRowInto(bar, Object.assign({}, ctx, { tempActiveKeys }));
+                if (window.CARD_EDIT_MODE && typeof window.syncCardEditSelectionHighlights === 'function') {
+                    window.syncCardEditSelectionHighlights();
+                }
             } else {
                 const wrap = document.createElement('div');
                 wrap.className = 'flex items-center gap-1.5 w-full min-w-0';
@@ -28902,38 +29008,20 @@
                 const ctrls = document.createElement('div');
                 ctrls.className = 'flex items-center gap-1 shrink-0';
 
-                const moreBtn = document.createElement('button');
-                moreBtn.id = 'filter-bar-more-btn';
-                moreBtn.type = 'button';
-                moreBtn.className = 'cfb-btn';
-                moreBtn.textContent = w('filter_bar_more_btn', '+ More');
-                moreBtn.title = 'Choose what shows on the bar or under the logo';
-                moreBtn.onclick = (ev) => window.openFilterBarMorePopover(ev);
-                ctrls.appendChild(moreBtn);
-
-                if (hasAnyActive) {
-                    const clrBtn = document.createElement('button');
-                    clrBtn.id = 'filter-bar-clear-btn';
-                    clrBtn.type = 'button';
-                    clrBtn.className = 'cfb-btn cfb-btn-clear';
-                    clrBtn.textContent = w('filter_bar_clear_btn', 'Clear');
-                    clrBtn.title = 'Clear all filters';
-                    clrBtn.onclick = (ev) => { ev.stopPropagation(); clearAllFilters(); };
-                    ctrls.appendChild(clrBtn);
-                }
-
-                const colBtn = document.createElement('button');
-                colBtn.id = 'filter-bar-collapse-btn';
-                colBtn.type = 'button';
-                colBtn.className = 'cfb-btn';
-                colBtn.title = w('filter_bar_collapse_title', 'Collapse filter bar');
-                colBtn.setAttribute('aria-expanded', 'true');
-                colBtn.textContent = '\u25b4';
-                colBtn.onclick = (ev) => { ev.stopPropagation(); window.setFilterBarCollapsed(true); };
-                ctrls.appendChild(colBtn);
+                const moreBtn = window.renderFilterGridItemElement('__more', ctx);
+                if (moreBtn) ctrls.appendChild(moreBtn);
+                const clrBtn = window.renderFilterGridItemElement('__clear', ctx);
+                if (clrBtn) ctrls.appendChild(clrBtn);
+                const colBtn = window.renderFilterGridItemElement('__collapse', ctx);
+                if (colBtn) ctrls.appendChild(colBtn);
 
                 wrap.appendChild(ctrls);
                 bar.appendChild(wrap);
+            }
+
+            // If any filter chip was moved into the header row, keep it visually updated when active filters change!
+            if (!(opts && opts.fromTopBar) && typeof window.refreshHeaderFilterCells === 'function') {
+                window.refreshHeaderFilterCells(ctx);
             }
 
             // 3. Owner-only wrong-cell note for Filter_Bar (Part 3e)
@@ -29293,17 +29381,42 @@
             const _brokenNotified = { desktop: false, phone: false };
 
             const LIMITS = {
-                desktop: { rows: 4, sections: 6, stacks: 6, splits: 8 },
-                phone:   { rows: 3, sections: 3, stacks: 5, splits: 5 }
+                desktop: { rows: 5, sections: 6, stacks: 6, splits: 8, filterSplits: 24 },
+                phone:   { rows: 4, sections: 3, stacks: 5, splits: 5, filterSplits: 24 }
             };
+            const FILTER_CTRL_KEYS = ['__more', '__clear', '__collapse'];
+            const FILTER_CTRL_LABELS = { __more: '+ More', __clear: 'Clear', __collapse: 'Collapse' };
 
             function getLimits(dev) {
                 return dev === 'phone' ? LIMITS.phone : LIMITS.desktop;
             }
 
+            function isFilterItem(id) {
+                return typeof id === 'string' && id.indexOf('flt:') === 0;
+            }
+
+            function filterKeyOf(id) {
+                return isFilterItem(id) ? id.slice(4) : '';
+            }
+
+            function isFilterCtrl(id) {
+                return isFilterItem(id) && FILTER_CTRL_KEYS.includes(filterKeyOf(id));
+            }
+
             function getMeta(id) {
                 if (!id) return null;
-                return (window.TOP_BAR_ITEMS || []).find(x => x.id === id) || null;
+                const hit = (window.TOP_BAR_ITEMS || []).find(x => x.id === id);
+                if (hit) return hit;
+                if (isFilterItem(id)) {
+                    const key = filterKeyOf(id);
+                    if (!key) return null;
+                    if (FILTER_CTRL_LABELS[key]) {
+                        return { id, key, label: FILTER_CTRL_LABELS[key], kind: 'filter-ctrl', zone: 'filters', isFilter: true, defH: 26, defIcon: 11 };
+                    }
+                    const lbl = (typeof window.getFilterFieldLabel === 'function') ? window.getFilterFieldLabel(key) : key;
+                    return { id, key, label: lbl, kind: 'filter', zone: 'filters', isFilter: true, defH: 26, defIcon: 11 };
+                }
+                return null;
             }
 
             function isLocked(id) {
@@ -29314,6 +29427,20 @@
             function isItemPermitted(id) {
                 const m = getMeta(id);
                 if (!m) return false;
+                if (m.isFilter) {
+                    const key = m.key;
+                    if (FILTER_CTRL_KEYS.includes(key)) return true;
+                    if (key === '__issuesOnly') {
+                        return (typeof window.canShowIssuesFilterChip === 'function') ? window.canShowIssuesFilterChip() : false;
+                    }
+                    if (typeof window.resolveFilterBarItems === 'function') {
+                        const st = window.resolveFilterBarItems();
+                        if (st && Array.isArray(st.items) && st.items.some(it => it && it.key === key)) return true;
+                    }
+                    const af = (typeof appState !== 'undefined' && appState && appState.activeFilters) ? appState.activeFilters : {};
+                    if (af && af[key] && (Array.isArray(af[key]) ? af[key].length > 0 : !!af[key])) return true;
+                    return false;
+                }
                 const p = window.HVAC_PERMISSIONS;
                 if (id === 'bookSwitch') {
                     if (window.CHANGEOUT_BOOK_STATE && typeof window.CHANGEOUT_BOOK_STATE.canSwitchBook === 'boolean') {
@@ -29377,18 +29504,32 @@
                 };
             }
 
+            function buildFilterRow(dev) {
+                let barKeys = ['coastal', 'capacity', 'systemType', 'brand', 'mechanicalStage'];
+                if (typeof window.resolveFilterBarItems === 'function') {
+                    const st = window.resolveFilterBarItems(dev);
+                    if (st && Array.isArray(st.items)) {
+                        barKeys = st.items.filter(it => it && it.place === 'bar').map(it => it.key);
+                    }
+                }
+                const allIds = barKeys.map(k => 'flt:' + k).concat(['flt:__more', 'flt:__clear', 'flt:__collapse']);
+                return makeRow([
+                    makeSection([
+                        makePill(allIds, { wrapRow: true })
+                    ], { id: 'sec-filters', align: 'left', flexWeight: 1, shrink: false })
+                ], { id: 'flt-row-0', kind: 'filters' });
+            }
+
             // Starter layout:
-            // - Computer (Requirement 3 / I-194): 1 row, 3 sections:
-            //   LEFT (4 tall): title / verBadge + matchCount / userPill / bookSwitch
-            //   MIDDLE (2 tall): logo (big) / 1 empty box
-            //   RIGHT (4 tall): [bell, mic, help, newquote, pencil] / [gear, theme, fullscreen, '', ''] / [5 empty] / [site, cart]
-            // - Phone (Requirement 4): previous release look put into boxes
+            // - Computer (Requirement 3 / I-194): header row (3 sections) + filter row (1 section, whole width)
+            // - Phone (Requirement 4): previous release look put into boxes + filter row
             function buildStarter(dev) {
                 if (dev === 'phone') {
                     return {
-                        version: 1,
+                        version: 2,
                         gap: 6,
                         items: {},
+                        filterHome: {},
                         rows: [
                             makeRow([
                                 makeSection([
@@ -29403,14 +29544,16 @@
                                 makeSection([
                                     makePill(['cart'])
                                 ], { id: 'sec-phone-right', align: 'right', flexWeight: 0, shrink: true })
-                            ], { id: 'hdr-row-0', kind: 'header', phoneStarter: true })
+                            ], { id: 'hdr-row-0', kind: 'header', phoneStarter: true }),
+                            buildFilterRow('phone')
                         ]
                     };
                 }
                 return {
-                    version: 1,
+                    version: 2,
                     gap: 6,
                     items: {},
+                    filterHome: {},
                     rows: [
                         makeRow([
                             makeSection([
@@ -29429,7 +29572,8 @@
                                 makePill(['', '', '', '', '']),
                                 makePill(['site', 'cart'])
                             ], { id: 'sec-right', align: 'right', flexWeight: 1, shrink: false })
-                        ], { id: 'hdr-row-0', kind: 'header' })
+                        ], { id: 'hdr-row-0', kind: 'header' }),
+                        buildFilterRow('desktop')
                     ]
                 };
             }
@@ -29442,7 +29586,6 @@
                     const src = legacyCfg.items[k];
                     if (!src || typeof src !== 'object') return;
                     if (k === 'verRow') {
-                        // Distribute legacy version-row font size to its 4 pieces unless individually set
                         ['verBadge', 'matchCount', 'userPill', 'bookSwitch'].forEach(subId => {
                             if (!out[subId]) out[subId] = {};
                             if (Number.isFinite(Number(src.iconPx)) && out[subId].iconPx === undefined) {
@@ -29526,10 +29669,14 @@
                 ['brand', 'toolbar', 'right'].forEach(zk => { if (!secs.includes(secMap[zk])) secs.push(secMap[zk]); });
 
                 const cfg = {
-                    version: 1,
+                    version: 2,
                     gap: gap,
                     items: items,
-                    rows: [makeRow(secs, { id: 'hdr-row-0', kind: 'header', phoneStarter: dev === 'phone' })]
+                    filterHome: {},
+                    rows: [
+                        makeRow(secs, { id: 'hdr-row-0', kind: 'header', phoneStarter: dev === 'phone' }),
+                        buildFilterRow(dev)
+                    ]
                 };
                 return validateAndRepair(cfg, dev).cfg;
             }
@@ -29562,10 +29709,11 @@
                 return hit;
             }
 
-            function findFirstEmpty(cfg, excludePos) {
+            function findFirstEmpty(cfg, excludePos, rowKindFilter) {
                 let hit = null;
                 iterCells(cfg, c => {
                     if (hit) return;
+                    if (rowKindFilter && c.row.kind !== rowKindFilter) return;
                     if (excludePos && c.r === excludePos.r && c.sec === excludePos.sec && c.p === excludePos.p && c.s === excludePos.s) return;
                     if (!c.sub.item) hit = c;
                 });
@@ -29581,6 +29729,168 @@
                 return { r, sec, p, s, row, section, pill, sub };
             }
 
+            // Place a filter key back into its remembered box -> else first empty box of filter row -> else new box at end (before + More)
+            function _placeFilterKeyInCfg(cfg, key) {
+                const itemId = 'flt:' + key;
+                if (findItem(cfg, itemId)) return findItem(cfg, itemId);
+                if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
+
+                // 1. Remembered box
+                const home = cfg.filterHome[key];
+                if (home && Number.isFinite(home.r)) {
+                    const hc = getCell(cfg, home.r, home.sec, home.p, home.s);
+                    if (hc && !hc.sub.item) {
+                        hc.sub.item = itemId;
+                        return hc;
+                    }
+                }
+                // 2. First empty box in filter row
+                const fEmpty = findFirstEmpty(cfg, null, 'filters');
+                if (fEmpty) {
+                    fEmpty.sub.item = itemId;
+                    return fEmpty;
+                }
+                // 3. New box at end of filter row (right before trailing controls + More / Clear / Collapse)
+                let fRowIdx = cfg.rows.findIndex(r => r && r.kind === 'filters');
+                if (fRowIdx < 0) {
+                    cfg.rows.push(buildFilterRow());
+                    fRowIdx = cfg.rows.length - 1;
+                    const already = findItem(cfg, itemId);
+                    if (already) return already;
+                }
+                const fRow = cfg.rows[fRowIdx];
+                const fSecIdx = fRow.sections.length - 1;
+                const fSec = fRow.sections[fSecIdx];
+                const fPIdx = fSec.pills.length - 1;
+                const fPill = fSec.pills[fPIdx];
+                let insertIdx = fPill.subdivisions.length;
+                for (let i = fPill.subdivisions.length - 1; i >= 0; i--) {
+                    const it = fPill.subdivisions[i] && fPill.subdivisions[i].item;
+                    if (isFilterCtrl(it)) insertIdx = i;
+                    else break;
+                }
+                fPill.subdivisions.splice(insertIdx, 0, makeSub(itemId));
+                return getCell(cfg, fRowIdx, fSecIdx, fPIdx, insertIdx);
+            }
+
+            // Reconcile the filter row of cfg with Filter_Bar sheet + filter_bar_v3 (Requirements 11, 13, 14, 15)
+            function syncFilterRow(cfg, dev) {
+                if (!cfg || !Array.isArray(cfg.rows)) return cfg;
+                if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
+                const d = dev || ((typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+
+                const fRowIdx = cfg.rows.findIndex(r => r && r.kind === 'filters');
+                if (fRowIdx < 0) {
+                    const placed = new Set();
+                    iterCells(cfg, c => { if (c.sub.item) placed.add(c.sub.item); });
+                    const fRow = buildFilterRow(d);
+                    fRow.sections.forEach(sec => sec.pills.forEach(pl => {
+                        pl.subdivisions = pl.subdivisions.filter(sb => !sb.item || !placed.has(sb.item));
+                        if (!pl.subdivisions.length) pl.subdivisions.push(makeSub(''));
+                    }));
+                    cfg.rows.push(fRow);
+                }
+
+                if (typeof window.resolveFilterBarItems !== 'function') return cfg;
+                const st = window.resolveFilterBarItems(d);
+                if (!st || !Array.isArray(st.items)) return cfg;
+
+                const validKeys = new Set(st.items.map(it => it.key));
+                const sheetKeys = new Set(st.items.filter(it => it.inSheet).map(it => it.key));
+                const barKeys = new Set(st.items.filter(it => it.place === 'bar').map(it => it.key));
+                const prevSheetKeys = Array.isArray(cfg.knownSheetFilterKeys) ? new Set(cfg.knownSheetFilterKeys) : null;
+                const removedFromSheet = new Set();
+                if (st.source === 'sheet' && prevSheetKeys) {
+                    prevSheetKeys.forEach(k => { if (!sheetKeys.has(k)) removedFromSheet.add(k); });
+                    if (removedFromSheet.size > 0 && typeof window.setFilterBarPlaceSilent === 'function') {
+                        removedFromSheet.forEach(k => window.setFilterBarPlaceSilent(k, 'off', d));
+                    }
+                }
+
+                // Step 1: Remove filters deleted from the sheet OR switched to Logo/Off
+                const cellsToPrune = [];
+                iterCells(cfg, c => {
+                    if (!isFilterItem(c.sub.item) || isFilterCtrl(c.sub.item)) return;
+                    const k = filterKeyOf(c.sub.item);
+                    const deleted = !validKeys.has(k) || removedFromSheet.has(k);
+                    if (deleted) {
+                        c.sub.item = '';
+                        delete cfg.filterHome[k];
+                        if (c.row.kind === 'filters' && c.pill.subdivisions.length > 1) {
+                            cellsToPrune.push({ pill: c.pill, sub: c.sub });
+                        }
+                        return;
+                    }
+                    if (!barKeys.has(k)) {
+                        if (!cfg.filterHome[k]) {
+                            cfg.filterHome[k] = { r: c.r, sec: c.sec, p: c.p, s: c.s };
+                        }
+                        c.sub.item = '';
+                    }
+                });
+                cellsToPrune.forEach(({ pill, sub }) => {
+                    if (pill.subdivisions.length > 1) {
+                        const idx = pill.subdivisions.indexOf(sub);
+                        if (idx >= 0) pill.subdivisions.splice(idx, 1);
+                    }
+                });
+
+                // Step 2: Ensure every 'bar' filter (not removed from sheet) is placed
+                const placed = new Set();
+                iterCells(cfg, c => { if (c.sub.item) placed.add(c.sub.item); });
+                st.items.forEach(it => {
+                    if (it.place !== 'bar') return;
+                    if (removedFromSheet.has(it.key)) return;
+                    const fid = 'flt:' + it.key;
+                    if (!placed.has(fid)) {
+                        _placeFilterKeyInCfg(cfg, it.key);
+                        placed.add(fid);
+                    }
+                });
+
+                if (st.source === 'sheet') {
+                    cfg.knownSheetFilterKeys = Array.from(sheetKeys);
+                }
+                return cfg;
+            }
+
+            function onFilterPlaceChanged(key, place, dev) {
+                if (!key || typeof appState === 'undefined' || !appState) return;
+                const d = dev || ((typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+                if (!appState.topGridLayout || typeof appState.topGridLayout !== 'object' || !appState.topGridLayout[d]) {
+                    return; // Non-customized grid rebuilds directly from filter_bar_v3
+                }
+                const cfg = appState.topGridLayout[d];
+                if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
+                const fid = 'flt:' + key;
+                if (place === 'bar') {
+                    _placeFilterKeyInCfg(cfg, key);
+                } else {
+                    const hit = findItem(cfg, fid);
+                    if (hit) {
+                        cfg.filterHome[key] = { r: hit.r, sec: hit.sec, p: hit.p, s: hit.s };
+                        hit.sub.item = '';
+                    }
+                }
+                if (typeof saveAppState === 'function') saveAppState();
+            }
+
+            function resetFilterRow(dev) {
+                if (typeof appState === 'undefined' || !appState) return;
+                const d = dev || ((typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+                if (!appState.topGridLayout || typeof appState.topGridLayout !== 'object' || !appState.topGridLayout[d]) return;
+                const cfg = appState.topGridLayout[d];
+                iterCells(cfg, c => {
+                    if (c.row.kind !== 'filters' && isFilterItem(c.sub.item)) {
+                        c.sub.item = '';
+                    }
+                });
+                cfg.rows = (cfg.rows || []).filter(r => r && r.kind !== 'filters');
+                cfg.rows.push(buildFilterRow(d));
+                cfg.filterHome = {};
+                if (typeof saveAppState === 'function') saveAppState();
+            }
+
             // Strictly validate and repair a topGridLayout[dev] object (Requirement 8 & 9)
             function validateAndRepair(rawCfg, dev) {
                 let broken = false;
@@ -29590,9 +29900,9 @@
                 }
                 const cfg = rawCfg;
                 if (!cfg.items || typeof cfg.items !== 'object') cfg.items = {};
+                if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
                 if (!Number.isFinite(Number(cfg.gap))) cfg.gap = 6;
 
-                // Validate rows -> sections -> pills -> subdivisions
                 const cleanRows = [];
                 for (let r = 0; r < cfg.rows.length; r++) {
                     const row = cfg.rows[r];
@@ -29655,6 +29965,14 @@
                 }
                 cfg.rows = cleanRows;
 
+                // Ensure at least one header row exists
+                if (!cfg.rows.some(r => r.kind !== 'filters')) {
+                    const starterHdr = buildStarter(dev).rows[0];
+                    cfg.rows.unshift(starterHdr);
+                    repaired = true;
+                    broken = true;
+                }
+
                 // Deduplicate placed items (every item at most once!)
                 const seen = new Set();
                 iterCells(cfg, c => {
@@ -29674,11 +29992,12 @@
                         repaired = true;
                     }
                     if (!seen.has(lockId)) {
-                        const empty = findFirstEmpty(cfg);
+                        const empty = findFirstEmpty(cfg, null, 'header') || findFirstEmpty(cfg);
                         if (empty) {
                             empty.sub.item = lockId;
                         } else {
-                            const lastSec = cfg.rows[0].sections[cfg.rows[0].sections.length - 1];
+                            const hdrRow = cfg.rows.find(r => r.kind !== 'filters') || cfg.rows[0];
+                            const lastSec = hdrRow.sections[hdrRow.sections.length - 1];
                             lastSec.pills.push(makePill([lockId]));
                         }
                         seen.add(lockId);
@@ -29694,9 +30013,14 @@
             function resolveConfig(dev, stateObj, opts) {
                 const st = stateObj || appState;
                 const d = dev || ((typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
+                const fastRead = !!(opts && opts.fastRead);
                 const savedGrid = (st && st.topGridLayout && typeof st.topGridLayout === 'object') ? st.topGridLayout[d] : null;
                 if (savedGrid !== undefined && savedGrid !== null) {
+                    if (fastRead && Array.isArray(savedGrid.rows) && savedGrid.rows.length > 0 && savedGrid.rows.some(r => r && r.kind === 'filters')) {
+                        return savedGrid;
+                    }
                     const res = validateAndRepair(savedGrid, d);
+                    syncFilterRow(res.cfg, d);
                     if (res.broken) {
                         st.topGridLayout[d] = res.cfg;
                         if (!(opts && opts.silent) && !_brokenNotified[d]) {
@@ -29716,7 +30040,6 @@
                 if (d === 'desktop' && hasLegacyData(legacyDev)) {
                     starter.items = copyLegacyItemSizes(legacyDev);
                     if (Number.isFinite(Number(legacyDev.gap))) starter.gap = Number(legacyDev.gap);
-                    // Keep hidden items out of boxes if user explicitly hid them in legacy topBarLayout (never locked!)
                     Object.keys(starter.items).forEach(k => {
                         if (starter.items[k] && starter.items[k].hidden && !isLocked(k)) {
                             const hit = findItem(starter, k);
@@ -29736,14 +30059,25 @@
                     st.topGridLayout[d] = _clone(resolveConfig(d, st, { silent: true }));
                 }
                 const res = validateAndRepair(st.topGridLayout[d], d);
+                syncFilterRow(res.cfg, d);
                 st.topGridLayout[d] = res.cfg;
                 return st.topGridLayout[d];
             }
 
-            function getUnplacedItems(cfg, dev) {
+            function getUnplacedItems(cfg, dev, opts) {
                 const placed = new Set();
                 iterCells(cfg, c => { if (c.sub.item) placed.add(c.sub.item); });
-                return (window.TOP_BAR_ITEMS || []).filter(m => !placed.has(m.id) && isItemPermitted(m.id));
+                const list = (window.TOP_BAR_ITEMS || []).filter(m => !placed.has(m.id) && isItemPermitted(m.id));
+                if (opts && opts.includeFilterControls) {
+                    FILTER_CTRL_KEYS.forEach(k => {
+                        const fid = 'flt:' + k;
+                        if (!placed.has(fid)) {
+                            const m = getMeta(fid);
+                            if (m) list.push(m);
+                        }
+                    });
+                }
+                return list;
             }
 
             // ---- Safe grid mutations (all preserve invariants + locked items) ----
@@ -29755,6 +30089,15 @@
                 const tmp = a.sub.item || '';
                 a.sub.item = b.sub.item || '';
                 b.sub.item = tmp;
+                // Update remembered home for any moved filter items
+                if (cfg.filterHome) {
+                    if (isFilterItem(b.sub.item) && !isFilterCtrl(b.sub.item)) {
+                        cfg.filterHome[filterKeyOf(b.sub.item)] = { r: b.r, sec: b.sec, p: b.p, s: b.s };
+                    }
+                    if (isFilterItem(a.sub.item) && !isFilterCtrl(a.sub.item)) {
+                        cfg.filterHome[filterKeyOf(a.sub.item)] = { r: a.r, sec: a.sec, p: a.p, s: a.s };
+                    }
+                }
                 return { ok: true, pos: { r: b.r, sec: b.sec, p: b.p, s: b.s } };
             }
 
@@ -29764,29 +30107,20 @@
                 const cgm = window.ColumnGridMerge;
                 const row = cur.row;
                 const section = cur.section;
-                const subId = cur.sub.id;
 
                 if (dir === 'left' || dir === 'right') {
-                    // Try within same stack first
                     const sLen = cur.pill.subdivisions.length;
                     const nextS = dir === 'left' ? cur.s - 1 : cur.s + 1;
                     if (!cgm.hasMerges(section) && nextS >= 0 && nextS < sLen) {
-                        const targetSub = cur.pill.subdivisions[nextS];
-                        if (targetSub && !targetSub.mergedInto) {
-                            const tmp = cur.sub.item || '';
-                            cur.sub.item = targetSub.item || '';
-                            targetSub.item = tmp;
-                            return { ok: true, pos: { r: cur.r, sec: cur.sec, p: cur.p, s: nextS } };
-                        }
+                        const dstCell = getCell(cfg, cur.r, cur.sec, cur.p, nextS);
+                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
                     }
-                    // Try ColumnGridMerge moveArrow within merged section
                     if (cgm.hasMerges(section)) {
                         const mRes = cgm.moveArrow([section], 1, 'box', 0, cur.p, cur.s, dir, { makeFreshSub: () => makeSub('') });
                         if (mRes && mRes.ok) {
                             return { ok: true, pos: { r: cur.r, sec: cur.sec, p: mRes.p, s: mRes.s } };
                         }
                     }
-                    // Jump into adjacent section in same row!
                     const nextSecIdx = dir === 'left' ? cur.sec - 1 : cur.sec + 1;
                     if (nextSecIdx >= 0 && nextSecIdx < row.sections.length) {
                         const dstSec = row.sections[nextSecIdx];
@@ -29794,9 +30128,7 @@
                         const dstPill = dstSec.pills[dstP];
                         const dstS = dir === 'left' ? (dstPill.subdivisions.length - 1) : 0;
                         const dstCell = getCell(cfg, cur.r, nextSecIdx, dstP, dstS);
-                        if (dstCell) {
-                            return moveOrSwap(cfg, cur, dstCell);
-                        }
+                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
                     }
                     return { ok: false, reason: dir === 'left' ? 'Already on the left' : 'Already on the right' };
                 }
@@ -29807,13 +30139,8 @@
                     if (!cgm.hasMerges(section) && nextP >= 0 && nextP < pLen) {
                         const dstPill = section.pills[nextP];
                         const dstS = Math.min(cur.s, dstPill.subdivisions.length - 1);
-                        const targetSub = dstPill.subdivisions[dstS];
-                        if (targetSub && !targetSub.mergedInto) {
-                            const tmp = cur.sub.item || '';
-                            cur.sub.item = targetSub.item || '';
-                            targetSub.item = tmp;
-                            return { ok: true, pos: { r: cur.r, sec: cur.sec, p: nextP, s: dstS } };
-                        }
+                        const dstCell = getCell(cfg, cur.r, cur.sec, nextP, dstS);
+                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
                     }
                     if (cgm.hasMerges(section)) {
                         const mRes = cgm.moveArrow([section], 1, 'box', 0, cur.p, cur.s, dir, { makeFreshSub: () => makeSub('') });
@@ -29821,7 +30148,6 @@
                             return { ok: true, pos: { r: cur.r, sec: cur.sec, p: mRes.p, s: mRes.s } };
                         }
                     }
-                    // Jump into row above / below!
                     const nextR = dir === 'up' ? cur.r - 1 : cur.r + 1;
                     if (nextR >= 0 && nextR < cfg.rows.length) {
                         const dstRow = cfg.rows[nextR];
@@ -29831,9 +30157,7 @@
                         const dstPill = dstSec.pills[dstP];
                         const dstS = Math.min(cur.s, dstPill.subdivisions.length - 1);
                         const dstCell = getCell(cfg, nextR, dstSecIdx, dstP, dstS);
-                        if (dstCell) {
-                            return moveOrSwap(cfg, cur, dstCell);
-                        }
+                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
                     }
                     return { ok: false, reason: dir === 'up' ? 'Already at the top' : 'Already at the bottom' };
                 }
@@ -29870,9 +30194,14 @@
                 if (!cur) return { ok: false, reason: 'Pick a box first' };
                 const cgm = window.ColumnGridMerge;
                 const makeFreshSub = () => makeSub('');
+                const maxSplits = (cur.row.kind === 'filters') ? (lim.filterSplits || 24) : lim.splits;
                 if (dir === 'beside') {
-                    if (cur.pill.subdivisions.length >= lim.splits) {
-                        return { ok: false, reason: `Max ${lim.splits} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}` };
+                    if (cur.pill.subdivisions.length >= maxSplits) {
+                        return { ok: false, reason: `Max ${maxSplits} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}` };
+                    }
+                    if (cur.row.kind === 'filters' && !cgm.hasMerges(cur.section)) {
+                        cur.pill.subdivisions.splice(cur.s + 1, 0, makeFreshSub());
+                        return { ok: true, pos: { r: cur.r, sec: cur.sec, p: cur.p, s: cur.s + 1 } };
                     }
                     const res = cgm.addBeside(cur.section, cur.p, cur.s, { colPxW: dev === 'phone' ? 220 : 480, makeFreshSub });
                     if (!res || !res.ok) return { ok: false, reason: (res && res.reason) || 'Cannot add box beside' };
@@ -29890,7 +30219,7 @@
                 return { ok: false, reason: 'Unknown direction' };
             }
 
-            function takeOutItem(cfg, pos) {
+            function takeOutItem(cfg, pos, dev) {
                 const cur = getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
                 if (!cur || !cur.sub.item) return { ok: false, reason: 'Box is already empty' };
                 if (isLocked(cur.sub.item)) {
@@ -29899,31 +30228,55 @@
                 }
                 const removed = cur.sub.item;
                 cur.sub.item = '';
+                if (isFilterItem(removed) && !isFilterCtrl(removed)) {
+                    const k = filterKeyOf(removed);
+                    if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
+                    cfg.filterHome[k] = { r: cur.r, sec: cur.sec, p: cur.p, s: cur.s };
+                    if (typeof window.setFilterBarPlaceSilent === 'function') {
+                        window.setFilterBarPlaceSilent(k, 'off', dev);
+                    }
+                }
                 return { ok: true, removed };
             }
 
-            function placeItem(cfg, itemId, pos) {
+            function placeItem(cfg, itemId, pos, dev) {
                 if (!getMeta(itemId) || !isItemPermitted(itemId)) return { ok: false, reason: 'Item not available' };
                 const prev = findItem(cfg, itemId);
                 let target = pos ? getCell(cfg, pos.r, pos.sec, pos.p, pos.s) : null;
-                if (!target) target = findFirstEmpty(cfg);
                 if (!target) {
-                    const lastSec = cfg.rows[0].sections[cfg.rows[0].sections.length - 1];
+                    target = isFilterItem(itemId)
+                        ? (findFirstEmpty(cfg, null, 'filters') || findFirstEmpty(cfg))
+                        : (findFirstEmpty(cfg, null, 'header') || findFirstEmpty(cfg));
+                }
+                if (!target) {
+                    const targetRow = isFilterItem(itemId)
+                        ? (cfg.rows.find(r => r.kind === 'filters') || cfg.rows[0])
+                        : (cfg.rows.find(r => r.kind !== 'filters') || cfg.rows[0]);
+                    const targetRIdx = cfg.rows.indexOf(targetRow);
+                    const lastSec = targetRow.sections[targetRow.sections.length - 1];
                     lastSec.pills.push(makePill([itemId]));
                     if (prev) prev.sub.item = '';
-                    return { ok: true, pos: { r: 0, sec: cfg.rows[0].sections.length - 1, p: lastSec.pills.length - 1, s: 0 } };
+                    if (isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
+                        window.setFilterBarPlaceSilent(filterKeyOf(itemId), 'bar', dev);
+                    }
+                    return { ok: true, pos: { r: targetRIdx, sec: targetRow.sections.length - 1, p: lastSec.pills.length - 1, s: 0 } };
                 }
                 if (target.sub.item && isLocked(target.sub.item) && !prev) {
-                    // Don't evict a locked item into Not shown; put new item in next empty box instead
                     const alt = findFirstEmpty(cfg);
                     if (!alt) return { ok: false, reason: 'Pick an empty box — locked items stay on screen' };
                     alt.sub.item = itemId;
+                    if (isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
+                        window.setFilterBarPlaceSilent(filterKeyOf(itemId), 'bar', dev);
+                    }
                     return { ok: true, pos: { r: alt.r, sec: alt.sec, p: alt.p, s: alt.s } };
                 }
                 if (prev) {
                     return moveOrSwap(cfg, prev, target);
                 }
                 target.sub.item = itemId;
+                if (isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
+                    window.setFilterBarPlaceSilent(filterKeyOf(itemId), 'bar', dev);
+                }
                 return { ok: true, pos: { r: target.r, sec: target.sec, p: target.p, s: target.s } };
             }
 
@@ -29932,14 +30285,22 @@
                 const cur = getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
                 if (!cur) return { ok: false, reason: 'Pick a box first' };
 
-                // Count total non-merged cells in the whole header
                 let totalCells = 0;
                 iterCells(cfg, () => { totalCells++; });
                 if (totalCells <= window.TOP_BAR_LOCKED_IDS.length) {
                     return { ok: false, reason: 'Keep enough boxes for Pencil, Cart, and Name' };
                 }
 
-                // If removing a box that holds a locked item: move it to the next empty box FIRST (Requirement 8)
+                // Count non-merged cells in this section
+                let secCells = 0;
+                cur.section.pills.forEach(pl => (pl.subdivisions || []).forEach(sb => { if (sb && !sb.mergedInto) secCells++; }));
+                if (cur.row.kind === 'filters' && secCells <= 1 && cur.row.sections.length <= 1) {
+                    return { ok: false, reason: 'Keep at least 1 box in the filter bar' };
+                }
+                if (cur.row.kind !== 'filters' && secCells <= 1 && cur.row.sections.length <= 1 && cfg.rows.filter(r => r.kind !== 'filters').length <= 1) {
+                    return { ok: false, reason: 'Cannot remove the last box of the header' };
+                }
+
                 let movedLockedLabel = '';
                 if (cur.sub.item && isLocked(cur.sub.item)) {
                     const lockId = cur.sub.item;
@@ -29952,16 +30313,17 @@
                     } else {
                         return { ok: false, reason: 'No empty box to move locked item into — add an empty box first' };
                     }
+                } else if (cur.sub.item && isFilterItem(cur.sub.item) && !isFilterCtrl(cur.sub.item)) {
+                    const k = filterKeyOf(cur.sub.item);
+                    cur.sub.item = '';
+                    if (typeof window.setFilterBarPlaceSilent === 'function') {
+                        window.setFilterBarPlaceSilent(k, 'off', dev);
+                    }
                 } else {
                     cur.sub.item = '';
                 }
 
-                // Count non-merged cells in this section
-                let secCells = 0;
-                cur.section.pills.forEach(pl => (pl.subdivisions || []).forEach(sb => { if (sb && !sb.mergedInto) secCells++; }));
-
                 if (secCells <= 1) {
-                    // Remove this section; if it was the last section in the row, remove the row (unless only row)
                     if (cur.row.sections.length > 1) {
                         cur.row.sections.splice(cur.sec, 1);
                         const nextSec = Math.min(cur.sec, cur.row.sections.length - 1);
@@ -29976,6 +30338,11 @@
                 }
 
                 const cgm = window.ColumnGridMerge;
+                if (cur.row.kind === 'filters' && !cgm.hasMerges(cur.section) && cur.pill.subdivisions.length > 1) {
+                    cur.pill.subdivisions.splice(cur.s, 1);
+                    const nextS = Math.min(cur.s, cur.pill.subdivisions.length - 1);
+                    return { ok: true, movedLockedLabel, pos: { r: cur.r, sec: cur.sec, p: cur.p, s: nextS } };
+                }
                 const res = cgm.removeBoxes([cur.section], 1, 0, [{ p: cur.p, s: cur.s }], { makeFreshSub: () => makeSub('') });
                 if (!res || !res.ok) return { ok: false, reason: (res && res.reason) || 'Cannot remove box' };
                 return { ok: true, movedLockedLabel, pos: { r: cur.r, sec: cur.sec, p: res.p || 0, s: res.s || 0 } };
@@ -29995,9 +30362,6 @@
                 const ev = cgm.evaluateRectSelection(section, ps);
                 if (!ev || !ev.ok) return { ok: false, reason: (ev && ev.reason) || 'Picked boxes must form a rectangle' };
 
-                // Collect items in picked cells; keep the first filled item in the joined box,
-                // relocate any additional locked items to empty boxes outside the join,
-                // and send any extra non-locked items to 'Not shown' (clearing sub.item).
                 const resolved = cells.map(c => getCell(cfg, c.r, c.sec, c.p, c.s)).filter(Boolean);
                 const filled = resolved.filter(c => c.sub && c.sub.item);
                 const keepItem = filled.length ? filled[0].sub.item : '';
@@ -30033,19 +30397,181 @@
                 return { ok: true, pos: { r: r0, sec: sec0, p: res.p || 0, s: res.s || 0 } };
             }
 
-            // Divide a box into 2 (side by side or stacked) using ColumnGridMerge
             function divideCell(cfg, pos, axis, dev) {
                 return addBox(cfg, pos, axis === 'vertical' ? 'below' : 'beside', dev);
             }
 
+            function rescueHeaderItemsFrom(containerEl) {
+                const tray = document.getElementById('page1-top-item-tray');
+                if (!containerEl || !tray) return 0;
+                let moved = 0;
+                containerEl.querySelectorAll('[data-top-item]').forEach(el => {
+                    if (el.parentElement !== tray) {
+                        tray.appendChild(el);
+                        moved++;
+                    }
+                });
+                return moved;
+            }
+
+            function renderFilterRowInto(barEl, ctx) {
+                if (!barEl) return;
+                const dev = (typeof window.getCardNudgeDeviceKind === 'function')
+                    ? window.getCardNudgeDeviceKind()
+                    : (window.innerWidth < 768 ? 'phone' : 'desktop');
+                const cfg = resolveConfig(dev, appState, { silent: true });
+                const itemsCfg = (cfg && cfg.items && typeof cfg.items === 'object') ? cfg.items : {};
+                const gapPx = Number.isFinite(Number(cfg.gap)) ? Math.max(0, Math.min(24, Math.round(Number(cfg.gap)))) : 6;
+                const isEdit = !!window.CARD_EDIT_MODE;
+                const isStarterDesktop = (dev === 'desktop');
+
+                const elMap = new Map();
+                (window.TOP_BAR_ITEMS || []).forEach(meta => {
+                    const el = document.getElementById(meta.elId);
+                    if (el) elMap.set(meta.id, el);
+                });
+
+                const placedSet = new Set();
+                iterCells(cfg, c => { if (c.sub.item) placedSet.add(c.sub.item); });
+                const tempActiveKeys = Array.isArray(ctx && ctx.tempActiveKeys)
+                    ? ctx.tempActiveKeys.filter(k => !placedSet.has('flt:' + k))
+                    : [];
+
+                const cgm = window.ColumnGridMerge;
+                const rows = Array.isArray(cfg.rows) ? cfg.rows : [];
+                let chipsTrackRendered = false;
+
+                rows.forEach((row, rIdx) => {
+                    if (!row || row.kind !== 'filters' || !Array.isArray(row.sections)) return;
+                    const rowEl = document.createElement('div');
+                    rowEl.className = 'top-grid-row is-filter-row';
+                    if (row.sections.length === 1) rowEl.classList.add('is-single-section');
+                    rowEl.setAttribute('data-top-row', String(rIdx));
+
+                    row.sections.forEach((section, secIdx) => {
+                        if (!section || !Array.isArray(section.pills)) return;
+                        const secEl = document.createElement('div');
+                        secEl.className = `top-grid-section align-${section.align || 'left'}`;
+                        secEl.setAttribute('data-top-section', `${rIdx}:${secIdx}`);
+                        if (row.sections.length > 1) {
+                            const fw = Number(section.flexWeight) > 0 ? Number(section.flexWeight) : 1;
+                            secEl.style.flex = `${fw} 1 0%`;
+                        } else {
+                            secEl.style.flex = '1 1 100%';
+                        }
+
+                        const hasMerges = !!(cgm && typeof cgm.hasMerges === 'function' && cgm.hasMerges(section));
+                        if (hasMerges && cgm && typeof cgm.compute === 'function') {
+                            const mg = cgm.compute(section, {});
+                            if (mg && mg.hasMerges) {
+                                secEl.classList.add('is-merged-grid');
+                                cgm.applyGridContainer(secEl, mg, gapPx + 'px');
+                                mg.cells.forEach(mc => {
+                                    const cellEl = _buildTopCellEl(rIdx, secIdx, mc.pIdx, mc.sIdx, mc.sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, ctx);
+                                    cgm.placeCell(cellEl, mc);
+                                    secEl.appendChild(cellEl);
+                                });
+                                rowEl.appendChild(secEl);
+                                return;
+                            }
+                        }
+
+                        section.pills.forEach((pill, pIdx) => {
+                            if (!pill || !Array.isArray(pill.subdivisions)) return;
+                            const isPrimaryTrack = !chipsTrackRendered && secIdx === 0 && pIdx === 0;
+                            const subs = pill.subdivisions;
+
+                            if (isPrimaryTrack && row.sections.length === 1) {
+                                chipsTrackRendered = true;
+                                // Split trailing control boxes (+ More, Clear, Collapse) into right-pinned group for 0px diff vs previous release!
+                                let ctrlStart = subs.length;
+                                for (let i = subs.length - 1; i >= 0; i--) {
+                                    const it = subs[i] && subs[i].item;
+                                    if (isFilterCtrl(it)) ctrlStart = i;
+                                    else break;
+                                }
+                                const stackEl = document.createElement('div');
+                                stackEl.className = 'top-grid-stack is-filter-primary-stack flex items-center gap-1.5 w-full min-w-0';
+                                stackEl.setAttribute('data-top-stack', `${rIdx}:${secIdx}:${pIdx}`);
+
+                                const track = document.createElement('div');
+                                track.id = 'filter-bar-chips';
+                                track.className = 'cfb-chips-track flex-1 min-w-0 flex items-center flex-nowrap overflow-x-auto md:flex-wrap py-0.5';
+
+                                for (let sIdx = 0; sIdx < ctrlStart; sIdx++) {
+                                    const sub = subs[sIdx];
+                                    if (!sub || sub.mergedInto) continue;
+                                    const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, ctx);
+                                    track.appendChild(cellEl);
+                                }
+                                // Active-when-Off temporary chips still appear while active (Requirement 16)
+                                tempActiveKeys.forEach(tk => {
+                                    const tmpEl = typeof window.renderFilterGridItemElement === 'function'
+                                        ? window.renderFilterGridItemElement(tk, ctx)
+                                        : null;
+                                    if (tmpEl) track.appendChild(tmpEl);
+                                });
+                                stackEl.appendChild(track);
+
+                                if (ctrlStart < subs.length) {
+                                    const ctrls = document.createElement('div');
+                                    ctrls.className = 'flex items-center gap-1 shrink-0';
+                                    for (let sIdx = ctrlStart; sIdx < subs.length; sIdx++) {
+                                        const sub = subs[sIdx];
+                                        if (!sub || sub.mergedInto) continue;
+                                        const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, ctx);
+                                        ctrls.appendChild(cellEl);
+                                    }
+                                    stackEl.appendChild(ctrls);
+                                }
+                                secEl.appendChild(stackEl);
+                                return;
+                            }
+
+                            const stackEl = document.createElement('div');
+                            stackEl.className = 'top-grid-stack';
+                            if (pill.wrapRow || row.kind === 'filters') stackEl.classList.add('is-wrap-stack');
+                            stackEl.setAttribute('data-top-stack', `${rIdx}:${secIdx}:${pIdx}`);
+                            if (isPrimaryTrack) {
+                                chipsTrackRendered = true;
+                                stackEl.id = 'filter-bar-chips';
+                                stackEl.classList.add('cfb-chips-track');
+                            }
+                            let stackHasVisible = false;
+                            subs.forEach((sub, sIdx) => {
+                                if (!sub || sub.mergedInto) return;
+                                const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, ctx);
+                                if (!cellEl.classList.contains('is-empty-slot')) stackHasVisible = true;
+                                stackEl.appendChild(cellEl);
+                            });
+                            if (isPrimaryTrack) {
+                                tempActiveKeys.forEach(tk => {
+                                    const tmpEl = typeof window.renderFilterGridItemElement === 'function'
+                                        ? window.renderFilterGridItemElement(tk, ctx)
+                                        : null;
+                                    if (tmpEl) { stackEl.appendChild(tmpEl); stackHasVisible = true; }
+                                });
+                            }
+                            if (!stackHasVisible) stackEl.classList.add('is-empty-stack');
+                            secEl.appendChild(stackEl);
+                        });
+                        rowEl.appendChild(secEl);
+                    });
+                    barEl.appendChild(rowEl);
+                });
+            }
+
             return {
-                LIMITS, getLimits, getMeta, isLocked, isItemPermitted,
+                LIMITS, FILTER_CTRL_KEYS, getLimits, getMeta, isLocked, isItemPermitted,
+                isFilterItem, filterKeyOf, isFilterCtrl,
                 makeSub, makePill, makeSection, makeRow,
-                buildStarter, copyLegacyItemSizes, hasLegacyData, convertLegacyTopBarToGrid,
+                buildStarter, buildFilterRow, syncFilterRow, onFilterPlaceChanged, resetFilterRow,
+                copyLegacyItemSizes, hasLegacyData, convertLegacyTopBarToGrid,
                 iterCells, findItem, findFirstEmpty, getCell,
                 validateAndRepair, resolveConfig, ensureEditableConfig, getUnplacedItems,
                 moveOrSwap, moveArrow, addSection, addRow, addBox,
-                takeOutItem, placeItem, removeCell, joinCells, divideCell
+                takeOutItem, placeItem, removeCell, joinCells, divideCell,
+                rescueHeaderItemsFrom, renderFilterRowInto
             };
         })();
 
@@ -30056,7 +30582,33 @@
             const hasIc = !!(ic && typeof ic === 'object' && Object.keys(ic).length > 0);
             const target = (meta.id === 'logo' && meta.imgId) ? (document.getElementById(meta.imgId) || el) : el;
 
-            // Reset margin quirks so grid boxes align crisply (keep phone starter exact spacing)
+            if (meta.isFilter) {
+                if (hasIc && Number.isFinite(Number(ic.w))) {
+                    const fw = Math.max(44, Math.min(480, Math.round(Number(ic.w))));
+                    el.style.width = fw + 'px';
+                    el.style.maxWidth = '100%';
+                    el.style.overflow = 'hidden';
+                    el.style.justifyContent = 'space-between';
+                } else {
+                    el.style.removeProperty('width');
+                    el.style.removeProperty('max-width');
+                    el.style.removeProperty('overflow');
+                    el.style.removeProperty('justify-content');
+                }
+                if (hasIc && Number.isFinite(Number(ic.h))) {
+                    const fh = Math.max(20, Math.min(72, Math.round(Number(ic.h))));
+                    el.style.height = fh + 'px';
+                } else {
+                    el.style.removeProperty('height');
+                }
+                if (hasIc && Number.isFinite(Number(ic.iconPx))) {
+                    el.style.fontSize = Math.max(9, Math.min(26, Math.round(Number(ic.iconPx)))) + 'px';
+                } else {
+                    el.style.removeProperty('font-size');
+                }
+                return;
+            }
+
             if (dev === 'desktop') {
                 if (meta.id === 'title') {
                     el.style.marginTop = '0px';
@@ -30185,6 +30737,7 @@
         function _isElementRuntimeVisible(meta, el, dev) {
             if (!meta || !el) return false;
             if (!window.TopGrid.isItemPermitted(meta.id)) return false;
+            if (meta.isFilter) return true;
             if (meta.id === 'userPill' && el.classList.contains('hidden')) return false;
             if (meta.id === 'bookSwitch' && el.classList.contains('hidden')) return false;
             if (meta.id === 'site') {
@@ -30193,6 +30746,33 @@
             }
             return true;
         }
+
+        window.refreshHeaderFilterCells = function (ctxOverride) {
+            const inner = document.getElementById('master-header-inner');
+            if (!inner || !window.TopGrid || typeof window.renderFilterGridItemElement !== 'function') return;
+            const cells = inner.querySelectorAll('.top-grid-cell[data-top-cell-item^="flt:"]');
+            if (!cells.length) return;
+            const dev = (typeof window.getCardNudgeDeviceKind === 'function')
+                ? window.getCardNudgeDeviceKind()
+                : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            const cfg = window.TopGrid.resolveConfig(dev, appState, { silent: true });
+            const itemsCfg = (cfg && cfg.items && typeof cfg.items === 'object') ? cfg.items : {};
+            const ctx = ctxOverride || (typeof window._buildFilterBarRenderContext === 'function' ? window._buildFilterBarRenderContext() : null);
+            cells.forEach(cellEl => {
+                const itemId = cellEl.getAttribute('data-top-cell-item') || '';
+                const meta = window.TopGrid.getMeta(itemId);
+                if (!meta || !meta.isFilter) return;
+                const fltEl = window.renderFilterGridItemElement(meta.key, ctx);
+                cellEl.innerHTML = '';
+                if (fltEl) {
+                    _applyTopItemStyles(meta, fltEl, itemsCfg[itemId], dev, dev === 'desktop');
+                    cellEl.appendChild(fltEl);
+                    cellEl.classList.remove('is-empty-slot');
+                } else {
+                    cellEl.classList.add('is-empty-slot');
+                }
+            });
+        };
 
         window.applyTopBarLayout = function () {
             const dev = (typeof window.getCardNudgeDeviceKind === 'function')
@@ -30208,7 +30788,9 @@
             const isEdit = !!window.CARD_EDIT_MODE;
             const isStarterDesktop = (dev === 'desktop');
 
-            // 1. Move all 16 original DOM elements safely into staging tray first (never clone, never lose!)
+            // 1. Rescue any header items currently in filter bar, then move all 16 original DOM elements into staging tray
+            const bar = document.getElementById('compact-filter-bar');
+            const rescuedFromBar = bar ? window.TopGrid.rescueHeaderItemsFrom(bar) : 0;
             const elMap = new Map();
             window.TOP_BAR_ITEMS.forEach(meta => {
                 const el = document.getElementById(meta.elId);
@@ -30218,21 +30800,28 @@
                 }
             });
 
-            // 2. Render rows -> sections -> ColumnGridMerge stacks/cells
+            // 2. Render header rows (kind !== 'filters') -> sections -> ColumnGridMerge stacks/cells
             inner.classList.add('top-grid-active');
             inner.style.setProperty('--top-grid-gap', gapPx + 'px');
             inner.style.setProperty('--top-grid-row-gap', (dev === 'phone' ? Math.max(4, gapPx) : Math.max(8, gapPx + 2)) + 'px');
             inner.innerHTML = '';
 
+            const fltCtx = (typeof window._buildFilterBarRenderContext === 'function') ? window._buildFilterBarRenderContext() : null;
             const cgm = window.ColumnGridMerge;
             const rows = Array.isArray(cfg.rows) ? cfg.rows : [];
+            let filterRowNeedsHeaderEl = false;
 
             rows.forEach((row, rIdx) => {
                 if (!row || !Array.isArray(row.sections)) return;
+                if (row.kind === 'filters') {
+                    row.sections.forEach(sec => (sec.pills || []).forEach(pl => (pl.subdivisions || []).forEach(sb => {
+                        if (sb && sb.item && !window.TopGrid.isFilterItem(sb.item)) filterRowNeedsHeaderEl = true;
+                    })));
+                    return;
+                }
                 const rowEl = document.createElement('div');
                 rowEl.className = 'top-grid-row';
                 if (row.sections.length === 1) rowEl.classList.add('is-single-section');
-                if (row.kind === 'filters') rowEl.classList.add('is-filter-row');
                 if (row.phoneStarter && dev === 'phone') rowEl.classList.add('is-phone-starter');
                 rowEl.setAttribute('data-top-row', String(rIdx));
 
@@ -30261,7 +30850,7 @@
                             secEl.classList.add('is-merged-grid');
                             cgm.applyGridContainer(secEl, mg, gapPx + 'px');
                             mg.cells.forEach(mc => {
-                                const cellEl = _buildTopCellEl(rIdx, secIdx, mc.pIdx, mc.sIdx, mc.sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit);
+                                const cellEl = _buildTopCellEl(rIdx, secIdx, mc.pIdx, mc.sIdx, mc.sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, fltCtx);
                                 cgm.placeCell(cellEl, mc);
                                 if (!cellEl.classList.contains('is-empty-slot')) rowHasVisibleContent = true;
                                 secEl.appendChild(cellEl);
@@ -30271,7 +30860,6 @@
                         }
                     }
 
-                    // Normal stacks -> splits inside section
                     section.pills.forEach((pill, pIdx) => {
                         if (!pill || !Array.isArray(pill.subdivisions)) return;
                         const stackEl = document.createElement('div');
@@ -30282,7 +30870,7 @@
                         let stackHasVisible = false;
                         pill.subdivisions.forEach((sub, sIdx) => {
                             if (!sub || sub.mergedInto) return;
-                            const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit);
+                            const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, fltCtx);
                             if (!cellEl.classList.contains('is-empty-slot')) {
                                 stackHasVisible = true;
                                 rowHasVisibleContent = true;
@@ -30305,7 +30893,12 @@
                 inner.appendChild(rowEl);
             });
 
-            // Re-apply edit highlights if Pencil mode is ON
+            // 3. Render filter row(s) into #compact-filter-bar (only force if header items crossed into/out of bar!)
+            if (typeof window.renderCompactFilterBar === 'function') {
+                const needForce = rescuedFromBar > 0 || filterRowNeedsHeaderEl;
+                window.renderCompactFilterBar(null, { force: needForce, fromTopBar: true });
+            }
+
             if (isEdit && typeof window.syncCardEditSelectionHighlights === 'function') {
                 window.syncCardEditSelectionHighlights();
             }
@@ -30316,7 +30909,7 @@
             }
         };
 
-        function _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit) {
+        function _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, fltCtx) {
             const cellEl = document.createElement('div');
             cellEl.className = 'top-grid-cell';
             cellEl.setAttribute('data-top-cell', `${rIdx}:${secIdx}:${pIdx}:${sIdx}`);
@@ -30325,10 +30918,24 @@
             const permitted = !!(meta && window.TopGrid.isItemPermitted(itemId));
             const ic = (meta && itemsCfg && itemsCfg[itemId]) ? itemsCfg[itemId] : null;
             const userHidden = !!(meta && !meta.locked && ic && ic.hidden);
-            const origEl = (permitted && !userHidden) ? elMap.get(itemId) : null;
+
+            if (meta && meta.isFilter && permitted && !userHidden) {
+                const fltEl = (typeof window.renderFilterGridItemElement === 'function')
+                    ? window.renderFilterGridItemElement(meta.key, fltCtx)
+                    : null;
+                cellEl.setAttribute('data-top-cell-item', itemId);
+                if (fltEl) {
+                    _applyTopItemStyles(meta, fltEl, ic, dev, isStarterDesktop);
+                    cellEl.appendChild(fltEl);
+                } else {
+                    cellEl.classList.add('is-empty-slot');
+                }
+                return cellEl;
+            }
+
+            const origEl = (meta && !meta.isFilter && permitted && !userHidden) ? elMap.get(itemId) : null;
 
             if (meta && permitted && !userHidden && origEl) {
-                // If user placed 'site' on phone, unhide its desktop-only class so it renders cleanly
                 if (itemId === 'site' && dev === 'phone') {
                     origEl.classList.remove('hidden', 'md:block');
                 }
@@ -30339,11 +30946,11 @@
                     cellEl.classList.add('is-empty-slot');
                 }
             } else {
-                // Empty box OR unauthorized item (Requirement 8: unauthorized leaves box empty, no name or hint!)
                 cellEl.classList.add('is-empty-slot');
             }
             return cellEl;
         }
+
 
 
         // ===== Prompts no. 66 Parts B, C, D + Prompts no. 68 Stage 1: Floating Card Edit Window =====
@@ -30850,9 +31457,9 @@
                     return { width: w, height: h, left: Math.round((vw - w) / 2), top: top };
                 }
                 const w = Math.min(326, vw - margin * 2);
-                const availBelow = vh - card1Bot - margin * 2;
-                const h = Math.max(250, Math.min(460, availBelow >= 250 ? availBelow : Math.round(vh * 0.48)));
-                const top = Math.max(card1Bot + 10, vh - h - margin);
+                const availBelow = vh - card1Bot - 38;
+                const h = Math.max(240, Math.min(440, availBelow >= 240 ? availBelow : Math.round(vh * 0.44)));
+                const top = Math.max(card1Bot + 24, vh - h - margin);
                 return { width: w, height: h, left: margin, top: top };
             }
 
@@ -31537,9 +32144,24 @@
                 return 100;
             }
 
+            const _topDevMemo = new WeakMap();
             function _getTopDevObj(st, dev) {
                 if (window.TopGrid && typeof window.TopGrid.resolveConfig === 'function') {
-                    return window.TopGrid.resolveConfig(dev, st, { silent: true });
+                    if (st && typeof st === 'object') {
+                        const saved = st.topGridLayout && st.topGridLayout[dev];
+                        if (saved && Array.isArray(saved.rows) && saved.rows.length > 0 && saved.rows.some(r => r && r.kind === 'filters')) {
+                            return saved;
+                        }
+                        let slot = _topDevMemo.get(st);
+                        const legRef = st.topBarLayout && st.topBarLayout[dev];
+                        if (slot && slot.dev === dev && slot.saved === saved && slot.leg === legRef) {
+                            return slot.cfg;
+                        }
+                        const cfg = window.TopGrid.resolveConfig(dev, st, { silent: true, fastRead: true });
+                        _topDevMemo.set(st, { dev, saved, leg: legRef, cfg });
+                        return cfg;
+                    }
+                    return window.TopGrid.resolveConfig(dev, st, { silent: true, fastRead: true });
                 }
                 return (st && st.topBarLayout && st.topBarLayout[dev] && typeof st.topBarLayout[dev] === 'object')
                     ? st.topBarLayout[dev]
@@ -34083,11 +34705,13 @@
                 const isLineScope = cewState.scope === 'line';
                 const isJoined = _isSubJoined(sub);
 
-                // Item 4c: + Beside and + Below ALWAYS work unless card/col scope or truly too small (< 24px W / < 14px H)
+                // Item 4c + no. 92 Item 17: + Beside, + Above, and + Below ALWAYS work unless card/col scope or truly too small (< 24px W / < 14px H)
                 let addBesideOk = !isCardScope && !isColScope && !!pk && !!col;
                 let addBesideReason = isCardScope || isColScope ? 'Pick a box to add beside' : '';
                 let addBelowOk = !isCardScope && !isColScope && !!pk && !!col;
                 let addBelowReason = isCardScope || isColScope ? 'Pick a box to add below' : '';
+                let addAboveOk = !isCardScope && !isColScope && !!pk && !!col;
+                let addAboveReason = isCardScope || isColScope ? 'Pick a box to add above' : '';
 
                 if (addBesideOk && window.ColumnGridMerge) {
                     const info = window.ColumnGridMerge.toRects(col);
@@ -34105,6 +34729,8 @@
                         if ((sz.h * (sideH / 100)) / (side.length + 1) < 14) {
                             addBelowOk = false;
                             addBelowReason = `Too short to add another stack (max ${side.length})`;
+                            addAboveOk = false;
+                            addAboveReason = addBelowReason;
                         }
                     }
                 }
@@ -34142,6 +34768,7 @@
 
                 return {
                     addBesideOk, addBesideReason,
+                    addAboveOk, addAboveReason,
                     addBelowOk, addBelowReason,
                     canLeft: mv.canLeft, leftReason: mv.leftReason,
                     canRight: mv.canRight, rightReason: mv.rightReason,
@@ -34172,6 +34799,37 @@
                 cewState.pendingJoin = null;
                 cewState.pendingDrop = null;
                 const res = window.ColumnGridMerge.addBeside(col, pk.p, pk.s, {
+                    colPxW: sz.w, colPxH: sz.h,
+                    makeFreshSub: () => _makeFreshSub()
+                });
+                if (res && res.ok) {
+                    cewState.justAddedSubId = res.newSubId || null;
+                    cewState.scope = 'box';
+                    _pickSingleSub(pk.c, res.p, res.s);
+                } else if (res && res.reason) {
+                    cewState.arrangeMsg = res.reason;
+                }
+                _commitLayoutChange();
+                window.syncCardEditSelectionHighlights();
+            }
+
+            function _arrangeAddAbove() {
+                const guard = _getArrangeGuardInfo();
+                if (!guard.addAboveOk) {
+                    cewState.arrangeMsg = guard.addAboveReason || 'Cannot add above here';
+                    window.refreshCardEditWindowUI();
+                    return;
+                }
+                const picks = _ensureValidPicked();
+                const pk = picks[0];
+                const col = pk && appState.columns[pk.c];
+                if (!pk || !col || !window.ColumnGridMerge || typeof window.ColumnGridMerge.addAbove !== 'function') return;
+                const sz = _measureColPxSize(pk.c);
+                _pushUndoSnapshot();
+                cewState.arrangeMsg = '';
+                cewState.pendingJoin = null;
+                cewState.pendingDrop = null;
+                const res = window.ColumnGridMerge.addAbove(col, pk.p, pk.s, {
                     colPxW: sz.w, colPxH: sz.h,
                     makeFreshSub: () => _makeFreshSub()
                 });
@@ -34218,7 +34876,7 @@
                 window.syncCardEditSelectionHighlights();
             }
 
-            function _arrangeAddColumn() {
+            function _arrangeAddColumn(side) {
                 const curCnt = Math.min(appState.colCount || appState.columns.length, 8);
                 if (curCnt >= 8) {
                     cewState.arrangeMsg = 'Maximum of 8 columns reached.';
@@ -34232,7 +34890,7 @@
                 cewState.pendingJoin = null;
                 cewState.pendingDrop = null;
                 const fresh = _makeFreshSub();
-                const insertC = Math.min(curCnt, pk.c + 1);
+                const insertC = side === 'left' ? Math.max(0, pk.c) : Math.min(curCnt, pk.c + 1);
                 const newCol = {
                     tag: 'COL',
                     theme: 'dark',
@@ -34516,8 +35174,11 @@
                 _commitLayoutChange();
             }
 
-            // === Prompts no. 92 Stage 1: Top-of-Page-1 Grid Box Editing Helpers ===
+            // === Prompts no. 92 Stage 1 & 2: Top-of-Page-1 & Filter Bar Grid Box Editing Helpers ===
             function _getTopMeta(id) {
+                if (window.TopGrid && typeof window.TopGrid.getMeta === 'function') {
+                    return window.TopGrid.getMeta(id);
+                }
                 return (window.TOP_BAR_ITEMS || []).find(x => x.id === id) || null;
             }
             function _isTopItemAvailable(id, dev) {
@@ -34617,6 +35278,29 @@
                 if (meta.kind === 'btn' || meta.id === 'cart') {
                     return { w: meta.defW || 32, h: meta.defH || 32, iconPx: meta.defIcon || 16 };
                 }
+                if (meta.isFilter) {
+                    const cellEl = document.querySelector(`.top-grid-cell[data-top-cell-item="${id}"]`);
+                    const innerEl = cellEl ? cellEl.firstElementChild : null;
+                    let w = 110, h = 28, iconPx = 12;
+                    if (innerEl) {
+                        const pw = innerEl.style.width, ph = innerEl.style.height, pf = innerEl.style.fontSize;
+                        try {
+                            innerEl.style.removeProperty('width');
+                            innerEl.style.removeProperty('height');
+                            innerEl.style.removeProperty('font-size');
+                            const r = innerEl.getBoundingClientRect();
+                            if (r.width > 0) w = Math.round(r.width);
+                            if (r.height > 0) h = Math.round(r.height);
+                            const fs = parseFloat(getComputedStyle(innerEl).fontSize);
+                            if (Number.isFinite(fs) && fs > 0) iconPx = Math.round(fs);
+                        } finally {
+                            innerEl.style.width = pw;
+                            innerEl.style.height = ph;
+                            innerEl.style.fontSize = pf;
+                        }
+                    }
+                    return { w, h, iconPx };
+                }
                 if (!cewState._topNatCache) cewState._topNatCache = {};
                 const cacheKey = `${dev}:${id}`;
                 if (cewState._topNatCache[cacheKey]) return cewState._topNatCache[cacheKey];
@@ -34672,6 +35356,7 @@
                     w: Number.isFinite(Number(ic.w)) ? Number(ic.w) : nat.w,
                     h: Number.isFinite(Number(ic.h)) ? Number(ic.h) : nat.h,
                     iconPx: Number.isFinite(Number(ic.iconPx)) ? Number(ic.iconPx) : nat.iconPx,
+                    hasFixedW: Number.isFinite(Number(ic.w)),
                     hidden: !meta.locked && !isPlaced
                 };
             }
@@ -34696,19 +35381,19 @@
                     if (!cfg.items[id]) cfg.items[id] = {};
                     const ic = cfg.items[id];
                     const cur = _getTopItemMetrics(id, dev);
-                    const minDim = (meta.kind === 'btn' || meta.id === 'cart') ? minTouch : 20;
+                    const minDim = (meta.kind === 'btn' || meta.id === 'cart') ? minTouch : (meta.isFilter ? 44 : 20);
                     const maxDim = (meta.kind === 'btn' || meta.id === 'cart') ? 120 : 560;
                     if (act === 'size') {
                         const nw = isExact ? Math.round(Number(delta)) : Math.round(cur.w + delta);
                         const nh = isExact ? Math.round(Number(delta)) : Math.round(cur.h + delta);
                         if (Number.isFinite(nw)) ic.w = Math.max(minDim, Math.min(maxDim, nw));
-                        if (Number.isFinite(nh)) ic.h = Math.max(minDim, Math.min(120, nh));
+                        if (Number.isFinite(nh)) ic.h = Math.max(20, Math.min(120, nh));
                     } else if (act === 'w') {
                         const nw = isExact ? Math.round(Number(delta)) : Math.round(cur.w + delta);
                         if (Number.isFinite(nw)) ic.w = Math.max(minDim, Math.min(maxDim, nw));
                     } else if (act === 'h') {
                         const nh = isExact ? Math.round(Number(delta)) : Math.round(cur.h + delta);
-                        if (Number.isFinite(nh)) ic.h = Math.max(minDim, Math.min(120, nh));
+                        if (Number.isFinite(nh)) ic.h = Math.max(20, Math.min(120, nh));
                     } else if (act === 'iconPx') {
                         const ni = isExact ? Math.round(Number(delta)) : Math.round(cur.iconPx + delta);
                         if (Number.isFinite(ni)) ic.iconPx = Math.max(9, Math.min(48, ni));
@@ -34909,7 +35594,7 @@
                 }
                 _pushUndoSnapshot();
                 const cfg = _ensureTopDevCfg(dev);
-                removable.forEach(c => { window.TopGrid.takeOutItem(cfg, c); });
+                removable.forEach(c => { window.TopGrid.takeOutItem(cfg, c, dev); });
                 cewState.topArrangeMsg = '';
                 _pruneEmptyTopBarCfg(dev);
                 _commitLayoutChange();
@@ -34923,7 +35608,7 @@
                 _pushUndoSnapshot();
                 const cfg = _ensureTopDevCfg(dev);
                 const targetPos = (first && !first.itemId) ? first : null;
-                const res = window.TopGrid.placeItem(cfg, itemId, targetPos);
+                const res = window.TopGrid.placeItem(cfg, itemId, targetPos, dev);
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
@@ -35110,12 +35795,12 @@
             }
 
             window.syncCardEditSelectionHighlights = function () {
-                const hdr = document.getElementById('page1-header');
-                if (hdr) {
-                    hdr.querySelectorAll('.cew-top-picked, .is-picked, .is-move-source, .is-move-target').forEach(el => {
+                const topRoots = [document.getElementById('page1-header'), document.getElementById('compact-filter-bar')].filter(Boolean);
+                topRoots.forEach(root => {
+                    root.querySelectorAll('.cew-top-picked, .is-picked, .is-move-source, .is-move-target').forEach(el => {
                         el.classList.remove('cew-top-picked', 'is-picked', 'is-move-source', 'is-move-target');
                     });
-                }
+                });
                 const grid = document.getElementById('canvasGrid');
                 if (grid) {
                     grid.querySelectorAll('.edit-pick-primary, .edit-pick-mirror, .edit-piece-picked, .cew-moveto-src').forEach(el => {
@@ -35129,9 +35814,9 @@
                 if (cewState.editArea === 'top') {
                     const cells = _ensureTopPickedCellsValid();
                     const pickedKeys = new Set(cells.map(c => c.key));
-                    if (hdr) {
-                        const srcKey = cewState.topMoveSource ? _topCellKey(cewState.topMoveSource) : '';
-                        hdr.querySelectorAll('.top-grid-cell').forEach(el => {
+                    const srcKey = cewState.topMoveSource ? _topCellKey(cewState.topMoveSource) : '';
+                    topRoots.forEach(root => {
+                        root.querySelectorAll('.top-grid-cell').forEach(el => {
                             const ck = el.getAttribute('data-top-cell') || '';
                             if (pickedKeys.has(ck)) el.classList.add('is-picked');
                             if (srcKey) {
@@ -35139,11 +35824,11 @@
                                 else el.classList.add('is-move-target');
                             }
                         });
-                    }
+                    });
                     cells.forEach(c => {
                         if (!c.itemId) return;
                         const meta = _getTopMeta(c.itemId);
-                        const el = meta ? document.getElementById(meta.elId) : null;
+                        const el = (meta && meta.elId) ? document.getElementById(meta.elId) : null;
                         if (el) el.classList.add('cew-top-picked');
                     });
                     return;
@@ -35790,7 +36475,7 @@
                     const baseDevCfg = _getTopDevObj(baseSt || appState, dev) || { rows: [], items: {}, gap: 6 };
                     const placedSet = _getPlacedTopItemSet(curDevCfg);
                     const unplacedItems = (window.TopGrid && typeof window.TopGrid.getUnplacedItems === 'function')
-                        ? window.TopGrid.getUnplacedItems(curDevCfg, dev)
+                        ? window.TopGrid.getUnplacedItems(curDevCfg, dev, { includeFilterControls: true })
                         : [];
                     const hasLegacyOld = !!(window.TopGrid && appState.topBarLayout && window.TopGrid.hasLegacyData(appState.topBarLayout[dev]));
 
@@ -35815,28 +36500,38 @@
                     const hideCh = !!(hideEntry && hideEntry.countChanges(appState, baseSt || appState, dev) > 0);
                     const lockedPicked = pickedCells.find(c => c.itemId && window.TopGrid && window.TopGrid.isLocked(c.itemId));
                     const hasRemovableItem = pickedCells.some(c => c.itemId && !(window.TopGrid && window.TopGrid.isLocked(c.itemId)));
+                    const isPickedFilter = topIds.length === 1 && window.TopGrid && window.TopGrid.isFilterItem(topIds[0]);
                     const wAmberTxt = !uW.mixed && topIds.length === 1 ? `${bWord} ${baseFirstM.w}` : 'changed';
                     const hAmberTxt = !uH.mixed && topIds.length === 1 ? `${bWord} ${baseFirstM.h}` : 'changed';
                     const sizeAmberTxt = topIds.length === 1 ? `${bWord} ${baseFirstM.w}×${baseFirstM.h}` : 'changed';
                     const iconAmberTxt = !uIcon.mixed && topIds.length === 1 ? `${bWord} ${baseFirstM.iconPx}` : 'changed';
 
                     // Limit checks with plain reasons for greyed-out buttons (Requirement 7)
-                    const lim = window.TopGrid ? window.TopGrid.getLimits(dev) : { rows: 4, sections: 4, stacks: 5, splits: 6 };
+                    const lim = window.TopGrid ? window.TopGrid.getLimits(dev) : { rows: 5, sections: 4, stacks: 5, splits: 6, filterSplits: 24 };
                     const curRowObj = curDevCfg.rows && curDevCfg.rows[firstCell.r];
                     const curSecObj = curRowObj && curRowObj.sections && curRowObj.sections[firstCell.sec];
                     const curPillObj = curSecObj && curSecObj.pills && curSecObj.pills[firstCell.p];
+                    const maxSplitsHere = (curRowObj && curRowObj.kind === 'filters') ? (lim.filterSplits || 24) : lim.splits;
                     const canAddSec = !!(curRowObj && curRowObj.sections.length < lim.sections);
                     const addSecReason = canAddSec ? '' : `Max ${lim.sections} sections on ${dev === 'phone' ? 'phone' : 'computer'}`;
                     const canAddRow = !!(curDevCfg.rows && curDevCfg.rows.length < lim.rows);
                     const addRowReason = canAddRow ? '' : `Max ${lim.rows} rows on ${dev === 'phone' ? 'phone' : 'computer'}`;
-                    const canAddBeside = !!(curPillObj && curPillObj.subdivisions.length < lim.splits);
-                    const addBesideReason = canAddBeside ? '' : `Max ${lim.splits} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}`;
+                    const canAddBeside = !!(curPillObj && curPillObj.subdivisions.length < maxSplitsHere);
+                    const addBesideReason = canAddBeside ? '' : `Max ${maxSplitsHere} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}`;
                     const canAddStack = !!(curSecObj && curSecObj.pills.length < lim.stacks);
                     const addStackReason = canAddStack ? '' : `Max ${lim.stacks} stacks tall on ${dev === 'phone' ? 'phone' : 'computer'}`;
                     let totalCells = 0;
                     if (window.TopGrid) window.TopGrid.iterCells(curDevCfg, () => { totalCells++; });
+                    let secCellsHere = 0;
+                    if (curSecObj && Array.isArray(curSecObj.pills)) {
+                        curSecObj.pills.forEach(pl => (pl.subdivisions || []).forEach(sb => { if (sb && !sb.mergedInto) secCellsHere++; }));
+                    }
                     let canRemoveBox = totalCells > (window.TOP_BAR_LOCKED_IDS ? window.TOP_BAR_LOCKED_IDS.length : 3);
                     let removeBoxReason = canRemoveBox ? '' : 'Keep enough boxes for Pencil, Cart, and Name';
+                    if (canRemoveBox && curRowObj && curRowObj.kind === 'filters' && secCellsHere <= 1 && curRowObj.sections.length <= 1) {
+                        canRemoveBox = false;
+                        removeBoxReason = 'Keep at least 1 box in the filter bar';
+                    }
                     if (canRemoveBox && firstCell.itemId && window.TopGrid && window.TopGrid.isLocked(firstCell.itemId)) {
                         const altEmpty = window.TopGrid.findFirstEmpty(curDevCfg, firstCell);
                         if (!altEmpty) {
@@ -35909,13 +36604,13 @@
                                 </div>
                                 <div class="cew-card-sec">
                                     <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Width (px)</span>
-                                        ${wCh ? _amberBadge('top_w', wAmberTxt) : `<span class="text-[10px] text-slate-400">${uW.mixed ? 'Mixed' : uW.value + ' px'}</span>`}
+                                        <span class="cew-sec-lbl">${isPickedFilter ? 'Fixed width (px)' : 'Width (px)'}</span>
+                                        ${wCh ? _amberBadge('top_w', wAmberTxt) : `<span class="text-[10px] text-slate-400">${isPickedFilter && !(curMetrics[0] && curMetrics[0].hasFixedW) ? 'Auto' : (uW.mixed ? 'Mixed' : uW.value + ' px')}</span>`}
                                     </div>
                                     <div class="flex items-center justify-center gap-1">
                                         <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="-4">-4</button>
                                         <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('top_w', wCh, `Back to ${bWord} ${baseFirstM.w}`)}
+                                        ${_dotBtn('top_w', wCh, `Back to ${bWord} ${isPickedFilter ? 'auto' : baseFirstM.w}`)}
                                         <input type="number" step="1" id="cew-top-inp-w" class="cew-num-input" value="${uW.mixed ? '' : uW.value}" placeholder="${uW.mixed ? '—' : ''}" aria-label="Top item width">
                                         <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="1">+1</button>
                                         <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="4">+4</button>
@@ -35980,7 +36675,7 @@
                                     </div>
                                 </div>
                                 <button type="button" class="cew-arrange-btn w-full ${movingOn ? 'is-moveto-on' : 'is-add'}" data-cew-top-moveto="1">
-                                    ${movingOn ? 'Tap any header box to move or swap (Cancel)' : 'Move to &hellip;'}
+                                    ${movingOn ? 'Tap any header or filter box to move or swap (Cancel)' : 'Move to &hellip;'}
                                 </button>
                                 <div class="grid grid-cols-3 gap-1.5 max-w-[210px] mx-auto w-full mt-1">
                                     <span></span>
@@ -36723,8 +37418,12 @@
                                 <span class="cew-sec-lbl">Add a new one</span>
                                 <div class="grid grid-cols-3 gap-1.5">
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addBeside" ${guard.addBesideOk ? '' : 'disabled'} title="${_esc(guard.addBesideReason || 'Add box beside')}">+ Beside</button>
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addAbove" ${guard.addAboveOk ? '' : 'disabled'} title="${_esc(guard.addAboveReason || 'Add stack above')}">+ Above</button>
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addBelow" ${guard.addBelowOk ? '' : 'disabled'} title="${_esc(guard.addBelowReason || 'Add stack below')}">+ Below</button>
-                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addCol" ${cnt >= 8 ? 'disabled' : ''} title="${cnt >= 8 ? 'Maximum of 8 columns reached' : 'Add a column'}">+ Column</button>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5 mt-1">
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addColLeft" ${cnt >= 8 ? 'disabled' : ''} title="${cnt >= 8 ? 'Maximum of 8 columns reached' : 'Add a column to the left of this one'}">+ Left</button>
+                                    <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="addCol" ${cnt >= 8 ? 'disabled' : ''} title="${cnt >= 8 ? 'Maximum of 8 columns reached' : 'Add a column to the right of this one'}">+ Right</button>
                                 </div>
                                 ${(cewState.justAddedColIdx === firstPick.c && firstPick.c > 0 && window.ColumnGridAttach && !window.ColumnGridAttach.isAttachedLeft(appState.columns, cnt, firstPick.c, dev)) ? `
                                 <button type="button" id="cew-attach-new-col-left" class="cew-arrange-btn is-add w-full mt-1" data-cew-attach-new-left="1" title="Attach this new column to the column on its left">Attach to the left?</button>` : ''}
@@ -37527,8 +38226,10 @@
                         else if (a === 'splitBox') _arrangeSplitBox();
                         else if (a === 'moveTo') _startMoveToMode();
                         else if (a === 'addBeside') _arrangeAddBeside();
+                        else if (a === 'addAbove') _arrangeAddAbove();
                         else if (a === 'addBelow') _arrangeAddBelow();
-                        else if (a === 'addCol') _arrangeAddColumn();
+                        else if (a === 'addColLeft') _arrangeAddColumn('left');
+                        else if (a === 'addCol') _arrangeAddColumn('right');
                         else if (a === 'joinAbove') _arrangeJoinAbove();
                         else if (a === 'remove') _arrangeRemove();
                     });
@@ -37903,16 +38604,13 @@
                 }
             });
 
-            // Capture-phase click interceptor on #page1-header when Edit mode is ON (Item 9 + no. 92):
+            // Capture-phase click interceptor on #page1-header and #compact-filter-bar when Edit mode is ON (Item 9 + no. 92 Stage 1 & 2):
             // Tapping any top-grid box (filled OR empty) ONLY picks it (nothing opens); the Pencil button always works.
             function _bindTopBarEditInterceptor() {
-                const hdr = document.getElementById('page1-header');
-                if (!hdr || hdr._cewTopBound) return;
-                hdr._cewTopBound = true;
-                hdr.addEventListener('click', (ev) => {
+                const handler = (ev) => {
                     if (!window.CARD_EDIT_MODE) return;
                     if (ev.target && ev.target.closest('#editLayoutBtn')) return;
-                    if (ev.target && (ev.target.closest('#price-book-preview-banner') || ev.target.closest('#top-ribbon-drawer'))) return;
+                    if (ev.target && (ev.target.closest('#price-book-preview-banner') || ev.target.closest('#top-ribbon-drawer') || ev.target.closest('#filter-bar-warning-banner') || ev.target.closest('#box-fields-warning-banner') || ev.target.closest('#wording-warning-banner') || ev.target.closest('#colors-warning-banner'))) return;
                     const cellEl = ev.target && ev.target.closest('.top-grid-cell');
                     if (cellEl) {
                         ev.preventDefault();
@@ -37931,11 +38629,17 @@
                         if (itemId) window.handleTopBarEditPick(itemId, ev);
                         return;
                     }
-                    if (ev.target && ev.target.closest('#master-header-inner')) {
+                    if (ev.target && (ev.target.closest('#master-header-inner') || ev.target.closest('#compact-filter-bar'))) {
                         ev.preventDefault();
                         ev.stopPropagation();
                     }
-                }, true);
+                };
+                ['page1-header', 'compact-filter-bar'].forEach(elId => {
+                    const root = document.getElementById(elId);
+                    if (!root || root._cewTopBound) return;
+                    root._cewTopBound = true;
+                    root.addEventListener('click', handler, true);
+                });
             }
 
             window.addEventListener('resize', () => {
@@ -38416,7 +39120,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.48.00',
+                appVersion: 'v10.49.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -38426,7 +39130,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.48.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.49.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -38450,7 +39154,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.48.00',
+                appVersion: 'v10.49.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -38459,7 +39163,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.48.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.49.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -50078,7 +50782,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.48.00';
+            const APP_VERSION = 'v10.49.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -50388,7 +51092,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.48.00';
+            const APP_VERSION = 'v10.49.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -52556,7 +53260,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.48.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.49.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -53225,7 +53929,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.48.00',
+                version: 'v10.49.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -53302,7 +54006,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.48.00';
+            const APP_VERSION = 'v10.49.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
