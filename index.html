@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.45.00 · 2026-12-26 18:01 | Prompts no. 82 Main Cleanup Step 3/4 Stage 1: Equal Boxes Once + Read-Then-Write + I-179 -->
+<!-- Changeout Lookup v10.46.00 · 2026-12-27 02:54 | Prompts no. 87: Box_Fields Sheet Contents Menu & Fault-Tolerant App_Wording -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.45.00</title>
+    <title>Changeout Lookup v10.46.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2844,7 +2844,7 @@
                 <div id="page1-ver-row" data-top-item="verRow" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.45.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.46.00</span>
                     <span id="master-match-counter"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3118,7 +3118,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.45.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.46.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5334,6 +5334,9 @@
         window.HVAC_PERMISSIONS = null;
         window.HVAC_WORDING = {};
         window.HVAC_FIELD_CATALOG = [];
+        window.HVAC_BOX_FIELDS = null;
+        window.HVAC_BOX_FIELDS_WARNINGS = [];
+        window.HVAC_WORDING_WARNINGS = [];
         window.HVAC_EXTRA_FIELDS_BY_ID = {};
         window.HVAC_ISSUE_DETAILS_LIST = {};
 
@@ -5569,6 +5572,33 @@
                 const newCoastalIdx = out.findIndex(f => f.key === 'coastal');
                 out.splice(newCoastalIdx + 1, 0, moved);
             }
+            return out;
+        };
+        // Prompts no. 87 (I-169): Contents / New-Box picker menu from Box_Fields tab.
+        // ONLY #cew-sel-shows and #cew-newbox-shows call this; getAllowedGridFields() stays untouched
+        // so hiding a field from the picker changes NOTHING on existing cards, filters, System Details, or issue card!
+        window.getBoxPickerFields = function () {
+            const allowed = window.getAllowedGridFields();
+            const bf = window.HVAC_BOX_FIELDS;
+            if (!bf || typeof bf !== 'object' || bf.source !== 'sheet' || !Array.isArray(bf.items)) {
+                return allowed;
+            }
+            const allowedMap = new Map();
+            allowed.forEach(f => {
+                if (f && f.key && !allowedMap.has(f.key)) allowedMap.set(f.key, f);
+            });
+            const seen = new Set();
+            const out = [];
+            bf.items.forEach(item => {
+                if (!item || !item.key) return;
+                const key = window.normalizeCatalogFieldKey(String(item.key));
+                if (!key || key === 'unmapped' || key === 'taxCreditable' || seen.has(key)) return;
+                const base = allowedMap.get(key);
+                if (!base) return; // Permissions always wins (Who sees it can only narrow)
+                seen.add(key);
+                const lbl = (typeof item.label === 'string' && item.label.trim()) ? item.label.trim() : (base.label || key);
+                out.push({ key: key, label: lbl, header: base.header || lbl, core: !!base.core, order: item.order });
+            });
             return out;
         };
         window.isFieldKeyAllowedForUser = function (key) {
@@ -8021,6 +8051,11 @@
             }
             window.HVAC_FILTER_BAR_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.filterBarWarnings)) ? result.filterBarWarnings : [];
             window._FILTER_BAR_WARNINGS_DISMISSED = false;
+            window.HVAC_BOX_FIELDS = (result.boxFields && typeof result.boxFields === 'object') ? result.boxFields : null;
+            window.HVAC_BOX_FIELDS_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.boxFieldsWarnings)) ? result.boxFieldsWarnings : [];
+            window._BOX_FIELDS_WARNINGS_DISMISSED = false;
+            window.HVAC_WORDING_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.wordingWarnings)) ? result.wordingWarnings : [];
+            window._WORDING_WARNINGS_DISMISSED = false;
             window.HVAC_COLORS = (result.colors && typeof result.colors === 'object') ? result.colors : {};
             window.HVAC_COLORS_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.colorsWarnings)) ? result.colorsWarnings : [];
             if (typeof window.applyPage1Colors === 'function') {
@@ -8093,6 +8128,9 @@
             if (typeof window.populateInspectorMappingOptions === 'function') window.populateInspectorMappingOptions();
             if (typeof window.applyPagePermissionsUI === 'function') window.applyPagePermissionsUI();
             renderGrid();
+            if (typeof window.refreshCardEditWindowUI === 'function' && document.querySelector('#card-edit-window.cew-open')) {
+                window.refreshCardEditWindowUI();
+            }
             if (typeof window.runDesktopFontCalibrationIfNeeded === 'function') {
                 window.runDesktopFontCalibrationIfNeeded(appState);
             }
@@ -11009,7 +11047,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.45.00',
+                appVersion: 'v10.46.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11203,7 +11241,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.45.00_${stamp}.json`;
+                `platts_config_v10.46.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -27949,6 +27987,12 @@
             const warns = (isOwner && !window._FILTER_BAR_WARNINGS_DISMISSED && Array.isArray(window.HVAC_FILTER_BAR_WARNINGS))
                 ? window.HVAC_FILTER_BAR_WARNINGS
                 : [];
+            const bfWarns = (isOwner && !window._BOX_FIELDS_WARNINGS_DISMISSED && Array.isArray(window.HVAC_BOX_FIELDS_WARNINGS))
+                ? window.HVAC_BOX_FIELDS_WARNINGS
+                : [];
+            const wWarns = (isOwner && !window._WORDING_WARNINGS_DISMISSED && Array.isArray(window.HVAC_WORDING_WARNINGS))
+                ? window.HVAC_WORDING_WARNINGS
+                : [];
             const cWarns = (isOwner && !window._COLORS_WARNINGS_DISMISSED && Array.isArray(window.HVAC_COLORS_WARNINGS))
                 ? window.HVAC_COLORS_WARNINGS
                 : [];
@@ -27973,6 +28017,8 @@
                 colCount: (appState && appState.colCount) || 0,
                 matchInfo: st.collapsed ? lastFilterBarMatchInfo : null,
                 warns,
+                bfWarns,
+                wWarns,
                 cWarns,
                 look: window.HVAC_FILTER_BAR_LOOK || null,
                 wording: window.HVAC_APP_WORDING || null,
@@ -28184,6 +28230,52 @@
                 cwb.appendChild(ctxt);
                 cwb.appendChild(cxBtn);
                 bar.appendChild(cwb);
+            }
+
+            // 3c. Owner-only wrong-cell note for Box_Fields tab (Prompts no. 87, Items 1b & 2e)
+            if (bfWarns.length > 0) {
+                const bwb = document.createElement('div');
+                bwb.id = 'box-fields-warning-banner';
+                bwb.setAttribute('role', 'status');
+                bwb.className = 'mt-1 px-2.5 py-1 rounded-md border border-amber-500/60 bg-amber-950/60 text-amber-200 text-[11px] font-bold flex items-center justify-between gap-2';
+                const btxt = document.createElement('div');
+                btxt.textContent = 'Box_Fields sheet note (Owner only): ' + bfWarns.join(' | ');
+                const bxBtn = document.createElement('button');
+                bxBtn.type = 'button';
+                bxBtn.className = 'cfb-warn-close';
+                bxBtn.setAttribute('aria-label', 'Dismiss Box_Fields note');
+                bxBtn.textContent = '\u00d7';
+                bxBtn.onclick = (ev) => {
+                    ev.stopPropagation();
+                    window._BOX_FIELDS_WARNINGS_DISMISSED = true;
+                    window.renderCompactFilterBar();
+                };
+                bwb.appendChild(btxt);
+                bwb.appendChild(bxBtn);
+                bar.appendChild(bwb);
+            }
+
+            // 3d. Owner-only wrong-cell note for App_Wording tab (Prompts no. 87, Item 6)
+            if (wWarns.length > 0) {
+                const wwb = document.createElement('div');
+                wwb.id = 'wording-warning-banner';
+                wwb.setAttribute('role', 'status');
+                wwb.className = 'mt-1 px-2.5 py-1 rounded-md border border-amber-500/60 bg-amber-950/60 text-amber-200 text-[11px] font-bold flex items-center justify-between gap-2';
+                const wtxt = document.createElement('div');
+                wtxt.textContent = 'App_Wording sheet note (Owner only): ' + wWarns.join(' | ');
+                const wxBtn = document.createElement('button');
+                wxBtn.type = 'button';
+                wxBtn.className = 'cfb-warn-close';
+                wxBtn.setAttribute('aria-label', 'Dismiss App_Wording note');
+                wxBtn.textContent = '\u00d7';
+                wxBtn.onclick = (ev) => {
+                    ev.stopPropagation();
+                    window._WORDING_WARNINGS_DISMISSED = true;
+                    window.renderCompactFilterBar();
+                };
+                wwb.appendChild(wtxt);
+                wwb.appendChild(wxBtn);
+                bar.appendChild(wwb);
             }
 
             if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
@@ -34480,9 +34572,20 @@
                 } else if (cewState.half === 'arrange') {
                     const cnt = Math.min(appState.colCount || appState.columns.length, appState.columns.length);
                     const isJustAdded = !!(firstSub && cewState.justAddedSubId && firstSub.id === cewState.justAddedSubId);
-                    const allowedFields = (typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : [];
-                    const newBoxOpts = `<option value="unmapped" ${(!firstSub || !firstSub.mapping || firstSub.mapping === 'unmapped') ? 'selected' : ''}>Empty (leave blank)</option>` +
-                        allowedFields.map(f => `<option value="${_esc(f.key)}" ${firstSub && firstSub.mapping === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
+                    const pickerFields = (typeof window.getBoxPickerFields === 'function')
+                        ? window.getBoxPickerFields()
+                        : ((typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : []);
+                    const curNewMap = (firstSub && firstSub.mapping) ? firstSub.mapping : 'unmapped';
+                    let newHiddenOpt = '';
+                    if (curNewMap && curNewMap !== 'unmapped' && !pickerFields.some(f => f && f.key === curNewMap)) {
+                        const allAllowed = (typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : [];
+                        const hitOld = allAllowed.find(f => f && f.key === curNewMap);
+                        const oldName = (hitOld && hitOld.label) ? hitOld.label : ((typeof FIELD_DEFINITIONS === 'object' && FIELD_DEFINITIONS[curNewMap]) ? FIELD_DEFINITIONS[curNewMap] : curNewMap);
+                        newHiddenOpt = `<option value="${_esc(curNewMap)}" selected>${_esc(oldName)} (not in the list)</option>`;
+                    }
+                    const newBoxOpts = newHiddenOpt +
+                        `<option value="unmapped" ${(!firstSub || !firstSub.mapping || firstSub.mapping === 'unmapped') ? 'selected' : ''}>Empty (leave blank)</option>` +
+                        pickerFields.map(f => `<option value="${_esc(f.key)}" ${firstSub && firstSub.mapping === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
 
                     const isCardScope = cewState.scope === 'card';
                     const isColScope = cewState.scope === 'column';
@@ -34742,7 +34845,10 @@
                     });
                     const lblWordsAmberText = (subs.length === 1 && !uLblWords.mixed && bLblWords !== null && !firstBaseHit.isNew) ? `${bWord} "${bLblWords}"` : 'changed';
 
-                    const allowedFields = (typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : [];
+                    const pickerFields = (typeof window.getBoxPickerFields === 'function')
+                        ? window.getBoxPickerFields()
+                        : ((typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : []);
+                    const allAllowedFields = (typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields() : [];
                     const uMap = _uniformOrMixed(subs.map(({ sub }) => sub.mapping || 'unmapped'));
                     const bMap = firstBaseHit.sub ? (firstBaseHit.sub.mapping || 'unmapped') : null;
                     const showsChanged = subs.some(({ c, p, s, sub }) => {
@@ -34751,9 +34857,16 @@
                         return (sub.mapping || 'unmapped') !== (bh.sub.mapping || 'unmapped');
                     });
                     const showsAmberText = (subs.length === 1 && !uMap.mixed && bMap !== null && !firstBaseHit.isNew) ? `${bWord} ${bMap}` : 'changed';
+                    let hiddenCurrentOpt = '';
+                    if (!uMap.mixed && uMap.value && uMap.value !== 'unmapped' && !pickerFields.some(f => f && f.key === uMap.value)) {
+                        const hitOld = allAllowedFields.find(f => f && f.key === uMap.value);
+                        const oldName = (hitOld && hitOld.label) ? hitOld.label : ((typeof FIELD_DEFINITIONS === 'object' && FIELD_DEFINITIONS[uMap.value]) ? FIELD_DEFINITIONS[uMap.value] : uMap.value);
+                        hiddenCurrentOpt = `<option value="${_esc(uMap.value)}" selected>${_esc(oldName)} (not in the list)</option>`;
+                    }
                     const fieldOptionsHtml = (uMap.mixed ? `<option value="" selected>Mixed fields</option>` : '') +
+                        hiddenCurrentOpt +
                         `<option value="unmapped" ${!uMap.mixed && uMap.value === 'unmapped' ? 'selected' : ''}>Custom / Empty</option>` +
-                        allowedFields.map(f => `<option value="${_esc(f.key)}" ${!uMap.mixed && uMap.value === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
+                        pickerFields.map(f => `<option value="${_esc(f.key)}" ${!uMap.mixed && uMap.value === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
 
                     const isLogoSizeMode = fPart === 'value' && subs.length > 0 && subs.every(({ sub }) => sub && sub.mapping === 'brand');
                     let sizeSectionHtml = '';
@@ -35417,9 +35530,9 @@
                     newBoxSel.addEventListener('change', () => {
                         const key = newBoxSel.value || 'unmapped';
                         _pushUndoSnapshot();
-                        const hit = (typeof window.getAllowedGridFields === 'function')
-                            ? window.getAllowedGridFields().find(f => f && f.key === key)
-                            : null;
+                        const pickerList = (typeof window.getBoxPickerFields === 'function') ? window.getBoxPickerFields() : [];
+                        const hit = pickerList.find(f => f && f.key === key)
+                            || ((typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields().find(f => f && f.key === key) : null);
                         const defLabel = (hit && hit.label) ? String(hit.label).toUpperCase() : ((typeof FIELD_DEFINITIONS === 'object' && FIELD_DEFINITIONS[key]) ? String(FIELD_DEFINITIONS[key]).toUpperCase() : '');
                         _getTargetSubs().forEach(({ sub }) => {
                             sub.mapping = key;
@@ -35605,9 +35718,9 @@
                         const key = showsSel.value;
                         if (!key) return;
                         _pushUndoSnapshot();
-                        const hit = (typeof window.getAllowedGridFields === 'function')
-                            ? window.getAllowedGridFields().find(f => f && f.key === key)
-                            : null;
+                        const pickerList = (typeof window.getBoxPickerFields === 'function') ? window.getBoxPickerFields() : [];
+                        const hit = pickerList.find(f => f && f.key === key)
+                            || ((typeof window.getAllowedGridFields === 'function') ? window.getAllowedGridFields().find(f => f && f.key === key) : null);
                         const defLabel = (hit && hit.label) ? String(hit.label).toUpperCase() : ((typeof FIELD_DEFINITIONS === 'object' && FIELD_DEFINITIONS[key]) ? String(FIELD_DEFINITIONS[key]).toUpperCase() : '');
                         _getTargetSubs().forEach(({ sub }) => {
                             sub.mapping = key;
@@ -36241,7 +36354,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.45.00',
+                appVersion: 'v10.46.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -36251,7 +36364,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.45.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.46.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -36275,7 +36388,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.45.00',
+                appVersion: 'v10.46.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -36284,7 +36397,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.45.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.46.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -47633,7 +47746,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.45.00';
+            const APP_VERSION = 'v10.46.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -47943,7 +48056,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.45.00';
+            const APP_VERSION = 'v10.46.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -50075,7 +50188,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.45.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.46.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -50744,7 +50857,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.45.00',
+                version: 'v10.46.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -50821,7 +50934,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.45.00';
+            const APP_VERSION = 'v10.46.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
