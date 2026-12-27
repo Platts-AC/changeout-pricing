@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.54.00 · 2026-12-27 13:13 | Prompts no. 100 Stage 2: Every Quote Has Its Own Choices + Sheet-Ready Standards -->
+<!-- Changeout Lookup v10.55.00 · 2026-12-27 14:37 | Prompts no. 101 Stage 1: Edited Text Belongs To Its System + Words As Sent -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.54.00</title>
+    <title>Changeout Lookup v10.55.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.54.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.55.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.54.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.55.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11578,7 +11578,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.54.00',
+                appVersion: 'v10.55.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11772,7 +11772,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.54.00_${stamp}.json`;
+                `platts_config_v10.55.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -16904,7 +16904,6 @@
         function buildCustomProposalBlocks() {
             const pas = window.proposalAppState || {};
             const cp = sanitizeCustomProposal(pas.customProposal);
-            const ov = cpIsObj(pas.textOverrides) ? pas.textOverrides : {};
             const blocks = [];
             const job = typeof window.ensureProposalJobData === 'function' ? window.ensureProposalJobData() : (pas.jobData || {});
             if (job.includeInCopy !== false) {
@@ -16920,7 +16919,7 @@
                 }
             }
             // custom text is DATA: flagged plain so the terminal escapes it (the copy / Create text stays exactly as typed)
-            const push = (target, text) => blocks.push({ target: target, text: typeof ov[target] === 'string' && ov[target].trim() ? ov[target] : text, plain: true });
+            const push = (target, text, extra) => blocks.push(Object.assign({ target: target, text: text, plain: true }, extra || {}));
             push('Custom Intro', composeCustomIntro(cp));
             const items = cp.items.filter(cpItemRenderable);
             const priced = items.filter(it => it.price !== null);
@@ -16935,7 +16934,7 @@
                     const lines = ['■ ' + cpHeading(it)];
                     const d = cpDescription(it, '    '); if (d) lines.push(d);
                     if (it.price !== null) lines.push('Investment: ' + cpMoney(it.price));
-                    push('Custom Item ' + (i + 1), lines.join('\n'));
+                    push('Custom Item ' + (i + 1), lines.join('\n'), { customItemId: it.id });
                 });
                 if (priced.length > 1) push('Custom Total', 'Total Investment: ' + cpMoney(Math.round(sum * 100) / 100));
             } else {
@@ -16944,16 +16943,14 @@
                     const lines = ['■ Option ' + (i + 1), mark + cpHeading(it)];
                     const d = cpDescription(it, '    '); if (d) lines.push(d);
                     if (it.price !== null) lines.push('Investment: ' + cpMoney(it.price));
-                    push('Custom Option ' + (i + 1), lines.join('\n'));
+                    push('Custom Option ' + (i + 1), lines.join('\n'), { customItemId: it.id });
                 });
             }
             return blocks;
         }
         // The optional closing text: empty by default (a restrained baseline, no warranty claims); the owner can set it in Default Proposal Wording.
         function customClosingBlock() {
-            const pas = window.proposalAppState || {};
-            const ov = cpIsObj(pas.textOverrides) && typeof pas.textOverrides['Custom Closing'] === 'string' ? pas.textOverrides['Custom Closing'].trim() : '';
-            const text = ov || (typeof getTerminalTemplateValue === 'function' ? String(getTerminalTemplateValue('customClosing') || '').trim() : '');
+            const text = typeof getTerminalTemplateValue === 'function' ? String(getTerminalTemplateValue('customClosing') || '').trim() : '';
             return text ? { target: 'Custom Closing', text: text, plain: true } : null;
         }
         // the terminal's one text escaper (block text is plain text everywhere; b.text itself is never encoded, only the HTML built from it)
@@ -17672,11 +17669,6 @@
             }
 
             introText = introText.trim();
-
-            // Respect user's manual focus editor overrides
-            if (window.proposalAppState.textOverrides && window.proposalAppState.textOverrides['Intro']) {
-                introText = window.proposalAppState.textOverrides['Intro'];
-            }
 
             const job = typeof window.ensureProposalJobData === 'function'
                 ? window.ensureProposalJobData()
@@ -18421,7 +18413,6 @@
                 }
                 rawOptText += ` AHRI #: ${effectiveAhriForProposal}`;
                 let optText = rawOptText.replace(/[ \t\r]+/g, ' ');
-                if (window.proposalAppState.textOverrides && window.proposalAppState.textOverrides[optKey]) optText = window.proposalAppState.textOverrides[optKey];
                 window.proposalBlocks.push({ target: optKey, text: optText + ` Investment: $${systemSubtotal.toLocaleString()}` });
 
                 if (window.NoHasslePolicy && typeof window.NoHasslePolicy.resolveForSystem === 'function') {
@@ -18468,62 +18459,48 @@
             window._lastActiveNecessaryFees = Array.from(globalNecessaryFees.entries()).map(([name, amount]) => ({ name: String(name), amount: Number(amount) || 0 }));
 
             if (globalNecessaryFees.size > 0) {
-                const feesOverride = window.proposalAppState.textOverrides && window.proposalAppState.textOverrides['Fees'];
-                const isManualOverride = window.proposalAppState.manualTextOverrides && window.proposalAppState.manualTextOverrides.Fees === true;
+                const feesHeading =
+                    typeof getTerminalTemplateValue === 'function'
+                        ? getTerminalTemplateValue('feesHeading')
+                        : 'Necessary Installation Fees:';
 
-                if (typeof feesOverride === 'string' && feesOverride.trim() !== '' && isManualOverride) {
-                    window.proposalBlocks.push({ target: 'Fees', text: feesOverride });
-                } else {
-                    const feesHeading =
-                        typeof getTerminalTemplateValue === 'function'
-                            ? getTerminalTemplateValue('feesHeading')
-                            : 'Necessary Installation Fees:';
-
-                    let feesText = `${feesHeading}\n`;
-                    let lines = [];
-                    globalNecessaryFees.forEach((val, name) => {
-                        lines.push(`■ ${name}: add $${val.toLocaleString()}`);
-                    });
-                    window.proposalBlocks.push({ target: 'Fees', text: feesText + lines.join('\n') });
-                }
+                let feesText = `${feesHeading}\n`;
+                let lines = [];
+                globalNecessaryFees.forEach((val, name) => {
+                    lines.push(`■ ${name}: add $${val.toLocaleString()}`);
+                });
+                window.proposalBlocks.push({ target: 'Fees', text: feesText + lines.join('\n') });
             }
 
             if (Object.keys(placementEngine).length > 0) {
-                const upgradesOverride = window.proposalAppState.textOverrides && window.proposalAppState.textOverrides['Upgrades'];
-                const isManualOverride = window.proposalAppState.manualTextOverrides && window.proposalAppState.manualTextOverrides.Upgrades === true;
+                const optionalHeading =
+                    typeof getTerminalTemplateValue === 'function'
+                        ? getTerminalTemplateValue('optionalHeading')
+                        : 'Enhancement Options:';
 
-                if (typeof upgradesOverride === 'string' && upgradesOverride.trim() !== '' && isManualOverride) {
-                    window.proposalBlocks.push({ target: 'Upgrades', text: upgradesOverride });
-                } else {
-                    const optionalHeading =
-                        typeof getTerminalTemplateValue === 'function'
-                            ? getTerminalTemplateValue('optionalHeading')
-                            : 'Enhancement Options:';
+                let upText = `${optionalHeading}\n`;
+                let lines = [];
 
-                    let upText = `${optionalHeading}\n`;
-                    let lines = [];
+                Object.keys(placementEngine).forEach(label => {
+                    let pEngine = placementEngine[label];
+                    let sortedPrices = Array.from(pEngine.priceGroups.keys()).sort((a, b) => a - b);
 
-                    Object.keys(placementEngine).forEach(label => {
-                        let pEngine = placementEngine[label];
-                        let sortedPrices = Array.from(pEngine.priceGroups.keys()).sort((a, b) => a - b);
-
-                        if (sortedPrices.length === 1) {
-                            let optGroup = pEngine.priceGroups.get(sortedPrices[0]).sort((a, b) => a - b);
-                            let optStr = optGroup.length === selectedProposalRows.length ? '' : ` for ${formatProposalOptionNumbers(optGroup)}`;
-                            lines.push(`■ ${selectionMarker} Add ${label}${optStr}: $${sortedPrices[0].toLocaleString()}`);
-                        } else if (sortedPrices.length > 1) {
-                            let groupedStrs = [];
-                            sortedPrices.forEach(p => {
-                                let opts = pEngine.priceGroups.get(p).sort((a, b) => a - b);
-                                groupedStrs.push(`${formatProposalOptionNumbers(opts)}: $${p.toLocaleString()}`);
-                            });
-                            lines.push(`■ ${selectionMarker} Add ${label} for ${groupedStrs.join('; ')}`);
-                        }
-                    });
-
-                    if (lines.length > 0) {
-                        window.proposalBlocks.push({ target: 'Upgrades', text: upText + lines.join('\n') });
+                    if (sortedPrices.length === 1) {
+                        let optGroup = pEngine.priceGroups.get(sortedPrices[0]).sort((a, b) => a - b);
+                        let optStr = optGroup.length === selectedProposalRows.length ? '' : ` for ${formatProposalOptionNumbers(optGroup)}`;
+                        lines.push(`■ ${selectionMarker} Add ${label}${optStr}: $${sortedPrices[0].toLocaleString()}`);
+                    } else if (sortedPrices.length > 1) {
+                        let groupedStrs = [];
+                        sortedPrices.forEach(p => {
+                            let opts = pEngine.priceGroups.get(p).sort((a, b) => a - b);
+                            groupedStrs.push(`${formatProposalOptionNumbers(opts)}: $${p.toLocaleString()}`);
+                        });
+                        lines.push(`■ ${selectionMarker} Add ${label} for ${groupedStrs.join('; ')}`);
                     }
+                });
+
+                if (lines.length > 0) {
+                    window.proposalBlocks.push({ target: 'Upgrades', text: upText + lines.join('\n') });
                 }
             }
 
@@ -18534,82 +18511,63 @@
                 groupedProtPlacement !== 'under-option' &&
                 Object.keys(protectionPlacementEngine).length > 0
             ) {
-                const protectionOverride =
-                    window.proposalAppState.textOverrides &&
-                    window.proposalAppState.textOverrides['Protection'];
+                const protectionHeading =
+                    typeof getTerminalTemplateValue === 'function'
+                        ? getTerminalTemplateValue('protectionHeading')
+                        : '■ Warranty & Protection';
 
-                const isProtectionManual =
-                    window.proposalAppState.manualTextOverrides &&
-                    window.proposalAppState.manualTextOverrides.Protection === true;
+                let protText = `${protectionHeading}\n`;
+                let protLines = [];
 
-                if (
-                    typeof protectionOverride === 'string' &&
-                    protectionOverride.trim() !== '' &&
-                    isProtectionManual
-                ) {
-                    window.proposalBlocks.push({
-                        target: 'Protection',
-                        text: protectionOverride
-                    });
-                } else {
-                    const protectionHeading =
-                        typeof getTerminalTemplateValue === 'function'
-                            ? getTerminalTemplateValue('protectionHeading')
-                            : '■ Warranty & Protection';
+                Object.keys(protectionPlacementEngine).forEach(
+                    label => {
+                        const groups =
+                            getProtectionDisplayGroups(
+                                label,
+                                protectionPlacementEngine[label]
+                            ).sort((a, b) => a.price - b.price);
 
-                    let protText = `${protectionHeading}\n`;
-                    let protLines = [];
+                        if (groups.length === 1) {
+                            const optGroup =
+                                groups[0].options.sort(
+                                    (a, b) => a - b
+                                );
 
-                    Object.keys(protectionPlacementEngine).forEach(
-                        label => {
-                            const groups =
-                                getProtectionDisplayGroups(
-                                    label,
-                                    protectionPlacementEngine[label]
-                                ).sort((a, b) => a.price - b.price);
+                            const optStr =
+                                optGroup.length ===
+                                    selectedProposalRows.length
+                                    ? ''
+                                    : ` for ${formatProposalOptionNumbers(optGroup)}`;
 
-                            if (groups.length === 1) {
-                                const optGroup =
-                                    groups[0].options.sort(
+                            protLines.push(
+                                `${selectionMarker} Add ${label}${optStr}: $${groups[0].price.toLocaleString()}`
+                            );
+                        } else if (groups.length > 1) {
+                            maybeOpenProtectionPriceConflict(
+                                label,
+                                protectionPlacementEngine[label]
+                            );
+
+                            const groupedStrs =
+                                groups.map(g => {
+                                    const opts = g.options.sort(
                                         (a, b) => a - b
                                     );
+                                    return `${formatProposalOptionNumbers(opts)}: $${g.price.toLocaleString()}`;
+                                });
 
-                                const optStr =
-                                    optGroup.length ===
-                                        selectedProposalRows.length
-                                        ? ''
-                                        : ` for ${formatProposalOptionNumbers(optGroup)}`;
-
-                                protLines.push(
-                                    `${selectionMarker} Add ${label}${optStr}: $${groups[0].price.toLocaleString()}`
-                                );
-                            } else if (groups.length > 1) {
-                                maybeOpenProtectionPriceConflict(
-                                    label,
-                                    protectionPlacementEngine[label]
-                                );
-
-                                const groupedStrs =
-                                    groups.map(g => {
-                                        const opts = g.options.sort(
-                                            (a, b) => a - b
-                                        );
-                                        return `${formatProposalOptionNumbers(opts)}: $${g.price.toLocaleString()}`;
-                                    });
-
-                                protLines.push(
-                                    `${selectionMarker} Add ${label} for ${groupedStrs.join('; ')}`
-                                );
-                            }
+                            protLines.push(
+                                `${selectionMarker} Add ${label} for ${groupedStrs.join('; ')}`
+                            );
                         }
-                    );
-
-                    if (protLines.length > 0) {
-                        window.proposalBlocks.push({
-                            target: 'Protection',
-                            text: protText + protLines.join('\n')
-                        });
                     }
+                );
+
+                if (protLines.length > 0) {
+                    window.proposalBlocks.push({
+                        target: 'Protection',
+                        text: protText + protLines.join('\n')
+                    });
                 }
             }
 
@@ -18920,13 +18878,10 @@
                 });
             }
 
-            // Append Boilerplate (System) or the optional Custom Closing (Custom)
-            let bpText = "";
+            // Append Boilerplate (System) or the optional Custom Closing (Custom) — pure page text only
             if (getProposalType() === 'custom') {
                 const customClosing = customClosingBlock();
                 if (customClosing) window.lastRenderedBlocks.push(customClosing);
-            } else if (window.proposalAppState.textOverrides['Boilerplate']) {
-                bpText = window.proposalAppState.textOverrides['Boilerplate'];
             } else {
                 let bpLines = [];
                 const warrantyClosing =
@@ -18942,9 +18897,13 @@
                     .split('\n')
                     .filter(line => line.trim() !== '')
                     .forEach(line => bpLines.push(line));
-                bpText = bpLines.join('\n');
+                window.lastRenderedBlocks.push({ target: 'Boilerplate', text: bpLines.join('\n') });
             }
-            if (getProposalType() !== 'custom') window.lastRenderedBlocks.push({ target: 'Boilerplate', text: bpText });
+
+            // Prompts no. 101 Stage 1 (K99 D2): Lay user edits & Words-as-Sent on top in ONE place right before ordering
+            if (window.quoteEdits && typeof window.quoteEdits.applyOverlay === 'function') {
+                window.lastRenderedBlocks = window.quoteEdits.applyOverlay(window.lastRenderedBlocks);
+            }
 
             if (window.proposalAppState.blockOrder) {
                 // 1. Splice new blocks into memory so they never hit 999
@@ -19034,19 +18993,39 @@
 
                 if (b.isInjection) {
                     actionButtons += `<button data-pb-act="delete" data-pb-index="${Number(b.index) || 0}" class="text-slate-400 hover:text-rose-400 flex items-center gap-1 bg-slate-800 px-2 py-1 rounded border border-slate-700 transition shadow-sm" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`;
-                } else if (window.proposalAppState.textOverrides[b.target]) {
+                } else if (b.hasUserEdit) {
                     actionButtons += `<button data-pb-act="revert" data-pb-target="${tAttr}" class="text-slate-400 hover:text-rose-400 flex items-center gap-1 bg-slate-800 px-2 py-1 rounded border border-slate-700 transition shadow-sm" title="Revert to Default"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>`;
                 }
 
+                const staleAttr = b.isStaleEdit ? ' data-pb-stale="1"' : '';
+                const cardBorder = b.isStaleEdit ? 'border-amber-500/80 bg-amber-950/20' : 'border-slate-800 bg-slate-900';
+                let staleHtml = '';
+                if (b.isStaleEdit) {
+                    const todayText = b.builtTextNow && b.builtTextNow.trim()
+                        ? escapeProposalBlockHtml(b.builtTextNow)
+                        : '(Not printed by the quote any more — choosing Use new text removes this block.)';
+                    staleHtml = `
+            <div data-pb-stale-box="1" class="mt-1.5 mx-1 mb-1 rounded-lg border border-amber-500/60 bg-amber-950/60 p-2 text-xs text-amber-100 space-y-1.5 min-w-0">
+                <div class="font-bold text-amber-300">You edited this text. The quote changed since then.</div>
+                <div data-pb-stale-new="1" class="whitespace-pre-wrap break-words font-mono text-[11px] bg-slate-950/80 border border-amber-500/30 rounded p-2 text-slate-200">${todayText}</div>
+                <div class="flex flex-wrap gap-2 pt-0.5">
+                    <button type="button" data-pb-act="keep-edit" data-pb-target="${tAttr}" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[11px] font-bold cursor-pointer">Keep my text</button>
+                    <button type="button" data-pb-act="use-new-text" data-pb-target="${tAttr}" class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 border border-amber-400 text-white text-[11px] font-extrabold cursor-pointer">Use new text</button>
+                </div>
+            </div>`;
+                }
+
                 html += `
-        <div draggable="true" data-pb-block="${tAttr}" class="proposal-output-block relative group bg-slate-900 border border-slate-800 py-1 px-1 rounded shadow-sm hover:border-blue-500/50 transition-colors min-h-[28px] flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1 min-w-0">
-            <div class="flex items-start sm:items-center w-full min-w-0">
-                <div class="cursor-grab active:cursor-grabbing text-slate-600 hover:text-blue-400 px-1 py-0.5 shrink-0"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i></div>
-                <div class="whitespace-pre-wrap break-words text-emerald-400 pr-2 sm:pr-24 w-full min-w-0">${escapeProposalBlockHtml(b.text)}</div>
-            </div>
-            <div class="z-10 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity flex gap-1.5 bg-slate-900 sm:bg-slate-900/90 sm:pl-2 rounded self-end sm:self-auto sm:absolute sm:top-1 sm:right-2 mt-1 sm:mt-0 pb-1 sm:pb-0">
-                ${actionButtons}
-            </div>
+        <div draggable="true" data-pb-block="${tAttr}"${staleAttr} class="proposal-output-block relative group ${cardBorder} border py-1 px-1 rounded shadow-sm hover:border-blue-500/50 transition-colors min-h-[28px] flex flex-col gap-1 min-w-0">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 w-full min-w-0">
+                <div class="flex items-start sm:items-center w-full min-w-0">
+                    <div class="cursor-grab active:cursor-grabbing text-slate-600 hover:text-blue-400 px-1 py-0.5 shrink-0"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i></div>
+                    <div class="whitespace-pre-wrap break-words text-emerald-400 pr-2 sm:pr-24 w-full min-w-0">${escapeProposalBlockHtml(b.text)}</div>
+                </div>
+                <div class="z-10 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity flex gap-1.5 bg-slate-900 sm:bg-slate-900/90 sm:pl-2 rounded self-end sm:self-auto sm:absolute sm:top-1 sm:right-2 mt-1 sm:mt-0 pb-1 sm:pb-0">
+                    ${actionButtons}
+                </div>
+            </div>${staleHtml}
         </div>`;
             });
 
@@ -19141,10 +19120,14 @@
                 savedOut.validDays = liveOut.validDays;
             }
             builderState.proposalAppState.output = savedOut;
+            const staleAtSend = (window.quoteEdits && typeof window.quoteEdits.listStale === 'function')
+                ? window.quoteEdits.listStale().map(s => s.target)
+                : [];
             builderState.sent = {
                 v: 1,
                 blocks: window.getVisibleNonInjectionProposalBlocks()
             };
+            if (staleAtSend.length) builderState.sent.stale = staleAtSend;
             return builderState;
         };
 
@@ -19265,6 +19248,572 @@
             return window.confirm(body);
         };
 
+        // === PROMPTS NO. 101 STAGE 1 (K99 D2 + PART F): ONE PLACE FOR EDITED TEXT & WORDS AS SENT ===
+        window.quoteEdits = (function () {
+            const OPT_RE = /^Option (\d+)(?:\s+(.+))?$/;
+            const CUST_ITEM_RE = /^Custom (Item|Option) (\d+)$/;
+            const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+            const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+            function splitLivePrice(target, text) {
+                const t = String(target || '');
+                const s = String(text || '');
+                if (/^Option \d+$/.test(t)) {
+                    const idx = s.lastIndexOf(' Investment: $');
+                    if (idx !== -1) return { body: s.substring(0, idx), suffix: s.substring(idx) };
+                } else if (CUST_ITEM_RE.test(t) || t === 'Custom Package') {
+                    const idx = s.lastIndexOf('\nInvestment: $');
+                    if (idx !== -1) return { body: s.substring(0, idx), suffix: s.substring(idx) };
+                }
+                return { body: s, suffix: '' };
+            }
+
+            function normNum(target, text) {
+                const t = String(target || '');
+                let s = String(text || '');
+                const om = OPT_RE.exec(t);
+                if (om) {
+                    const n = om[1];
+                    s = s.replace(new RegExp('\\bSystem Option ' + escRe(n) + '\\b', 'g'), 'System Option {n}');
+                    return s;
+                }
+                const cm = CUST_ITEM_RE.exec(t);
+                if (cm && cm[1] === 'Option') {
+                    const n = cm[2];
+                    s = s.replace(new RegExp('\\bOption ' + escRe(n) + '\\b', 'g'), 'Option {n}');
+                    return s;
+                }
+                return s;
+            }
+
+            function denormNum(target, text) {
+                const t = String(target || '');
+                let s = String(text || '');
+                const om = OPT_RE.exec(t);
+                if (om) {
+                    return s.replace(/System Option \{n\}/g, 'System Option ' + om[1]);
+                }
+                const cm = CUST_ITEM_RE.exec(t);
+                if (cm && cm[1] === 'Option') {
+                    return s.replace(/Option \{n\}/g, 'Option ' + cm[2]);
+                }
+                return s;
+            }
+
+            function getRenderableCustomItems(pasOpt) {
+                const pas = pasOpt || window.proposalAppState || {};
+                if (typeof sanitizeCustomProposal !== 'function' || typeof cpItemRenderable !== 'function') return [];
+                const cp = sanitizeCustomProposal(pas.customProposal);
+                return (cp && Array.isArray(cp.items)) ? cp.items.filter(cpItemRenderable) : [];
+            }
+
+            function resolveSlot(target, blockOpt) {
+                const t = String(target || '');
+                if (!t || t.startsWith('INJ_') || (blockOpt && blockOpt.isInjection)) return null;
+                const om = OPT_RE.exec(t);
+                if (om) {
+                    const n = parseInt(om[1], 10);
+                    const sub = om[2] ? om[2].trim() : 'main';
+                    const rows = typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows) ? selectedProposalRows : [];
+                    const rowIndex = rows[n - 1];
+                    const sp = (rowIndex !== undefined && window.systemScratchpads) ? window.systemScratchpads[rowIndex] : null;
+                    if (!sp || typeof sp !== 'object') return null;
+                    return { kind: 'system', target: t, n, sub, rowIndex, sp };
+                }
+                const cm = CUST_ITEM_RE.exec(t);
+                if (cm) {
+                    const n = parseInt(cm[2], 10);
+                    let itemId = blockOpt && blockOpt.customItemId ? String(blockOpt.customItemId) : '';
+                    if (!itemId) {
+                        const items = getRenderableCustomItems();
+                        if (items[n - 1] && items[n - 1].id) itemId = String(items[n - 1].id);
+                    }
+                    if (!itemId) return null;
+                    return { kind: 'customItem', target: t, n, itemId };
+                }
+                return { kind: 'global', target: t };
+            }
+
+            function readUserRaw(slot) {
+                if (!slot) return null;
+                const pas = window.proposalAppState || {};
+                if (slot.kind === 'system') {
+                    const rec = slot.sp && isObj(slot.sp.texts) ? slot.sp.texts[slot.sub] : null;
+                    if (isObj(rec) && typeof rec.text === 'string' && rec.text.length > 0) return rec;
+                    if (typeof rec === 'string' && rec.length > 0) return { text: rec, base: null };
+                    return null;
+                }
+                if (slot.kind === 'customItem') {
+                    const map = isObj(pas.customItemTexts) ? pas.customItemTexts : null;
+                    const rec = map ? map[slot.itemId] : null;
+                    if (isObj(rec) && typeof rec.text === 'string' && rec.text.length > 0) return rec;
+                    if (typeof rec === 'string' && rec.length > 0) return { text: rec, base: null };
+                    return null;
+                }
+                const ov = isObj(pas.textOverrides) ? pas.textOverrides[slot.target] : null;
+                if (typeof ov === 'string' && ov.length > 0) {
+                    const base = isObj(pas.textBases) && Object.prototype.hasOwnProperty.call(pas.textBases, slot.target)
+                        ? pas.textBases[slot.target]
+                        : null;
+                    return { text: ov, base: base };
+                }
+                return null;
+            }
+
+            function readSentRaw(slot) {
+                if (!slot) return null;
+                const pas = window.proposalAppState || {};
+                if (slot.kind === 'system') {
+                    return (slot.sp && isObj(slot.sp.sentTexts) && isObj(slot.sp.sentTexts[slot.sub])) ? slot.sp.sentTexts[slot.sub] : null;
+                }
+                if (slot.kind === 'customItem') {
+                    return (isObj(pas.customItemSent) && isObj(pas.customItemSent[slot.itemId])) ? pas.customItemSent[slot.itemId] : null;
+                }
+                return (isObj(pas.sentKeep) && isObj(pas.sentKeep[slot.target])) ? pas.sentKeep[slot.target] : null;
+            }
+
+            function writeSentRaw(slot, entry) {
+                if (!slot) return;
+                if (!window.proposalAppState) window.proposalAppState = {};
+                const pas = window.proposalAppState;
+                if (slot.kind === 'system') {
+                    if (!isObj(slot.sp.sentTexts)) slot.sp.sentTexts = {};
+                    if (entry === null) delete slot.sp.sentTexts[slot.sub];
+                    else slot.sp.sentTexts[slot.sub] = entry;
+                    return;
+                }
+                if (slot.kind === 'customItem') {
+                    if (!isObj(pas.customItemSent)) pas.customItemSent = {};
+                    if (entry === null) delete pas.customItemSent[slot.itemId];
+                    else pas.customItemSent[slot.itemId] = entry;
+                    return;
+                }
+                if (!isObj(pas.sentKeep)) pas.sentKeep = {};
+                if (entry === null) delete pas.sentKeep[slot.target];
+                else pas.sentKeep[slot.target] = entry;
+            }
+
+            function get(target, blockOpt) {
+                const slot = resolveSlot(target, blockOpt);
+                const rec = readUserRaw(slot);
+                if (!rec) return null;
+                return {
+                    text: denormNum(target, rec.text),
+                    base: (rec.base === null || rec.base === undefined) ? null : denormNum(target, rec.base)
+                };
+            }
+
+            function set(target, editedBody, builtBody, blockOpt) {
+                const slot = resolveSlot(target, blockOpt);
+                if (!slot) return false;
+                if (!window.proposalAppState) window.proposalAppState = {};
+                const pas = window.proposalAppState;
+                const cleanEdited = normNum(target, splitLivePrice(target, editedBody).body);
+                const cleanBase = (builtBody === null || builtBody === undefined)
+                    ? null
+                    : normNum(target, splitLivePrice(target, builtBody).body);
+                if (slot.kind === 'system') {
+                    if (!isObj(slot.sp.texts)) slot.sp.texts = {};
+                    slot.sp.texts[slot.sub] = { text: cleanEdited, base: cleanBase };
+                    if (isObj(pas.textOverrides)) delete pas.textOverrides[target];
+                } else if (slot.kind === 'customItem') {
+                    if (!isObj(pas.customItemTexts)) pas.customItemTexts = {};
+                    pas.customItemTexts[slot.itemId] = { text: cleanEdited, base: cleanBase };
+                    if (isObj(pas.textOverrides)) delete pas.textOverrides[target];
+                } else {
+                    if (!isObj(pas.textOverrides)) pas.textOverrides = {};
+                    if (!isObj(pas.textBases)) pas.textBases = {};
+                    pas.textOverrides[slot.target] = cleanEdited;
+                    pas.textBases[slot.target] = cleanBase;
+                    if (!isObj(pas.manualTextOverrides)) pas.manualTextOverrides = { Upgrades: false, Fees: false };
+                    if (slot.target === 'Upgrades') pas.manualTextOverrides.Upgrades = true;
+                    if (slot.target === 'Fees') pas.manualTextOverrides.Fees = true;
+                    if (slot.target === 'Protection') pas.manualTextOverrides.Protection = true;
+                }
+                // Explicit user edit replaces any sent-kept snapshot for this block
+                writeSentRaw(slot, null);
+                return true;
+            }
+
+            function del(target, blockOpt) {
+                const slot = resolveSlot(target, blockOpt);
+                if (!slot) return false;
+                const pas = window.proposalAppState || {};
+                if (slot.kind === 'system') {
+                    if (slot.sp && isObj(slot.sp.texts)) delete slot.sp.texts[slot.sub];
+                    if (isObj(pas.textOverrides)) delete pas.textOverrides[target];
+                } else if (slot.kind === 'customItem') {
+                    if (isObj(pas.customItemTexts)) delete pas.customItemTexts[slot.itemId];
+                    if (isObj(pas.textOverrides)) delete pas.textOverrides[target];
+                } else {
+                    if (isObj(pas.textOverrides)) delete pas.textOverrides[slot.target];
+                    if (isObj(pas.textBases)) delete pas.textBases[slot.target];
+                    if (isObj(pas.manualTextOverrides)) {
+                        if (slot.target === 'Upgrades') pas.manualTextOverrides.Upgrades = false;
+                        if (slot.target === 'Fees') pas.manualTextOverrides.Fees = false;
+                        if (slot.target === 'Protection') pas.manualTextOverrides.Protection = false;
+                    }
+                }
+                return true;
+            }
+
+            function has(target, blockOpt) {
+                return !!readUserRaw(resolveSlot(target, blockOpt));
+            }
+
+            function keepBase(target, blockOpt) {
+                const fb = blockOpt || (Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks.find(x => x.target === target) : null);
+                const slot = resolveSlot(target, fb);
+                const rec = readUserRaw(slot);
+                if (!slot || !rec) return false;
+                const curBuilt = fb && typeof fb.builtText === 'string' ? fb.builtText : '';
+                const newBase = normNum(target, splitLivePrice(target, curBuilt).body);
+                if (slot.kind === 'system') {
+                    slot.sp.texts[slot.sub] = { text: rec.text, base: newBase };
+                } else if (slot.kind === 'customItem') {
+                    window.proposalAppState.customItemTexts[slot.itemId] = { text: rec.text, base: newBase };
+                } else {
+                    if (!isObj(window.proposalAppState.textBases)) window.proposalAppState.textBases = {};
+                    window.proposalAppState.textBases[slot.target] = newBase;
+                }
+                return true;
+            }
+
+            function isTargetForCurrentMode(target) {
+                const isCustom = typeof getProposalType === 'function' && getProposalType() === 'custom';
+                if (target === 'Customer Information') return true;
+                if (target.startsWith('Custom ')) return isCustom;
+                return !isCustom;
+            }
+
+            function applyOverlay(rawBlocks) {
+                const pas = window.proposalAppState || {};
+                const blocks = rawBlocks.map(b => Object.assign({}, b));
+                const seenTargets = new Set(blocks.map(b => b.target));
+
+                // 1. Preserve orphaned user edits whose generated section disappeared (e.g. Upgrades after UV moved into system price)
+                if (isObj(pas.textOverrides)) {
+                    Object.keys(pas.textOverrides).forEach(t => {
+                        if (seenTargets.has(t)) return;
+                        if (!isTargetForCurrentMode(t)) return;
+                        if (OPT_RE.test(t) || CUST_ITEM_RE.test(t)) return;
+                        const ov = pas.textOverrides[t];
+                        if (typeof ov !== 'string' || !ov.trim()) return;
+                        blocks.push({ target: t, text: '', _orphanEdit: true });
+                        seenTargets.add(t);
+                    });
+                }
+                // Also preserve orphaned system sub-block edits on STILL-SELECTED systems (never on removed systems)
+                const isCustomMode = typeof getProposalType === 'function' && getProposalType() === 'custom';
+                if (!isCustomMode && typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) {
+                    selectedProposalRows.forEach((rowIdx, idx) => {
+                        const sp = window.systemScratchpads && window.systemScratchpads[rowIdx];
+                        if (!sp || !isObj(sp.texts)) return;
+                        Object.keys(sp.texts).forEach(sub => {
+                            if (sub === 'main') return;
+                            const target = `Option ${idx + 1} ${sub}`;
+                            if (seenTargets.has(target)) return;
+                            const rec = sp.texts[sub];
+                            if (!isObj(rec) || typeof rec.text !== 'string' || !rec.text.trim()) return;
+                            // Splice right after its parent Option N
+                            const parentIdx = blocks.findIndex(b => b.target === `Option ${idx + 1}`);
+                            const orphanBlk = { target: target, text: '', _orphanEdit: true };
+                            if (parentIdx !== -1) blocks.splice(parentIdx + 1, 0, orphanBlk);
+                            else blocks.push(orphanBlk);
+                            seenTargets.add(target);
+                        });
+                    });
+                }
+
+                // Also restore any sent-kept block that disappeared in a newer version of the page (while quote below hasn't changed)
+                if (isObj(pas.sentKeep)) {
+                    Object.keys(pas.sentKeep).forEach(t => {
+                        if (seenTargets.has(t) || !isTargetForCurrentMode(t)) return;
+                        const sk = pas.sentKeep[t];
+                        if (isObj(sk) && sk.missingAtLoad && typeof sk.text === 'string') {
+                            blocks.push({ target: t, text: '', _sentMissingBlock: true });
+                            seenTargets.add(t);
+                        }
+                    });
+                }
+                if (!isCustomMode && typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) {
+                    selectedProposalRows.forEach((rowIdx, idx) => {
+                        const sp = window.systemScratchpads && window.systemScratchpads[rowIdx];
+                        if (!sp || !isObj(sp.sentTexts)) return;
+                        Object.keys(sp.sentTexts).forEach(sub => {
+                            const target = sub === 'main' ? `Option ${idx + 1}` : `Option ${idx + 1} ${sub}`;
+                            if (seenTargets.has(target)) return;
+                            const sk = sp.sentTexts[sub];
+                            if (isObj(sk) && sk.missingAtLoad && typeof sk.text === 'string') {
+                                const parentIdx = blocks.findIndex(b => b.target === `Option ${idx + 1}`);
+                                const mBlk = { target: target, text: '', _sentMissingBlock: true };
+                                if (parentIdx !== -1) blocks.splice(parentIdx + 1, 0, mBlk);
+                                else blocks.push(mBlk);
+                                seenTargets.add(target);
+                            }
+                        });
+                    });
+                }
+
+                // 2. Overlay user edits and sentKeep in ONE pass
+                const out = [];
+                blocks.forEach(b => {
+                    if (b.isInjection) {
+                        out.push(b);
+                        return;
+                    }
+                    const builtFull = String(b.text || '');
+                    b.builtText = builtFull;
+                    const { body: builtBody, suffix: liveSuffix } = splitLivePrice(b.target, builtFull);
+                    const normBuiltBody = normNum(b.target, builtBody);
+
+                    const slot = resolveSlot(b.target, b);
+                    const userRec = readUserRaw(slot);
+                    if (userRec) {
+                        b.text = denormNum(b.target, userRec.text) + liveSuffix;
+                        b.hasUserEdit = true;
+                        const normBase = (userRec.base === null || userRec.base === undefined) ? null : String(userRec.base);
+                        if (normBase !== null && normBuiltBody !== normBase) {
+                            b.isStaleEdit = true;
+                            b.builtTextNow = builtFull;
+                        }
+                        out.push(b);
+                        return;
+                    }
+
+                    const sentRec = readSentRaw(slot);
+                    if (sentRec) {
+                        if (sentRec.suppressed) {
+                            if (normBuiltBody === sentRec.builtAtLoad) {
+                                return; // suppress newly-invented block until the quote below it changes
+                            }
+                            writeSentRaw(slot, null);
+                            out.push(b);
+                            return;
+                        }
+                        if (normBuiltBody === sentRec.builtAtLoad) {
+                            b.text = denormNum(b.target, sentRec.text) + liveSuffix;
+                            b.isSentKept = true;
+                            out.push(b);
+                            return;
+                        }
+                        // Quote below this block changed -> drop sent snapshot and write this block fresh!
+                        writeSentRaw(slot, null);
+                    }
+                    if (!b._sentMissingBlock && !b._orphanEdit) {
+                        out.push(b);
+                    }
+                });
+                return out;
+            }
+
+            function listStale() {
+                const vis = typeof window.getProposalSectionVisibility === 'function'
+                    ? window.getProposalSectionVisibility()
+                    : { customer: true, intro: true, options: true, fees: true, optional: true, protection: true, warranty: true };
+                const list = Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks : [];
+                const res = [];
+                list.forEach(b => {
+                    if (!b || b.isInjection || !b.isStaleEdit) return;
+                    const sk = typeof window.getProposalBlockSectionKey === 'function' ? window.getProposalBlockSectionKey(b.target) : null;
+                    if (sk && vis[sk] === false) return;
+                    res.push({ target: b.target, label: _friendlyProposalBlockName(b.target) });
+                });
+                return res;
+            }
+
+            // Point 6 (K99 C): Migrate pre-v10.55 place-based edits on Load & drop unprinted edits so they never suddenly appear
+            function migrateLegacyEditsOnLoad(pas, sps, rows) {
+                if (!isObj(pas) || pas.editsVersion === 2) return;
+                if (!isObj(pas.textOverrides)) return;
+                const manual = isObj(pas.manualTextOverrides) ? pas.manualTextOverrides : {};
+                if (!isObj(pas.textBases)) pas.textBases = {};
+                if (!isObj(pas.customItemTexts)) pas.customItemTexts = {};
+                const customItems = getRenderableCustomItems(pas);
+
+                Object.keys(pas.textOverrides).forEach(key => {
+                    const val = pas.textOverrides[key];
+                    if (typeof val !== 'string' || !val.trim()) {
+                        delete pas.textOverrides[key];
+                        return;
+                    }
+                    // 1. Option N -> attach to the system that stood at place N when saved
+                    const mainOpt = /^Option (\d+)$/.exec(key);
+                    if (mainOpt) {
+                        const n = parseInt(mainOpt[1], 10);
+                        const rowIdx = Array.isArray(rows) ? rows[n - 1] : undefined;
+                        const sp = (rowIdx !== undefined && isObj(sps)) ? sps[rowIdx] : null;
+                        if (isObj(sp)) {
+                            if (!isObj(sp.texts)) sp.texts = {};
+                            sp.texts.main = { text: normNum(key, splitLivePrice(key, val).body), base: null };
+                        }
+                        delete pas.textOverrides[key];
+                        return;
+                    }
+                    // 2. Edits that NEVER printed before v10.55 -> discard on Load so they don't suddenly appear
+                    if (key === 'Customer Information') { delete pas.textOverrides[key]; return; }
+                    if (/^Option \d+\s+/.test(key)) { delete pas.textOverrides[key]; return; }
+                    if (key === 'Protection' && manual.Protection !== true) { delete pas.textOverrides[key]; return; }
+                    if (key === 'Fees' && manual.Fees !== true) { delete pas.textOverrides[key]; return; }
+                    if (key === 'Upgrades' && manual.Upgrades !== true) { delete pas.textOverrides[key]; return; }
+
+                    // 3. Custom Item N / Custom Option N -> attach to the item at place N
+                    const cm = CUST_ITEM_RE.exec(key);
+                    if (cm) {
+                        const n = parseInt(cm[2], 10);
+                        const it = customItems[n - 1];
+                        if (it && it.id) {
+                            pas.customItemTexts[it.id] = { text: normNum(key, splitLivePrice(key, val).body), base: null };
+                        }
+                        delete pas.textOverrides[key];
+                        return;
+                    }
+                    // 4. Custom Package -> strip trailing Investment line so price stays live
+                    if (key === 'Custom Package') {
+                        pas.textOverrides[key] = splitLivePrice(key, val).body;
+                    }
+                    pas.textBases[key] = null;
+                });
+            }
+
+            // Fill base = current built body for any migrated legacy edit whose base is null
+            function finalizeNullBases() {
+                const blocks = Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks : [];
+                blocks.forEach(b => {
+                    if (!b || b.isInjection || !b.hasUserEdit) return;
+                    const slot = resolveSlot(b.target, b);
+                    const rec = readUserRaw(slot);
+                    if (!slot || !rec || rec.base !== null) return;
+                    keepBase(b.target, b);
+                });
+            }
+
+            // Point 5 (K99 D2): Words as sent — compare loaded built blocks against builderState.sent and keep sent words
+            function captureSentOnLoad(sent) {
+                if (!isObj(sent) || !Array.isArray(sent.blocks)) return;
+                const vis = typeof window.getProposalSectionVisibility === 'function'
+                    ? window.getProposalSectionVisibility()
+                    : { customer: true, intro: true, options: true, fees: true, optional: true, protection: true, warranty: true };
+                const curBlocks = (Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks : []).filter(b => {
+                    if (!b || b.isInjection) return false;
+                    const sk = typeof window.getProposalBlockSectionKey === 'function' ? window.getProposalBlockSectionKey(b.target) : null;
+                    return !(sk && vis[sk] === false);
+                });
+                const curByTarget = new Map();
+                curBlocks.forEach(b => curByTarget.set(b.target, b));
+                const sentByTarget = new Map();
+                sent.blocks.forEach(sb => {
+                    if (sb && typeof sb.t === 'string') sentByTarget.set(sb.t, String(sb.x || ''));
+                });
+
+                const staleAtSendSet = new Set(Array.isArray(sent.stale) ? sent.stale : []);
+                let changed = false;
+                // If a user-edited block was clean when sent (not in sent.stale) and only the page/sheet template changed
+                // between versions, update its comparison base to today's built text so Load/Update never nags falsely.
+                curBlocks.forEach(cur => {
+                    if (!cur.hasUserEdit || !cur.isStaleEdit) return;
+                    if (staleAtSendSet.has(cur.target)) return;
+                    if (keepBase(cur.target, cur)) changed = true;
+                });
+                sent.blocks.forEach(sb => {
+                    if (!sb || typeof sb.t !== 'string') return;
+                    const t = sb.t;
+                    const sentText = String(sb.x || '');
+                    const sk = typeof window.getProposalBlockSectionKey === 'function' ? window.getProposalBlockSectionKey(t) : null;
+                    if (sk && vis[sk] === false) return; // cannot keep a block whose section is hidden
+                    const cur = curByTarget.get(t);
+                    if (cur) {
+                        if (cur.text === sentText) return;
+                        if (has(t, cur)) return; // user edit already owns this block
+                        const slot = resolveSlot(t, cur);
+                        if (!slot) return;
+                        const builtBody = splitLivePrice(t, cur.builtText !== undefined ? cur.builtText : cur.text).body;
+                        const sentBody = splitLivePrice(t, sentText).body;
+                        writeSentRaw(slot, {
+                            text: normNum(t, sentBody),
+                            builtAtLoad: normNum(t, builtBody)
+                        });
+                        changed = true;
+                    } else {
+                        const slot = resolveSlot(t, null);
+                        if (!slot || has(t, null)) return;
+                        writeSentRaw(slot, {
+                            text: normNum(t, splitLivePrice(t, sentText).body),
+                            builtAtLoad: '',
+                            missingAtLoad: true
+                        });
+                        changed = true;
+                    }
+                });
+
+                // Suppress any brand-new block generated by newer code that did NOT exist when sent
+                curBlocks.forEach(cur => {
+                    if (sentByTarget.has(cur.target)) return;
+                    if (has(cur.target, cur)) return;
+                    const slot = resolveSlot(cur.target, cur);
+                    if (!slot) return;
+                    const builtBody = splitLivePrice(cur.target, cur.builtText !== undefined ? cur.builtText : cur.text).body;
+                    writeSentRaw(slot, {
+                        suppressed: true,
+                        builtAtLoad: normNum(cur.target, builtBody)
+                    });
+                    changed = true;
+                });
+
+                if (changed && typeof window.updateProposalTerminal === 'function') {
+                    window.updateProposalTerminal();
+                }
+            }
+
+            return {
+                get,
+                set,
+                del,
+                has,
+                keepBase,
+                listStale,
+                applyOverlay,
+                migrateLegacyEditsOnLoad,
+                finalizeNullBases,
+                captureSentOnLoad,
+                splitLivePrice
+            };
+        })();
+
+        window.confirmStaleEditsBeforeSend = async function () {
+            const stale = window.quoteEdits && typeof window.quoteEdits.listStale === 'function'
+                ? window.quoteEdits.listStale()
+                : [];
+            if (!stale.length) return true;
+            const names = stale.map(s => s.label).join(', ');
+            const body = stale.length === 1
+                ? `1 edited text may not fit the quote any more: ${names}.`
+                : `${stale.length} edited texts may not fit the quote any more: ${names}.`;
+            const showFirstStale = () => {
+                if (typeof window.closeManagedProposalUpdate === 'function') {
+                    try { window.closeManagedProposalUpdate(); } catch (e) {}
+                }
+                const firstTarget = stale[0] && stale[0].target;
+                const el = (firstTarget && document.querySelector(`#proposal-terminal [data-pb-block="${CSS.escape(firstTarget)}"]`))
+                    || document.querySelector('#proposal-terminal [data-pb-block][data-pb-stale="1"]');
+                if (el) {
+                    el.scrollIntoView({ behavior: 'auto', block: 'center' });
+                    el.classList.add('ring-2', 'ring-amber-400');
+                    setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 2200);
+                }
+            };
+            if (typeof window.showPriceBookConfirmModal === 'function') {
+                return await window.showPriceBookConfirmModal({
+                    title: 'Check Edited Text',
+                    body: body,
+                    cancelLabel: 'Show me',
+                    confirmLabel: 'Send as it is',
+                    onCancelButton: showFirstStale
+                });
+            }
+            return window.confirm(body);
+        };
+
         // the terminal's block controls (Insert Below, Edit Block, Revert, Delete, drag and drop) are handled by ONE set of delegated listeners, bound once per terminal element
         // (a re-render replaces the cards, not the listeners, so repeated renders never stack handlers). The identifiers come from data attributes, so no block id is parsed as JavaScript.
         function bindTerminalControls(terminal) {
@@ -19281,6 +19830,12 @@
                 else if (act === 'edit') window.openFocusEditor(target);
                 else if (act === 'revert') window.revertBlockOverride(target);
                 else if (act === 'delete') window.deleteInjection(Number(btn.getAttribute('data-pb-index')));
+                else if (act === 'keep-edit') {
+                    if (window.quoteEdits) window.quoteEdits.keepBase(target);
+                    if (typeof updateProposalTerminal === 'function') updateProposalTerminal();
+                } else if (act === 'use-new-text') {
+                    window.revertBlockOverride(target);
+                }
             });
             terminal.addEventListener('dragstart', e => { const b = blockOf(e); if (b) window.dragBlockStart(e, b.getAttribute('data-pb-block')); });
             terminal.addEventListener('dragover', e => { if (blockOf(e)) window.dragBlockOver(e); });
@@ -19294,7 +19849,9 @@
             let fb = window.lastRenderedBlocks.find(x => x.target === target);
             if (fb) {
                 currentText = fb.text;
-                if (target.includes('Option') && !target.startsWith('Custom ')) {
+                if (window.quoteEdits && typeof window.quoteEdits.splitLivePrice === 'function') {
+                    currentText = window.quoteEdits.splitLivePrice(target, currentText).body;
+                } else if (target.includes('Option') && !target.startsWith('Custom ')) {
                     let splitIndex = currentText.lastIndexOf(' Investment: $');
                     if (splitIndex !== -1) currentText = currentText.substring(0, splitIndex);
                 }
@@ -19323,11 +19880,16 @@
                         window.proposalAppState.lineInjections[injIndex].text = newText;
                     }
                 } else {
-                    if (!window.proposalAppState.textOverrides) window.proposalAppState.textOverrides = {};
-                    window.proposalAppState.textOverrides[window.activeEditTarget] = newText.trim();
-                    if (!window.proposalAppState.manualTextOverrides) window.proposalAppState.manualTextOverrides = { Upgrades: false, Fees: false };
-                    if (window.activeEditTarget === 'Upgrades') window.proposalAppState.manualTextOverrides.Upgrades = true;
-                    if (window.activeEditTarget === 'Fees') window.proposalAppState.manualTextOverrides.Fees = true;
+                    const target = window.activeEditTarget;
+                    const fb = Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks.find(x => x.target === target) : null;
+                    const builtBase = fb && typeof fb.builtText === 'string' ? fb.builtText : (fb ? fb.text : '');
+                    const cleanBody = /^Option \d+\s+/.test(target) ? newText.replace(/\s+$/, '') : newText.trim();
+                    if (window.quoteEdits && typeof window.quoteEdits.set === 'function') {
+                        window.quoteEdits.set(target, cleanBody, builtBase, fb);
+                    } else {
+                        if (!window.proposalAppState.textOverrides) window.proposalAppState.textOverrides = {};
+                        window.proposalAppState.textOverrides[target] = cleanBody;
+                    }
                 }
             }
 
@@ -19474,15 +20036,18 @@
         };
 
         window.revertBlockOverride = function (target) {
-            if (window.proposalAppState.textOverrides) {
+            const fb = Array.isArray(window.lastRenderedBlocks) ? window.lastRenderedBlocks.find(x => x.target === target) : null;
+            if (window.quoteEdits && typeof window.quoteEdits.del === 'function') {
+                window.quoteEdits.del(target, fb);
+            } else if (window.proposalAppState.textOverrides) {
                 delete window.proposalAppState.textOverrides[target];
                 if (window.proposalAppState.manualTextOverrides) {
                     if (target === 'Upgrades') window.proposalAppState.manualTextOverrides.Upgrades = false;
                     if (target === 'Fees') window.proposalAppState.manualTextOverrides.Fees = false;
                 }
-                if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
-                if (typeof updateProposalTerminal === 'function') updateProposalTerminal();
             }
+            if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
+            if (typeof updateProposalTerminal === 'function') updateProposalTerminal();
         };
 
         window.copyProposalText = function () {
@@ -40695,7 +41260,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.54.00',
+                appVersion: 'v10.55.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -40705,7 +41270,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.54.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.55.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -40729,7 +41294,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.54.00',
+                appVersion: 'v10.55.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -40738,7 +41303,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.54.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.55.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41502,6 +42067,10 @@
         window.proposalAppState = {
             activeSite: JSON.parse(JSON.stringify(DEFAULT_ACTIVE_SITE)),
             textOverrides: {},
+            textBases: {},
+            customItemTexts: {},
+            sentKeep: {},
+            customItemSent: {},
             manualTextOverrides: { Upgrades: false, Fees: false },
             lineInjections: [],
             deductions: {},
@@ -42189,6 +42758,10 @@
         function masterNewQuote() {
             window.proposalAppState = {
                 textOverrides: {},
+                textBases: {},
+                customItemTexts: {},
+                sentKeep: {},
+                customItemSent: {},
                 manualTextOverrides: { Upgrades: false, Fees: false },
                 lineInjections: [],
                 deductions: {},
@@ -51171,6 +51744,10 @@
                 const okHiddenFee = await window.confirmHiddenNecessaryFeesBeforeSend();
                 if (!okHiddenFee) return;
             }
+            if (typeof window.confirmStaleEditsBeforeSend === 'function') {
+                const okStaleEdits = await window.confirmStaleEditsBeforeSend();
+                if (!okStaleEdits) return;
+            }
 
             btnEl.disabled = true;
             btnEl.innerHTML = "Creating...";
@@ -51193,6 +51770,16 @@
 
                 if (builderState.proposalAppState && typeof builderState.proposalAppState === 'object') {
                     builderState.proposalAppState.noHassleVersion = 2;
+                    builderState.proposalAppState.editsVersion = 2;
+                    delete builderState.proposalAppState.sentKeep;
+                    delete builderState.proposalAppState.customItemSent;
+                }
+                if (builderState.systemScratchpads && typeof builderState.systemScratchpads === 'object') {
+                    Object.keys(builderState.systemScratchpads).forEach(k => {
+                        if (builderState.systemScratchpads[k] && typeof builderState.systemScratchpads[k] === 'object') {
+                            delete builderState.systemScratchpads[k].sentTexts;
+                        }
+                    });
                 }
                 if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
                 if (typeof window.attachQuoteWords === 'function') window.attachQuoteWords(builderState);
@@ -51706,6 +52293,10 @@
                 state.refrigerant = Object.assign({ feet: 0, fee: 0 }, state.refrigerant);
                 state.manualTextOverrides = Object.assign({ Upgrades: false, Fees: false }, state.manualTextOverrides);
                 state.itemRouting = isObj(state.itemRouting) ? state.itemRouting : {};
+                state.textBases = isObj(state.textBases) ? state.textBases : {};
+                state.customItemTexts = isObj(state.customItemTexts) ? state.customItemTexts : {};
+                state.sentKeep = isObj(state.sentKeep) ? state.sentKeep : {};
+                state.customItemSent = isObj(state.customItemSent) ? state.customItemSent : {};
                 if (isObj(pas) && isObj(pas.output)) {
                     state.output = typeof window.normalizeQuoteOutput === 'function'
                         ? window.normalizeQuoteOutput(pas.output)
@@ -51829,6 +52420,10 @@
                 const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
                 if (idr && idr.errors.length) return { ok: false, error: 'Saved packages could not be verified: ' + idr.errors.join(' ') };
                 if (idr) idr.apply(candidateSystemScratchpads, candidateSelectedProposalRows);
+                // Prompts no. 101 Stage 1 (Point 6): migrate pre-v10.55 place-based edits to their system/item & drop unprinted edits
+                if (window.quoteEdits && typeof window.quoteEdits.migrateLegacyEditsOnLoad === 'function') {
+                    window.quoteEdits.migrateLegacyEditsOnLoad(candidateProposalAppState, candidateSystemScratchpads, candidateSelectedProposalRows);
+                }
                 const loadedBuilderState = JSON.parse(JSON.stringify(resp.builderState));
 
                 // References, not clones: the previous objects are never mutated while applying.
@@ -51853,6 +52448,14 @@
                     window.systemScratchpads = candidateSystemScratchpads;
                     selectedProposalRows = candidateSelectedProposalRows;
                     redrawBuilder();
+
+                    if (window.quoteEdits && typeof window.quoteEdits.finalizeNullBases === 'function') {
+                        window.quoteEdits.finalizeNullBases();
+                    }
+                    // Prompts no. 101 Stage 1 (Point 5): Words as sent — keep sent blocks until the quote below them changes
+                    if (!isLegacyNoWords && resp.builderState && resp.builderState.sent && window.quoteEdits && typeof window.quoteEdits.captureSentOnLoad === 'function') {
+                        window.quoteEdits.captureSentOnLoad(resp.builderState.sent);
+                    }
 
                     const noHassleInfo = (window.NoHasslePolicy && typeof window.NoHasslePolicy.analyzeLoadedProposal === 'function')
                         ? window.NoHasslePolicy.analyzeLoadedProposal(resp.builderState)
@@ -52315,6 +52918,10 @@
                     const okHiddenFee = await window.confirmHiddenNecessaryFeesBeforeSend();
                     if (!okHiddenFee) return;
                 }
+                if (typeof window.confirmStaleEditsBeforeSend === 'function') {
+                    const okStaleEdits = await window.confirmStaleEditsBeforeSend();
+                    if (!okStaleEdits) return;
+                }
                 let builderState;
                 try {
                     builderState = JSON.parse(JSON.stringify({
@@ -52325,6 +52932,16 @@
                     }));
                     if (builderState.proposalAppState && typeof builderState.proposalAppState === 'object') {
                         builderState.proposalAppState.noHassleVersion = 2;
+                        builderState.proposalAppState.editsVersion = 2;
+                        delete builderState.proposalAppState.sentKeep;
+                        delete builderState.proposalAppState.customItemSent;
+                    }
+                    if (builderState.systemScratchpads && typeof builderState.systemScratchpads === 'object') {
+                        Object.keys(builderState.systemScratchpads).forEach(k => {
+                            if (builderState.systemScratchpads[k] && typeof builderState.systemScratchpads[k] === 'object') {
+                                delete builderState.systemScratchpads[k].sentTexts;
+                            }
+                        });
                     }
                     if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
                     if (typeof window.attachQuoteWords === 'function') window.attachQuoteWords(builderState);
@@ -52430,7 +53047,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.54.00';
+            const APP_VERSION = 'v10.55.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -52773,7 +53390,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.54.00';
+            const APP_VERSION = 'v10.55.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -55109,7 +55726,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.54.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.55.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -55778,7 +56395,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.54.00',
+                version: 'v10.55.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -55855,7 +56472,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.54.00';
+            const APP_VERSION = 'v10.55.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
