@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.57.00 · 2026-12-27 16:55 | Prompts no. 103 Stage 1: A Waiting Price Is Never Used By Itself -->
+<!-- Changeout Lookup v10.58.00 · 2026-12-27 18:41 | Prompts no. 103 Stage 4: What Waits For Dan V's OK, In The Bell -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.57.00</title>
+    <title>Changeout Lookup v10.58.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.57.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.58.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.57.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.58.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -8531,7 +8531,7 @@
                     height: row[16],
                     price: row[17],
                     taxCreditable: row[18],
-                    flag: row[19]
+                    flag: window.isOwnerUser() ? row[19] : ''        // a waiting price is for the Owner only
                 };
                 const pbId = String(it.sourceRow || '').trim();
                 const ex = (pbId && window.HVAC_EXTRA_FIELDS_BY_ID && window.HVAC_EXTRA_FIELDS_BY_ID[pbId]) || null;
@@ -8563,7 +8563,9 @@
                 Object.keys(window.HVAC_ISSUE_DETAILS).forEach(k => { fbList[k] = [window.HVAC_ISSUE_DETAILS[k]]; });
                 window.HVAC_ISSUE_DETAILS_LIST = fbList;
             }
-            window.HVAC_ALERTS = result.alerts || null;
+            // Prices that wait for approval are for the Owner only: whatever an older script still sends, nobody else gets them here.
+            window.HVAC_ALERTS = window.isOwnerUser() ? (result.alerts || null) : null;
+            window.HVAC_PRICE_CHECK = (window.isOwnerUser() && result.priceBookCheck && typeof result.priceBookCheck === 'object') ? result.priceBookCheck : null;
             if (result.user && result.user.email && window.LayoutStore) {
                 window.LayoutStore.activateForUser(result.user.email);
             }
@@ -8580,18 +8582,9 @@
             processAuditFlags();
             if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
 
-            let newCount = window.HVAC_ALERTS ? (window.HVAC_ALERTS.newCount || 0) : 0;
-            let updateCount = window.HVAC_ALERTS ? (window.HVAC_ALERTS.updateCount || 0) : 0;
-            let missingCount = window.HVAC_ALERTS ? (window.HVAC_ALERTS.missingCount || 0) : 0;
-
-            if (newCount > 0 || updateCount > 0 || missingCount > 0) {
-                setTimeout(() => {
-                    if (typeof showToast === "function") {
-                        showToast(`ALERT: ${newCount} New, ${updateCount} Updated, ${missingCount} Missing`);
-                    } else {
-                        alert(`ALERT: ${newCount} New, ${updateCount} Updated, ${missingCount} Missing`);
-                    }
-                }, 1500);
+            const waitingInfo = typeof window.getPriceCheckInfo === 'function' ? window.getPriceCheckInfo() : null;
+            if (waitingInfo && waitingInfo.waiting > 0) {
+                setTimeout(() => { if (typeof showToast === 'function') showToast(waitingInfo.title); }, 1500);
             }
         };
 
@@ -11595,7 +11588,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.57.00',
+                appVersion: 'v10.58.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11789,7 +11782,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.57.00_${stamp}.json`;
+                `platts_config_v10.58.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -41367,7 +41360,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.57.00',
+                appVersion: 'v10.58.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -41377,7 +41370,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.57.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.58.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41401,7 +41394,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.57.00',
+                appVersion: 'v10.58.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -41410,7 +41403,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.57.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.58.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -44757,7 +44750,11 @@
 
                     let isMatch = matchSite && matchCap && matchType && matchBrand && matchTier && matchStage && matchStyle && matchSeer2;
 
-                    if (isMatch && sys.coolingBtu && item.coolingBtu) {
+                    // with a Price Book ID on both sides the ID decides: two systems can look the same, and a changed detail must not hide the match
+                    const idRe = /^[A-Z]{2}-\d{3}$/, byId = idRe.test(norm(sys.sourceRow)) && idRe.test(norm(item.sourceRow));
+                    if (byId) isMatch = norm(sys.sourceRow) === norm(item.sourceRow);
+
+                    if (!byId && isMatch && sys.coolingBtu && item.coolingBtu) {
                         if (norm(sys.coolingBtu) !== norm(item.coolingBtu)) {
                             isMatch = false;
                         }
@@ -45018,10 +45015,79 @@
             };
         };
 
+        // ---- Owner only: what waits for an OK in the price book, and when it was last checked ----
+        // Null for everybody else. A script that doesn't send the check yet sends the changes alone: the list is then made from those.
+        const PRICE_CHECK_LATE_HOURS = 9;
+        window.getPriceCheckInfo = function () {
+            if (typeof window.isOwnerUser !== 'function' || !window.isOwnerUser()) return null;
+            const check = window.HVAC_PRICE_CHECK, alerts = window.HVAC_ALERTS;
+            if (!check && !alerts) return null;
+            const getW = (k, fb) => typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb;
+            const usd = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? getW('bell_no_price', 'no price') : window.formatAuditCurrency(v);
+            const events = alerts && Array.isArray(alerts.events) ? alerts.events : [];
+            const idOf = e => String((e.system && e.system.sourceRow) || (e.enhancement && e.enhancement.id) || '');
+            let lines;
+            if (check && Array.isArray(check.lines)) {
+                lines = check.lines.map(l => ({ id: String(l.id || ''), kind: String(l.kind || ''), text: String(l.text || ''), rule: String(l.rule || '') }));
+            } else {
+                const nice = v => String(v || '').toLowerCase().replace(/(^|[\s(\/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+                lines = events.map(e => {
+                    const y = e.system, name = y ? [nice(y.brand), y.capacity, nice(y.systemType)].filter(Boolean).join(' ') : String((e.enhancement && e.enhancement.name) || '');
+                    const head = [idOf(e), name].filter(Boolean).join(', '), ch = Array.isArray(e.changes) ? e.changes : [], price = ch.find(c => c.field === 'price');
+                    if (e.type === 'NEW_SYSTEM') return { id: idOf(e), kind: 'new', rule: '', text: 'New: ' + head };
+                    if (e.type === 'MISSING_SYSTEM') return { id: idOf(e), kind: 'gone', rule: '', text: 'Gone from the price book: ' + head };
+                    const others = ch.filter(c => c !== price).map(c => c.label || c.field);
+                    return { id: idOf(e), kind: 'change', rule: '', text: head + ': ' + [price ? 'price ' + usd(price.oldValue) + ' to ' + usd(price.newValue) : '',
+                        others.length ? (price ? 'also ' : 'changed: ') + others.join(', ') : ''].filter(Boolean).join(', ') };
+                });
+                if (!lines.length && Array.isArray(alerts.alerts)) lines = alerts.alerts.map(t => ({ id: '', kind: 'change', rule: '', text: String(t).split('\n')[0] }));
+            }
+            lines.forEach(l => { l.event = events.findIndex(e => e.system && idOf(e) === l.id); });
+            const waiting = check ? (Number(check.waiting) || 0) : lines.length;
+            const title = waiting === 1 ? getW('bell_waiting_one', '1 price book change waits for your OK') : getW('bell_waiting_many', '{n} price book changes wait for your OK').replace('{n}', waiting);
+            const info = { waiting: waiting, title: title, lines: lines, bad: false, checkText: '', link: '' };
+            if (!check) return info;
+            if (/^https:\/\/docs\.google\.com\/spreadsheets\//.test(String(check.link || ''))) info.link = String(check.link);
+            // the page compares the time itself, so it also warns when the clock of the check is dead
+            const at = check.lastCheck ? new Date(check.lastCheck) : null, ok = !!at && !isNaN(at.getTime());
+            const zone = o => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/New_York' }, o));
+            const day = zone({ month: 'short', day: 'numeric', year: 'numeric' });
+            const when = !ok ? '' : (day.format(at) === day.format(new Date()) ? '' : zone({ month: 'short', day: 'numeric' }).format(at) + ', ') + zone({ hour: 'numeric', minute: '2-digit' }).format(at).replace(/\u202f/g, ' ');
+            const late = ok && Date.now() - at.getTime() > PRICE_CHECK_LATE_HOURS * 3600000;
+            const last = ok ? getW('bell_last_check', 'Last check {time}.').replace('{time}', when) : getW('bell_never_checked', 'The price book has not been checked yet.');
+            info.bad = !!check.stopped || late;
+            info.checkText = (check.stopped ? String(check.stopped).replace(/\.?$/, '.') + ' ' : '') + last
+                + (late ? ' ' + getW('bell_check_late', 'That is more than {n} hours ago.').replace('{n}', PRICE_CHECK_LATE_HOURS) : '')
+                + (ok && !info.bad && !lines.length ? ' ' + getW('bell_all_good', 'All good.') : '');
+            return info;
+        };
+
+        window.priceCheckHtml = function (info) {
+            const esc = v => String(v === null || v === undefined ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const getW = (k, fb) => typeof window.getAppWording === 'function' ? window.getAppWording(k, fb) : fb;
+            const row = l => {
+                const tap = l.event >= 0 ? ` role="button" tabindex="0" onclick="openSystemDetails(window.HVAC_ALERTS.events[${l.event}].system)"` : '';
+                return `<div class="price-check-line audit-detail-region text-xs text-slate-200 bg-slate-900/50 px-2.5 py-2 rounded border border-slate-700/70 whitespace-normal break-words leading-snug${tap ? ' cursor-pointer hover:bg-slate-700/80' : ''}" data-line-id="${esc(l.id)}" data-line-kind="${esc(l.kind)}"${tap}>${esc(l.text)}</div>`;
+            };
+            const inRule = id => info.lines.filter(l => l.rule === id);
+            const rows = info.lines.filter(l => !l.rule).map(l => l.kind !== 'rule' ? row(l)
+                : `<details class="price-check-rule w-full"><summary class="price-check-line audit-detail-region text-xs font-bold text-amber-200 bg-slate-900/50 px-2.5 py-2 rounded border border-amber-500/40 cursor-pointer whitespace-normal break-words leading-snug" data-line-id="${esc(l.id)}" data-line-kind="rule">${esc(l.text)}</summary><div class="mt-1 ml-2 flex flex-col gap-1">${inRule(l.id).map(row).join('')}</div></details>`).join('');
+            const link = info.link && (info.waiting > 0 || info.bad)
+                ? `<a id="price-check-link" href="${esc(info.link)}" target="_blank" rel="noopener" class="self-start px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold rounded shadow-sm">${esc(getW('bell_open_approval', 'Open the approval list'))}</a>` : '';
+            return `
+                <div id="price-check-card" class="audit-grid-card w-full min-w-0 p-3 border-l-4 ${info.bad ? 'border-rose-500' : (info.waiting > 0 ? 'border-amber-500' : 'border-emerald-500')} bg-slate-800 rounded shadow-sm flex flex-col gap-2">
+                    ${info.waiting > 0 ? `<div id="price-check-title" class="audit-id-region font-bold text-amber-300 text-xs">${esc(info.title)}</div>` : ''}
+                    ${rows ? `<div class="flex flex-col gap-1 w-full min-w-0">${rows}</div>` : ''}
+                    ${info.checkText ? `<div id="price-check-last" data-bad="${info.bad ? '1' : '0'}" class="text-xs ${info.bad ? 'text-rose-400 font-bold' : 'text-slate-300'} whitespace-normal break-words">${esc(info.checkText)}</div>` : ''}
+                    ${link}
+                </div>`;
+        };
+
         function processAuditFlags() {
             const allowPriceChanges = typeof window.hasPermission !== 'function' || window.hasPermission('bell_price_changes');
             const allowIssues = typeof window.hasPermission !== 'function' || window.hasPermission('bell_issues');
-            const alertFlags = allowPriceChanges && window.HVAC_ALERTS ? (window.HVAC_ALERTS.totalAlerts || 0) : 0;
+            const waitingInfo = allowPriceChanges ? window.getPriceCheckInfo() : null;
+            const alertFlags = waitingInfo ? (waitingInfo.waiting || (waitingInfo.bad ? 1 : 0)) : 0;      // nothing waits but the check stopped: show 1
             const issueCount = allowIssues && (typeof window.getApprovedIssueCount === 'function') ? window.getApprovedIssueCount() : 0;
             const totalFlags = alertFlags + issueCount;
             const badge = document.getElementById('audit-badge');
@@ -45030,7 +45096,8 @@
             if (bellBtn) {
                 bellBtn.classList.toggle('hidden', !allowPriceChanges && !allowIssues);
                 const parts = [];
-                if (alertFlags > 0) parts.push(`${alertFlags} pending approval`);
+                if (waitingInfo && waitingInfo.waiting > 0) parts.push(waitingInfo.title);
+                if (waitingInfo && waitingInfo.bad) parts.push(waitingInfo.checkText);
                 if (issueCount > 0) parts.push(`${issueCount} pricing issue${issueCount === 1 ? '' : 's'}`);
                 bellBtn.title = parts.length ? `Audit Flags (${parts.join(' · ')})` : 'Audit Flags';
             }
@@ -45299,10 +45366,7 @@
 
             const showPriceChangesInBell = typeof window.hasPermission !== 'function' || window.hasPermission('bell_price_changes');
             const showIssuesInBell = typeof window.hasPermission !== 'function' || window.hasPermission('bell_issues');
-            const newSystems = showPriceChangesInBell && window.HVAC_ALERTS && window.HVAC_ALERTS.systems ? window.HVAC_ALERTS.systems : [];
-            const alertMessages = showPriceChangesInBell && window.HVAC_ALERTS && window.HVAC_ALERTS.alerts ? window.HVAC_ALERTS.alerts : [];
-            const structuredEvents = showPriceChangesInBell && window.HVAC_ALERTS && window.HVAC_ALERTS.events ? window.HVAC_ALERTS.events : [];
-            const totalAlerts = showPriceChangesInBell && window.HVAC_ALERTS ? (window.HVAC_ALERTS.totalAlerts || 0) : 0;
+            const waitingInfo = showPriceChangesInBell ? window.getPriceCheckInfo() : null;
 
             const activeView = (opts.restoreState && (opts.restoreState.viewMode === 'all_in_order' || opts.restoreState.viewMode === 'by_problem'))
                 ? opts.restoreState.viewMode
@@ -45494,201 +45558,10 @@
                 `;
             }
 
-            if (totalAlerts === 0 && issueCount === 0) {
-                content.innerHTML = '<div class="text-slate-400 text-center py-8 text-xs font-bold uppercase tracking-widest w-full">' + getW('bell_empty', 'No pending price changes or open issues.') + '</div>';
-            } else if (totalAlerts > 0) {
-                if (newSystems.length > 0) {
-                    newSystems.forEach((sysObj, idx) => {
-                        const brand = sysObj.brand || 'NEW SYSTEM';
-                        const capacity = sysObj.capacity || '';
-                        const style = sysObj.applicationStyle || '';
-                        const sysType = sysObj.systemType || '';
-                        const seer2 = sysObj.seer2 || 'N/A';
-                        const isPendNew = (typeof window.isPricePendingItem === 'function') ? window.isPricePendingItem(sysObj) : (sysObj.price === null || sysObj.price === '');
-                        const price = Math.round(Number(sysObj.price) || 0);
-                        const priceDisplay = isPendNew
-                            ? '<span class="text-slate-400 font-mono font-bold text-xs uppercase">PRICE PENDING</span>'
-                            : `<span class="text-emerald-400 font-mono font-bold text-xs">${window.formatAuditCurrency(price)}</span>`;
-
-                        const sysName = `${brand} ${capacity} ${style} (${sysType})`.trim();
-
-                        content.innerHTML += `
-                        <div class="audit-grid-card p-3 border-l-4 border-fuchsia-500 bg-slate-800 hover:bg-slate-700/80 rounded shadow-sm flex flex-col gap-1.5 cursor-pointer transition-colors relative group" onclick="openSystemDetails(window.HVAC_ALERTS.systems[${idx}])">
-                            <div class="absolute top-2 right-2 text-slate-500 group-hover:text-fuchsia-400 transition-colors">
-                                <i data-lucide="external-link" class="w-4 h-4"></i>
-                            </div>
-                            <div class="audit-id-region font-bold text-fuchsia-400 text-xs tracking-wider uppercase pr-6"><span class="bg-fuchsia-500/20 text-fuchsia-300 px-1.5 py-0.5 rounded border border-fuchsia-500/30 mr-1.5">NEW</span> ${sysName}</div>
-                            <div class="audit-detail-region grid grid-cols-2 gap-2 mt-0.5 mb-1 bg-slate-900/50 p-2 rounded border border-slate-800">
-                                <div class="flex flex-col text-left"><span class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">SEER2</span><span class="text-slate-300 font-mono text-xs">${seer2}</span></div>
-                                <div class="flex flex-col text-left"><span class="text-[9px] text-slate-500 uppercase font-bold tracking-wider">Base Price</span>${priceDisplay}</div>
-                            </div>
-                            <div class="text-fuchsia-300 text-[10px] font-mono font-semibold bg-fuchsia-900/30 border-fuchsia-900/30 p-1.5 rounded border break-words text-center">${isPendNew ? 'NEW SYSTEM (PRICE PENDING)' : 'NEW SYSTEM CATALOGED IN MASTER'}</div>
-                        </div>
-                        `;
-                    });
-                }
-
-                alertMessages.forEach(rawMsg => {
-                    const event = structuredEvents.find(e => e.message === rawMsg);
-                    const msg = rawMsg.replace(/\d+\.\d+/g, match => Math.ceil(Number(match)));
-
-                    if (event && event.type === "NEW_SYSTEM") return;
-                    if (!event && msg.includes("NEW SYSTEM")) return;
-
-                    let bColor = "border-amber-500";
-                    let tColor = "text-amber-300";
-                    let headerTitle = "";
-                    let priceHtml = "";
-
-                    const nlArrowMatch = rawMsg.match(/\n\s*[↳⮑➤]\s*(.*)/);
-                    const nlArrowStr = nlArrowMatch ? nlArrowMatch[1] : '';
-                    let titlePart = rawMsg.split('\n')[0].trim();
-                    let detailsPart = nlArrowStr ? nlArrowStr.replace(/->/g, '→') : '';
-
-                    if (event && event.changes && event.changes.length > 0) {
-                        const formattedChanges = event.changes.map(ch => {
-                            const fieldStr = String(ch.field || '').toLowerCase();
-                            if (fieldStr === 'price') {
-                                const oldP = Number(String(ch.oldValue).replace(/[$,+]/g, ""));
-                                const newP = Number(String(ch.newValue).replace(/[$,+]/g, ""));
-                                const arrowDir = newP > oldP ? '↑' : '↓';
-                                return `PRICE ${arrowDir}  ${window.formatAuditCurrency(oldP)} → ${window.formatAuditCurrency(newP)}`;
-                            }
-                            if (fieldStr === 'ahri') return `AHRI: ${ch.oldValue} → ${ch.newValue}`;
-                            return `${String(ch.label || ch.field).toUpperCase()}: ${ch.oldValue} → ${ch.newValue}`;
-                        }).filter(Boolean);
-                        if (formattedChanges.length > 0) detailsPart = formattedChanges.join(' | ');
-                    }
-
-                    if (event) {
-                        let headerTitleParts = [];
-
-                        if (event.type === "UPDATE") {
-                            const hasPrice = event.changes.find(ch => ch.field === "price");
-                            const hasAhri = event.changes.find(ch => ch.field === "ahri");
-
-                            if (hasPrice) {
-                                if (Number(hasPrice.newValue) > Number(hasPrice.oldValue)) {
-                                    bColor = "border-rose-500"; tColor = "text-rose-400";
-                                    headerTitleParts.push(`<span class="bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded border border-rose-500/30 mr-1.5">PRICE ↑</span>`);
-                                } else {
-                                    bColor = "border-emerald-500"; tColor = "text-emerald-400";
-                                    headerTitleParts.push(`<span class="bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded border border-emerald-500/30 mr-1.5">PRICE ↓</span>`);
-                                }
-                            }
-                            if (hasAhri) {
-                                if (!hasPrice) {
-                                    bColor = "border-amber-500"; tColor = "text-amber-400";
-                                }
-                                headerTitleParts.push(`<span class="bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/30 mr-1.5">AHRI</span>`);
-                            }
-                            headerTitle = headerTitleParts.join("") + titlePart.replace(/🚨 (UPDATE|ENHANCEMENT) \| /, "");
-                        } else if (event.type === "ENHANCEMENT") {
-                            bColor = "border-cyan-500"; tColor = "text-cyan-400";
-
-                            const rawCategory = event.enhancement && event.enhancement.category ? String(event.enhancement.category) : '';
-                            const enhancementName = event.enhancement && event.enhancement.name ? String(event.enhancement.name) : '';
-
-                            let displayCategory = rawCategory
-                                .replace(/Heresite/gi, 'HereShield')
-                                .replace(/Infiniguard/gi, 'InfiniGuard');
-
-                            let displayTitle = '';
-                            if (displayCategory && enhancementName) {
-                                displayTitle = displayCategory;
-                                titlePart = enhancementName;
-                                detailsPart = enhancementName;
-                            } else if (enhancementName) {
-                                displayTitle = enhancementName;
-                                titlePart = enhancementName;
-                                detailsPart = enhancementName;
-                            } else {
-                                displayTitle = titlePart.replace(/🚨 (UPDATE|ENHANCEMENT) \| /, "");
-                            }
-
-                            headerTitle = `<span class="bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-500/30 mr-1.5">ENHANCEMENT</span>` + displayTitle;
-                        } else if (event.type === "FORMAT_CONFLICT") {
-                            bColor = "border-orange-500"; tColor = "text-orange-400";
-                            headerTitle = `<span class="bg-orange-500/20 text-orange-300 px-1.5 py-0.5 rounded border border-orange-500/30 mr-1.5">FORMAT</span>` + titlePart.replace("⚠️ FORMAT CONFLICT | ", "");
-                        } else if (event.type === "MISSING_SYSTEM") {
-                            bColor = "border-slate-500"; tColor = "text-slate-400";
-                            headerTitle = `<span class="bg-slate-500/20 text-slate-300 px-1.5 py-0.5 rounded border border-slate-500/30 mr-1.5">MISSING</span>` + titlePart.replace("❌ MISSING SYSTEM | ", "");
-                            titlePart = "MISSING IN MASTER";
-                            detailsPart = "MISSING IN MASTER";
-                        }
-
-                        const pChange = event.changes ? event.changes.find(ch => ch.field === "price") : null;
-                        if (pChange) {
-                            const oldPriceNum = Number(pChange.oldValue);
-                            const newPriceNum = Number(pChange.newValue);
-                            const deltaNum = newPriceNum - oldPriceNum;
-                            const deltaLabel = deltaNum > 0 ? 'Increase' : 'Decrease';
-                            priceHtml = `
-                             <div class="audit-change-region mt-2 grid grid-cols-2 gap-2 text-[10px] font-mono bg-slate-900/40 p-2 rounded border border-slate-700/50 text-left">
-                                 <div class="flex flex-col"><span class="text-slate-500 uppercase">Previous Price:</span> <span class="text-slate-300">${window.formatAuditCurrency(oldPriceNum)}</span></div>
-                                 <div class="flex flex-col"><span class="text-slate-500 uppercase">Updated Price:</span> <span class="text-blue-300">${window.formatAuditCurrency(newPriceNum)}</span></div>
-                                 <div class="col-span-2 flex justify-between border-t border-slate-700/50 pt-1 mt-1">
-                                     <span class="text-slate-500 uppercase">${deltaLabel}:</span>
-                                     <span class="${tColor} font-bold">${window.formatAuditDelta(deltaNum)}</span>
-                                 </div>
-                             </div>`;
-                        }
-                    } else {
-                        if (msg.includes("❌ MISSING SYSTEM")) {
-                            bColor = "border-slate-500"; tColor = "text-slate-400";
-                            headerTitle = titlePart.replace("❌ MISSING SYSTEM | ", "");
-                            titlePart = "MISSING IN MASTER";
-                            detailsPart = "MISSING IN MASTER";
-                        } else if (msg.includes("🚨 UPDATE") || msg.includes("🚨 ENHANCEMENT")) {
-                            bColor = "border-emerald-500"; tColor = "text-emerald-300";
-                            headerTitle = titlePart.replace(/🚨 (UPDATE|ENHANCEMENT) \| /, "");
-
-                            const priceMatch = detailsPart.match(/Price:\s*(\d+)\s*→\s*(\d+)/i) || detailsPart.match(/changed from \$(\d+) to \$(\d+)/i) || detailsPart.match(/Price:\s*(\d+)\s*âž”\s*(\d+)/i);
-                            if (priceMatch) {
-                                const oldPriceNum = Number(priceMatch[1]);
-                                const newPriceNum = Number(priceMatch[2]);
-                                const deltaNum = newPriceNum - oldPriceNum;
-                                const deltaLabel = deltaNum > 0 ? 'Increase' : 'Decrease';
-
-                                if (deltaNum > 0) {
-                                    bColor = "border-rose-500"; tColor = "text-rose-300";
-                                }
-
-                                detailsPart = detailsPart.replace(priceMatch[0], "").replace(/^[\s\|]+|[\s\|]+$/g, "");
-
-                                priceHtml = `
-                                <div class="audit-change-region mt-2 grid grid-cols-2 gap-2 text-[10px] font-mono bg-slate-900/40 p-2 rounded border border-slate-700/50 text-left">
-                                    <div class="flex flex-col"><span class="text-slate-500 uppercase">Previous Price:</span> <span class="text-slate-300">${window.formatAuditCurrency(oldPriceNum)}</span></div>
-                                    <div class="flex flex-col"><span class="text-slate-500 uppercase">Updated Price:</span> <span class="text-blue-300">${window.formatAuditCurrency(newPriceNum)}</span></div>
-                                    <div class="col-span-2 flex justify-between border-t border-slate-700/50 pt-1 mt-1">
-                                        <span class="text-slate-500 uppercase">${deltaLabel}:</span>
-                                        <span class="${tColor} font-bold">${window.formatAuditDelta(deltaNum)}</span>
-                                    </div>
-                                </div>`;
-                            }
-                        } else if (msg.includes("âš ï¸  FORMAT CONFLICT")) {
-                            bColor = "border-amber-500"; tColor = "text-amber-300";
-                            headerTitle = titlePart.replace("âš ï¸  FORMAT CONFLICT | ", "");
-                        }
-                    }
-
-                    const hasSys = event && event.system != null;
-                    const eIndex = event ? structuredEvents.indexOf(event) : -1;
-                    const drillAttr = (hasSys && eIndex > -1) ? `onclick="openSystemDetails(window.HVAC_ALERTS.events[${eIndex}].system)"` : '';
-                    const hoverClass = hasSys ? 'hover:bg-slate-700/80 cursor-pointer relative group' : '';
-                    const linkIcon = hasSys ? `
-                        <div class="absolute top-2 right-2 text-slate-500 group-hover:text-blue-400 transition-colors">
-                            <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </div>` : '';
-
-                    content.innerHTML += `
-                    <div class="audit-grid-card p-3 border-l-4 ${bColor} bg-slate-800 rounded shadow-sm flex flex-col gap-1.5 ${hoverClass}" ${drillAttr}>
-                        ${linkIcon}
-                        <div class="audit-id-region font-bold text-blue-400 text-xs tracking-wider uppercase pr-6">${headerTitle}</div>
-                        ${detailsPart ? `<div class="audit-detail-region ${tColor} text-xs font-mono font-semibold bg-slate-900/50 p-2 rounded border border-slate-800 break-words"><div>${detailsPart}</div></div>` : (titlePart !== detailsPart ? `<div class="audit-detail-region ${tColor} text-xs font-mono font-semibold bg-slate-900/50 p-2 rounded border border-slate-800 break-words"><div>${titlePart}</div></div>` : '')}
-                        ${priceHtml}
-                    </div>`;
-                });
+            // The Owner's list stands above the issues: what waits for an OK, and when the price book was last checked.
+            if (waitingInfo) content.insertAdjacentHTML('afterbegin', window.priceCheckHtml(waitingInfo));
+            if (!(waitingInfo && waitingInfo.waiting + waitingInfo.lines.length > 0) && issueCount === 0) {
+                content.insertAdjacentHTML('beforeend', '<div class="text-slate-400 text-center py-8 text-xs font-bold uppercase tracking-widest w-full">' + getW('bell_empty', 'No pending price changes or open issues.') + '</div>');
             }
 
             if (typeof window.applyAuditLiveCSS === 'function') {
@@ -53159,7 +53032,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.57.00';
+            const APP_VERSION = 'v10.58.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -53502,7 +53375,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.57.00';
+            const APP_VERSION = 'v10.58.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -54066,7 +53939,7 @@
                     spCur.absoluteIndex = m.index;
                     spCur.priceResolutionMode = (so.base && so.base.mode && so.base.mode !== 'saved') ? so.base.mode : undefined;
                     // Up to v10.56 a waiting price was used without a tap, so 'updated' in those saves is no proof of a choice.
-                    if (spCur.priceResolutionMode === 'updated' && String(snap.appVersion || '') < 'v10.57.00') spCur.priceResolutionMode = undefined;
+                    if (spCur.priceResolutionMode === 'updated' && Number((/^v10\.(\d+)/.exec(String(snap.appVersion || '')) || [])[1]) < 57) spCur.priceResolutionMode = undefined;
                     delete spCur.quotedPricing;
                     const curBaseRes = window.getSystemBasePriceResolution(item, spCur);
                     const curBase = curBaseRes.effectiveRawBasePrice;
@@ -55855,7 +55728,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.57.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.58.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -56524,7 +56397,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.57.00',
+                version: 'v10.58.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -56601,7 +56474,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.57.00';
+            const APP_VERSION = 'v10.58.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
