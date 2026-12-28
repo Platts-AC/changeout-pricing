@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.61.01 · 2026-12-27 22:07 | Prompts no. 106 Round 1: Pencil, Cart and Name always get their smallest size -->
+<!-- Changeout Lookup v10.62.00 · 2026-12-27 23:31 | Prompts no. 106 Round 2: sizes in the header, set in the pencil window as on a card (Box, Stack, Column, Whole row) -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.61.01</title>
+    <title>Changeout Lookup v10.62.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2854,7 +2854,7 @@
             flex-direction: column;
             min-width: 0;
             max-width: 100%;
-            gap: var(--top-grid-gap, 6px);
+            gap: var(--top-grid-gap, 6px) var(--top-grid-gap-x, var(--top-grid-gap, 6px));
             box-sizing: border-box;
         }
         .top-grid-section.align-left { align-items: flex-start; }
@@ -2868,7 +2868,7 @@
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: var(--top-grid-gap, 6px);
+            gap: var(--top-grid-gap, 6px) var(--top-grid-gap-x, var(--top-grid-gap, 6px));
             width: 100%;
             min-width: 0;
             max-width: 100%;
@@ -2973,6 +2973,19 @@
             background: rgba(34, 211, 238, 0.16) !important;
             box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.28);
         }
+        body.card-edit-mode .top-grid-stack.is-picked,
+        body.card-edit-mode .top-grid-section.is-picked,
+        body.card-edit-mode .top-grid-row.is-picked {
+            outline: 2px solid #22d3ee !important;
+            outline-offset: -2px;
+            background: rgba(34, 211, 238, 0.10) !important;
+        }
+        body.light-theme.card-edit-mode .top-grid-stack.is-picked,
+        body.light-theme.card-edit-mode .top-grid-section.is-picked,
+        body.light-theme.card-edit-mode .top-grid-row.is-picked {
+            outline-color: #0284c7 !important;
+            background: rgba(2, 132, 199, 0.10) !important;
+        }
         body.card-edit-mode .top-grid-cell.is-move-target {
             outline: 2px dashed #34d399 !important;
             outline-offset: -2px;
@@ -3007,6 +3020,23 @@
             outline-color: #059669 !important;
             background: rgba(5, 150, 105, 0.14) !important;
         }
+        /* Prompts no. 106 round 2: sizes somebody has set (row.h, stack.set, section.set). A box carries its gap at its right and lower side. */
+        .top-grid-section.is-set-height {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 0 !important;
+            align-items: stretch;
+        }
+        .top-grid-section.is-set-grid { gap: 0 !important; }
+        .top-grid-section > .top-grid-stack.is-set-stack {
+            display: grid;
+            justify-content: start !important;
+            column-gap: 0 !important;
+        }
+        .top-grid-section.is-set-height > .top-grid-stack { min-height: 0; }
+        .top-grid-section.is-set-height > .top-grid-stack.is-set-stack { grid-template-rows: minmax(0, 1fr); }
+        .top-grid-section.is-set-height .top-grid-cell { min-height: 0; }
+        .top-grid-cell.fills-stack { align-self: stretch; }
         /* Prompts no. 106 round 1: what doesn't fit in its header box gets dots (window.TopFit) */
         #master-header-inner .top-fit-cut {
             max-width: 100% !important;
@@ -3017,6 +3047,7 @@
         }
         #master-header-inner .top-fit-cut:not([class*="cfb-"]):not(#price-book-switch) { display: block !important; }
         #master-header-inner .top-fit-cut[class*="cfb-"] { display: flex !important; }
+        #master-header-inner .top-fit-cut.top-fit-text { display: block !important; text-align: center; }
         #master-header-inner .top-fit-cut > span:not(.cfb-toggle-track),
         #master-header-inner .top-fit-cut > div,
         #master-header-inner .top-fit-cut > .cfb-seg-btn {
@@ -3093,7 +3124,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.61.01</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.62.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3369,7 +3400,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.61.01</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.62.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11657,7 +11688,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.61.01',
+                appVersion: 'v10.62.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11851,7 +11882,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.61.01_${stamp}.json`;
+                `platts_config_v10.62.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -22862,7 +22893,40 @@
                 return bi;
             }
 
+            // Prompts no. 106: shares with a smallest size of their own each (mins, same unit as cur). What is picked stops there, and it can
+            // only grow until the others are at their smallest size.
+            function rebalanceWithMins(cur, selIdxSet, val, isExact, mins) {
+                const n = cur.length;
+                const sel = [], unsel = [];
+                for (let i = 0; i < n; i++) (selIdxSet.has(i) ? sel : unsel).push(i);
+                if (!sel.length || !unsel.length) return cur.slice();
+                const low = cur.map((c, i) => Math.min(c, Math.max(0, Number(mins[i]) || 0)));
+                const next = cur.slice();
+                sel.forEach(i => { next[i] = Math.max(low[i], isExact ? (Number(val) || 0) : cur[i] + (Number(val) || 0)); });
+                const maxSel = 100 - unsel.reduce((a, i) => a + low[i], 0);
+                for (let g = 0; g < 8; g++) {
+                    const over = sel.reduce((a, i) => a + next[i], 0) - maxSel;
+                    const room = sel.reduce((a, i) => a + next[i] - low[i], 0);
+                    if (over <= 1e-9 || room <= 1e-9) break;
+                    sel.forEach(i => { next[i] -= Math.min(1, over / room) * (next[i] - low[i]); });
+                }
+                let left = 100 - sel.reduce((a, i) => a + next[i], 0);
+                let free = unsel.slice();
+                while (free.length) {
+                    const sum = free.reduce((a, i) => a + Math.max(0.001, cur[i]), 0);
+                    const small = free.filter(i => left * Math.max(0.001, cur[i]) / sum < low[i] - 1e-9);
+                    if (!small.length) {
+                        free.forEach(i => { next[i] = left * Math.max(0.001, cur[i]) / sum; });
+                        break;
+                    }
+                    small.forEach(i => { next[i] = low[i]; left -= low[i]; });
+                    free = free.filter(i => !small.includes(i));
+                }
+                return next;
+            }
+
             function _rebalanceShareArr(cur, selIdxSet, val, isExact, minPct) {
+                if (Array.isArray(minPct)) return rebalanceWithMins(cur, selIdxSet, val, isExact, minPct);
                 const n = cur.length;
                 if (n <= 1) return [100];
                 const minP = Math.max(2, Math.min(25, Number(minPct) || 5));
@@ -23046,6 +23110,18 @@
 
                 const newPills = [];
                 const idMap = new Map();
+                // Marks of a header stack (never on a card): 'set' = its boxes have shares, 'wrapRow' = it may slip into a next line
+                const marksOf = new Map();
+                (col.pills || []).forEach(pl => {
+                    if (pl && (pl.set || pl.wrapRow)) (pl.subdivisions || []).forEach(sb => { if (sb && sb.id) marksOf.set(sb.id, pl); });
+                });
+                const withMarks = (pill, single) => {
+                    if (!marksOf.size) return pill;
+                    const from = pill.subdivisions.map(sb => marksOf.get(sb.id)).filter(Boolean);
+                    if (from.some(pl => pl.set)) pill.set = true;
+                    if (single && from.length && from[0].wrapRow) pill.wrapRow = true;
+                    return pill;
+                };
 
                 bands.forEach(band => {
                     const bandRects = cleanRects.filter(r => r.r0 >= band.rStart && r.r1 - 1 <= band.rEnd);
@@ -23063,10 +23139,10 @@
                             return sb;
                         });
                         _normArrWeights(subs, 'flexWeight');
-                        newPills.push({
+                        newPills.push(withMarks({
                             heightWeight: Math.max(0.5, yCuts[band.rStart + 1] - yCuts[band.rStart]),
                             subdivisions: subs
-                        });
+                        }, true));
                     } else {
                         // Multi-row band: minimal X-cuts actually used by boxes inside this band!
                         const rawX = [];
@@ -23108,7 +23184,7 @@
 
                         bandPills.forEach(pl => {
                             _normArrWeights(pl.subdivisions, 'flexWeight');
-                            newPills.push(pl);
+                            newPills.push(withMarks(pl, false));
                         });
                     }
                 });
@@ -23609,7 +23685,7 @@
                 if (pickedSet.size === 0 || pickedSet.size >= hInfo.slices.length) {
                     return { ok: false, reason: 'All stacks are picked' };
                 }
-                const nextPcts = _rebalanceShareArr(hInfo.rawPcts, pickedSet, val, isExact, 5);
+                const nextPcts = _rebalanceShareArr(hInfo.rawPcts, pickedSet, val, isExact, (opts && typeof opts.minPcts === 'function') ? opts.minPcts(hInfo.slices, 'y', hInfo.y0, hInfo.y1) : 5);
                 const newCuts = [hInfo.y0];
                 let yAcc = hInfo.y0;
                 for (let k = 0; k < nextPcts.length; k++) {
@@ -23788,7 +23864,7 @@
                     ? opts.pickedSliceIndices
                     : new Set([wInfo.pickedSliceIdx]);
                 if (selSet.size >= wInfo.slices.length) return { ok: false, reason: 'All boxes across are picked' };
-                const nextPcts = _rebalanceShareArr(curPcts, selSet, val, isExact, 5);
+                const nextPcts = _rebalanceShareArr(curPcts, selSet, val, isExact, (opts && typeof opts.minPcts === 'function') ? opts.minPcts(wInfo.slices, 'x', wInfo.spX0, wInfo.spX1) : 5);
 
                 const newCuts = [wInfo.spX0];
                 let acc = wInfo.spX0;
@@ -24476,7 +24552,7 @@
                 getSideHeightInfo, changeSideHeight, evenSideHeight,
                 getWidthCouplingInfo, applyWidthChange, applyWidthEven,
                 removeBoxes, addBeside, addBelow, addAbove, evaluateMoveArrows, moveArrow,
-                evaluateJoinAbove, joinStackAbove,
+                evaluateJoinAbove, joinStackAbove, rebalanceWithMins,
                 defaultBoxHelpers: { isFilled: _defaultIsFilled, nameOf: _defaultNameOf, mustStay: _defaultMustStay }
             };
         })();
@@ -30978,10 +31054,32 @@
                 ], { id: 'flt-row-0', kind: 'filters' });
             }
 
+            // The starter has the same ids every time, so 'Back to before', Undo and a first change talk about the same boxes
+            function buildStarter(dev) {
+                const cfg = _starterRows(dev);
+                iterCells(cfg, c => { c.sub.id = `st:${c.r}:${c.sec}:${c.p}:${c.s}`; });
+                return cfg;
+            }
+
+            // Read only: the header a layout has or, without one of its own, the starter it shows (kept until the next drawing)
+            const _readMemo = new WeakMap();
+            function read(dev, stateObj) {
+                const st = stateObj || appState;
+                const own = st && st.topGridLayout && st.topGridLayout[dev];
+                if (own && Array.isArray(own.rows) && own.rows.some(r => r && r.kind === 'filters')) return own;
+                const draws = (window.__gridPerfStats && window.__gridPerfStats.headerDraws) || 0;
+                const leg = st && st.topBarLayout && st.topBarLayout[dev];
+                const m = st && typeof st === 'object' ? _readMemo.get(st) : null;
+                if (m && m.dev === dev && m.own === own && m.leg === leg && m.draws === draws) return m.cfg;
+                const cfg = resolveConfig(dev, st, { silent: true, fastRead: true });
+                if (st && typeof st === 'object') _readMemo.set(st, { dev, own, leg, draws, cfg });
+                return cfg;
+            }
+
             // Starter layout:
             // - Computer (Requirement 3 / I-194): header row (3 sections) + filter row (1 section, whole width)
             // - Phone (Requirement 4): previous release look put into boxes + filter row
-            function buildStarter(dev) {
+            function _starterRows(dev) {
                 if (dev === 'phone') {
                     return {
                         version: 2,
@@ -31943,6 +32041,13 @@
                 if (!section) return { ok: false, reason: 'Section not found' };
                 const cgm = window.ColumnGridMerge;
                 const ps = cells.map(c => ({ p: c.p, s: c.s }));
+                // As on a card: stacks with the same number of boxes that are joined take the widths of the upper one
+                const lines = [...new Set(ps.map(x => x.p))].sort((a, b) => a - b);
+                if (section.set && lines.length > 1 && !cgm.hasMerges(section)) {
+                    const up = section.pills[lines[0]].subdivisions;
+                    const low = lines.slice(1).map(p => section.pills[p]);
+                    if (low.every(pl => pl.subdivisions.length === up.length)) low.forEach(pl => pl.subdivisions.forEach((sb, i) => { sb.flexWeight = up[i].flexWeight; }));
+                }
                 const ev = cgm.evaluateRectSelection(section, ps);
                 if (!ev || !ev.ok) return { ok: false, reason: (ev && ev.reason) || 'Picked boxes must form a rectangle' };
 
@@ -32175,7 +32280,7 @@
                 buildStarter, buildFilterRow, syncFilterRow, onFilterPlaceChanged, resetFilterRow,
                 copyLegacyItemSizes, hasLegacyData, convertLegacyTopBarToGrid,
                 iterCells, findItem, findFirstEmpty, getCell,
-                validateAndRepair, resolveConfig, ensureEditableConfig, getUnplacedItems,
+                validateAndRepair, resolveConfig, ensureEditableConfig, getUnplacedItems, read,
                 moveOrSwap, moveArrow, addSection, addRow, addBox,
                 takeOutItem, placeItem, removeCell, removeCells, joinCells, divideCell,
                 rescueHeaderItemsFrom, renderFilterRowInto
@@ -32424,6 +32529,11 @@
                 const s = m[kindOf(meta)] || m.text;
                 return { w: (itemId === 'bookSwitch' && bookW) || s[0], h: s[1] };
             }
+            // Drawn as it is: on the phone the Name is 21 px high until somebody sets a height (only the - in the window stops at 32)
+            function drawMin(itemId, dev) {
+                const s = minSize(itemId, dev);
+                return itemId === 'userPill' ? { w: s.w, h: Math.min(20, s.h) } : s;
+            }
             function set(el, prop, val, prio) {
                 changed.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]);
                 el.style.setProperty(prop, val, prio || '');
@@ -32455,26 +32565,45 @@
                     const cells = secs[i].querySelectorAll('.top-grid-cell');
                     for (let k = 0; k < cells.length; k++) {
                         const cr = cells[k].getBoundingClientRect();
-                        if (cr.left < secR.left - EPS || cr.right > secR.right + EPS) return true;
+                        if (cr.left < secR.left - EPS || cr.right > secR.right + EPS || cr.bottom > rowR.bottom + EPS) return true;
                         const itemId = itemOf(cells[k]);
+                        if (rowEl._setH || secs[i]._x || cells[k].parentElement._x) {
+                            const lowS = drawMin(itemId, dev);
+                            if (cr.width < lowS.w - 1 || cr.height < lowS.h - 1) return true;
+                        }
                         const el = itemId && cells[k].firstElementChild;
                         if (!el) continue;
                         const er = el.getBoundingClientRect();
                         if (er.width < 1) continue;
                         if (sticksOut(er, cr)) return true;
                         if (kindOf(window.TopGrid.getMeta(itemId)) !== 'btn' && el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && itemId !== 'cart') return true;
-                        if (er.width < minSize(itemId, dev).w - 1 && window.TopGrid.isLocked(itemId)) return true;
+                        if (er.width < drawMin(itemId, dev).w - 1 && window.TopGrid.isLocked(itemId)) return true;
                     }
                 }
                 return false;
             }
 
+            // Shares into px; a part that would get smaller than it can be keeps its smallest size, the others give the room
+            function solve(el, prop, t, room, low) {
+                const total = room + t.gap;
+                const px = t.shares.map(s => s * total);
+                let left = total, free = px.map((_, i) => i);
+                for (let g = 0; g < 9 && free.length; g++) {
+                    const sum = free.reduce((a, i) => a + t.shares[i], 0) || 1;
+                    const small = free.filter(i => left * t.shares[i] / sum < low[i] - 0.01);
+                    if (!small.length || small.length === free.length) { free.forEach(i => { px[i] = left * t.shares[i] / sum; }); break; }
+                    small.forEach(i => { px[i] = low[i]; left -= low[i]; });
+                    free = free.filter(i => !small.includes(i));
+                }
+                set(el, prop, px.map(v => Math.max(0, v).toFixed(2) + 'px').join(' '));
+            }
+
             // Smallest size of each part of a column with joined boxes; a box over several parts spreads what is missing over them
-            function trackMins(secEl, prop, count, gap, side, dev) {
+            function trackMins(secEl, prop, count, gap, side, dev, plus) {
                 const low = Array.from({ length: count }, () => 0);
                 Array.from(secEl.children).map(cellEl => {
                     const m = /(\d+)\s*\/\s*(\d+)/.exec(cellEl.style[prop] || '');
-                    return { a: m ? Number(m[1]) - 1 : 0, b: m ? Number(m[2]) - 1 : 1, v: minSize(itemOf(cellEl), dev)[side] };
+                    return { a: m ? Number(m[1]) - 1 : 0, b: m ? Number(m[2]) - 1 : 1, v: (secEl._x ? drawMin : minSize)(itemOf(cellEl), dev)[side] + (plus || 0) };
                 }).sort((x, y) => (x.b - x.a) - (y.b - y.a)).forEach(it => {
                     const n = Math.max(1, it.b - it.a);
                     let have = gap * (n - 1);
@@ -32493,7 +32622,9 @@
                 const rowW = rowEl.clientWidth;
                 secs.forEach(secEl => {
                     let need = 0;
-                    if (secEl._fitColTracks) {
+                    if (secEl._x) {
+                        need = trackMins(secEl, 'gridColumn', secEl._x.shares.length, 0, 'w', dev, secEl._x.gap).need - secEl._x.gap;
+                    } else if (secEl._fitColTracks) {
                         const cols = trackMins(secEl, 'gridColumn', secEl._fitColTracks.length, gapOf(secEl), 'w', dev);
                         need = cols.need;
                         if (need <= rowW) set(secEl, 'grid-template-columns', trackCss(secEl._fitColTracks, cols.low));
@@ -32501,14 +32632,14 @@
                         set(secEl, 'grid-template-rows', trackCss(secEl._fitRowTracks, trackMins(secEl, 'gridRow', secEl._fitRowTracks.length, rowGap, 'h', dev).low));
                     } else {
                         secEl.querySelectorAll(':scope > .top-grid-stack').forEach(stackEl => {
-                            const g = gapOf(stackEl);
+                            const g = stackEl._x ? stackEl._x.gap : gapOf(stackEl);
                             const ws = Array.from(stackEl.children).map(cellEl => {
-                                const w = minSize(itemOf(cellEl), dev).w;
+                                const w = drawMin(itemOf(cellEl), dev).w;
                                 set(cellEl, 'min-width', w + 'px');
                                 return w;
                             });
                             let n = stackEl.classList.contains('is-wrap-stack') ? Math.max(0, ...ws) : ws.reduce((a, b) => a + b, 0) + g * Math.max(0, ws.length - 1);
-                            if (n > rowW) {
+                            if (n > rowW && !stackEl._x) {
                                 set(stackEl, 'flex-wrap', 'wrap');
                                 n = Math.max(0, ...ws);
                             }
@@ -32518,13 +32649,29 @@
                     mins.push(Math.min(need, rowW));
                 });
                 const all = mins.reduce((a, b) => a + b, 0) + gapOf(rowEl) * Math.max(0, secs.length - 1);
-                if (all > rowW) set(rowEl, 'flex-wrap', 'wrap');
+                if (all > rowW) {
+                    set(rowEl, 'flex-wrap', 'wrap');
+                    if (rowEl._setH) { set(rowEl, 'height', 'auto'); secs.forEach(secEl => set(secEl, 'height', rowEl._setH + 'px')); }
+                }
                 secs.forEach((secEl, i) => {
                     set(secEl, 'min-width', mins[i].toFixed(2) + 'px');
                     if (/^0 0 auto$/.test(secEl.style.flex)) set(secEl, 'flex-shrink', '1');
                 });
                 // The boxes are shared out now; what stands in them no longer moves them
-                const boxes = Array.from(rowEl.querySelectorAll('.top-grid-stack > .top-grid-cell')).map(c => [c, c.getBoundingClientRect().width]);
+                secs.forEach(secEl => {
+                    if (secEl._x) solve(secEl, 'grid-template-columns', secEl._x, secEl.clientWidth, trackMins(secEl, 'gridColumn', secEl._x.shares.length, 0, 'w', dev, secEl._x.gap).low);
+                    secEl.querySelectorAll(':scope > .top-grid-stack').forEach(st => {
+                        if (st._x) solve(st, 'grid-template-columns', st._x, st.clientWidth, Array.from(st.children).map(c => drawMin(itemOf(c), dev).w + st._x.gap));
+                    });
+                    if (secEl._y) {
+                        const stacks = secEl.querySelectorAll(':scope > .top-grid-stack');
+                        const low = stacks.length
+                            ? Array.from(stacks).map(st => Math.max(14, ...Array.from(st.children).map(c => drawMin(itemOf(c), dev).h)) + secEl._y.gap)
+                            : trackMins(secEl, 'gridRow', secEl._y.shares.length, 0, 'h', dev, secEl._y.gap).low;
+                        solve(secEl, 'grid-template-rows', secEl._y, secEl.clientHeight, low);
+                    }
+                });
+                const boxes = Array.from(rowEl.querySelectorAll('.top-grid-stack:not(.is-set-stack) > .top-grid-cell')).map(c => [c, c.getBoundingClientRect().width]);
                 boxes.forEach(([c, w]) => set(c, 'flex', `0 0 ${w.toFixed(2)}px`));
             }
 
@@ -32546,6 +32693,10 @@
                 }
                 if (!tooBig()) return;
                 mark(el, 'top-fit-cut');
+                if (!el.firstElementChild && /(^| )cfb-/.test(el.className)) {
+                    set(el, 'line-height', el.clientHeight + 'px');
+                    mark(el, 'top-fit-text');
+                }
                 if (el.getBoundingClientRect().height > box.h + EPS) set(el, 'height', Math.max(14, box.h) + 'px');
             }
 
@@ -32555,7 +32706,7 @@
                 if (!el) return;
                 const meta = window.TopGrid.getMeta(itemId);
                 const kind = kindOf(meta);
-                const low = minSize(itemId, dev);
+                const low = drawMin(itemId, dev);
                 const cr = cellEl.getBoundingClientRect();
                 const er = el.getBoundingClientRect();
                 if (er.width < 1) return;
@@ -32583,13 +32734,14 @@
                         if (k < 1) {
                             const kk = Math.max(k, Math.min(1, low.h / ih));
                             set(img, 'height', Math.floor(ih * kk) + 'px');
-                            set(img, 'width', Math.floor(iw * kk) + 'px');
+                            set(img, 'width', Math.floor(Math.min(iw * kk, Math.max(low.w, box.w))) + 'px');
                         }
                         if (el.getBoundingClientRect().width > box.w + EPS) set(img, 'max-width', '100%');
                         return;
                     }
                 }
                 if (!sticksOut(er, cr) && el.scrollWidth <= el.clientWidth + 2) return;
+                if ((er.bottom > cr.bottom + EPS || er.top < cr.top - EPS) && parseFloat(getComputedStyle(el).marginTop) > 0) set(el, 'margin-top', '0px');
                 fitText(el, meta, box);
             }
 
@@ -32683,6 +32835,8 @@
 
                 let rowHasVisibleContent = false;
 
+                const look = _topRowLook(rowEl, row, dev, gapPx);
+
                 row.sections.forEach((section, secIdx) => {
                     if (!section || !Array.isArray(section.pills)) return;
                     const secEl = document.createElement('div');
@@ -32699,17 +32853,22 @@
                     } else {
                         secEl.style.flex = '1 1 100%';
                     }
+                    const gapY = look.stackGap(secIdx);
+                    if (look.ownGapY) secEl.style.rowGap = gapY + 'px';
 
                     if (hasMerges && cgm && typeof cgm.compute === 'function') {
                         const mg = cgm.compute(section, {});
                         if (mg && mg.hasMerges) {
                             secEl.classList.add('is-merged-grid');
                             cgm.applyGridContainer(secEl, mg, gapPx + 'px');
+                            if (section.set) _setGridShares(secEl, mg.colTracks, mg.rowTracks, look.gapX, gapY, !!look.h);
                             secEl._fitColTracks = mg.colTracks.slice();
                             secEl._fitRowTracks = mg.rowTracks.slice();
                             mg.cells.forEach(mc => {
                                 const cellEl = _buildTopCellEl(rIdx, secIdx, mc.pIdx, mc.sIdx, mc.sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, fltCtx);
                                 cgm.placeCell(cellEl, mc);
+                                if (section.set) { cellEl.style.marginRight = look.gapX + 'px'; cellEl.style.marginBottom = gapY + 'px'; cellEl.style.maxWidth = 'none'; }
+                                _placeInCell(cellEl, mc.sub, true);
                                 if (!cellEl.classList.contains('is-empty-slot')) rowHasVisibleContent = true;
                                 secEl.appendChild(cellEl);
                             });
@@ -32718,12 +32877,17 @@
                         }
                     }
 
+                    if (look.h) _setStackHeights(secEl, section.pills.map(pl => Number(pl && pl.heightWeight) > 0 ? Number(pl.heightWeight) : 1), gapY);
+
                     section.pills.forEach((pill, pIdx) => {
                         if (!pill || !Array.isArray(pill.subdivisions)) return;
                         const stackEl = document.createElement('div');
                         stackEl.className = 'top-grid-stack';
-                        if (pill.wrapRow) stackEl.classList.add('is-wrap-stack');
+                        if (pill.wrapRow && !pill.set) stackEl.classList.add('is-wrap-stack');
                         stackEl.setAttribute('data-top-stack', `${rIdx}:${secIdx}:${pIdx}`);
+                        if (look.h) stackEl.style.marginBottom = gapY + 'px';
+                        if (look.h && !pill.set && pill.subdivisions.every(sb => !sb || sb.mergedInto || /^top-/.test(sb.place || ''))) stackEl.style.alignContent = 'flex-start';
+                        if (pill.set) _setBoxWidths(stackEl, pill.subdivisions.filter(sb => sb && !sb.mergedInto).map(sb => Number(sb.flexWeight) > 0 ? Number(sb.flexWeight) : 1), look.gapX);
 
                         let stackHasVisible = false;
                         pill.subdivisions.forEach((sub, sIdx) => {
@@ -32733,6 +32897,8 @@
                                 stackHasVisible = true;
                                 rowHasVisibleContent = true;
                             }
+                            if (pill.set) { cellEl.style.marginRight = look.gapX + 'px'; cellEl.style.maxWidth = 'none'; }
+                            _placeInCell(cellEl, sub, !!look.h);
                             stackEl.appendChild(cellEl);
                         });
 
@@ -32769,6 +32935,60 @@
                 requestAnimationFrame(() => window.syncPage1StickyOffsets());
             }
         };
+
+        // ---- Prompts no. 106 round 2: sizes in the header. Nothing set = as high and as wide as needed, exactly as before. ----
+        // row.h = height in px (then the height shares of the stacks count); row.gapX / gapY = own gaps;
+        // stack.set (a column with joined boxes: section.set) = the width shares of the boxes count.
+        // A share is a part of (room + one gap), and every box carries its gap at its right and lower side: so px and shares are exactly the same.
+        const _topNum = (v) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v))) ? Number(v) : null;
+        const _sharesOf = (list) => { const s = list.reduce((a, b) => a + b, 0) || 1; return list.map(x => x / s); };
+        function _topRowLook(rowEl, row, dev, gapPx) {
+            const ownX = _topNum(row.gapX), ownY = _topNum(row.gapY), h = _topNum(row.h);
+            const starter = !!row.phoneStarter && dev === 'phone';
+            const gapX = ownX === null ? gapPx : ownX;
+            if (rowEl) {
+                if (ownX !== null) {
+                    rowEl.style.setProperty('--top-grid-gap-x', ownX + 'px');
+                    rowEl.style.columnGap = Math.max(0, (starter ? 4 : (dev === 'phone' ? Math.max(4, gapPx) : Math.max(8, gapPx + 2))) + ownX - gapPx) + 'px';
+                }
+                if (ownY !== null) rowEl.style.marginBottom = Math.max(-4, ownY - gapPx) + 'px';
+                if (h) { rowEl.style.height = h + 'px'; rowEl._setH = h; }
+            }
+            return {
+                h, gapX, ownGapY: ownY !== null,
+                stackGap: (secIdx) => { const today = (starter && secIdx === 0) ? 4 : gapPx; return ownY === null ? today : Math.max(0, today + ownY - gapPx); }
+            };
+        }
+        const _shareCss = (shares, gap) => shares.map(s => `calc((100% + ${gap}px) * ${s.toFixed(6)})`).join(' ');
+        function _setBoxWidths(stackEl, weights, gap) {
+            const x = _sharesOf(weights);
+            stackEl.classList.add('is-set-stack');
+            stackEl.style.gridTemplateColumns = _shareCss(x, gap);
+            stackEl._x = { shares: x, gap };
+        }
+        function _setStackHeights(secEl, weights, gap) {
+            const y = _sharesOf(weights);
+            secEl.classList.add('is-set-height');
+            secEl.style.gridTemplateRows = _shareCss(y, gap);
+            secEl._y = { shares: y, gap };
+        }
+        function _setGridShares(secEl, colW, rowW, gapX, gapY, hasH) {
+            const x = _sharesOf(colW), y = _sharesOf(rowW);
+            secEl.classList.add('is-set-grid');
+            secEl.style.gridTemplateColumns = _shareCss(x, gapX);
+            secEl.style.gridTemplateRows = hasH ? _shareCss(y, gapY) : rowW.map(w => `minmax(min-content, ${w}fr)`).join(' ');
+            secEl._x = { shares: x, gap: gapX };
+            secEl._y = hasH ? { shares: y, gap: gapY } : null;
+        }
+        // Place in the box (9 spots, as on a card); nothing chosen = the side of its column, in the middle of the height
+        function _placeInCell(cellEl, sub, fill) {
+            if (fill) cellEl.classList.add('fills-stack');
+            const m = /^(top|middle|bottom)-(left|center|right)$/.exec((sub && sub.place) || '');
+            if (!m) return;
+            cellEl.classList.add('fills-stack');
+            cellEl.style.justifyContent = { left: 'flex-start', center: 'center', right: 'flex-end' }[m[2]];
+            cellEl.style.alignItems = { top: 'flex-start', middle: 'center', bottom: 'flex-end' }[m[1]];
+        }
 
         function _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, fltCtx) {
             const cellEl = document.createElement('div');
@@ -32828,7 +33048,6 @@
             const cewState = {
                 editArea: 'card',    // 'card' | 'top'
                 topPicked: ['btn_bell'],
-                topPickedCells: [],  // Array of { r, sec, p, s } in TopGrid
                 topMoveSource: null, // { r, sec, p, s } when TopGrid 'Move to ...' is active
                 topArrangeMsg: '',
                 scope: 'box',        // 'box' | 'line' | 'column' | 'card'
@@ -32862,6 +33081,30 @@
                 desktopClosedGroups: {} // map of explicitly closed group ids on desktop
             };
             window._cardEditState = cewState;
+
+            // Prompts no. 106: 'picked' always belongs to the area the window is in; the other area keeps its picks for later
+            const _resting = { card: { picked: [], lastRow: 0 }, top: { picked: [], lastRow: 0 } };
+            function _setEditArea(area) {
+                if (cewState.editArea === area) return;
+                _resting[cewState.editArea] = { picked: cewState.picked, lastRow: cewState.lastRow };
+                cewState.editArea = area;
+                cewState.picked = _resting[area].picked;
+                cewState.lastRow = _resting[area].lastRow;
+                cewState.pendingJoin = null;
+                cewState.pendingDrop = null;
+                cewState.moveToSource = null;
+                cewState.arrangeMsg = '';
+                cewState.sizeMsg = '';
+            }
+            // The header picks in the words of TopGrid: { r, sec, p, s }
+            Object.defineProperty(cewState, 'topPickedCells', {
+                get() { return (cewState.editArea === 'top' ? cewState.picked : _resting.top.picked).map(k => ({ r: k.row, sec: k.c, p: k.p, s: k.s })); },
+                set(list) {
+                    const picks = (list || []).map(k => ({ c: k.sec, p: k.p, s: k.s, row: k.r }));
+                    if (cewState.editArea === 'top') { cewState.picked = picks; cewState.lastRow = picks[0] ? picks[0].row : 0; }
+                    else _resting.top = { picked: picks, lastRow: picks[0] ? picks[0].row : 0 };
+                }
+            });
 
             function _getPrimaryGroupForTarget() {
                 if (cewState.target === 'badge') return 'badges';
@@ -32897,19 +33140,80 @@
             }
 
             function _area() {
+                return (window.EditAreas && window.EditAreas.get(cewState.editArea === 'top' && !cewState.countingCards ? 'top' : 'card')) || null;
+            }
+            function _cardArea() {
                 return (window.EditAreas && window.EditAreas.get('card')) || null;
+            }
+            // Boxes, stacks and columns of the picked row with their sizes as they stand on the screen (a card has them as numbers already)
+            function _viewRow() {
+                const a = _area();
+                const row = _areaRow();
+                return (a && a.view) ? a.view(row) : row;
+            }
+            function _heightInfo(col, p, s, opts) {
+                const a = _area();
+                return (a && a.heightInfo) ? a.heightInfo(col, p, s, opts) : window.ColumnGridMerge.getSideHeightInfo(col, p, s, opts);
+            }
+            function _widthInfo(col, p, s, opts) {
+                const a = _area();
+                return (a && a.widthInfo) ? a.widthInfo(col, p, s, opts) : window.ColumnGridMerge.getWidthCouplingInfo(col, p, s, opts);
+            }
+            // fn = changeSideHeight | evenSideHeight | applyWidthChange | applyWidthEven of the box engine
+            function _changeShare(fn, col, c, p, s, args, opts) {
+                const a = _area();
+                const o = Object.assign({}, opts);
+                if (a && a.minPcts) o.minPcts = a.minPcts(_areaRow(), c);
+                if (a && a.heightChange && /SideHeight$/.test(fn)) return a.heightChange(fn, col, p, s, args, o);
+                if (a && a.widthChange && /^applyWidth/.test(fn)) return a.widthChange(fn, col, p, s, args, o);
+                return window.ColumnGridMerge[fn](col, p, s, ...args, opts);
+            }
+            // Before the first size is changed: an area whose boxes are 'as needed' writes down the px it shows (0 px jump)
+            function _takeOver(kind) {
+                const a = _area();
+                if (!a || !a.takeOver) return;
+                const picks = _ensureValidPicked();
+                const row = _areaOpenRow();
+                const ids = picks.map(pk => ({ c: pk.c, id: (_getSub(pk.c, pk.p, pk.s) || {}).id, row: pk.row }));
+                const list = (kind === 'box' || kind === 'all') ? _getTargetSubs().map(x => ({ c: x.c, p: x.p })) : picks;
+                a.takeOver(row, kind, list);
+                _relocatePickedByIds(ids);
+            }
+            // In words why a size stopped (areas with smallest sizes only)
+            function _noteStop(before, after, val, isExact) {
+                cewState.sizeMsg = '';
+                const a = _area();
+                if (!a || !a.minPcts || before === null || after === null) return;
+                const want = isExact ? Number(val) : before + Number(val);
+                if (!Number.isFinite(want) || Math.abs(after - want) < 0.3) return;
+                cewState.sizeMsg = want < after
+                    ? window.getAppWording('edit_smallest_size', 'This is the smallest size here')
+                    : window.getAppWording('edit_others_smallest', 'The others are at their smallest size');
             }
 
             function _areaRow(st) {
                 const a = _area();
                 const rs = a ? a.rows(st || appState, _devKind()) : [];
+                if (a && a.rowIndex) {
+                    const own = (!st || st === appState) ? null : a.rows(appState, _devKind());
+                    return rs[a.rowIndex(rs, own ? own[a.rowIndex(own)] : null)] || null;
+                }
                 return rs[0] || null;
             }
 
             function _areaOpenRow() {
                 const a = _area();
+                // The first change makes the person's own copy. Undo has to go back to 'no copy', and a refused change may not leave one behind.
+                if (a && a.hasOwn && !a.hasOwn() && !cewState.newCopy) {
+                    cewState.newCopy = { before: _snapshotLayoutForUndo(), dev: _devKind(), drop: a.dropOwn };
+                    Promise.resolve().then(() => {
+                        const n = cewState.newCopy;
+                        cewState.newCopy = null;
+                        if (n && !n.used) n.drop(n.dev);
+                    });
+                }
                 const rs = a ? a.open(_devKind()) : [];
-                return rs[0] || null;
+                return (a && a.rowIndex ? rs[a.rowIndex(rs)] : rs[0]) || null;
             }
 
             function _getSub(c, p, s) {
@@ -32923,6 +33227,7 @@
                 const row = _areaRow();
                 const valid = [];
                 const seen = new Set();
+                const rowNo = row && Number.isFinite(row.r) ? row.r : 0;
                 if (row) {
                     const maxC = Math.max(0, (row.rawColCount || 1) - 1);
                     (cewState.picked || []).forEach(pk => {
@@ -32942,11 +33247,11 @@
                         const k = cewState.scope === 'column' ? `${c}` : (cewState.scope === 'line' ? `${c}:${p}` : `${c}:${p}:${s}`);
                         if (!seen.has(k)) {
                             seen.add(k);
-                            valid.push({ c, p, s, row: Number.isFinite(Number(pk.row)) ? Number(pk.row) : 0 });
+                            valid.push({ c, p, s, row: Number.isFinite(row.r) ? row.r : (Number.isFinite(Number(pk.row)) ? Number(pk.row) : 0) });
                         }
                     });
                     if (!valid.length && row.columns[0] && row.columns[0].pills && row.columns[0].pills[0] && row.columns[0].pills[0].subdivisions && row.columns[0].pills[0].subdivisions[0]) {
-                        valid.push({ c: 0, p: 0, s: 0, row: 0 });
+                        valid.push({ c: 0, p: 0, s: 0, row: rowNo });
                     }
                 }
                 cewState.picked = valid;
@@ -33097,7 +33402,7 @@
             function _pushUndoSnapshot() {
                 cewState.textUndoPending = false;
                 if (cewState.textUndoTimer) { clearTimeout(cewState.textUndoTimer); cewState.textUndoTimer = null; }
-                const snap = _snapshotLayoutForUndo();
+                const snap = cewState.newCopy ? cewState.newCopy.before : _snapshotLayoutForUndo();
                 if (cewState.undoStack.length > 0 && cewState.undoStack[cewState.undoStack.length - 1] === snap) {
                     return;
                 }
@@ -33135,6 +33440,8 @@
             }
 
             function _commitLayoutChange(skipRenderWindow) {
+                if (cewState.newCopy) cewState.newCopy.used = true;
+                if (_area() && _area().takeOver) _area().stale = true;
                 const run = (isHolding) => {
                     const a = _area();
                     if (a && typeof a.redraw === 'function') {
@@ -33146,9 +33453,11 @@
 
             // Top-only commit (Prompts no. 94 Item 16): redraws ONLY header / filter row + sticky offsets; NEVER calls renderGrid or fitGridCellsToBoxes!
             function _commitTopLayoutChange(skipRenderWindow) {
+                if (cewState.newCopy) cewState.newCopy.used = true;
                 const run = (isHolding) => {
                     const prevY = window.scrollY;
                     const prevX = window.scrollX;
+                    if (window.EditAreas.get('top').keepRoom) window.EditAreas.get('top').keepRoom();
                     if (!isHolding && typeof saveAppState === 'function') saveAppState();
                     if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
                     if (Math.abs(window.scrollY - prevY) > 1 || Math.abs(window.scrollX - prevX) > 1) {
@@ -33232,18 +33541,6 @@
             }
 
             function _getSelectionTitle() {
-                if (cewState.editArea === 'top') {
-                    const cells = (typeof _ensureTopPickedCellsValid === 'function') ? _ensureTopPickedCellsValid() : [];
-                    const topIds = _ensureTopPickedValid();
-                    if (topIds.length === window.TOP_BAR_TOOLBAR_IDS.length && window.TOP_BAR_TOOLBAR_IDS.every(id => topIds.includes(id))) {
-                        return 'Top bar · All buttons';
-                    }
-                    if (cells.length > 1) return `Top bar · ${cells.length} boxes`;
-                    if (cells.length === 1 && !cells[0].itemId) return 'Top bar · Empty box';
-                    if (topIds.length > 1) return `Top bar · ${topIds.length} items`;
-                    const m = _getTopMeta(topIds[0]);
-                    return `Top bar · ${m ? m.label : 'Box'}`;
-                }
                 const picks = _ensureValidPicked();
                 const a = _area();
                 return a ? a.name(picks[0], { scope: cewState.scope, picks, state: appState }) : 'Box';
@@ -33317,7 +33614,7 @@
 
             function _computeFirstOpenRect(vw, vh, isPhone) {
                 const margin = 12;
-                const a = _area();
+                const a = _cardArea();
                 const rawR = a ? a.measure(null, { kind: 'firstRowRect' }) : null;
                 let card1Bot = rawR ? Math.ceil(rawR.bottom) : (isPhone ? Math.round(vh * 0.42) : 260);
                 if (isPhone && rawR) {
@@ -33388,7 +33685,7 @@
                 const win = document.getElementById('card-edit-window');
                 if (!win || !win.classList.contains('cew-open')) return;
                 const rowIdx = Number.isFinite(Number(cewState.lastRow)) && Number(cewState.lastRow) >= 0 ? Number(cewState.lastRow) : 0;
-                const a = _area();
+                const a = _cardArea();
                 const activeCard = a ? a.measure(null, { kind: 'activeRowEl', rowIdx }) : null;
                 if (!activeCard) return;
                 const wr = win.getBoundingClientRect();
@@ -33808,7 +34105,8 @@
                 }
                 return scaled.map(x => x / 10);
             }
-            function _rebalancePcts(curPcts, selSet, val, isExact) {
+            function _rebalancePcts(curPcts, selSet, val, isExact, mins) {
+                if (mins) return window.ColumnGridMerge.rebalanceWithMins(curPcts, selSet, val, isExact, mins);
                 const n = curPcts.length;
                 if (n <= 1 || selSet.size === 0 || selSet.size >= n) return curPcts.slice();
                 const selIdx = [];
@@ -33893,7 +34191,7 @@
             function _getColSharePcts(stateObj) {
                 const st = stateObj || appState;
                 const a = _area();
-                const row = _areaRow(st);
+                const row = st === appState ? _viewRow() : _areaRow(st);
                 const cols = row ? row.visibleCols() : [];
                 const domW = (st === appState) ? _measureDomColWidths() : {};
                 const gap = row ? row.gapX : 0;
@@ -33920,14 +34218,14 @@
                     try {
                         const parsed = JSON.parse(meta.snapshot);
                         const baseSt = (parsed && parsed.layoutState) ? parsed.layoutState : parsed;
-                        if (baseSt && _areaRow(baseSt)) {
+                        if (baseSt && Array.isArray(baseSt.columns)) {
                             if (typeof sanitizeAppState === 'function') sanitizeAppState(baseSt);
                             return { mode: 'saved', word: 'saved', name: String(meta.name), state: baseSt };
                         }
                     } catch (e) { }
                 }
                 const displayLabel = (meta && meta.label) ? String(meta.label) : '';
-                if (cewState.editStartBaseline && _areaRow(cewState.editStartBaseline)) {
+                if (cewState.editStartBaseline && Array.isArray(cewState.editStartBaseline.columns)) {
                     return { mode: 'before', word: 'before', name: '', displayLabel, state: cewState.editStartBaseline };
                 }
                 return { mode: 'before', word: 'before', name: '', displayLabel, state: null };
@@ -34007,6 +34305,7 @@
             const _topDevMemo = new WeakMap();
             function _getTopDevObj(st, dev) {
                 if (window.TopGrid && typeof window.TopGrid.resolveConfig === 'function') {
+                    if (st && typeof st === 'object' && window.TopGrid.read) return window.TopGrid.read(dev, st);
                     if (st && typeof st === 'object') {
                         const saved = st.topGridLayout && st.topGridLayout[dev];
                         if (saved && Array.isArray(saved.rows) && saved.rows.length > 0 && saved.rows.some(r => r && r.kind === 'filters')) {
@@ -34048,16 +34347,12 @@
                     phoneStarter: !!(row && row.phoneStarter),
                     sections: (row && Array.isArray(row.sections) ? row.sections : []).map(sec => ({
                         align: (sec && sec.align) || 'left',
-                        flexWeight: Number(sec && sec.flexWeight) || 1,
-                        shrink: !!(sec && sec.shrink),
                         pills: (sec && Array.isArray(sec.pills) ? sec.pills : []).map(pl => ({
-                            heightWeight: Number(pl && pl.heightWeight) || 1,
-                            wrapRow: !!(pl && pl.wrapRow),
+
                             subdivisions: (pl && Array.isArray(pl.subdivisions) ? pl.subdivisions : []).map(sb => {
                                 const rawIt = (sb && sb.item) || '';
                                 return {
                                     item: (maskSet && rawIt && maskSet.has(rawIt)) ? '' : rawIt,
-                                    flexWeight: Number(sb && sb.flexWeight) || 1,
                                     rowSpan: Number(sb && sb.rowSpan) || 1,
                                     colSpan: Number(sb && sb.colSpan) || 1,
                                     mergedInto: (sb && sb.mergedInto) ? { p: sb.mergedInto.p, s: sb.mergedInto.s } : null
@@ -34097,6 +34392,45 @@
                         }
                     }
                 }
+            }
+
+            const _numOrNone = (v) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v))) ? Number(v) : null;
+            const _topGapOf = (cfg) => { const g = _numOrNone(cfg && cfg.gap); return g === null ? 6 : g; };
+            const _topShares = (list) => { const s = list.reduce((a, b) => a + (Number(b) || 1), 0) || 1; return list.map(x => Math.round((Number(x) || 1) / s * 200) / 2); };
+            const _topJoined = (col) => !!(window.ColumnGridMerge && window.ColumnGridMerge.hasMerges(col));
+            // One line of the list for a size of a header row. Rows are compared by their id; a row that is new or gone counts under 'Header boxes & order'.
+            function _topSizeSetting(id, screenLabel, valueOf, kind) {
+                const rowsOf = (st, dev) => { const cfg = _getTopDevObj(st, dev); return { cfg, rows: (cfg && Array.isArray(cfg.rows)) ? cfg.rows : [] }; };
+                const pairs = (curSt, baseSt, dev) => {
+                    const c = rowsOf(curSt, dev), b = rowsOf(baseSt, dev);
+                    return c.rows.map(row => [row, b.rows.find(x => x && row && x.id === row.id), c.cfg, b.cfg]).filter(x => x[0] && x[1]);
+                };
+                const shape = (row) => (row.sections || []).map(col => (col.pills || []).map(pl => (pl.subdivisions || []).map(sb => [(sb && sb.rowSpan) || 1, (sb && sb.colSpan) || 1])));
+                return {
+                    id, layoutKey: 'topGridLayout[dev].rows[]', belongsTo: 'top', gridArea: 'top', deviceSplit: true, defaultVal: null, screenLabel,
+                    compare: _cmpJsonEq,
+                    countChanges(curSt, baseSt, dev) {
+                        let n = 0;
+                        pairs(curSt, baseSt, dev).forEach(([row, old, cc, bc]) => {
+                            if (!kind.startsWith('gap') && kind !== 'h' && !_cmpJsonEq(shape(row), shape(old))) return;
+                            const came = row.auto || {};
+                            if ((kind === 'col' && came.w) || (kind === 'h' && came.h) || (kind === 'line' && came.s)) return;
+                            if (!this.compare(valueOf(row, cc), valueOf(old, bc))) n++;
+                        });
+                        return n;
+                    },
+                    resetToBaseline(curSt, baseSt, dev, ctx) {
+                        ctx.ensureTopDevCfg(dev);
+                        const area = window.EditAreas.get('top');
+                        const cur = area.rows(curSt, dev), old = area.rows(baseSt, dev);
+                        cur.forEach(row => {
+                            const was = old.find(x => x.row.id === row.row.id);
+                            if (!was || !_cmpJsonEq(shape(row.row), shape(was.row))) return;
+                            if (kind === 'line' || kind === 'box') row.columns.forEach((col, c) => col.pills.forEach((_, p) => { if (kind === 'box' || p === 0) area.putBack(kind, row, was, c, p); }));
+                            else area.putBack(kind, row, was, 0, 0);
+                        });
+                    }
+                };
             }
 
             const _LAYOUT_SETTINGS_TABLE = [
@@ -35054,6 +35388,13 @@
                         ctx.pruneTopBar(dev);
                     }
                 },
+                // ---- Sizes of the header (Prompts no. 106 round 2): same words as on a card, each row has its own ----
+                _topSizeSetting('top_rowH', 'Row height (px)', row => _numOrNone(row.h), 'h'),
+                _topSizeSetting('top_gapX', 'Gap between columns (px)', (row, cfg) => _numOrNone(row.gapX) === null ? _topGapOf(cfg) : Number(row.gapX), 'gapX'),
+                _topSizeSetting('top_gapY', 'Gap between rows (px)', (row, cfg) => _numOrNone(row.gapY) === null ? _topGapOf(cfg) : Number(row.gapY), 'gapY'),
+                _topSizeSetting('top_colW', 'Column width', row => [(row.sections || []).map(c => !!c.shrink), _topShares((row.sections || []).map(c => c.flexWeight))], 'col'),
+                _topSizeSetting('top_stackH', 'Stack height', row => (_numOrNone(row.h) === null && !(row.sections || []).some(_topJoined)) ? null : (row.sections || []).map(c => _topShares((c.pills || []).map(pl => pl.heightWeight))), 'line'),
+                _topSizeSetting('top_boxW', 'Box width', row => (row.sections || []).map(c => (c.pills || []).map(pl => (pl.set || _topJoined(c)) ? _topShares((pl.subdivisions || []).map(sb => sb && sb.flexWeight)) : null)), 'box'),
                 {
                     id: 'top_order',
                     layoutKey: 'topGridLayout[dev].rows',
@@ -35199,6 +35540,13 @@
                 },
                 countChanges(curSt, baseSt, dev) {
                     if (!curSt || !baseSt || !Array.isArray(curSt.columns) || !Array.isArray(baseSt.columns)) return 0;
+                    let n = 0;
+                    // The lines of the cards always look at the cards, wherever the window is
+                    cewState.countingCards = true;
+                    try { n = this._count(curSt, baseSt, dev); } finally { cewState.countingCards = false; }
+                    return n;
+                },
+                _count(curSt, baseSt, dev) {
                     let n = 0;
                     for (let i = 0; i < _LAYOUT_SETTINGS_TABLE.length; i++) {
                         n += _LAYOUT_SETTINGS_TABLE[i].countChanges(curSt, baseSt, dev);
@@ -35383,6 +35731,7 @@
 
             function _applyLineSharePct(val, isExact) {
                 cewState.activeMiniKey = 'lineHeight';
+                _takeOver('h');
                 const picks = _ensureValidPicked();
                 const rowObj = _areaOpenRow();
                 if (!rowObj) return;
@@ -35401,7 +35750,7 @@
                         const col = rowObj.columns[pk.c];
                         if (!col) return;
                         const pKeys = colPickedKeys.get(pk.c);
-                        const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
+                        const hInfo = _heightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
                         if (!hInfo || !hInfo.canStep) return;
                         const sk = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
                         const subObj = _getSub(pk.c, pk.p, pk.s);
@@ -35412,6 +35761,9 @@
                         if (sid) entry.ids.add(sid);
                     });
                     if (byColSide.size > 0) {
+                        const firstCol = rowObj.columns[picks[0].c];
+                        const pctNow = () => { const k = _ensureValidPicked()[0]; const hi = _heightInfo(rowObj.columns[k.c], k.p, k.s); return hi && hi.pickedIdx >= 0 ? hi.rawPcts[hi.pickedIdx] : null; };
+                        const before = firstCol && _area().minPcts ? pctNow() : null;
                         byColSide.forEach(({ c, p, s, repId, ids, keys }) => {
                             const col = rowObj.columns[c];
                             if (!col) return;
@@ -35428,9 +35780,10 @@
                                 });
                                 if (freshKeys.size > 0) resolvedKeys = freshKeys;
                             }
-                            window.ColumnGridMerge.changeSideHeight(col, rp, rs, val, isExact, { pickedKeys: resolvedKeys, makeFreshSub: mkFresh });
+                            _changeShare('changeSideHeight', col, c, rp, rs, [val, isExact], { pickedKeys: resolvedKeys, makeFreshSub: mkFresh });
                         });
                         _relocatePickedByIds(savedIds);
+                        if (before !== null) _noteStop(before, pctNow(), val, isExact);
                         _commitLayoutChange();
                         window.syncCardEditSelectionHighlights();
                         return;
@@ -35459,6 +35812,7 @@
             }
             function _applyBoxSharePct(val, isExact) {
                 cewState.activeMiniKey = 'boxWidth';
+                _takeOver('box');
                 const picks = _ensureValidPicked();
                 const rowObj = _areaOpenRow();
                 if (!rowObj) return;
@@ -35476,18 +35830,21 @@
                     const groups = new Map();
                     targetSubs.forEach(({ c, p, s, col }) => {
                         const pKeys = colPickedKeys.get(c);
-                        const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s, { pickedKeys: pKeys });
+                        const wInfo = _widthInfo(col, p, s, { pickedKeys: pKeys });
                         if (!wInfo || !wInfo.canStep) return;
-                        const gk = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}:${Math.round((wInfo.spX1 || 100) * 10)}`;
+                        const gk = `${c}:${_area().widthInfo ? p + ':' : ''}${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}:${Math.round((wInfo.spX1 || 100) * 10)}`;
                         if (!groups.has(gk)) groups.set(gk, { c, p, s, pKeys, sliceIndices: new Set() });
                         groups.get(gk).sliceIndices.add(wInfo.pickedSliceIdx);
                     });
                     if (groups.size > 0) {
+                        const pctNow = () => { const k = _ensureValidPicked()[0]; const wi = _widthInfo(rowObj.columns[k.c], k.p, k.s); return wi && wi.slices[wi.pickedSliceIdx] ? wi.slices[wi.pickedSliceIdx].pct : null; };
+                        const before = _area().minPcts ? pctNow() : null;
                         groups.forEach(({ c, p, s, pKeys, sliceIndices }) => {
                             const col = rowObj.columns[c];
-                            if (col) window.ColumnGridMerge.applyWidthChange(col, p, s, val, isExact, { pickedKeys: pKeys, pickedSliceIndices: sliceIndices, makeFreshSub: mkFresh });
+                            if (col) _changeShare('applyWidthChange', col, c, p, s, [val, isExact], { pickedKeys: pKeys, pickedSliceIndices: sliceIndices, makeFreshSub: mkFresh });
                         });
                         _relocatePickedByIds(savedIds);
+                        if (before !== null) _noteStop(before, pctNow(), val, isExact);
                         _commitLayoutChange();
                         window.syncCardEditSelectionHighlights();
                         return;
@@ -35539,6 +35896,15 @@
                 const selIdxSet = new Set();
                 cols.forEach((item, idx) => { if (pickedCols.has(item.c)) selIdxSet.add(idx); });
                 if (selIdxSet.size === 0 || selIdxSet.size >= cols.length) return;
+                if (a && a.minColPcts) {
+                    _takeOver('w');
+                    const next = _rebalancePcts(info.raw, selIdxSet, val, isExact, a.minColPcts(rowObj, cols));
+                    const k = Array.from(selIdxSet)[0];
+                    _noteStop(info.raw[k], next[k], val, isExact);
+                    rowObj.columns.forEach((col, i) => { col.flexWeight = Math.round(next[i] * 10000) / 10000; col.shrink = false; });
+                    _commitLayoutChange();
+                    return;
+                }
                 const nextPcts = _rebalancePcts(info.raw, selIdxSet, val, isExact);
                 const n = cols.length;
                 const baseW = rowObj.width;
@@ -35552,6 +35918,8 @@
             }
             function _applyEvenShares(kind) {
                 _pushUndoSnapshot();
+                cewState.sizeMsg = '';
+                _takeOver(kind === 'line' ? 'h' : (kind === 'box' ? 'box' : 'w'));
                 const picks = _ensureValidPicked();
                 const rowObj = _areaOpenRow();
                 if (!rowObj) return;
@@ -35570,12 +35938,12 @@
                             const col = rowObj.columns[pk.c];
                             if (!col) return;
                             const pKeys = colPickedKeys.get(pk.c);
-                            const hInfo = window.ColumnGridMerge.getSideHeightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
+                            const hInfo = _heightInfo(col, pk.p, pk.s, { pickedKeys: pKeys });
                             if (hInfo && hInfo.canStep) {
                                 const sk = `${pk.c}:${Math.round(hInfo.bx0 * 10)}:${Math.round(hInfo.bx1 * 10)}:${Math.round(hInfo.y0 * 10)}:${Math.round(hInfo.y1 * 10)}`;
                                 if (!done.has(sk)) {
                                     done.add(sk);
-                                    window.ColumnGridMerge.evenSideHeight(col, pk.p, pk.s, { pickedKeys: pKeys, makeFreshSub: mkFresh });
+                                    _changeShare('evenSideHeight', col, pk.c, pk.p, pk.s, [], { pickedKeys: pKeys, makeFreshSub: mkFresh });
                                     usedSide = true;
                                 }
                             }
@@ -35600,12 +35968,12 @@
                         const done = new Set();
                         targetSubs.forEach(({ c, p, s, col }) => {
                             const pKeys = colPickedKeys.get(c);
-                            const wInfo = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s, { pickedKeys: pKeys });
+                            const wInfo = _widthInfo(col, p, s, { pickedKeys: pKeys });
                             if (!wInfo || !wInfo.canStep) return;
-                            const gk = `${c}:${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}:${Math.round((wInfo.spX1 || 100) * 10)}`;
+                            const gk = `${c}:${_area().widthInfo ? p + ':' : ''}${wInfo.mode}:${Math.round(wInfo.by0 * 10)}:${Math.round(wInfo.by1 * 10)}:${Math.round((wInfo.spX0 || 0) * 10)}:${Math.round((wInfo.spX1 || 100) * 10)}`;
                             if (!done.has(gk)) {
                                 done.add(gk);
-                                window.ColumnGridMerge.applyWidthEven(col, p, s, { pickedKeys: pKeys, makeFreshSub: mkFresh });
+                                _changeShare('applyWidthEven', col, c, p, s, [], { pickedKeys: pKeys, makeFreshSub: mkFresh });
                                 usedEngine = true;
                             }
                         });
@@ -35626,7 +35994,8 @@
                     const cols = _getVisibleCols();
                     cols.forEach(({ col }) => {
                         col.flexWeight = 1.0;
-                        col.offset = 0;
+                        if (cewState.editArea === 'top') col.shrink = false;
+                        else col.offset = 0;
                     });
                 }
                 _relocatePickedByIds(savedIds);
@@ -35660,12 +36029,18 @@
                 });
                 _commitLayoutChange();
             }
+            function _setRowHeight(rowObj, lim, want) {
+                const low = cewState.editArea === 'top' ? Math.min(lim.rowHeightMin, rowObj.height) : lim.rowHeightMin;
+                const next = Math.max(low, Math.min(lim.rowHeightMax, want));
+                cewState.sizeMsg = (cewState.editArea === 'top' && want < next) ? window.getAppWording('edit_row_smallest', 'Smaller doesn\u2019t fit: the boxes of the highest column are at their smallest size') : '';
+                rowObj.setHeight(next);
+            }
             function _applyCardHeightDelta(delta) {
                 cewState.activeMiniKey = 'cardHeight';
                 const rowObj = _areaOpenRow();
                 const a = _area();
                 const lim = a ? a.limits(_devKind(), rowObj) : { rowHeightMin: 80, rowHeightMax: 250 };
-                if (rowObj) rowObj.setHeight(Math.max(lim.rowHeightMin, Math.min(lim.rowHeightMax, Math.round(rowObj.height + delta))));
+                if (rowObj) _setRowHeight(rowObj, lim, Math.round(rowObj.height + delta));
                 _commitLayoutChange();
             }
             function _applyCardHeightExact(val) {
@@ -35675,15 +36050,22 @@
                 const rowObj = _areaOpenRow();
                 const a = _area();
                 const lim = a ? a.limits(_devKind(), rowObj) : { rowHeightMin: 80, rowHeightMax: 250 };
-                if (rowObj) rowObj.setHeight(Math.max(lim.rowHeightMin, Math.min(lim.rowHeightMax, num)));
+                if (rowObj) _setRowHeight(rowObj, lim, num);
                 _commitLayoutChange();
+            }
+            function _gapWithin(min, max, want, cur) {
+                const top = cewState.editArea === 'top';
+                const most = top ? Math.max(max, cur) : max;
+                const next = Math.max(min, Math.min(most, want));
+                cewState.sizeMsg = (top && want > next) ? window.getAppWording('edit_gap_largest', 'No more room for a larger gap') : '';
+                return next;
             }
             function _applyColGapDelta(delta) {
                 cewState.activeMiniKey = 'colGap';
                 const rowObj = _areaOpenRow();
                 const a = _area();
                 const lim = a ? a.limits(_devKind(), rowObj) : { colGapMin: 0, colGapMax: 24 };
-                if (rowObj) rowObj.setGapX(Math.max(lim.colGapMin, Math.min(lim.colGapMax, Math.round(rowObj.gapX + delta))));
+                if (rowObj) rowObj.setGapX(_gapWithin(lim.colGapMin, lim.colGapMax, Math.round(rowObj.gapX + delta), rowObj.gapX));
                 _commitLayoutChange();
             }
             function _applyColGapExact(val) {
@@ -35693,7 +36075,7 @@
                 const rowObj = _areaOpenRow();
                 const a = _area();
                 const lim = a ? a.limits(_devKind(), rowObj) : { colGapMin: 0, colGapMax: 24 };
-                if (rowObj) rowObj.setGapX(Math.max(lim.colGapMin, Math.min(lim.colGapMax, num)));
+                if (rowObj) rowObj.setGapX(_gapWithin(lim.colGapMin, lim.colGapMax, num, rowObj.gapX));
                 _commitLayoutChange();
             }
             function _applyRowGapDelta(delta) {
@@ -35701,7 +36083,7 @@
                 const rowObj = _areaOpenRow();
                 const a = _area();
                 const lim = a ? a.limits(_devKind(), rowObj) : { rowGapMin: 0, rowGapMax: 32 };
-                if (rowObj) rowObj.setGapY(Math.max(lim.rowGapMin, Math.min(lim.rowGapMax, Math.round(rowObj.gapY + delta))));
+                if (rowObj) rowObj.setGapY(_gapWithin(lim.rowGapMin, lim.rowGapMax, Math.round(rowObj.gapY + delta), rowObj.gapY));
                 _commitLayoutChange();
             }
             function _applyRowGapExact(val) {
@@ -35711,7 +36093,7 @@
                 const rowObj = _areaOpenRow();
                 const a = _area();
                 const lim = a ? a.limits(_devKind(), rowObj) : { rowGapMin: 0, rowGapMax: 32 };
-                if (rowObj) rowObj.setGapY(Math.max(lim.rowGapMin, Math.min(lim.rowGapMax, num)));
+                if (rowObj) rowObj.setGapY(_gapWithin(lim.rowGapMin, lim.rowGapMax, num, rowObj.gapY));
                 _commitLayoutChange();
             }
             function _commitBadgeChangeInPlace(bKind, opts) {
@@ -35864,6 +36246,16 @@
                 const bs = base.state;
                 const dev = _devKind();
                 _pushUndoSnapshot();
+                const a = _area();
+                const topKey = { cardH: 'h', colGap: 'gapX', rowGap: 'gapY', colPct: 'col', linePct: 'line', boxPct: 'box' }[resetKey];
+                if (a && a.putBack && topKey) {
+                    const pk = _ensureValidPicked()[0];
+                    const was = _areaRow(bs);
+                    cewState.sizeMsg = '';
+                    if (pk && was) a.putBack(topKey, _areaOpenRow(), was, pk.c, pk.p);
+                    _commitLayoutChange();
+                    return;
+                }
                 const res = window.LayoutSettings.resetSetting(resetKey, appState, bs, dev);
                 if (res && res.handledInPlace) return;
                 _commitLayoutChange();
@@ -35871,7 +36263,7 @@
 
             function _restoreAllToBaseline() {
                 const base = _getBaselineInfo();
-                if (!base.state || !_areaRow(base.state)) return;
+                if (!base.state || !Array.isArray(base.state.columns)) return;
                 _pushUndoSnapshot();
                 window.LayoutSettings.applyState(appState, base.state);
                 cewState.arrangeMsg = '';
@@ -37216,11 +37608,18 @@
                     hidden: !meta.locked && !isPlaced
                 };
             }
+            // Everything that stands in the picked box, stack, column or row
+            function _topTargetIds() {
+                const dev = _devKind();
+                const ids = [];
+                _getTargetSubs().forEach(({ sub }) => { if (sub.item && _isTopItemAvailable(sub.item, dev) && !ids.includes(sub.item)) ids.push(sub.item); });
+                return ids;
+            }
             function _applyTopAct(act, delta, isExact) {
                 const dev = _devKind();
                 const cfg = _ensureTopDevCfg(dev);
-                const ids = _ensureTopPickedValid();
-                const minTouch = dev === 'phone' ? 32 : 24;
+                const ids = _topTargetIds();
+                cewState.sizeMsg = '';
                 if (act === 'gap') {
                     const cur = Number.isFinite(Number(cfg.gap)) ? Number(cfg.gap) : 6;
                     const next = isExact ? Math.round(Number(delta)) : Math.round(cur + delta);
@@ -37237,22 +37636,38 @@
                     if (!cfg.items[id]) cfg.items[id] = {};
                     const ic = cfg.items[id];
                     const cur = _getTopItemMetrics(id, dev);
-                    const minDim = (meta.kind === 'btn' || meta.id === 'cart') ? minTouch : (meta.isFilter ? 44 : 20);
+                    const low = window.TopFit.minSize(id, dev);
+                    const minDim = low.w;
                     const maxDim = (meta.kind === 'btn' || meta.id === 'cart') ? 120 : 560;
                     if (act === 'size') {
                         const nw = isExact ? Math.round(Number(delta)) : Math.round(cur.w + delta);
                         const nh = isExact ? Math.round(Number(delta)) : Math.round(cur.h + delta);
                         if (Number.isFinite(nw)) ic.w = Math.max(minDim, Math.min(maxDim, nw));
-                        if (Number.isFinite(nh)) ic.h = Math.max(20, Math.min(120, nh));
+                        if (Number.isFinite(nh)) ic.h = Math.max(low.h, Math.min(120, nh));
                     } else if (act === 'w') {
                         const nw = isExact ? Math.round(Number(delta)) : Math.round(cur.w + delta);
                         if (Number.isFinite(nw)) ic.w = Math.max(minDim, Math.min(maxDim, nw));
                     } else if (act === 'h') {
                         const nh = isExact ? Math.round(Number(delta)) : Math.round(cur.h + delta);
-                        if (Number.isFinite(nh)) ic.h = Math.max(20, Math.min(120, nh));
+                        if (Number.isFinite(nh)) ic.h = Math.max(low.h, Math.min(120, nh));
                     } else if (act === 'iconPx') {
                         const ni = isExact ? Math.round(Number(delta)) : Math.round(cur.iconPx + delta);
                         if (Number.isFinite(ni)) ic.iconPx = Math.max(9, Math.min(48, ni));
+                    }
+                    // A thing stops at its box where the box has a size of its own; else row and box grow with it
+                    if (act !== 'iconPx') {
+                        const cell = document.querySelector(`.top-grid-cell[data-top-cell-item="${id}"]`);
+                        const rowBox = cell && cell.closest('.top-grid-row');
+                        const wide = cell && (cell.parentElement._x || (cell.closest('.top-grid-section') || {})._x);
+                        const r = cell ? cell.getBoundingClientRect() : null;
+                        if (rowBox && rowBox._setH && act !== 'w' && ic.h > Math.max(cur.h, Math.floor(r.height))) {
+                            ic.h = Math.max(low.h, Math.floor(r.height));
+                            cewState.sizeMsg = window.getAppWording('edit_stack_higher_first', 'Make the stack higher first');
+                        }
+                        if (wide && act !== 'h' && ic.w > Math.max(cur.w, Math.floor(r.width))) {
+                            ic.w = Math.max(minDim, Math.floor(r.width));
+                            cewState.sizeMsg = window.getAppWording('edit_box_wider_first', 'Make the box wider first');
+                        }
                     }
                 });
                 _commitTopLayoutChange();
@@ -37279,17 +37694,38 @@
                 window.refreshCardEditWindowUI();
             }
             // Dry-run validate on disposable clone of read-only config BEFORE forking starter or pushing Undo (Item 14)
+            // What joins boxes across stacks first writes down the sizes on the screen; 'at' tells fn where a box is afterwards.
             function _runTopGridMutator(dev, fn) {
+                const same = (pos) => pos;
                 if (!window.TopGrid) return { ok: false, reason: 'Header not ready' };
                 const preCfg = window.TopGrid.resolveConfig(dev, appState, { silent: true });
                 const dryClone = JSON.parse(JSON.stringify(preCfg));
-                const dryRes = fn(dryClone, true);
+                const dryRes = fn(dryClone, true, same);
                 if (!dryRes || !dryRes.ok) {
                     return dryRes || { ok: false };
                 }
                 _pushUndoSnapshot();
-                const cfg = _ensureTopDevCfg(dev);
-                const res = fn(cfg, false);
+                let cfg = _ensureTopDevCfg(dev);
+                let at = same;
+                const joins = window.ColumnGridMerge.hasMerges;
+                const area = window.EditAreas.get('top');
+                const cols = [];
+                cfg.rows.forEach((row, r) => row.kind !== 'filters' && row.sections.forEach((sec, c) => {
+                    const after = [].concat(...dryClone.rows.map(x => x.sections)).find(x => x.id === sec.id);
+                    if (after && !sec.set && !joins(sec) && joins(after)) cols.push({ row: r, c });
+                }));
+                if (cols.length && area.takeOver) {
+                    const idAt = {};
+                    window.TopGrid.iterCells(cfg, x => { idAt[_topCellKey(x)] = x.sub.id; });
+                    const rows = area.open(dev);
+                    cols.forEach(k => area.takeOver(rows[k.row], 'all', [{ c: k.c, p: 0 }]));
+                    at = (pos) => {
+                        let hit = pos;
+                        window.TopGrid.iterCells(cfg, x => { if (x.sub.id === idAt[_topCellKey(pos)]) hit = { r: x.r, sec: x.sec, p: x.p, s: x.s }; });
+                        return hit;
+                    };
+                }
+                const res = fn(cfg, false, at);
                 if (!res || !res.ok) {
                     cewState.undoStack.pop();
                 }
@@ -37326,7 +37762,7 @@
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0];
                 if (!first || !window.TopGrid) return;
-                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.moveArrow(cfg, first, dir, dev));
+                const res = _runTopGridMutator(dev, (cfg, isDry, at) => window.TopGrid.moveArrow(cfg, at(first), dir, dev));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.topPickedCells = [res.pos];
@@ -37376,7 +37812,7 @@
                 const cells = _ensureTopPickedCellsValid();
                 const first = cells[0];
                 if (!first || !window.TopGrid) return;
-                const res = _runTopGridMutator(dev, (cfg) => window.TopGrid.addBox(cfg, first, dir, dev));
+                const res = _runTopGridMutator(dev, (cfg, isDry, at) => window.TopGrid.addBox(cfg, at(first), dir, dev));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
@@ -37429,7 +37865,7 @@
                     return;
                 }
                 cewState.pendingTopJoin = null;
-                const res = _runTopGridMutator(dev, (cfg, isDry) => window.TopGrid.joinCells(cfg, cells, { keepItemId: keepItemId || '', dev, dryRun: isDry }));
+                const res = _runTopGridMutator(dev, (cfg, isDry, at) => window.TopGrid.joinCells(cfg, cells.map(at), { keepItemId: keepItemId || '', dev, dryRun: isDry }));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
@@ -37445,7 +37881,7 @@
                 const dev = _devKind();
                 const cells = _ensureTopPickedCellsValid();
                 if (!cells.length || !window.TopGrid) return;
-                const res = _runTopGridMutator(dev, (cfg, isDry) => window.TopGrid.removeCells(cfg, cells, dev, { dryRun: isDry }));
+                const res = _runTopGridMutator(dev, (cfg, isDry, at) => window.TopGrid.removeCells(cfg, cells.map(at), dev, { dryRun: isDry }));
                 if (res && res.ok) {
                     cewState.topArrangeMsg = '';
                     cewState.multi = false;
@@ -37541,7 +37977,7 @@
                 window.LayoutSettings.resetSetting(key, appState, bs, dev, {
                     ensureTopDevCfg: _ensureTopDevCfg,
                     pruneTopBar: _pruneEmptyTopBarCfg,
-                    topIds: _ensureTopPickedValid()
+                    topIds: _topTargetIds()
                 });
                 cewState.topMoveSource = null;
                 _commitTopLayoutChange();
@@ -37550,8 +37986,8 @@
 
             function _getMiniBarSpec() {
                 const dev = _devKind();
-                if (cewState.editArea === 'top') {
-                    const topIds = _ensureTopPickedValid();
+                if (cewState.editArea === 'top' && !['cardHeight', 'colWidth', 'boxWidth', 'lineHeight', 'colGap', 'rowGap'].includes(cewState.activeMiniKey)) {
+                    const topIds = _topTargetIds();
                     if (!topIds.length) {
                         return {
                             label: 'Empty box', unit: 'px', step: 1, val: '', mixed: false, disabled: true,
@@ -37579,7 +38015,7 @@
                         onExact: (v) => _applyTopAct('iconPx', v, true)
                     };
                 }
-                const rowObj = _areaRow();
+                const rowObj = _viewRow();
                 const a = _area();
                 const lim = a ? a.limits(dev, rowObj) : { colWidthMin: 80 };
                 const subs = _getTargetSubs();
@@ -37625,7 +38061,7 @@
                         const col = rowObj && rowObj.columns[c];
                         if (!col) return 100;
                         if (window.ColumnGridMerge && typeof window.ColumnGridMerge.getWidthCouplingInfo === 'function') {
-                            const wi = window.ColumnGridMerge.getWidthCouplingInfo(col, p, s);
+                            const wi = _widthInfo(col, p, s);
                             if (wi && wi.slices && wi.slices[wi.pickedSliceIdx]) {
                                 if (wi.mode === 'side') isSideMode = true;
                                 return _formatPctsSum100(wi.slices.map(sl => sl.pct))[wi.pickedSliceIdx];
@@ -37648,7 +38084,7 @@
                     const vals = ((cewState.scope === 'box' || cewState.scope === 'line') && subs.length && window.ColumnGridMerge && typeof window.ColumnGridMerge.getSideHeightInfo === 'function')
                         ? subs.map(({ c, p, s }) => {
                             const col = rowObj && rowObj.columns[c];
-                            const hi = col ? window.ColumnGridMerge.getSideHeightInfo(col, p, s) : null;
+                            const hi = col ? _heightInfo(col, p, s) : null;
                             if (hi && hi.pickedIdx >= 0 && hi.rawPcts.length) {
                                 return _formatPctsSum100(hi.rawPcts)[hi.pickedIdx];
                             }
@@ -37713,39 +38149,11 @@
             }
 
             window.syncCardEditSelectionHighlights = function () {
-                const topRoots = [document.getElementById('page1-header'), document.getElementById('compact-filter-bar')].filter(Boolean);
-                topRoots.forEach(root => {
-                    root.querySelectorAll('.cew-top-picked, .is-picked, .is-move-source, .is-move-target').forEach(el => {
-                        el.classList.remove('cew-top-picked', 'is-picked', 'is-move-source', 'is-move-target');
-                    });
-                });
                 const a = _area();
-                if (a && typeof a.show === 'function') a.show(null, null, { clearOnly: true });
+                window.EditAreas.names().forEach(id => window.EditAreas.get(id).show(null, null, { clearOnly: true }));
                 document.body.classList.toggle('cew-grid-lines-on', !!(window.CARD_EDIT_MODE && cewState.gridLinesOn));
                 document.body.classList.toggle('cew-moveto-active', !!(window.CARD_EDIT_MODE && (cewState.moveToSource || cewState.topMoveSource)));
                 if (!window.CARD_EDIT_MODE) return;
-                if (cewState.editArea === 'top') {
-                    const cells = _ensureTopPickedCellsValid();
-                    const pickedKeys = new Set(cells.map(c => c.key));
-                    const srcKey = cewState.topMoveSource ? _topCellKey(cewState.topMoveSource) : '';
-                    topRoots.forEach(root => {
-                        root.querySelectorAll('.top-grid-cell').forEach(el => {
-                            const ck = el.getAttribute('data-top-cell') || '';
-                            if (pickedKeys.has(ck)) el.classList.add('is-picked');
-                            if (srcKey) {
-                                if (ck === srcKey) el.classList.add('is-move-source');
-                                else el.classList.add('is-move-target');
-                            }
-                        });
-                    });
-                    cells.forEach(c => {
-                        if (!c.itemId) return;
-                        const meta = _getTopMeta(c.itemId);
-                        const el = (meta && meta.elId) ? document.getElementById(meta.elId) : null;
-                        if (el) el.classList.add('cew-top-picked');
-                    });
-                    return;
-                }
                 if (!a || typeof a.show !== 'function') return;
                 const picks = _ensureValidPicked();
                 a.show(picks, cewState.scope, {
@@ -37755,6 +38163,10 @@
                     badgeKind: cewState.badgeKind,
                     targetSubs: _getTargetSubs()
                 });
+                if (cewState.topMoveSource) {
+                    const srcKey = _topCellKey(cewState.topMoveSource);
+                    document.querySelectorAll('.top-grid-cell').forEach(el => el.classList.add(el.getAttribute('data-top-cell') === srcKey ? 'is-move-source' : 'is-move-target'));
+                }
             };
 
             function _detectClickedPiece(ev, isHeader) {
@@ -37762,39 +38174,42 @@
                 return (a && typeof a.find === 'function') ? a.find(ev, { isHeader }) : null;
             }
 
-            window.handleTopCellEditPick = function (cellKey, ev) {
+            // 'free' = the tap was on free space: 'line' (a stack), 'column' or 'card' (the row) is picked for this once
+            window.handleTopCellEditPick = function (cellKey, ev, free) {
                 if (!window.CARD_EDIT_MODE) return;
                 const pos = _parseTopCellKey(cellKey);
                 if (!pos || !window.TopGrid) return;
                 if (cewState.topMoveSource) {
-                    _executeTopMoveTo(pos.r, pos.sec, pos.p, pos.s);
+                    if (free) _cancelTopMoveTo();
+                    else _executeTopMoveTo(pos.r, pos.sec, pos.p, pos.s);
                     return;
                 }
-                const dev = _devKind();
-                const cfg = window.TopGrid.resolveConfig(dev, appState, { silent: true });
-                const cell = window.TopGrid.getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
+                const cell = window.TopGrid.getCell(window.TopGrid.read(_devKind(), appState), pos.r, pos.sec, pos.p, pos.s);
                 if (!cell) return;
-                cewState.editArea = 'top';
+                _setEditArea('top');
                 cewState.pendingJoin = null;
+                cewState.pendingTopJoin = null;
                 cewState.topArrangeMsg = '';
+                cewState.sizeMsg = '';
                 if (cewState.half === 'contents') cewState.half = 'box';
-                if (!cell.sub.item && !cewState.multi) {
-                    // Tapping an empty box opens Arrange so user can place a 'Not shown' item or add/remove boxes
-                    cewState.half = 'arrange';
+                if (free) {
+                    if (!cewState.scopeBeforeFree) cewState.scopeBeforeFree = cewState.scope;
+                    cewState.scope = free;
+                } else if (cewState.scopeBeforeFree) {
+                    cewState.scope = cewState.scopeBeforeFree;
+                    cewState.scopeBeforeFree = '';
                 }
-                if (cewState.multi) {
-                    const cur = _ensureTopPickedCellsValid().map(c => ({ r: c.r, sec: c.sec, p: c.p, s: c.s }));
-                    const idx = cur.findIndex(c => c.r === pos.r && c.sec === pos.sec && c.p === pos.p && c.s === pos.s);
-                    if (idx >= 0) {
-                        if (cur.length > 1) cur.splice(idx, 1);
-                    } else {
-                        cur.push({ r: pos.r, sec: pos.sec, p: pos.p, s: pos.s });
-                    }
-                    cewState.topPickedCells = cur;
-                } else {
-                    cewState.topPickedCells = [{ r: pos.r, sec: pos.sec, p: pos.p, s: pos.s }];
-                }
-                _ensureTopPickedCellsValid();
+                if (!cell.sub.item && !cewState.multi && cewState.scope === 'box') cewState.half = 'arrange';
+                const pick = { c: pos.sec, p: pos.p, s: pos.s, row: pos.r };
+                const keyOf = (k) => cewState.scope === 'column' ? `${k.c}` : (cewState.scope === 'line' ? `${k.c}:${k.p}` : `${k.c}:${k.p}:${k.s}`);
+                const sameRow = cewState.picked.length > 0 && cewState.picked[0].row === pos.r;
+                if (cewState.multi && cewState.scope !== 'card' && sameRow) {
+                    const i = cewState.picked.findIndex(k => keyOf(k) === keyOf(pick));
+                    if (i < 0) cewState.picked.push(pick);
+                    else if (cewState.picked.length > 1) cewState.picked.splice(i, 1);
+                } else cewState.picked = [pick];
+                cewState.lastRow = pos.r;
+                _ensureValidPicked();
                 window.syncCardEditSelectionHighlights();
                 window.refreshCardEditWindowUI({ preserveScrollTop: 0 });
             };
@@ -37839,7 +38254,8 @@
                     prevFirst.s === s
                 );
 
-                cewState.editArea = 'card';
+                _setEditArea('card');
+                if (cewState.scopeBeforeFree) { cewState.scope = cewState.scopeBeforeFree; cewState.scopeBeforeFree = ''; }
                 const savedScroll = cewState.scrollTop;
                 const r = isHeader ? -1 : (Number.isFinite(Number(rowIdx)) ? Number(rowIdx) : 0);
                 cewState.lastRow = r;
@@ -38201,7 +38617,7 @@
                 const lines = _getTargetLines();
                 const cols = _getTargetCols();
                 const firstSub = subs[0] ? subs[0].sub : null;
-                const firstCol = subs[0] ? subs[0].col : null;
+                const firstCol = subs[0] ? ((cewState.editArea === 'top' && cewState.half === 'box') ? ((_viewRow() || {}).columns || [])[subs[0].c] : subs[0].col) : null;
                 const firstPick = picks[0] || { c: 0, p: 0, s: 0 };
 
                 const baseInfo = _getBaselineInfo();
@@ -38266,7 +38682,8 @@
                     if (backBtn) backBtn.addEventListener('click', () => _restoreAllToBaseline());
                 };
 
-                if (cewState.editArea === 'top') {
+                if (cewState.editArea === 'top' && cewState.half !== 'arrange') cewState.half = 'box';
+                if (cewState.editArea === 'top' && cewState.half === 'arrange') {
                     const pickedCells = _ensureTopPickedCellsValid();
                     const firstCell = pickedCells[0] || { r: 0, sec: 0, p: 0, s: 0, key: '0:0:0:0', itemId: '' };
                     const topIds = _ensureTopPickedValid();
@@ -38375,92 +38792,7 @@
                     if (cewState.topArrangeMsg) {
                         topHtml += `<div class="px-2 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-semibold" data-cew-top-msg="1">${_esc(cewState.topArrangeMsg)}</div>`;
                     }
-                    if (topHalf === 'box') {
-                        if (topIds.length === 0) {
-                            topHtml += `
-                                <div class="cew-card-sec">
-                                    <span class="cew-sec-lbl">Empty box</span>
-                                    <p class="text-[11px] text-slate-400">Pick a filled box to resize an item, or open <strong>Arrange</strong> to put a &ldquo;Not shown&rdquo; item here.</p>
-                                </div>
-                            `;
-                        } else {
-                            topHtml += `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Size (width &amp; height, px)</span>
-                                        ${sizeCh ? _amberBadge('top_size', sizeAmberTxt) : (dev === 'phone' ? `<span class="text-[10px] text-slate-400">Min 32 px on phone</span>` : '')}
-                                    </div>
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="size" data-cew-delta="-4">-4</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="size" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('top_size', sizeCh, `Back to ${bWord} ${baseFirstM.w}×${baseFirstM.h}`)}
-                                        <input type="number" step="1" id="cew-top-inp-size" class="cew-num-input" value="${uSize.mixed ? '' : uSize.value}" placeholder="${uSize.mixed ? '—' : ''}" aria-label="Top item size">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="size" data-cew-delta="1">+1</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="size" data-cew-delta="4">+4</button>
-                                    </div>
-                                </div>
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">${isPickedFilter ? 'Fixed width (px)' : 'Width (px)'}</span>
-                                        ${wCh ? _amberBadge('top_w', wAmberTxt) : `<span class="text-[10px] text-slate-400">${isPickedFilter && !(curMetrics[0] && curMetrics[0].hasFixedW) ? 'Auto' : (uW.mixed ? 'Mixed' : uW.value + ' px')}</span>`}
-                                    </div>
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="-4">-4</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('top_w', wCh, `Back to ${bWord} ${isPickedFilter ? 'auto' : baseFirstM.w}`)}
-                                        <input type="number" step="1" id="cew-top-inp-w" class="cew-num-input" value="${uW.mixed ? '' : uW.value}" placeholder="${uW.mixed ? '—' : ''}" aria-label="Top item width">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="1">+1</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="w" data-cew-delta="4">+4</button>
-                                    </div>
-                                </div>
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Height (px)</span>
-                                        ${hCh ? _amberBadge('top_h', hAmberTxt) : `<span class="text-[10px] text-slate-400">${uH.mixed ? 'Mixed' : uH.value + ' px'}</span>`}
-                                    </div>
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="h" data-cew-delta="-4">-4</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="h" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('top_h', hCh, `Back to ${bWord} ${baseFirstM.h}`)}
-                                        <input type="number" step="1" id="cew-top-inp-h" class="cew-num-input" value="${uH.mixed ? '' : uH.value}" placeholder="${uH.mixed ? '—' : ''}" aria-label="Top item height">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="h" data-cew-delta="1">+1</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="h" data-cew-delta="4">+4</button>
-                                    </div>
-                                </div>
-                                ${canEditIconPx ? `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Icon / text size (px)</span>
-                                        ${iconCh ? _amberBadge('top_iconPx', iconAmberTxt) : `<span class="text-[10px] text-slate-400">${uIcon.mixed ? 'Mixed' : uIcon.value + ' px'}</span>`}
-                                    </div>
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="iconPx" data-cew-delta="-2">-2</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="iconPx" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('top_iconPx', iconCh, `Back to ${bWord} ${baseFirstM.iconPx}`)}
-                                        <input type="number" step="1" id="cew-top-inp-iconPx" class="cew-num-input" value="${uIcon.mixed ? '' : uIcon.value}" placeholder="${uIcon.mixed ? '—' : ''}" aria-label="Icon or text size">
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="iconPx" data-cew-delta="1">+1</button>
-                                        <button type="button" class="cew-step-btn" data-cew-top-act="iconPx" data-cew-delta="2">+2</button>
-                                    </div>
-                                </div>` : ''}
-                            `;
-                        }
-                        topHtml += `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Space between (px)</span>
-                                    ${gapCh ? _amberBadge('top_gap', `${bWord} ${baseGap}`) : `<span class="text-[10px] text-slate-400">${curGap} px</span>`}
-                                </div>
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn" data-cew-top-act="gap" data-cew-delta="-4">-4</button>
-                                    <button type="button" class="cew-step-btn" data-cew-top-act="gap" data-cew-delta="-1">-1</button>
-                                    ${_dotBtn('top_gap', gapCh, `Back to ${bWord} ${baseGap}`)}
-                                    <input type="number" step="1" id="cew-top-inp-gap" class="cew-num-input" value="${curGap}" aria-label="Space between top items">
-                                    <button type="button" class="cew-step-btn" data-cew-top-act="gap" data-cew-delta="1">+1</button>
-                                    <button type="button" class="cew-step-btn" data-cew-top-act="gap" data-cew-delta="4">+4</button>
-                                </div>
-                            </div>
-                        `;
-                    } else {
+                    {
                         const movingOn = !!cewState.topMoveSource;
                         topHtml += `
                             <div class="cew-card-sec">
@@ -38554,7 +38886,7 @@
                         const backCard = pickersEl.querySelector('#cew-back-to-card-btn');
                         if (backCard) {
                             backCard.addEventListener('click', () => {
-                                cewState.editArea = 'card';
+                                _setEditArea('card');
                                 cewState.topMoveSource = null;
                                 window.syncCardEditSelectionHighlights();
                                 window.refreshCardEditWindowUI({ preserveScrollTop: 0 });
@@ -38658,8 +38990,11 @@
                 }
 
                 const area = _area();
-                const curRow = _areaRow();
+                const curRow = cewState.half === 'box' ? _viewRow() : _areaRow();
                 const baseRow = baseSt ? _areaRow(baseSt) : null;
+                const isTop = cewState.editArea === 'top';
+                const topWas = (kind) => (isTop && baseRow) ? area.changed(kind, _areaRow(), baseRow, firstPick.c, firstPick.p) : '';
+                const bText = (was) => `${bWord} ${was}`;
                 const lim = area ? area.limits(dev, curRow) : { colWidthMin: 80, maxCols: 8, minCols: 1, stripHMin: 0, stripHMax: 20 };
                 const cont = area ? area.contents(subs, { scope: cewState.scope }) : { pickerFields: [], allAllowedFields: [], availableBadges: [], defaultLabelFor: () => '', isLogoBox: () => false };
                 const ctrls = area ? area.controls(cewState.scope, subs, { device: dev }) : { availableBadges: cont.availableBadges, showColWidth: cewState.scope !== 'card', colWidthUnit: '%', showAttachCol: cewState.scope === 'column', showStackHeight: cewState.scope === 'box' || cewState.scope === 'line', showBoxWidth: cewState.scope === 'box' };
@@ -38673,6 +39008,7 @@
 
                 if (pickersEl) {
                     pickersEl.innerHTML = `
+                        ${isTop ? `<div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400 truncate" data-cew-where="1">${_esc(_getSelectionTitle())}</div>` : ''}
                         <div class="cew-seg" role="group" aria-label="Pick size">
                             <button type="button" class="cew-seg-btn ${cewState.scope === 'box' ? 'is-active' : ''}" data-cew-scope="box">Box</button>
                             <button type="button" class="cew-seg-btn ${cewState.scope === 'line' ? 'is-active' : ''}" data-cew-scope="line">Stack</button>
@@ -38685,7 +39021,7 @@
                             </button>
                             <div class="cew-seg flex-1" role="tablist" aria-label="Edit section">
                                 <button type="button" class="cew-seg-btn ${cewState.half === 'box' ? 'is-active' : ''}" data-cew-half="box" role="tab" aria-selected="${cewState.half === 'box'}">Size and shape</button>
-                                <button type="button" class="cew-seg-btn ${cewState.half === 'contents' ? 'is-active' : ''}" data-cew-half="contents" role="tab" aria-selected="${cewState.half === 'contents'}">Contents</button>
+                                ${!isTop ? `<button type="button" class="cew-seg-btn ${cewState.half === 'contents' ? 'is-active' : ''}" data-cew-half="contents" role="tab" aria-selected="${cewState.half === 'contents'}">Contents</button>` : ''}
                                 <button type="button" class="cew-seg-btn ${cewState.half === 'arrange' ? 'is-active' : ''}" data-cew-half="arrange" role="tab" aria-selected="${cewState.half === 'arrange'}">Arrange</button>
                             </div>
                         </div>
@@ -38740,29 +39076,32 @@
                 if (cewState.half === 'box') {
                     // Prompts no. 70 Item 5 (I-162): Order from big to small:
                     // 1) Row height (px), 2) Column width (% of row / px), 3) Stack height (% of row), 4) Box width (% of stack), then Gaps & Column style.
-                    html += `<div class="flex flex-col gap-2" data-cew-panel="box">`;
+                    html += `<div class="flex flex-col gap-2" data-cew-panel="box"${isTop ? ' data-cew-top-panel="1"' : ''}>`;
+                    if (cewState.sizeMsg) html += `<div class="px-2.5 py-1.5 rounded-lg border border-amber-500/60 bg-amber-950/50 text-amber-200 text-[11px] font-bold" data-cew-size-msg="1">${_esc(cewState.sizeMsg)}</div>`;
 
                     const curCardH = curRow ? curRow.rawHeight : 160;
                     const curColGap = curRow ? curRow.rawGapX : 0;
                     const curRowGap = curRow ? curRow.rawGapY : 0;
                     const bCardH = baseRow ? Number(baseRow.rawHeight) : null;
-                    const cardHChanged = bCardH !== null && Number.isFinite(bCardH) && Number(curCardH) !== bCardH;
+                    const cardHChanged = isTop ? !!topWas('h') : (bCardH !== null && Number.isFinite(bCardH) && Number(curCardH) !== bCardH);
+                    const cardHWas = isTop ? topWas('h') : bCardH;
                     const bColGap = baseRow ? Number(baseRow.rawGapX) : null;
                     const colGapChanged = bColGap !== null && Number.isFinite(bColGap) && Number(curColGap) !== bColGap;
                     const bRowGap = baseRow ? Number(baseRow.rawGapY) : null;
                     const rowGapChanged = bRowGap !== null && Number.isFinite(bRowGap) && Number(curRowGap) !== bRowGap;
 
                     // 1) Row height (px)
-                    html += `
+                    const heightNote = (isTop && curRow && !(Number(_areaRow().row.h) > 0)) ? `${curCardH} px \u00b7 ${window.getAppWording('edit_as_needed', 'as needed')}` : `${curCardH} px`;
+                    if (ctrls.showRowHeight !== false) html += `
                         <div class="cew-card-sec">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="cew-sec-lbl">Row height (px)</span>
-                                ${cardHChanged ? _amberBadge('cardH', `${bWord} ${bCardH}`) : `<span class="text-[10px] text-slate-400">${curCardH} px</span>`}
+                                ${cardHChanged ? _amberBadge('cardH', bText(cardHWas)) : `<span class="text-[10px] text-slate-400">${_esc(heightNote)}</span>`}
                             </div>
                             <div class="flex items-center justify-center gap-1">
                                 <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-10">-10</button>
                                 <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-5">-5</button>
-                                ${_dotBtn('cardH', cardHChanged, `Back to ${bWord} ${bCardH}`)}
+                                ${_dotBtn('cardH', cardHChanged, `Back to ${bText(cardHWas)}`)}
                                 <input type="number" step="1" id="cew-inp-cardH" class="cew-num-input" value="${curCardH}" aria-label="Row height">
                                 <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="5">+5</button>
                                 <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="10">+10</button>
@@ -38810,7 +39149,7 @@
                             const uColPct = _uniformOrMixed(pickedColPcts);
                             const firstColIdx = cInfo.cols.findIndex(x => x.c === firstPick.c);
                             const bColPct = (bInfo && firstColIdx >= 0 && bInfo.formatted[firstColIdx] !== undefined) ? bInfo.formatted[firstColIdx] : null;
-                            const colPctChanged = !!(bInfo && cInfo.cols.length === bInfo.cols.length && cols.some(({ c }) => {
+                            const colPctChanged = isTop ? !!topWas('col') : !!(bInfo && cInfo.cols.length === bInfo.cols.length && cols.some(({ c }) => {
                                 const idx = cInfo.cols.findIndex(x => x.c === c);
                                 return idx >= 0 && Math.abs(cInfo.formatted[idx] - bInfo.formatted[idx]) > 0.25;
                             }));
@@ -38819,7 +39158,7 @@
                                 const px = cInfo.domW[c] || Math.max(lim.colWidthMin, curBaseW + (Number(col.offset) || 0));
                                 return `<button type="button" class="cew-share-chip ${pickedColSet.has(c) ? 'is-picked' : ''}" data-cew-share-item="col" data-cew-share-idx="${c}" data-cew-share-pct="${cInfo.formatted[idx]}" data-cew-share-px="${px}">Col ${c + 1} ${_fmtPctNum(cInfo.formatted[idx])}% · ${px} px</button>`;
                             }).join('');
-                            const colPctAmberText = (!uColPct.mixed && bColPct !== null) ? `${bWord} ${_fmtPctNum(bColPct)}%` : 'changed';
+                            const colPctAmberText = isTop ? bText(topWas('col')) : (!uColPct.mixed && bColPct !== null) ? `${bWord} ${_fmtPctNum(bColPct)}%` : 'changed';
                             html += `
                                 <div class="cew-card-sec">
                                     <div class="flex items-center justify-between gap-1">
@@ -38835,7 +39174,7 @@
                                     <div class="flex items-center justify-center gap-1">
                                         <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="-5">-5%</button>
                                         <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="-1">-1%</button>
-                                        ${_dotBtn('colPct', colPctChanged, `Back to ${bWord} ${(!uColPct.mixed && bColPct !== null) ? _fmtPctNum(bColPct) + '%' : ''}`)}
+                                        ${_dotBtn('colPct', colPctChanged, isTop ? `Back to ${colPctAmberText}` : `Back to ${bWord} ${(!uColPct.mixed && bColPct !== null) ? _fmtPctNum(bColPct) + '%' : ''}`)}
                                         <input type="number" step="1" min="5" max="95" id="cew-inp-colPct" class="cew-num-input" value="${uColPct.mixed ? '' : _fmtPctNum(uColPct.value)}" placeholder="${uColPct.mixed ? '—' : ''}" aria-label="Column width percent">
                                         <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="1">+1%</button>
                                         <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="5">+5%</button>
@@ -38853,7 +39192,7 @@
                         const cgm = window.ColumnGridMerge;
                         const pickedSubKeys = new Set(subs.filter(x => x.c === firstPick.c).map(x => `${x.p}:${x.s}`));
                         const hInfo = (cgm && typeof cgm.getSideHeightInfo === 'function')
-                            ? cgm.getSideHeightInfo(firstCol, firstPick.p, firstPick.s, { pickedKeys: pickedSubKeys })
+                            ? _heightInfo(firstCol, firstPick.p, firstPick.s, { pickedKeys: pickedSubKeys })
                             : null;
 
                         if (hInfo && hInfo.slices && hInfo.slices.length) {
@@ -38862,11 +39201,11 @@
                             const uLinePct = _uniformOrMixed(subs.map(({ c, p, s }) => {
                                 const cl = curRow && curRow.columns[c];
                                 const cKeys = new Set(subs.filter(x => x.c === c).map(x => `${x.p}:${x.s}`));
-                                const hi = cl ? cgm.getSideHeightInfo(cl, p, s, { pickedKeys: cKeys }) : null;
+                                const hi = cl ? _heightInfo(cl, p, s, { pickedKeys: cKeys }) : null;
                                 return (hi && hi.pickedIdx >= 0) ? _formatPctsSum100(hi.rawPcts)[hi.pickedIdx] : 100;
                             }));
                             let bLinePct = null;
-                            if (baseRow && baseRow.columns[firstPick.c]) {
+                            if (!isTop && baseRow && baseRow.columns[firstPick.c]) {
                                 const bCol = baseRow.columns[firstPick.c];
                                 const bHit = _findBaselineSub(baseSt, firstPick.c, firstPick.p, firstPick.s, firstSub);
                                 const bp = (bHit && bHit.sub && Number.isFinite(bHit.p)) ? bHit.p : Math.min((bCol.pills || []).length - 1, firstPick.p);
@@ -38877,7 +39216,7 @@
                                     bLinePct = _formatPctsSum100(bHi.rawPcts)[bHi.pickedIdx];
                                 }
                             }
-                            const linePctChanged = subs.some(({ c, p, s, sub }) => {
+                            const linePctChanged = isTop ? !!topWas('line') : subs.some(({ c, p, s, sub }) => {
                                 const cl = curRow && curRow.columns[c];
                                 const bc = baseRow && baseRow.columns[c];
                                 if (!cl || !bc) return false;
@@ -38899,12 +39238,12 @@
                             const lineStripHtml = hInfo.slices.map((sl, idx) => {
                                 const rep = sl.rep || { p: firstPick.p, s: firstPick.s };
                                 const lbl = sl.label || `Stack ${idx + 1}`;
-                                const pxVal = Math.round((colSz.h * (sl.y1 - sl.y0)) / 100);
+                                const pxVal = Math.round(((colSz.h + (isTop ? curRow.stackGap(firstPick.c) : 0)) * (sl.y1 - sl.y0)) / 100 - (isTop ? curRow.stackGap(firstPick.c) : 0));
                                 const pxStr = pxVal ? ` · ${pxVal} px` : '';
                                 const isPickedChip = sl.members.some(m => pickedSubKeys.has(`${m.p}:${m.s}`));
                                 return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${rep.p}" data-cew-share-p="${rep.p}" data-cew-share-s="${rep.s}" data-cew-share-pct="${sidePcts[idx]}" data-cew-share-px="${pxVal}">${_esc(String(lbl).slice(0, 24))} ${_fmtPctNum(sidePcts[idx])}%${pxStr}</button>`;
                             }).join('');
-                            const linePctAmberText = (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
+                            const linePctAmberText = isTop ? bText(topWas('line')) : (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
                             const sideHeading = hInfo.heading || (hInfo.multiSide ? 'Stack height (% of this side)' : 'Stack height (% of row)');
 
                             html += `
@@ -38922,7 +39261,7 @@
                                     <div class="flex items-center justify-center gap-1">
                                         <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-5">-5%</button>
                                         <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-1">-1%</button>
-                                        ${_dotBtn('linePct', linePctChanged, `Back to ${bWord} ${(!uLinePct.mixed && bLinePct !== null) ? _fmtPctNum(bLinePct) + '%' : ''}`)}
+                                        ${_dotBtn('linePct', linePctChanged, isTop ? `Back to ${linePctAmberText}` : `Back to ${bWord} ${(!uLinePct.mixed && bLinePct !== null) ? _fmtPctNum(bLinePct) + '%' : ''}`)}
                                         <input type="number" step="1" min="5" max="95" id="cew-inp-linePct" class="cew-num-input" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" placeholder="${uLinePct.mixed ? '—' : ''}" aria-label="Stack height percent">
                                         <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="1">+1%</button>
                                         <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="5">+5%</button>
@@ -38945,7 +39284,7 @@
                         const cgm = window.ColumnGridMerge;
                         const pickedKeySet = new Set(subs.filter(x => x.c === firstPick.c).map(x => `${x.p}:${x.s}`));
                         const wInfo = (cgm && typeof cgm.getWidthCouplingInfo === 'function')
-                            ? cgm.getWidthCouplingInfo(firstCol, firstPick.p, firstPick.s, { pickedKeys: pickedKeySet })
+                            ? _widthInfo(firstCol, firstPick.p, firstPick.s, { pickedKeys: pickedKeySet })
                             : null;
                         const colSz = _measureColPxSize(firstPick.c);
                         const slicePcts = wInfo ? _formatPctsSum100(wInfo.slices.map(sl => sl.pct)) : [100];
@@ -38953,7 +39292,7 @@
                             const cl = curRow && curRow.columns[c];
                             const cKeys = new Set(subs.filter(x => x.c === c).map(x => `${x.p}:${x.s}`));
                             const wi = (cl && cgm && typeof cgm.getWidthCouplingInfo === 'function')
-                                ? cgm.getWidthCouplingInfo(cl, p, s, { pickedKeys: cKeys })
+                                ? _widthInfo(cl, p, s, { pickedKeys: cKeys })
                                 : null;
                             if (wi && wi.slices && wi.slices[wi.pickedSliceIdx]) {
                                 return _formatPctsSum100(wi.slices.map(sl => sl.pct))[wi.pickedSliceIdx];
@@ -38962,7 +39301,7 @@
                             return pl ? _formatPctsSum100(_weightsToRawPcts(pl.subdivisions.map(x => x.flexWeight)))[s] : 100;
                         }));
                         let bBoxPct = null;
-                        if (baseRow && baseRow.columns[firstPick.c] && cgm && typeof cgm.getWidthCouplingInfo === 'function') {
+                        if (!isTop && baseRow && baseRow.columns[firstPick.c] && cgm && typeof cgm.getWidthCouplingInfo === 'function') {
                             const bCol = baseRow.columns[firstPick.c];
                             const bh = _findBaselineSub(baseSt, firstPick.c, firstPick.p, firstPick.s, firstSub);
                             const bp = (bh && bh.sub && Number.isFinite(bh.p)) ? bh.p : Math.min((bCol.pills || []).length - 1, firstPick.p);
@@ -38973,7 +39312,7 @@
                                 bBoxPct = _formatPctsSum100(bWi.slices.map(sl => sl.pct))[bWi.pickedSliceIdx];
                             }
                         }
-                        const boxPctChanged = subs.some(({ c, p, s, sub }) => {
+                        const boxPctChanged = isTop ? !!topWas('box') : subs.some(({ c, p, s, sub }) => {
                             const cl = curRow && curRow.columns[c];
                             const bc = baseRow && baseRow.columns[c];
                             if (!cl || !bc || !cgm || typeof cgm.getWidthCouplingInfo !== 'function') return false;
@@ -38995,7 +39334,7 @@
                             ? 'This is the only box wide'
                             : (pickedSliceCount >= wInfo.slices.length ? 'All boxes across are picked — unpick one to share width' : '');
                         const boxChips = wInfo ? wInfo.slices.map((sl, idx) => {
-                            const pxSum = Math.round((colSz.w * (sl.x1 - sl.x0)) / 100);
+                            const pxSum = Math.round(((colSz.w + (isTop ? curRow.gapX : 0)) * (sl.x1 - sl.x0)) / 100 - (isTop ? curRow.gapX : 0));
                             const pxStr = pxSum ? ` · ${pxSum} px` : '';
                             const rep = sl.rep || { p: firstPick.p, s: firstPick.s };
                             const isPickedChip = sl.members.some(m => pickedKeySet.has(`${m.p}:${m.s}`));
@@ -39003,7 +39342,7 @@
                             return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${rep.s}" data-cew-share-p="${rep.p}" data-cew-share-pct="${slicePcts[idx]}" data-cew-share-px="${pxSum}">${_esc(String(lbl).slice(0, 18))} ${_fmtPctNum(slicePcts[idx])}%${pxStr}</button>`;
                         }) : [];
                         const boxStripHtml = boxChips.join('');
-                        const boxPctAmberText = (!uBoxPct.mixed && bBoxPct !== null) ? `${bWord} ${_fmtPctNum(bBoxPct)}%` : 'changed';
+                        const boxPctAmberText = isTop ? (topWas('box') === 'changed' ? 'changed' : bText(topWas('box'))) : (!uBoxPct.mixed && bBoxPct !== null) ? `${bWord} ${_fmtPctNum(bBoxPct)}%` : 'changed';
                         const widthHeading = (wInfo && wInfo.heading) ? wInfo.heading : 'Box width (% of stack)';
 
                         html += `
@@ -39021,7 +39360,7 @@
                                 <div class="flex items-center justify-center gap-1">
                                     <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-5">-5%</button>
                                     <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-1">-1%</button>
-                                    ${_dotBtn('boxPct', boxPctChanged, `Back to ${bWord} ${(!uBoxPct.mixed && bBoxPct !== null) ? _fmtPctNum(bBoxPct) + '%' : ''}`)}
+                                    ${_dotBtn('boxPct', boxPctChanged, isTop ? `Back to ${bWord}` : `Back to ${bWord} ${(!uBoxPct.mixed && bBoxPct !== null) ? _fmtPctNum(bBoxPct) + '%' : ''}`)}
                                     <input type="number" step="1" min="5" max="95" id="cew-inp-boxPct" class="cew-num-input" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" placeholder="${uBoxPct.mixed ? '—' : ''}" aria-label="${_esc(widthHeading)}">
                                     <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="1">+1%</button>
                                     <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="5">+5%</button>
@@ -39038,7 +39377,8 @@
                         `;
                     }
 
-                    html += `
+                    if (isTop) html += _topThingSizes(baseSt, bWord, _amberBadge, _dotBtn);
+                    if (ctrls.showGaps !== false) html += `
                         <div class="cew-card-sec">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="cew-sec-lbl">Gap between columns (px)</span>
@@ -39073,7 +39413,7 @@
                     const curStripH = curRow ? curRow.stripH : 0;
                     const bStripH = baseRow ? Number(baseRow.rawStripH) : null;
                     const stripHChanged = bStripH !== null && Number.isFinite(bStripH) && curStripH !== bStripH;
-                    html += `
+                    if (ctrls.showStripH !== false) html += `
                         <div class="cew-card-sec">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="cew-sec-lbl">Thin strip height (px)</span>
@@ -39088,7 +39428,7 @@
                         </div>
                     `;
 
-                    if (cols.length) {
+                    if (cols.length && ctrls.showColTheme !== false) {
                         const uTheme = _uniformOrMixed(cols.map(({ col }) => col.theme || 'dark'));
                         const bCol0 = baseRow && baseRow.columns[firstPick.c];
                         const bTheme = bCol0 ? (bCol0.theme || 'dark') : null;
@@ -39911,6 +40251,10 @@
                     }
                 }
 
+                const pickHere = (c, p, s) => {
+                    if (isTop) window.handleTopCellEditPick(`${firstPick.row}:${c}:${p}:${s}`);
+                    else window.handleCardEditPick(c, p, s, cewState.lastRow, false);
+                };
                 body.querySelectorAll('[data-cew-share-item]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const kind = btn.getAttribute('data-cew-share-item');
@@ -39918,20 +40262,20 @@
                         if (kind === 'box') {
                             const pAttr = btn.getAttribute('data-cew-share-p');
                             const targetP = (pAttr !== null && Number.isFinite(Number(pAttr))) ? Number(pAttr) : firstPick.p;
-                            window.handleCardEditPick(firstPick.c, targetP, idx, cewState.lastRow, false);
+                            pickHere(firstPick.c, targetP, idx, cewState.lastRow, false);
                         } else if (kind === 'line') {
                             const pAttr = btn.getAttribute('data-cew-share-p');
                             const sAttr = btn.getAttribute('data-cew-share-s');
                             if (pAttr !== null && sAttr !== null && Number.isFinite(Number(pAttr)) && Number.isFinite(Number(sAttr))) {
-                                window.handleCardEditPick(firstPick.c, Number(pAttr), Number(sAttr), cewState.lastRow, false);
+                                pickHere(firstPick.c, Number(pAttr), Number(sAttr), cewState.lastRow, false);
                             } else {
                                 if (cewState.scope === 'box' && firstSub && (Number(firstSub.rowSpan) || 1) > 1) {
                                     cewState.scope = 'line';
                                 }
-                                window.handleCardEditPick(firstPick.c, idx, 0, cewState.lastRow, false);
+                                pickHere(firstPick.c, idx, 0, cewState.lastRow, false);
                             }
                         } else if (kind === 'col') {
-                            window.handleCardEditPick(idx, 0, 0, cewState.lastRow, false);
+                            pickHere(idx, 0, 0, cewState.lastRow, false);
                         }
                     });
                 });
@@ -39939,8 +40283,18 @@
                     btn.addEventListener('click', () => _applyEvenShares(btn.getAttribute('data-cew-even')));
                 });
                 body.querySelectorAll('[data-cew-reset]').forEach(btn => {
-                    btn.addEventListener('click', () => _resetSettingToBaseline(btn.getAttribute('data-cew-reset')));
+                    const key = btn.getAttribute('data-cew-reset');
+                    btn.addEventListener('click', () => key.startsWith('top_') ? _resetTopSettingToBaseline(key) : _resetSettingToBaseline(key));
                 });
+                if (isTop) {
+                    body.querySelectorAll('[data-cew-top-act]').forEach(btn => {
+                        _bindRepeatableButton(btn, () => _applyTopAct(btn.getAttribute('data-cew-top-act'), parseFloat(btn.getAttribute('data-cew-delta')), false));
+                    });
+                    ['size', 'w', 'h', 'iconPx', 'gap'].forEach(act => {
+                        const inp = body.querySelector('#cew-top-inp-' + act);
+                        if (inp) inp.addEventListener('change', () => { _pushUndoSnapshot(); _applyTopAct(act, inp.value, true); });
+                    });
+                }
                 body.querySelectorAll('[data-cew-col-theme]').forEach(btn => {
                     btn.addEventListener('click', () => _applyColTheme(btn.getAttribute('data-cew-col-theme')));
                 });
@@ -40295,6 +40649,52 @@
                 requestAnimationFrame(() => _updateScrollCues(win));
             };
 
+            // What stands in the picked boxes of the header: its own width, height and icon / text size (the box has its sizes above)
+            function _topThingSizes(baseSt, bWord, amber, dot) {
+                const dev = _devKind();
+                const ids = _topTargetIds();
+                const isFilterRow = (_areaRow() || {}).kind === 'filters';
+                const row = (key, act, label, u, was, changed, steps, note) => `
+                    <div class="cew-card-sec">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="cew-sec-lbl">${_esc(label)}</span>
+                            ${changed ? amber(key, was === null ? 'changed' : `${bWord} ${was}`) : `<span class="text-[10px] text-slate-400">${_esc(note || (u.mixed ? 'Mixed' : u.value + ' px'))}</span>`}
+                        </div>
+                        <div class="flex items-center justify-center gap-1">
+                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="-${steps[1]}">-${steps[1]}</button>
+                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="-${steps[0]}">-${steps[0]}</button>
+                            ${dot(key, changed, `Back to ${bWord} ${was === null ? '' : was}`)}
+                            <input type="number" step="1" id="cew-top-inp-${act}" class="cew-num-input" value="${u.mixed ? '' : u.value}" placeholder="${u.mixed ? '\u2014' : ''}" aria-label="${_esc(label)}">
+                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="${steps[0]}">+${steps[0]}</button>
+                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="${steps[1]}">+${steps[1]}</button>
+                        </div>
+                    </div>`;
+                let out = '';
+                if (ids.length) {
+                    const cur = ids.map(id => _getTopItemMetrics(id, dev, appState));
+                    const old = ids.map(id => _getTopItemMetrics(id, dev, baseSt || appState));
+                    const u = (k) => _uniformOrMixed(cur.map(m => m[k]));
+                    const ch = (k) => cur.some((m, i) => m[k] !== old[i][k]);
+                    const was = (k) => ids.length === 1 ? old[0][k] : null;
+                    const uW = u('w'), uH = u('h');
+                    const m0 = _getTopMeta(ids[0]);
+                    const who = ids.length === 1 && m0 ? m0.label : `${ids.length} things`;
+                    const square = (!uW.mixed && !uH.mixed && uW.value === uH.value) ? { mixed: false, value: uW.value } : { mixed: true, value: null };
+                    out += `<div class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">What stands in it: ${_esc(who)}</div>`;
+                    out += row('top_size', 'size', 'Size (width & height, px)', square, ids.length === 1 ? `${old[0].w}\u00d7${old[0].h}` : null, ch('w') || ch('h'), [1, 4], dev === 'phone' ? 'Min 32 px on phone' : '');
+                    out += row('top_w', 'w', ids.length === 1 && m0 && m0.isFilter ? 'Fixed width (px)' : 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? 'Auto' : '');
+                    out += row('top_h', 'h', 'Height (px)', uH, was('h'), ch('h'), [1, 4]);
+                    const txt = ids.map((id, i) => i).filter(i => ids[i] !== 'logo');
+                    if (txt.length) out += row('top_iconPx', 'iconPx', 'Icon / text size (px)', _uniformOrMixed(txt.map(i => cur[i].iconPx)), txt.length === 1 ? old[txt[0]].iconPx : null, txt.some(i => cur[i].iconPx !== old[i].iconPx), [1, 2]);
+                }
+                if (isFilterRow) {
+                    const gapOf = (st) => { const c = _getTopDevObj(st, dev); return c && Number.isFinite(Number(c.gap)) ? Number(c.gap) : 6; };
+                    const g = gapOf(appState), b = gapOf(baseSt || appState);
+                    out += row('top_gap', 'gap', 'Space between (px)', { mixed: false, value: g }, b, g !== b, [1, 4]);
+                }
+                return out;
+            }
+
             window.setCardEditMode = function (on) {
                 const want = !!on && _canUseEditMode();
                 window.CARD_EDIT_MODE = want;
@@ -40439,6 +40839,10 @@
                     if (ev.target && (ev.target.closest('#master-header-inner') || ev.target.closest('#compact-filter-bar'))) {
                         ev.preventDefault();
                         ev.stopPropagation();
+                        // Free space: the stack or column that lies there, else the row
+                        const st = ev.target.closest('.top-grid-stack'), sec = ev.target.closest('.top-grid-section'), row = ev.target.closest('.top-grid-row');
+                        const at = st ? st.querySelector('.top-grid-cell') : (sec ? sec.querySelector('.top-grid-cell') : (row ? row.querySelector('.top-grid-cell') : null));
+                        if (at) window.handleTopCellEditPick(at.getAttribute('data-top-cell'), ev, st ? 'line' : (sec ? 'column' : 'card'));
                     }
                 };
                 ['page1-header', 'compact-filter-bar'].forEach(elId => {
@@ -41261,6 +41665,586 @@
             return { register, get, names };
         })();
 
+        // =========================================================================
+        // Prompts no. 106 (K94 parts B and C): the header as an area of the pencil window.
+        // Same 13 answers as 'card' in 20l. A row of the header is a card row here: its sections are the columns, their
+        // pills the stacks, the subdivisions the boxes; a box says with 'item' what stands in it.
+        // Sizes: nothing set = as high and as wide as needed. The first time somebody sets one, takeOver() writes down
+        // what is on the screen, so nothing jumps.
+        // =========================================================================
+        (function () {
+            const st = () => window._cardEditState;
+            const T = () => window.TopGrid;
+            const M = () => window.ColumnGridMerge;
+            const say = (key, fallback) => (typeof window.getAppWording === 'function') ? window.getAppWording(key, fallback) : fallback;
+            const num = (v) => (v !== undefined && v !== null && v !== '' && Number.isFinite(Number(v))) ? Number(v) : null;
+            const px2 = (v) => Math.round(v * 100) / 100;
+            const devNow = () => (typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop');
+            const rowEl = (r) => document.querySelector(`.top-grid-row[data-top-row="${r}"]`);
+            const secEl = (r, c) => document.querySelector(`.top-grid-section[data-top-section="${r}:${c}"]`);
+            const stackEl = (r, c, p) => document.querySelector(`.top-grid-stack[data-top-stack="${r}:${c}:${p}"]`);
+            const cellEl = (r, c, p, s) => document.querySelector(`.top-grid-cell[data-top-cell="${r}:${c}:${p}:${s}"]`);
+            const live = (sb) => !!(sb && !sb.mergedInto);
+            const shown = (sb) => (sb && sb.item && T().isItemPermitted(sb.item)) ? sb.item : '';
+            const minOf = (sb, dev) => window.TopFit.minSize(shown(sb), dev);
+            const hasJoin = (col) => M().hasMerges(col);
+            const eachBox = (col, fn) => (col.pills || []).forEach((pl, p) => (pl.subdivisions || []).forEach((sb, s) => { if (live(sb)) fn(sb, p, s); }));
+
+            const box = {
+                makeId: () => T().makeSub('').id,
+                empty: () => T().makeSub(''),
+                isFilled: (sb) => !!(sb && !sb.mergedInto && sb.item),
+                nameOf(sb, fallback) {
+                    const meta = sb && shown(sb) ? T().getMeta(sb.item) : null;
+                    return meta ? meta.label : (typeof fallback === 'string' && fallback ? fallback : 'Empty');
+                },
+                mustStay: (sb) => (sb && !sb.mergedInto && T().isLocked(sb.item)) ? say('edit_keep_locked', 'Pencil, Cart and Name always stay on the screen') : '',
+                isProtected: (sb) => !!(sb && !sb.mergedInto && T().isLocked(sb.item)),
+                hasProtected: (col) => { let hit = false; eachBox(col, sb => { if (T().isLocked(sb.item)) hit = true; }); return hit; },
+                isEmptyCol: (col) => { let any = false; eachBox(col, sb => { if (sb.item) any = true; }); return !any; },
+                isTaxOnlyCol: () => false,
+                makeColumn: (fresh) => T().makeSection([{ heightWeight: 1, subdivisions: [fresh || box.empty()] }], { align: 'center', flexWeight: 1 }),
+                countActive(pred) {
+                    let n = 0;
+                    T().iterCells(T().read(devNow(), appState), c => { if (!pred || pred(c.sub)) n++; });
+                    return n;
+                }
+            };
+
+            function rowOf(cfg, r, dev, isLive) {
+                const row = cfg.rows[r];
+                const gap = num(cfg.gap) === null ? 6 : Number(cfg.gap);
+                const o = {
+                    key: 'top:' + r, r, row, cfg, dev, isLive, kind: row.kind,
+                    get columns() { return row.sections; },
+                    get colCount() { return row.sections.length; },
+                    get rawColCount() { return row.sections.length; },
+                    get totalCols() { return row.sections.length; },
+                    setColCount(n) { if (row.sections.length > n) row.sections.length = n; },
+                    get height() { const el = isLive && rowEl(r); return num(row.h) || (el ? Math.round(el.getBoundingClientRect().height) : 0); },
+                    get rawHeight() { return o.height; },
+                    setHeight(v) { area.takeOver(o, 'h', null, 'row'); row.h = v; },
+                    width: 0, rawWidth: 0,
+                    get gapX() { return num(row.gapX) === null ? gap : Number(row.gapX); },
+                    get rawGapX() { return o.gapX; },
+                    setGapX(v) { row.gapX = v; },
+                    get gapY() { return num(row.gapY) === null ? gap : Number(row.gapY); },
+                    get rawGapY() { return o.gapY; },
+                    setGapY(v) { row.gapY = v; },
+                    stripH: 0, rawStripH: 0, setStripH() { },
+                    visibleCols() { return row.sections.map((col, c) => ({ c, col })); },
+                    retagColumns() { },
+                    // px between the stacks of a column, as the drawing has it (20h _topRowLook)
+                    stackGap(c) { return Math.max(0, ((row.phoneStarter && dev === 'phone' && c === 0) ? 4 : gap) + o.gapY - gap); }
+                };
+                return o;
+            }
+
+            // What stands on the screen, in px. For joined boxes the lines between the parts.
+            function measureCol(o, c) {
+                const el = secEl(o.r, c);
+                if (!el) return null;
+                const R = el.getBoundingClientRect();
+                const col = o.columns[c];
+                const out = { w: R.width, h: R.height, gx: o.gapX, gy: o.stackGap(c), joined: hasJoin(col) };
+                if (out.joined) {
+                    const cs = getComputedStyle(el);
+                    const pos = (tracks, gap) => { const t = tracks.split(' ').map(parseFloat); const list = [0]; t.forEach((v, i) => list.push(list[i] + v + gap)); return list.map(v => v / (list[list.length - 1] || 1) * 100); };
+                    out.x = pos(cs.gridTemplateColumns, col.set ? 0 : out.gx);
+                    out.y = pos(cs.gridTemplateRows, col.set && num(o.row.h) ? 0 : (col.set ? 0 : out.gy));
+                    out.cuts = M().compute(col, {}).cuts;
+                    return out;
+                }
+                out.stacks = col.pills.map((pl, p) => {
+                    const sEl = stackEl(o.r, c, p);
+                    const sr = sEl ? sEl.getBoundingClientRect() : { width: out.w, height: 0, left: R.left, right: R.right, top: R.top };
+                    const boxes = [];
+                    pl.subdivisions.forEach((sb, s) => {
+                        const q = live(sb) && cellEl(o.r, c, p, s);
+                        if (q) { const b = q.getBoundingClientRect(); boxes.push({ s, w: b.width, h: b.height, left: b.left, right: b.right, top: b.top, mid: b.top + b.height / 2 }); }
+                    });
+                    const lines = [];
+                    boxes.forEach(b => {
+                        const L = lines.find(x => Math.abs(x.mid - b.mid) < Math.max(4, Math.min(x.h, b.h) / 2));
+                        if (L) { L.list.push(b); L.h = Math.max(L.h, b.h); } else lines.push({ mid: b.mid, h: b.h, list: [b] });
+                    });
+                    return { w: sr.width, h: sr.height, left: sr.left, right: sr.right, bottom: sr.bottom, boxes, lines };
+                });
+                // Room under the last stack (phone starter) belongs to it; what stands in it stays at its upper side
+                const last = out.stacks[out.stacks.length - 1];
+                if (last && last.bottom && R.bottom - last.bottom > 1) { last.h += R.bottom - last.bottom; last.atTop = true; }
+                return out;
+            }
+
+            // Shares of a joined column as they really stand on the screen
+            function joinedShares(col, m) {
+                const map = (cuts, at, v) => {
+                    for (let i = 0; i < cuts.length - 1; i++) {
+                        if (v <= cuts[i + 1] + 0.01) { const span = cuts[i + 1] - cuts[i]; return at[i] + (span > 0 ? (v - cuts[i]) / span : 0) * (at[i + 1] - at[i]); }
+                    }
+                    return 100;
+                };
+                const info = M().toRects(col);
+                return col.pills.map((pl, p) => ({
+                    h: Math.max(0.01, (m.y[p + 1] || 100) - m.y[p]),
+                    boxes: pl.subdivisions.map((_, s) => Math.max(0.01, map(m.cuts, m.x, info.perRowX[p][s + 1]) - map(m.cuts, m.x, info.perRowX[p][s])))
+                }));
+            }
+            // Width shares of the boxes of one line. Room beside packed boxes goes to the outer ones; what stands in them stays where it is.
+            function lineShares(S, list, gx, align) {
+                const first = list[0], last = list[list.length - 1];
+                const spots = {};
+                const extraL = first.left - S.left, extraR = S.right - last.right;
+                if (list.length > 1 && extraL > 1 && align !== 'right') spots[first.s] = 'middle-right';
+                if (list.length > 1 && extraR > 1 && align !== 'left') spots[last.s] = 'middle-left';
+                const shares = list.map((b, i) => {
+                    const x0 = i === 0 ? S.left : b.left, x1 = i === list.length - 1 ? S.right : list[i + 1].left - gx;
+                    return px2(Math.max(1, x1 - x0) + gx);
+                });
+                return { shares, spots };
+            }
+
+            function setBoxes(o, c, p, m) {
+                const col = o.columns[c], pl = col.pills[p], S = m.stacks[p];
+                if (pl.set || !S || !S.boxes.length) return 0;
+                const apply = (pill, list) => {
+                    const L = lineShares(S, list, m.gx, col.align || 'left');
+                    let k = 0;
+                    pill.subdivisions.forEach(sb => { if (live(sb) && k < list.length) { sb.flexWeight = L.shares[k]; if (L.spots[list[k].s] && (!sb.place || /^top-/.test(sb.place))) sb.place = sb.place ? L.spots[list[k].s].replace('middle', 'top') : L.spots[list[k].s]; k++; } });
+                    pill.set = true;
+                    delete pill.wrapRow;
+                };
+                if (S.lines.length < 2) { apply(pl, S.boxes); return 0; }
+                // Boxes that had slipped into a next line get a stack of their own
+                const all = S.h + m.gy, unit = (Number(pl.heightWeight) || 1) / all;
+                const above = S.lines.slice(0, -1).reduce((a, L) => a + L.h + m.gy, 0);
+                const pills = S.lines.map((L, i) => ({ heightWeight: Math.max(0.0001, Math.round((i < S.lines.length - 1 ? L.h + m.gy : Math.max(14, all - above)) * unit * 10000) / 10000), subdivisions: L.list.map(b => pl.subdivisions[b.s]) }));
+                pills.forEach((q, i) => apply(q, S.lines[i].list));
+                col.pills.splice(p, 1, ...pills);
+                return pills.length - 1;
+            }
+
+            const area = {
+                id: 'top',
+
+                // 1. name
+                name(where, opts) {
+                    const o = opts || {};
+                    const picks = (Array.isArray(o.picks) && o.picks.length) ? o.picks : (where ? [where] : []);
+                    const cfg = T().read(devNow(), appState);
+                    const p0 = picks[0] || { c: 0, p: 0, s: 0, row: 0 };
+                    const row = cfg.rows[p0.row] || cfg.rows[0];
+                    const hdrRows = cfg.rows.filter(r => r.kind !== 'filters');
+                    const place = row.kind === 'filters' ? say('edit_area_filters', 'Filter row')
+                        : say('edit_area_header', 'Header') + (hdrRows.length > 1 ? ` ${hdrRows.indexOf(row) + 1}` : '');
+                    let what;
+                    if (o.scope === 'card') what = say('edit_whole_row', 'Whole row');
+                    else if (o.scope === 'column') what = picks.length > 1 ? `${picks.length} columns` : `Column ${p0.c + 1}`;
+                    else if (o.scope === 'line') {
+                        const col = row.sections[p0.c];
+                        const hi = col && area.heightInfo(col, p0.p, p0.s, {});
+                        what = picks.length > 1 ? `${picks.length} stacks` : `Column ${p0.c + 1} \u00b7 Stack ${(hi && hi.pickedIdx >= 0 ? hi.pickedIdx : p0.p) + 1}`;
+                    } else if (picks.length > 1) what = `${picks.length} boxes`;
+                    else {
+                        const col = row.sections[p0.c];
+                        const sb = col && col.pills[p0.p] && col.pills[p0.p].subdivisions[p0.s];
+                        what = box.nameOf(sb, 'Empty');
+                    }
+                    return `${place} \u00b7 ${what}`;
+                },
+
+                // 2. rows, 3. open
+                rows(state, dev) {
+                    const s = state || appState;
+                    const d = dev || devNow();
+                    const cfg = T().read(d, s);
+                    return cfg && Array.isArray(cfg.rows) ? cfg.rows.map((_, r) => rowOf(cfg, r, d, s === appState)) : [];
+                },
+                open(dev) {
+                    const d = dev || devNow();
+                    const cfg = T().ensureEditableConfig(d, appState);
+                    return cfg.rows.map((_, r) => rowOf(cfg, r, d, true));
+                },
+                hasOwn: (dev) => !!(appState.topGridLayout && appState.topGridLayout[dev || devNow()]),
+                dropOwn(dev) { if (appState.topGridLayout) delete appState.topGridLayout[dev || devNow()]; },
+                // The row a pick means; in a saved layout the row with the same id, else the same place
+                rowIndex(rows, curRow) {
+                    const want = (st().picked && st().picked[0]) ? Number(st().picked[0].row) || 0 : 0;
+                    if (!curRow) return Math.max(0, Math.min(rows.length - 1, want));
+                    const same = rows.findIndex(x => x.row.id === curRow.row.id);
+                    return same >= 0 ? same : rows.findIndex((x, i) => i === curRow.r && x.kind === curRow.kind);
+                },
+
+                // 4. find
+                find(ev, opts) {
+                    if (opts && opts.kind === 'isInsideBox') return !!(ev && ev.target && ev.target.closest('.top-grid-cell'));
+                    return null;
+                },
+
+                // 5. show
+                show(picks, scope, opts) {
+                    const o = opts || {};
+                    document.querySelectorAll('#page1-header .is-picked, #compact-filter-bar .is-picked, #page1-header .cew-top-picked, .is-move-source, .is-move-target').forEach(el => {
+                        el.classList.remove('is-picked', 'cew-top-picked', 'is-move-source', 'is-move-target');
+                    });
+                    if (o.clearOnly) return;
+                    (picks || []).forEach(pk => {
+                        const els = scope === 'card' ? [rowEl(pk.row)] : (scope === 'column' ? [secEl(pk.row, pk.c)]
+                            : (scope === 'line' ? [stackEl(pk.row, pk.c, pk.p)] : [cellEl(pk.row, pk.c, pk.p, pk.s)]));
+                        // a stack of a column with joined boxes has no element of its own: its boxes are marked
+                        if (!els[0] && scope === 'line') area.stackBoxes(pk).forEach(k => els.push(cellEl(pk.row, pk.c, k.p, k.s)));
+                        els.filter(Boolean).forEach(el => el.classList.add('is-picked'));
+                    });
+                    (o.targetSubs || []).forEach(({ sub }) => {
+                        const meta = shown(sub) ? T().getMeta(sub.item) : null;
+                        const el = meta && meta.elId ? document.getElementById(meta.elId) : null;
+                        if (el && scope === 'box') el.classList.add('cew-top-picked');
+                    });
+                },
+                stackBoxes(pk) {
+                    const row = area.rows(appState)[pk.row];
+                    const col = row && row.columns[pk.c];
+                    const hi = col && area.heightInfo(col, pk.p, pk.s, {});
+                    return hi && hi.pickedIdx >= 0 ? hi.slices[hi.pickedIdx].members : [];
+                },
+
+                // 6. measure
+                measure(where, opts) {
+                    const o = opts || {};
+                    const w = where || {};
+                    const r = (st().picked && st().picked[0]) ? st().picked[0].row : 0;
+                    const row = area.rows(appState)[r];
+                    if (!row) return o.kind === 'colPx' ? { w: 320, h: 60 } : (o.kind === 'boxWidths' ? [] : null);
+                    if (o.kind === 'colPx') {
+                        const el = secEl(r, Number(w.c) || 0);
+                        const q = el ? el.getBoundingClientRect() : null;
+                        return q && q.width > 0 ? { w: q.width, h: q.height } : { w: 320, h: 60 };
+                    }
+                    if (o.kind === 'boxWidths') {
+                        const col = row.columns[Number(w.c) || 0], pl = col && col.pills[Number(w.p) || 0];
+                        if (!pl) return [];
+                        const m = measureCol(row, Number(w.c) || 0);
+                        if (m && m.joined) return joinedShares(col, m)[Number(w.p) || 0].boxes.map(x => Math.round(x * (m.w + m.gx) / 100 - m.gx));
+                        return pl.subdivisions.map((sb, s) => { const el = cellEl(r, Number(w.c) || 0, Number(w.p) || 0, s); return el ? Math.round(el.getBoundingClientRect().width) : 0; });
+                    }
+                    if (o.kind === 'colWidths') {
+                        const out = {};
+                        row.columns.forEach((_, c) => { const el = secEl(r, c); if (el) out[c] = Math.round(el.getBoundingClientRect().width); });
+                        return out;
+                    }
+                    if (o.kind === 'rowAvailWidth') {
+                        const el = rowEl(r);
+                        const list = el ? Array.from(el.children) : [];
+                        return list.reduce((a, x) => a + x.getBoundingClientRect().width, 0);
+                    }
+                    if (o.kind === 'isHorizScroll') return false;
+                    if (o.kind === 'activeRowEl') return null;
+                    return null;
+                },
+
+                // 7. box, 8. accepts
+                box,
+                accepts(boxObj, where, ctx) {
+                    const c = ctx || {};
+                    if (c.fromArea && c.fromArea !== 'top') return 'Cards and header boxes stay in their own area';
+                    return '';
+                },
+
+                // 9. limits
+                limits(dev, row) {
+                    const lim = T().getLimits(dev);
+                    let low = 0;
+                    if (row && row.row) row.columns.forEach((col, c) => { low = Math.max(low, area.minColH(row, c)); });
+                    return {
+                        minRows: 1, maxRows: lim.rows, minCols: 1, maxCols: lim.sections, maxStacks: lim.stacks, maxSplits: lim.splits,
+                        minBoxW: 24, minBoxH: 14, rowHeightMin: Math.max(14, Math.ceil(low)), rowHeightMax: 300,
+                        colWidthMin: 0, colWidthMax: 2000, colOffsetMin: 0, colOffsetMax: 0, colShareOffsetMax: 0,
+                        colGapMin: 0, colGapMax: row && row.row ? area.maxGap(row, 'x') : 24, rowGapMin: 0, rowGapMax: row && row.row ? area.maxGap(row, 'y') : 24, stripHMin: 0, stripHMax: 0, minSharePct: 1
+                    };
+                },
+                // Largest gap that still leaves every box its smallest size
+                maxGap(row, axis) {
+                    const el = rowEl(row.r);
+                    const room = axis === 'y' ? num(row.row.h) : (el ? el.clientWidth : null);
+                    if (room === null) return 24;
+                    const key = axis === 'y' ? 'gapY' : 'gapX';
+                    for (let v = 24; v > 0; v--) {
+                        const t = rowOf(row.cfg, row.r, row.dev, false);
+                        Object.defineProperty(t, key, { get: () => v });
+                        const need = t.columns.map((_, c) => axis === 'y' ? area.minColH(t, c) : area.minColW(t, c));
+                        if ((axis === 'y' ? Math.max(...need) : need.reduce((a, b) => a + b, 0) + (v + 2) * (need.length - 1)) <= room + 0.5) return v;
+                    }
+                    return 0;
+                },
+                // A row with a height of its own is never lower than its boxes need
+                keepRoom(dev) {
+                    const cfg = appState.topGridLayout && appState.topGridLayout[dev || devNow()];
+                    if (!cfg || !Array.isArray(cfg.rows)) return;
+                    cfg.rows.forEach((row, r) => {
+                        if (num(row.h) === null) return;
+                        const o = rowOf(cfg, r, dev || devNow(), false);
+                        const low = Math.max(...row.sections.map((_, c) => area.minColH(o, c, true)));
+                        if (row.h < low - 0.5) row.h = px2(low);
+                    });
+                },
+                minColH(o, c, drawn) {
+                    const col = o.columns[c], gy = o.stackGap(c);
+                    const minOf = (sb, dev) => { const m = window.TopFit.minSize(shown(sb), dev); return drawn && sb.item === 'userPill' ? { w: m.w, h: 20 } : m; };
+                    if (!hasJoin(col)) return col.pills.reduce((a, pl) => a + Math.max(14, ...pl.subdivisions.filter(live).map(sb => minOf(sb, o.dev).h)), 0) + gy * (col.pills.length - 1);
+                    let need = 0;
+                    M().toRects(col).rects.forEach(r => { need = Math.max(need, (minOf(r.sub, o.dev).h + gy) / ((r.y1 - r.y0) / 100) - gy); });
+                    return Math.min(need, 280);
+                },
+                minColW(o, c) {
+                    const col = o.columns[c], gx = o.gapX;
+                    let need = 0;
+                    if (hasJoin(col)) M().toRects(col).rects.forEach(r => { need = Math.max(need, (minOf(r.sub, o.dev).w + gx) / ((r.x1 - r.x0) / 100) - gx); });
+                    else col.pills.forEach(pl => {
+                        const list = pl.subdivisions.filter(live).map(sb => minOf(sb, o.dev).w);
+                        need = Math.max(need, pl.wrapRow && !pl.set ? Math.max(0, ...list) : list.reduce((a, b) => a + b, 0) + gx * (list.length - 1));
+                    });
+                    return need;
+                },
+
+                // 10. controls
+                controls(scope, boxes, ctx) {
+                    const row = area.rows(appState)[(st().picked[0] || {}).row || 0];
+                    const isFilter = !!(row && row.kind === 'filters');
+                    return {
+                        scopes: ['box', 'line', 'column', 'card'], halves: ['box', 'arrange'], hasBadgeTab: false, availableBadges: [],
+                        showRowHeight: !isFilter, showGaps: !isFilter,
+                        showColWidth: !isFilter && scope !== 'card', colWidthUnit: '%', showAttachCol: false,
+                        showStackHeight: !isFilter && (scope === 'box' || scope === 'line'), showBoxWidth: !isFilter && scope === 'box',
+                        showStripH: false, showColTheme: false, showRowAdd: true, showItemSize: true
+                    };
+                },
+
+                // 11. contents
+                contents: () => ({ pickerFields: [], allAllowedFields: [], availableBadges: [], defaultLabelFor: () => '', isLogoBox: () => false }),
+
+                // 12. redraw: only the header and the filter row, never a card
+                redraw(where, how, opts) {
+                    const o = opts || {};
+                    if (how === 'colCountBadges') return;
+                    const y = window.scrollY, x = window.scrollX;
+                    area.keepRoom();
+                    if (!o.isHolding && typeof saveAppState === 'function') saveAppState();
+                    window.applyTopBarLayout();
+                    area.stale = false;
+                    if (Math.abs(window.scrollY - y) > 1 || Math.abs(window.scrollX - x) > 1) window.scrollTo(x, y);
+                    if (!o.skipRenderWindow && !o.isHolding) {
+                        const win = document.getElementById('card-edit-window');
+                        const body = win ? win.querySelector('#cew-body') : null;
+                        window.refreshCardEditWindowUI({ preserveScrollTop: body ? body.scrollTop : st().scrollTop });
+                    }
+                },
+
+                // 13. settings
+                settings() {
+                    return {
+                        entries: window.LayoutSettings ? window.LayoutSettings.forArea('top') : [],
+                        findBaselineSub: () => ({ isNew: false, sub: null, col: null, c: -1, p: -1, s: -1 })
+                    };
+                },
+
+                // ---- sizes ----
+                stale: false,   // while a button is held: already changed, not drawn yet. Then the numbers count, not the screen.
+                // The row as the window shows it: what is only 'as needed' stands there with the numbers of the screen
+                view(o) {
+                    if (!o || !o.isLive || area.stale || !rowEl(o.r)) return o;
+                    const row = JSON.parse(JSON.stringify(o.row));
+                    row.sections.forEach((col, c) => {
+                        const m = measureCol(o, c);
+                        if (!m) return;
+                        col.flexWeight = m.w;
+                        if (m.joined) {
+                            const sh = joinedShares(col, m);
+                            col.pills.forEach((pl, p) => { pl.heightWeight = sh[p].h; pl.subdivisions.forEach((sb, s) => { sb.flexWeight = sh[p].boxes[s]; }); });
+                            return;
+                        }
+                        col.pills.forEach((pl, p) => {
+                            const S = m.stacks[p];
+                            pl.heightWeight = Math.max(1, S.h + m.gy);
+                            if (S.lines.length === 1) {
+                                const L = lineShares(S, S.boxes, m.gx, col.align || 'left');
+                                let k = 0;
+                                pl.subdivisions.forEach(sb => { if (live(sb)) sb.flexWeight = L.shares[k++] || 1; });
+                            } else S.boxes.forEach(b => { pl.subdivisions[b.s].flexWeight = b.w + m.gx; });
+                        });
+                    });
+                    const shownRow = rowOf(Object.assign({}, o.cfg, { rows: o.cfg.rows.map((x, i) => i === o.r ? row : x) }), o.r, o.dev, true);
+                    return shownRow;
+                },
+                // kind: 'h' heights, 'w' column widths, 'box' the boxes of picked stacks, 'all' everything in the picked columns
+                // Not everything written down was chosen: row.auto says which sizes only came along (w columns, h row height, s stack heights),
+                // so amber and the number of changes speak of what somebody has set
+                auto(row, key, on) {
+                    const a = Object.assign({}, row.auto);
+                    if (on) a[key] = 1; else delete a[key];
+                    if (Object.keys(a).length) row.auto = a; else delete row.auto;
+                },
+                takeOver(o, kind, picks, why) {
+                    if (!o) return;
+                    const fresh = num(o.row.h) === null;
+                    if (kind === 'h' && !fresh) area.auto(o.row, why === 'row' ? 'h' : 's', false);
+                    if (kind === 'w') area.auto(o.row, 'w', false);
+                    if (area.stale || !rowEl(o.r)) return;
+                    const ms = o.columns.map((_, c) => measureCol(o, c));
+                    const cols = new Set((picks || []).map(pk => pk.c));
+                    const doJoined = (c) => {
+                        const col = o.columns[c], sh = joinedShares(col, ms[c]);
+                        col.pills.forEach((pl, p) => { pl.heightWeight = px2(sh[p].h); pl.subdivisions.forEach((sb, s) => { sb.flexWeight = px2(sh[p].boxes[s]); }); pl.set = true; });
+                        col.set = true;
+                    };
+                    const joinedPicked = [...cols].some(c => ms[c] && ms[c].joined);
+                    const slipped = (kind === 'box' || kind === 'all') && (picks || []).some(pk => { const m = ms[pk.c]; return m && !m.joined && m.stacks.some((S, p) => (kind === 'all' || p === pk.p) && S.lines.length > 1); });
+                    const heights = kind === 'h' || kind === 'all' || ((kind === 'box') && (joinedPicked || slipped));
+                    if (heights) {
+                        o.columns.forEach((col, c) => {
+                            const m = ms[c];
+                            if (!m) return;
+                            if (m.joined) doJoined(c);
+                            else col.pills.forEach((pl, p) => {
+                                pl.heightWeight = px2(Math.max(1, m.stacks[p].h + m.gy));
+                                if (m.stacks[p].atTop) pl.subdivisions.forEach(sb => { if (live(sb) && !sb.place) sb.place = 'top-' + (col.align || 'left'); });
+                            });
+                        });
+                        if (fresh) {
+                            o.row.h = px2(rowEl(o.r).getBoundingClientRect().height);
+                            if (why !== 'row') area.auto(o.row, 'h', true);
+                            if (kind !== 'h' || why === 'row') area.auto(o.row, 's', true);
+                        }
+                    }
+                    if (kind === 'w' || ((kind === 'box' || kind === 'all') && [...cols].some(c => o.columns[c].shrink))) {
+                        // Written down only for the box widths: not a column width somebody has chosen
+                        if (kind !== 'w') area.auto(o.row, 'w', true);
+                        o.columns.forEach((col, c) => { if (ms[c]) { col.flexWeight = px2(ms[c].w); col.shrink = false; } });
+                    }
+                    if (kind === 'box' || kind === 'all') {
+                        cols.forEach(c => {
+                            const m = ms[c];
+                            if (!m || m.joined) { if (m && !o.columns[c].set) doJoined(c); return; }
+                            const ps = kind === 'all' ? o.columns[c].pills.map((_, p) => p) : [...new Set(picks.filter(pk => pk.c === c).map(pk => pk.p))];
+                            ps.sort((a, b) => b - a).forEach(p => setBoxes(o, c, p, m));
+                            if (kind === 'all') o.columns[c].set = true;
+                        });
+                    }
+                },
+                // Smallest shares of columns, stacks and boxes in %, from the smallest sizes of what stands in them
+                minColPcts(o, cols) {
+                    const total = cols.reduce((a, { c }) => { const el = secEl(o.r, c); return a + (el ? el.getBoundingClientRect().width : 0); }, 0) || 1;
+                    return cols.map(({ c }) => area.minColW(o, c) / total * 100);
+                },
+                minPcts(o, c) {
+                    const m = area.measure({ c }, { kind: 'colPx' });
+                    return (slices, axis, lo, hi) => {
+                        const gap = axis === 'x' ? o.gapX : o.stackGap(c);
+                        const all = ((axis === 'x' ? m.w : m.h) + gap) * (hi - lo) / 100;
+                        return slices.map(sl => {
+                            const a = axis === 'x' ? 'x0' : 'y0', b = axis === 'x' ? 'x1' : 'y1';
+                            let need = 0;
+                            sl.members.forEach(k => {
+                                const low = k.sub._min ? k.sub._min[axis] : minOf(k.sub, o.dev)[axis === 'x' ? 'w' : 'h'];
+                                need = Math.max(need, (low + gap) * (sl[b] - sl[a]) / Math.max(0.01, k[b] - k[a]));
+                            });
+                            return need / all * 100;
+                        });
+                    };
+                },
+                // A column without joined boxes: a stack goes over the whole width, and each stack has its own box widths
+                _asStacks(col) {
+                    const dev = devNow();
+                    return { pills: col.pills.map((pl, p) => {
+                        const list = pl.subdivisions.filter(live);
+                        return { heightWeight: pl.heightWeight, subdivisions: [{ id: 'stack:' + p, item: '', label: list.map(sb => shown(sb) ? box.nameOf(sb, '') : '').filter(Boolean).join(' + ') || 'Empty', flexWeight: 1, _min: { y: Math.max(14, ...list.map(sb => minOf(sb, dev).h)) } }] };
+                    }) };
+                },
+                _keys: (set, p) => set ? new Set([...set].filter(k => p === undefined || k.startsWith(p + ':')).map(k => p === undefined ? k.split(':')[0] + ':0' : '0:' + k.split(':')[1])) : undefined,
+                heightInfo(col, p, s, opts) {
+                    if (hasJoin(col)) return M().getSideHeightInfo(col, p, s, Object.assign({}, opts, { box }));
+                    const hi = M().getSideHeightInfo(area._asStacks(col), p, 0, Object.assign({}, opts, { pickedKeys: area._keys(opts && opts.pickedKeys) }));
+                    if (hi) hi.slices.forEach(sl => {
+                        sl.members = sl.members.reduce((a, k) => a.concat(col.pills[k.p].subdivisions.map((sub, i) => ({ p: k.p, s: i, sub })).filter(x => live(x.sub))), []);
+                        sl.rep = sl.members.find(k => k.p === p && k.s === s) || sl.members[0];
+                    });
+                    return hi;
+                },
+                heightChange(fn, col, p, s, args, opts) {
+                    if (hasJoin(col)) return M()[fn](col, p, s, ...args, opts);
+                    const v = area._asStacks(col);
+                    const res = M()[fn](v, p, 0, ...args, Object.assign({}, opts, { pickedKeys: area._keys(opts && opts.pickedKeys) }));
+                    if (res && res.ok) col.pills.forEach((pl, i) => { pl.heightWeight = v.pills[i].heightWeight; });
+                    return res;
+                },
+                widthInfo(col, p, s, opts) {
+                    if (hasJoin(col)) return M().getWidthCouplingInfo(col, p, s, Object.assign({}, opts, { box }));
+                    const wi = M().getWidthCouplingInfo({ pills: [col.pills[p]] }, 0, s, Object.assign({}, opts, { box, pickedKeys: area._keys(opts && opts.pickedKeys, p) }));
+                    if (wi) wi.slices.forEach(sl => { sl.members = sl.members.map(k => Object.assign({}, k, { p })); if (sl.rep) sl.rep = Object.assign({}, sl.rep, { p }); });
+                    return wi;
+                },
+                widthChange(fn, col, p, s, args, opts) {
+                    if (hasJoin(col)) return M()[fn](col, p, s, ...args, opts);
+                    const one = { pills: [JSON.parse(JSON.stringify(col.pills[p]))] };
+                    const res = M()[fn](one, 0, s, ...args, Object.assign({}, opts, { pickedKeys: area._keys(opts && opts.pickedKeys, p) }));
+                    if (res && res.ok) col.pills[p].subdivisions = one.pills[0].subdivisions;
+                    return res;
+                },
+
+                // Different from the saved layout? '' = no, else what it was in words
+                changed(kind, cur, base, c, p) {
+                    if (!cur || !base) return '';
+                    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+                    const shares = (l) => { const s = l.reduce((a, b) => a + (Number(b) || 1), 0) || 1; return l.map(x => Math.round((Number(x) || 1) / s * 200) / 2); };
+                    const one = (l, i) => `${Math.round((Number(l[i]) || 1) / l.reduce((x, y) => x + (Number(y) || 1), 0) * 1000) / 10}%`;
+                    const asNeeded = say('edit_as_needed', 'as needed');
+                    if (kind === 'h' && (cur.row.auto || {}).h) return '';
+                    if (kind === 'line' && (cur.row.auto || {}).s) return '';
+                    if (kind === 'h') return num(cur.row.h) === num(base.row.h) ? '' : (num(base.row.h) === null ? asNeeded : String(Math.round(base.row.h)));
+                    if (kind === 'gapX') return cur.gapX === base.gapX ? '' : String(base.gapX);
+                    if (kind === 'gapY') return cur.gapY === base.gapY ? '' : String(base.gapY);
+                    const cc = cur.columns, bc = base.columns;
+                    if (kind === 'col') {
+                        if ((cur.row.auto || {}).w) return '';
+                        if (cc.length !== bc.length) return '';
+                        const f = (cols) => [cols.map(x => !!x.shrink), shares(cols.map(x => x.flexWeight))];
+                        if (same(f(cc), f(bc))) return '';
+                        return bc.some(x => x.shrink) ? asNeeded : one(bc.map(x => x.flexWeight), c);
+                    }
+                    const a = cc[c], b = bc[c];
+                    if (!a || !b || a.pills.length !== b.pills.length) return '';
+                    if (kind === 'line') {
+                        const f = (o, col) => num(o.row.h) === null ? null : shares(col.pills.map(x => x.heightWeight));
+                        if (same(f(cur, a), f(base, b))) return '';
+                        return f(base, b) ? one(b.pills.map(x => x.heightWeight), p) : asNeeded;
+                    }
+                    if (!a.pills[p] || !b.pills[p] || a.pills[p].subdivisions.length !== b.pills[p].subdivisions.length) return '';
+                    const f = (pl) => pl.set ? shares(pl.subdivisions.map(x => x.flexWeight)) : null;
+                    return same(f(a.pills[p]), f(b.pills[p])) ? '' : (f(b.pills[p]) ? 'changed' : asNeeded);
+                },
+                // The dot: this one setting back to the saved layout
+                putBack(kind, cur, base, c, p) {
+                    const copy = (to, from, keys) => keys.forEach(k => { if (from[k] === undefined) delete to[k]; else to[k] = from[k]; });
+                    if (kind === 'h') copy(cur.row, base.row, ['h']);
+                    if (kind === 'gapX' || kind === 'gapY') copy(cur.row, base.row, [kind]);
+                    if (kind === 'col') cur.columns.forEach((x, i) => { if (base.columns[i]) copy(x, base.columns[i], ['flexWeight', 'shrink']); });
+                    // Without a height of its own a row has no stack heights either
+                    const noH = num(base.row.h) === null && (kind === 'h' || (kind === 'line' && !!(cur.row.auto || {}).h));
+                    if (noH) { area.auto(cur.row, 'h', false); area.auto(cur.row, 's', false); }
+                    const a = cur.columns[c], b = base.columns[c];
+                    if (kind === 'line') {
+                        if (num(base.row.h) === null) {
+                            if (noH) delete cur.row.h;
+                            else { a.pills.forEach((x, i) => { x.heightWeight = Number(b.pills[i].heightWeight) || 1; }); area.auto(cur.row, 's', true); }
+                        } else a.pills.forEach((x, i) => { x.heightWeight = b.pills[i].heightWeight; });
+                    }
+                    if (kind === 'col') area.auto(cur.row, 'w', !!(base.row.auto || {}).w);
+                    if (kind === 'box') { copy(a.pills[p], b.pills[p], ['set', 'wrapRow']); a.pills[p].subdivisions.forEach((x, i) => { copy(x, b.pills[p].subdivisions[i], ['flexWeight', 'place']); }); }
+                    if (kind === 'box' && (cur.row.auto || {}).w && !cur.columns.some(x => x.pills.some(pl => pl.set))) area.putBack('col', cur, base, c, p);
+                }
+            };
+
+            window.EditAreas.register('top', area);
+        })();
         // â”€â”€ TOAST NOTIFICATIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function showToast(message) {
             const container = document.getElementById('toast-container');
@@ -41714,7 +42698,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.61.01',
+                appVersion: 'v10.62.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -41724,7 +42708,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.61.01.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.62.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41748,7 +42732,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.61.01',
+                appVersion: 'v10.62.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -41757,7 +42741,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.61.01.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.62.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -53416,7 +54400,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.61.01';
+            const APP_VERSION = 'v10.62.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -53829,7 +54813,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.61.01';
+            const APP_VERSION = 'v10.62.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -56291,7 +57275,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.61.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.62.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -56960,7 +57944,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.61.01',
+                version: 'v10.62.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -57037,7 +58021,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.61.01';
+            const APP_VERSION = 'v10.62.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
