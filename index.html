@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.58.00 · 2026-12-27 18:41 | Prompts no. 103 Stage 4: What Waits For Dan V's OK, In The Bell -->
+<!-- Changeout Lookup v10.59.00 · 2026-12-27 19:49 | Prompts no. 104 Stage 1: a system that left the price list stays complete in its quote; one matcher for Load, unfinished quote and sign-in -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.58.00</title>
+    <title>Changeout Lookup v10.59.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.58.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.59.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.58.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.59.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5172,7 +5172,18 @@
             arc_btn_remove: 'Remove',
             arc_btn_cancel: 'Cancel',
             crane_required_site: 'Crane Services is required by the {site} site profile.',
-            condo_required_site: 'Condo Install is controlled by the active site profile.'
+            condo_required_site: 'Condo Install is controlled by the active site profile.',
+            gone_note: 'Not in the price list any more. The saved price ${price} is kept. Check that it can still be ordered.',
+            gone_note_no_price: 'Not in the price list any more, and no price was saved. Type a price in the Price Breakdown.',
+            gone_no_name: 'System no longer in the list',
+            gone_send_title: 'Check This System',
+            gone_send_one: 'Option {options} is not in the price list any more. Check that it can still be ordered. Send anyway?',
+            gone_send_more: 'Options {options} are not in the price list any more. Check that they can still be ordered. Send anyway?',
+            gone_send_back: 'Go back',
+            gone_send_go: 'Send anyway',
+            prices_changed_title: 'Prices Changed',
+            prices_changed_note: 'Prices changed since you worked on this: {list}.',
+            prices_changed_option: 'Option {n} ${old} to ${now}'
         };
         window.page2Word = function (key, vars) {
             const fallback = (window.PAGE2_UI_WORDS && window.PAGE2_UI_WORDS[key]) || '';
@@ -5181,11 +5192,14 @@
                 : fallback;
             if (vars && typeof vars === 'object') {
                 Object.keys(vars).forEach(k => {
-                    out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k] === undefined || vars[k] === null ? '' : vars[k]));
+                    out = out.split('{' + k + '}').join(String(vars[k] === undefined || vars[k] === null ? '' : vars[k]));
                 });
             }
             return out;
         };
+
+        // The systems of the price list, without the ones a quote keeps after they left the list ({ gone: true }, see the matcher in part 33).
+        window.listedSystems = function () { return HVAC_DATABASE.filter(it => !(it && it.gone)); };
 
         window.HVAC_PRICE_LIST_LOADED = false;
         window.isPriceListLoaded = function () { return window.HVAC_PRICE_LIST_LOADED === true; };
@@ -5330,6 +5344,7 @@
                 const item = (typeof HVAC_DATABASE !== 'undefined') ? HVAC_DATABASE[sp.absoluteIndex] : null;
                 const removed = lbl => Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes(lbl);
                 const pinned = isPinnedSp(sp);
+                if (item && item.gone && !(window.getSystemBasePriceResolution(item, sp).effectiveRawBasePrice > 0)) addMiss(String(item.brand || 'System'));
                 const hasPinDisplay = lbl => !!(pinned && sp.quotedPricing && sp.quotedPricing.display && Object.prototype.hasOwnProperty.call(sp.quotedPricing.display, lbl) && Number.isFinite(Number(sp.quotedPricing.display[lbl])));
 
                 // Condo install
@@ -5548,7 +5563,7 @@
             return (id && map[id] && typeof map[id] === 'object') ? map[id] : null;
         };
         window.getApprovedIssueCount = function () {
-            const db = Array.isArray(HVAC_DATABASE) ? HVAC_DATABASE : [];
+            const db = window.listedSystems();
             let n = 0;
             db.forEach(it => { if (window.getSystemIssue(it)) n++; });
             return n;
@@ -5641,6 +5656,7 @@
             }
             window.HVAC_ISSUE_DETAILS = {};
             window.HVAC_ISSUES = {};
+            if (window.openQuoteSystems) window.openQuoteSystems.remember();       // the open quote finds its systems again after the next sign-in
             HVAC_DATABASE = [];
             window.renderAuthUserPill();
             if (typeof renderGrid === 'function') renderGrid();
@@ -6984,7 +7000,7 @@
             const stage = norm(item.mechanicalStage);
             const style = norm(item.applicationStyle);
             const sType = norm(item.systemType);
-            const db = (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE : [];
+            const db = window.listedSystems();
             const regular = [];
             const oceana = [];
             const seen = new Set();
@@ -7188,7 +7204,7 @@
         function buildGridFlaggedList() {
             const src = (Array.isArray(window.LAST_RENDERED_GRID_ITEMS) && window.LAST_RENDERED_GRID_ITEMS.length)
                 ? window.LAST_RENDERED_GRID_ITEMS
-                : (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE) ? HVAC_DATABASE : []);
+                : window.listedSystems();
             const list = [];
             const seen = new Set();
             src.forEach(it => {
@@ -8390,7 +8406,7 @@
                         </div>
                         <div id="pb-confirm-body" class="p-4 text-xs leading-relaxed text-slate-200">${escH(o.body || '')}</div>
                         <div class="px-4 py-3 bg-slate-950/70 border-t border-slate-800 flex items-center justify-end gap-2">
-                            <button type="button" id="pb-confirm-cancel" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-bold cursor-pointer">${escH(o.cancelLabel || 'Cancel')}</button>
+                            ${o.cancelLabel === '' ? '' : `<button type="button" id="pb-confirm-cancel" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-bold cursor-pointer">${escH(o.cancelLabel || 'Cancel')}</button>`}
                             <button type="button" id="pb-confirm-ok" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 border border-amber-400 text-white text-xs font-extrabold cursor-pointer">${escH(o.confirmLabel || 'Continue')}</button>
                         </div>
                     </div>`;
@@ -8510,6 +8526,7 @@
             if (typeof window.updateLoadedProposalIndicator === 'function') window.updateLoadedProposalIndicator();
             window.HVAC_FIELD_CATALOG = Array.isArray(result.fieldCatalog) ? result.fieldCatalog : [];
             window.HVAC_EXTRA_FIELDS_BY_ID = (result.extraFieldsById && typeof result.extraFieldsById === 'object' && !Array.isArray(result.extraFieldsById)) ? result.extraFieldsById : {};
+            if (window.openQuoteSystems) window.openQuoteSystems.remember();
             HVAC_DATABASE = (Array.isArray(result.data) ? result.data : []).map(row => {
                 const it = {
                     sourceRow: row[0],
@@ -8543,6 +8560,7 @@
                 it.coastal = d4.coastal;
                 return it;
             });
+            const totalsBefore = window.openQuoteSystems ? window.openQuoteSystems.findAgain() : null;
             if (typeof window.clearCoastalTwinCache === 'function') window.clearCoastalTwinCache();
             window.HVAC_NO_HASSLE_WARNINGS = [];
             if (window.NoHasslePolicy && typeof window.NoHasslePolicy.refreshOwnerNotes === 'function') {
@@ -8581,6 +8599,10 @@
             if (typeof window.syncPage1StickyOffsets === 'function') window.syncPage1StickyOffsets();
             processAuditFlags();
             if (typeof refreshSiteDependentUI === 'function') refreshSiteDependentUI();
+            if (totalsBefore && totalsBefore.length) {
+                if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
+                window.catalogMatch.sayChangedTotals(totalsBefore);
+            }
 
             const waitingInfo = typeof window.getPriceCheckInfo === 'function' ? window.getPriceCheckInfo() : null;
             if (waitingInfo && waitingInfo.waiting > 0) {
@@ -11588,7 +11610,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.58.00',
+                appVersion: 'v10.59.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11782,7 +11804,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.58.00_${stamp}.json`;
+                `platts_config_v10.59.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -18854,7 +18876,7 @@
                 const out = cfg.warnings.slice();
                 const seenMissing = new Set();
                 if (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) {
-                    HVAC_DATABASE.forEach(item => {
+                    window.listedSystems().forEach(item => {
                         const res = resolveForSystem(item, cfg);
                         if (res.missingModels && res.missingModels.length) {
                             res.missingModels.forEach(m => {
@@ -18874,18 +18896,10 @@
                 if (!bs || typeof bs !== 'object') return false;
                 const rows = Array.isArray(bs.selectedProposalRows) ? bs.selectedProposalRows : [];
                 const sps = (bs.systemScratchpads && typeof bs.systemScratchpads === 'object') ? bs.systemScratchpads : {};
-                let movedTo = {};
-                try {
-                    const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
-                    if (idr && Array.isArray(idr.moves)) idr.moves.forEach(mv => { movedTo[mv.key] = mv.to; });
-                } catch (e) { }
+                let idr = null;
+                try { idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null; } catch (e) { }
                 for (let i = 0; i < rows.length; i++) {
-                    const rawId = rows[i];
-                    const sp = sps[rawId] || sps[String(rawId)] || null;
-                    const idx = Object.prototype.hasOwnProperty.call(movedTo, String(rawId))
-                        ? movedTo[String(rawId)]
-                        : (sp && typeof sp.absoluteIndex === 'number' ? sp.absoluteIndex : rawId);
-                    const item = (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE[idx] : null;
+                    const item = idr && sps[String(rows[i])] ? idr.itemOf(String(rows[i])) : ((typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE[rows[i]] : null);
                     if (item && isMainLineSystem(item)) return true;
                 }
                 const snapOpts = bs.pricingSnapshot && Array.isArray(bs.pricingSnapshot.options) ? bs.pricingSnapshot.options : [];
@@ -22234,7 +22248,7 @@
                 if (typeof window.getSystemFieldValue === 'function') return window.getSystemFieldValue(item, fieldName);
                 return undefined;
             };
-            const uniqueValues = [...new Set(HVAC_DATABASE.map(readFieldVal))]
+            const uniqueValues = [...new Set(window.listedSystems().map(readFieldVal))]
                 .filter(val => val !== undefined && val !== null && val !== "")
                 .sort((a, b) => {
                     if (typeof a === 'number' && typeof b === 'number') return a - b;
@@ -24615,7 +24629,7 @@
             }
 
             // Get filter compliant database items (supports Normal, Select, and Exclude modes)
-            const rawItems = HVAC_DATABASE;
+            const rawItems = window.listedSystems();        // a system that is gone from the list lives on in its quote only
             let itemsToShow = rawItems.filter(item => {
                 let passes = true;
                 for (const [fieldName, filterVals] of Object.entries(appState.activeFilters)) {
@@ -30265,7 +30279,7 @@
                 cWarns,
                 look: window.HVAC_FILTER_BAR_LOOK || null,
                 wording: window.HVAC_APP_WORDING || null,
-                dbLen: (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE.length : 0
+                dbLen: (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? window.listedSystems().length : 0
             });
             if (!(opts && opts.force) && bar.childElementCount > 0 && fbFp === _lastCompactFilterBarFp) {
                 return;
@@ -41360,7 +41374,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.58.00',
+                appVersion: 'v10.59.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -41370,7 +41384,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.58.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.59.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41394,7 +41408,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.58.00',
+                appVersion: 'v10.59.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -41403,7 +41417,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.58.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.59.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41584,7 +41598,7 @@
             const currentBrand = String(currentItem.brand || '').trim().toUpperCase();
             const currentSeriesTier = String(currentItem.seriesTier || '').trim().toUpperCase();
 
-            const matches = HVAC_DATABASE.filter(item => {
+            const matches = window.listedSystems().filter(item => {
                 if (item === currentItem) return false;
                 if (String(item.ahri || '').trim().toUpperCase() !== currentAhri) return false;
                 if (String(item.site || 'Standard').trim().toUpperCase() !== currentSite) return false;
@@ -43129,7 +43143,7 @@
             const currentBrand = String(currentItem.brand || '').trim().toUpperCase();
             const currentSeriesTier = String(currentItem.seriesTier || '').trim().toUpperCase();
 
-            const match = HVAC_DATABASE.find(item => {
+            const match = window.listedSystems().find(item => {
                 if (item === currentItem) return false;
                 if (String(item.ahri || '').trim().toUpperCase() !== currentAhri) return false;
                 if (String(item.site || 'Standard').trim().toUpperCase() !== currentSite) return false;
@@ -43800,13 +43814,14 @@
 
             let priceBadge = resolution.source === 'saved' ? '<span class="bg-sky-600 text-white px-1 ml-1 rounded text-[8px] font-black tracking-widest leading-none translate-y-[-1px] inline-block">SAVED</span>' : resolution.source === 'updated' ? '<span class="bg-amber-500 text-white px-1 ml-1 rounded text-[8px] font-black tracking-widest leading-none translate-y-[-1px] inline-block">AUDIT</span>' : (resolution.source === 'custom' ? '<span class="bg-emerald-500 text-white px-1 ml-1 rounded text-[8px] font-black tracking-widest leading-none translate-y-[-1px] inline-block">CUSTOM</span>' : '');
 
+            const goneNote = window.goneSystemNote(item, sp);
             let rawBaseHtml = `
         <div class="flex flex-col gap-2 mb-3 pb-3 border-b border-slate-700/50">
-            <span class="font-bold text-slate-300 text-sm mb-1 uppercase tracking-wide">Price Resolution</span>${typeof window.savedQuoteRowHtml === 'function' ? window.savedQuoteRowHtml(sp, index) : ''}
+            <span class="font-bold text-slate-300 text-sm mb-1 uppercase tracking-wide">Price Resolution</span>${goneNote ? `<div data-gone-note="1" class="text-amber-300 text-xs font-bold leading-snug">${esc(goneNote)}</div>` : ''}${typeof window.savedQuoteRowHtml === 'function' ? window.savedQuoteRowHtml(sp, index) : ''}
             
-            <div class="flex justify-between items-center bg-slate-900/50 p-1.5 rounded border border-slate-700/50">
-                <span class="text-xs font-mono text-slate-400 leading-tight">Database Price <br><span class="text-sm font-bold text-white mt-0.5 inline-block">$${resolution.databasePrice.toLocaleString()}</span></span>
-                <button onclick="window.applyPriceResolutionMode(${index}, 'database')" class="${resolution.source === 'database' ? 'bg-amber-600 text-white font-bold shadow-sm border border-amber-500/50' : 'bg-slate-700 text-slate-400 border border-slate-600 hover:bg-slate-600 hover:text-slate-200'} px-3 py-1.5 rounded transition font-bold tracking-wider text-[10px] w-28 text-center shrink-0">USE DATABASE</button>
+            <div class="${goneNote && (sp.quotedPricing || !(resolution.databasePrice > 0)) ? 'hidden' : 'flex'} justify-between items-center bg-slate-900/50 p-1.5 rounded border border-slate-700/50">
+                <span class="text-xs font-mono text-slate-400 leading-tight">${goneNote ? 'Saved Price' : 'Database Price'} <br><span class="text-sm font-bold text-white mt-0.5 inline-block">$${resolution.databasePrice.toLocaleString()}</span></span>
+                <button onclick="window.applyPriceResolutionMode(${index}, 'database')" class="${resolution.source === 'database' ? 'bg-amber-600 text-white font-bold shadow-sm border border-amber-500/50' : 'bg-slate-700 text-slate-400 border border-slate-600 hover:bg-slate-600 hover:text-slate-200'} px-3 py-1.5 rounded transition font-bold tracking-wider text-[10px] w-28 text-center shrink-0">${goneNote ? 'USE SAVED' : 'USE DATABASE'}</button>
             </div>`;
 
             if (resolution.auditNewPrice !== undefined && resolution.auditNewPrice !== null && window.canUseWaitingPrice()) {
@@ -44716,6 +44731,7 @@
                 debugStructuredEventsPresent: false,
                 debugStructuredEventMatched: false
             };
+            if (item && item.gone) return state;             // nothing in the list or the alerts is about this system any more
             if (!window.HVAC_ALERTS) return state;
 
             const norm = value => String(value ?? '').trim().toUpperCase().replace(/\s+/g, ' ');
@@ -45379,6 +45395,7 @@
             window.LAST_BELL_ISSUES_NAV_LIST = [];
             if (showIssuesInBell && typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE) && typeof window.getSystemIssue === 'function') {
                 HVAC_DATABASE.forEach((it, absIdx) => {
+                    if (it && it.gone) return;
                     const iss = window.getSystemIssue(it);
                     if (!iss) return;
                     issueCount++; // Count each unique system ONCE
@@ -46858,6 +46875,7 @@
             if (window.sorterSettings.enableEndCap) {
                 endCapContent = `<button onclick="openReceiptModal(${index})" class="text-emerald-400 font-black proposal-price-text hover:text-emerald-300 transition-colors w-full h-full flex flex-col items-center justify-center cursor-pointer text-center" style="font-size: ${window.sorterSettings.endCapFontSize}px; line-height: 1.1;"><span class="text-[8px] text-slate-500 font-bold uppercase tracking-wider block mb-1">Total (OTD)</span>$${otdFinalPrice.toLocaleString()}</button>`;
             }
+            const goneNote = window.goneSystemNote(item, sp);
             const rowContentHtml = window.sorterBodyHtml(window.sorterSettings, cellContent, { endCapContent: endCapContent });
 
             return `<div draggable="true" data-index="${index}" ondragstart="handleCartDragStart(event, ${index})" ondragover="handleCartDragOver(event)" ondrop="handleCartDrop(event, ${index})" ondragend="handleCartDragEnd(event)" class="bg-slate-900 border ${overrideBorder} px-1.5 py-2.5 rounded-lg flex gap-2 cursor-grab active:cursor-grabbing hover:border-blue-500 transition-colors shadow-sm mb-2" style="height: ${window.sorterSettings.rowHeight}px;">
@@ -46866,7 +46884,7 @@
                 <div onclick="removeSystemFromProposal(${index})" class="text-rose-400 hover:text-rose-300 transition-colors cursor-pointer" title="Remove System"><i data-lucide="x-circle" class="w-4 h-4"></i></div>
             </div>
             ${rowContentHtml}
-        </div>`;
+        </div>${goneNote ? `<div data-gone-note="1" class="text-amber-300 text-xs font-bold leading-snug px-2 pb-2">${esc(goneNote)}</div>` : ''}`;
         };
 
         // The alignment of the (last) split mapped to `mapping`, or `fallback` when none is: the Adjustments block reads it to place its divider.
@@ -51725,6 +51743,7 @@
                 }
             }
 
+            if (!(await window.confirmGoneSystemsBeforeSend())) return;
             if (typeof window.confirmHiddenNecessaryFeesBeforeSend === 'function') {
                 const okHiddenFee = await window.confirmHiddenNecessaryFeesBeforeSend();
                 if (!okHiddenFee) return;
@@ -52316,7 +52335,7 @@
                 if (!Array.isArray(bs.selectedProposalRows)) errors.push('selectedProposalRows is missing or not an array.');
                 if (errors.length) return { ok: false, errors: errors, warnings: warnings };
 
-                const dbLen = (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE.length : 0;
+                const dbLen = (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? window.listedSystems().length : 0;
                 const customOnly = bs.proposalAppState.proposalType === 'custom' && bs.selectedProposalRows.length === 0 && Object.keys(bs.systemScratchpads).length === 0;   // a Custom proposal needs no equipment catalog
                 if (dbLen === 0 && !customOnly) {
                     errors.push('The equipment catalog is not loaded.');
@@ -52329,10 +52348,11 @@
                 // Price Book (no. 21): a saved option that the snapshot re-matches (by Price Book ID or identity) is checked at its NEW
                 // position, so a book that got shorter or reordered does not block a save that can be verified
                 const movedTo = {};
+                let gone = {};
                 try {
                     const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
-                    if (idr) idr.moves.forEach(mv => { movedTo[mv.key] = mv.to; });
-                } catch (e) { /* the normal checks below still run */ }
+                    if (idr) { idr.moves.forEach(mv => { movedTo[mv.key] = mv.to; }); gone = idr.gone; }
+                } catch (e) { console.warn('Saved systems could not be compared with the price list:', e); }
                 if (rows.length === 0 && bs.proposalAppState.proposalType !== 'custom') warnings.push('The saved proposal has no selected options.');
 
                 rows.forEach((id, i) => {
@@ -52358,6 +52378,7 @@
                         if (!used) warnings.push(`${label}: not an object.`);
                         return;
                     }
+                    if (gone[key]) return;                       // not in the list any more: it comes along as saved
                     const idx = movedTo[key] !== undefined ? movedTo[key] : sp.absoluteIndex;
                     let problem = null;
                     if (!Number.isInteger(idx)) problem = 'absoluteIndex is not an integer';
@@ -52403,7 +52424,6 @@
                 const candidateSystemScratchpads = bs.systemScratchpads;
                 const candidateSelectedProposalRows = bs.selectedProposalRows.slice();
                 const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
-                if (idr && idr.errors.length) return { ok: false, error: 'Saved packages could not be verified: ' + idr.errors.join(' ') };
                 if (idr) idr.apply(candidateSystemScratchpads, candidateSelectedProposalRows);
                 // Prompts no. 101 Stage 1 (Point 6): migrate pre-v10.55 place-based edits to their system/item & drop unprinted edits
                 if (window.quoteEdits && typeof window.quoteEdits.migrateLegacyEditsOnLoad === 'function') {
@@ -52492,11 +52512,10 @@
 
             // (no. 22) each option is shown as it is matched today (Price Book ID / identity), not by its saved list position;
             // the saved total is the proposal's own Investment from its pricing snapshot (older saves: the stored option total)
-            function describeOption(i, id, sps, bs, movedTo) {
+            function describeOption(i, id, sps, bs, idr) {
                 const key = String(id);
                 const sp = sps[key];
-                const idx = movedTo && movedTo[key] !== undefined ? movedTo[key] : (sp && sp.absoluteIndex);
-                const item = Number.isInteger(idx) && idx >= 0 && idx < HVAC_DATABASE.length ? HVAC_DATABASE[idx] : null;
+                const item = idr ? idr.itemOf(key) : null;
                 const li = h('li', 'text-slate-200 leading-snug');
                 if (!item) {
                     li.textContent = `Option ${i + 1}: not found in today's price list`;
@@ -52514,8 +52533,13 @@
                 const snapOpt = isObj(bs) && isObj(bs.pricingSnapshot) && isObj(bs.pricingSnapshot.options) ? bs.pricingSnapshot.options[key] : null;
                 const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);
                 const savedTotal = snapOpt && num(snapOpt.investment) !== null ? num(snapOpt.investment) : num(sp && sp.calcTotal);
-                li.appendChild(h('div', 'text-slate-400 text-[10px]',
-                    `Today's base price ${money(item.price)}` + (savedTotal !== null ? ` · saved option total (with add-ons) ${money(savedTotal)}` : '')));
+                if (item.gone) {
+                    const note = h('div', 'text-amber-300 font-bold', window.goneSystemNote(item, sp));
+                    note.setAttribute('data-gone-note', '1');
+                    li.appendChild(note);
+                }
+                const facts = (item.gone ? [] : [`Today's base price ${money(item.price)}`]).concat(savedTotal !== null ? [`saved option total (with add-ons) ${money(savedTotal)}`] : []);
+                li.appendChild(h('div', 'text-slate-400 text-[10px]', facts.join(' · ')));
                 return li;
             }
 
@@ -52554,13 +52578,10 @@
                     const wrap = h('div', 'border border-slate-700 rounded-lg p-3 bg-slate-900/50 space-y-1');
                     wrap.appendChild(h('div', 'text-slate-400 font-bold uppercase text-[10px] tracking-wider',
                         "Equipment in this proposal, matched to today's price list"));
-                    const movedTo = {};
-                    try {
-                        const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
-                        if (idr) idr.moves.forEach(mv => { movedTo[mv.key] = mv.to; });
-                    } catch (e) { /* shown at the saved position */ }
+                    let idr = null;
+                    try { idr = window.resolveSavedPackages(bs); } catch (e) { console.warn('Saved systems could not be compared with the price list:', e); }
                     const ol = h('ul', 'space-y-1.5');
-                    rows.forEach((id, i) => ol.appendChild(describeOption(i, id, sps, bs, movedTo)));
+                    rows.forEach((id, i) => ol.appendChild(describeOption(i, id, sps, bs, idr)));
                     wrap.appendChild(ol);
                     box.appendChild(wrap);
                 }
@@ -52899,6 +52920,7 @@
                     if (typeof showToast === 'function') showToast(missMsg);
                     return;
                 }
+                if (!(await window.confirmGoneSystemsBeforeSend())) return;
                 if (typeof window.confirmHiddenNecessaryFeesBeforeSend === 'function') {
                     const okHiddenFee = await window.confirmHiddenNecessaryFeesBeforeSend();
                     if (!okHiddenFee) return;
@@ -53032,7 +53054,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.58.00';
+            const APP_VERSION = 'v10.59.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -53065,13 +53087,16 @@
             }
             // Price Book (no. 21): the draft also remembers each option's Price Book ID, so a book that reordered or added rows
             // while the page was closed brings back the same systems (re-matched by ID, else by AHRI + brand + size; never by position).
-            const bookId = idx => (catalogOk() && window.catalogMatch) ? window.catalogMatch.bookIdOf(HVAC_DATABASE[idx]) : '';
+            const bookId = idx => window.catalogMatch.bookIdOf(HVAC_DATABASE[idx]);
+            // Since v10.59 also its fields and its price (catalogItems), so a system that leaves the list meanwhile is still complete in the quote, and the
+            // total of every option (optionTotals), so the page can say which prices changed.
+            const itemRef = idx => { const it = HVAC_DATABASE[idx]; return it ? Object.assign(window.catalogMatch.refOf(it), { price: Number(String(it.price || '').replace(/[^0-9.-]+/g, '')) || 0 }) : null; };
             function capture() {
                 const sps = window.systemScratchpads || {};
-                const refs = {}, ids = {};
+                const refs = {}, ids = {}, items = {};
                 Object.keys(sps).forEach(k => {
                     const ai = isObj(sps[k]) ? sps[k].absoluteIndex : undefined;
-                    if (Number.isInteger(ai) && refs[ai] === undefined) { refs[ai] = fingerprint(ai); ids[ai] = bookId(ai); }
+                    if (Number.isInteger(ai) && refs[ai] === undefined) { refs[ai] = fingerprint(ai); ids[ai] = bookId(ai); items[ai] = itemRef(ai); }
                 });
                 const lp = window.retestLoadedProposal;
                 const derived = lp && lp.proposalId ? { baseName: lp.baseName || null, revision: lp.currentRevision } : st.carried;
@@ -53082,6 +53107,8 @@
                     proposalAppState: window.proposalAppState || {},
                     catalogRefs: refs,
                     catalogIds: ids,
+                    catalogItems: items,
+                    optionTotals: window.catalogMatch.optionTotals(),
                     derivedFrom: derived || null
                 };
             }
@@ -53097,7 +53124,7 @@
 
             // ---- save ---------------------------------------------------------------------------------------------
             function saveNow(reason) {
-                if (!st.armed) return false;                 // restore not decided yet: never overwrite the stored draft with the blank page state
+                if (!st.armed || !catalogOk()) return false; // no price list, no systems to remember. Restore not decided yet: never overwrite the stored draft with the blank page state
                 let d, text;
                 try { d = capture(); text = JSON.stringify(d); } catch (e) { warnOnce('serialize', e); return false; }
                 if (isBlank(d)) {
@@ -53131,25 +53158,10 @@
                 if (typeof window.validateLoadedBuilderState !== 'function' || typeof window.normalizeLoadedProposalAppState !== 'function') errors.push('The Builder State validators are not available.');
                 if (errors.length) return { ok: false, errors: errors, warnings: warnings };
                 if (!isObj(d.systemScratchpads) || !Array.isArray(d.selectedProposalRows)) return { ok: false, errors: ['The draft has no options list.'], warnings: warnings };
-                const used = new Set(d.selectedProposalRows.map(String));
-                const ids = isObj(d.catalogIds) ? d.catalogIds : {};
-                const moves = [];
-                Object.keys(d.systemScratchpads).forEach(k => {
-                    if (!isObj(d.systemScratchpads[k])) return;
-                    const ai = d.systemScratchpads[k].absoluteIndex;
-                    const want = d.catalogRefs[ai];
-                    const m = window.catalogMatch ? window.catalogMatch.matchDraftRef({ priceBookId: ids[ai], fingerprint: want }, ai) : null;
-                    if (m) { if (m.index !== ai) moves.push({ key: k, from: ai, to: m.index, by: m.by }); return; }
-                    if (!window.catalogMatch && want === fingerprint(ai) && want !== null) return;
-                    const msg = 'Catalog position ' + ai + ' now holds different equipment than when the draft was saved, and the system was not found elsewhere.';
-                    if (used.has(k)) errors.push('Option ' + (d.selectedProposalRows.findIndex(r => String(r) === k) + 1) + ': ' + msg);
-                    else warnings.push('Unused scratchpad ' + k + ': ' + msg);
-                });
-                if (errors.length === 0 && moves.length && window.catalogMatch) {
-                    window.catalogMatch.moveScratchpads(d.systemScratchpads, d.selectedProposalRows, moves);
-                    warnings.push('Re-matched ' + moves.length + ' system(s) to their new place in the price list (' + moves.map(mv => mv.from + ' -> ' + mv.to + ' by ' + mv.by).join(', ') + ').');
-                }
-                if (errors.length) return { ok: false, errors: errors, warnings: warnings };
+                const found = window.catalogMatch.findDraftSystems(d);
+                found.place(d.systemScratchpads, d.selectedProposalRows);
+                if (found.moves.length) warnings.push('Re-matched ' + found.moves.length + ' system(s) to their new place in the price list (' + found.by.join(', ') + ').');
+                if (Object.keys(found.gone).length) warnings.push(Object.keys(found.gone).length + ' system(s) not in the price list any more; kept as saved.');
                 const check = window.validateLoadedBuilderState({ proposalAppState: d.proposalAppState, systemScratchpads: d.systemScratchpads, selectedProposalRows: d.selectedProposalRows });
                 if (!check.ok) return { ok: false, errors: check.errors, warnings: check.warnings };
                 warnings.unshift.apply(warnings, check.warnings);
@@ -53240,6 +53252,7 @@
                 if (res.warnings.length) console.warn('Working draft restored with notes:', res.warnings);
                 st.lastJson = null;                          // the next save compares against the live state
                 arm();
+                window.catalogMatch.sayChangedTotals(d.optionTotals);
                 if (typeof showToast === 'function') {
                     const n = d.selectedProposalRows.length;
                     showToast('Working draft restored (' + n + ' option' + (n === 1 ? '' : 's') + ').' + (d.derivedFrom ? ' It came from ' + (d.derivedFrom.baseName || 'a loaded proposal') + ' Rev ' + d.derivedFrom.revision + ': load it again to Update it.' : ''));
@@ -53366,7 +53379,7 @@
         // What can still drift (and is reported, never hidden): Smart Scope pricing-treatment and routing settings are device settings, not
         // Builder State; Load runs a reproduction check and warns when today's settings would change the saved Investment.
         // Package identity: a saved option is only matched to a catalog row when ALL identity fields agree (a unique match elsewhere in the
-        // catalog is followed and reported); otherwise the package cannot be verified, prices are not compared and the load is blocked.
+        // catalog is followed and reported); otherwise the system is gone from the list: it loads as saved, with its saved price and a note.
         // Older proposals (no snapshot) keep the existing path and say plainly that no component-level comparison exists.
         // Proposal validity: the printed proposal wording says "This proposal may be withdrawn by us if not accepted within 20 days." (the
         // Google Doc template, visible in every saved proposal PDF). The Load review shows that window as information only; nothing enforces it.
@@ -53375,7 +53388,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.58.00';
+            const APP_VERSION = 'v10.59.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -53405,7 +53418,6 @@
             const CAPACITY_ALIASES = { 'UP TO 3 & 3.5 TON': ['3 TON', '3.5 TON'], '4-5 TON': ['4 TON', '5 TON'] };
             const capacityMatches = (saved, cur) => { const a = norm(saved), b = norm(cur); return a === b || (CAPACITY_ALIASES[a] || []).indexOf(b) >= 0; };
             const fieldSame = (f, saved, item) => f === 'capacity' ? capacityMatches(saved, fieldOf(item, f)) : norm(saved) === norm(fieldOf(item, f));
-            const sameIdentity = (saved, item) => !!item && ID_FIELDS.every(p => fieldSame(p[0], saved[p[0]], item));
             const identityDiffs = (saved, item) => ID_FIELDS.filter(p => !item || !fieldSame(p[0], saved[p[0]], item)).map(p => ({
                 field: p[0], label: p[1], saved: saved[p[0]], current: item ? String(fieldOf(item, p[0]) === undefined || fieldOf(item, p[0]) === null ? '' : fieldOf(item, p[0])) : '(no such catalog position)'
             }));
@@ -53415,48 +53427,158 @@
                 const real = hits.filter(i => !window.furnaceListingNote(db[i]));
                 return real.length ? real : hits;
             };
-            const indexesWhere = (db, pred) => { const out = []; db.forEach((it, i) => { if (pred(it)) out.push(i); }); return out; };
-            const looseSame = (saved, it) => !!norm(saved.ahri) && norm(saved.ahri) === norm(it.ahri) && norm(saved.brand) === norm(it.brand) && capacityMatches(saved.capacity, it.capacity);
-            // exact = same position, same package; remapped = found elsewhere (by = 'id' | 'identity' | 'ahri-brand-size'); otherwise unverified.
-            function matchPackage(saved, absoluteIndex) {
+            // A system that is not in the price list any more is kept as a row at the END of the list ({ gone: true }): every place keeps its number and the
+            // quote stays complete. Such a row never counts as a match; window.listedSystems() is the list without them (Page 1, filters, bell, voice).
+            const isGone = it => !!(it && it.gone === true);
+            const indexesWhere = (db, pred) => { const out = []; db.forEach((it, i) => { if (!isGone(it) && pred(it)) out.push(i); }); return out; };
+            // Old saves without a Price Book ID: AHRI + brand + size, but Coastal never becomes Standard or the other way round.
+            const coastalOf = style => (style === undefined || style === null) ? null : norm(style).includes('COASTAL');
+            const looseSame = (saved, it) => !!norm(saved.ahri) && norm(saved.ahri) === norm(it.ahri) && norm(saved.brand) === norm(it.brand) && capacityMatches(saved.capacity, it.capacity) &&
+                coastalOf(saved.applicationStyle) === coastalOf(fieldOf(it, 'applicationStyle'));
+            const ROW_KEEP = ['site', 'capacity', 'systemType', 'brand', 'seriesTier', 'mechanicalStage', 'applicationStyle', 'seer2', 'eer2', 'hspf2', 'ahri', 'coolingBtu', 'heatingBtu',
+                'taxCreditable', 'sysType', 'unitStyle', 'equipment', 'pbType', 'coastal', 'outdoorModel', 'indoorModel', 'indoor2Model'];
+            // What the quote needs to stay readable when the system leaves the list: its own fields and its models, never a flag or a waiting price.
+            function rowOf(item) {
+                const pid = bookIdOf(item), ex = (pid && isObj(window.HVAC_EXTRA_FIELDS_BY_ID) && window.HVAC_EXTRA_FIELDS_BY_ID[pid]) || {}, out = {};
+                ROW_KEEP.forEach(k => {
+                    const v = /Model$/.test(k) && ex[k] ? ex[k] : (k === 'applicationStyle' ? fieldOf(item, k) : item[k]);
+                    if (v !== undefined && v !== null && v !== '') out[k] = v;
+                });
+                return out;
+            }
+            function goneRowOf(saved, price) {
+                const row = Object.assign({}, isObj(saved.row) ? saved.row : {});
+                ID_FIELDS.forEach(p => { if (saved[p[0]] !== undefined && saved[p[0]] !== '') row[p[0]] = saved[p[0]]; });
+                if (row.site === undefined) row.site = 'Standard';
+                row.sourceRow = String(saved.priceBookId || '').trim();
+                if (typeof window.deriveFourSystemFields === 'function') {
+                    const d = window.deriveFourSystemFields(row, {});
+                    ['sysType', 'unitStyle', 'equipment', 'coastal'].forEach(k => { if (row[k] === undefined) row[k] = d[k]; });
+                    if (row.pbType === undefined) row.pbType = row.equipment;
+                }
+                row.price = Number(price) > 0 ? Number(price) : '';
+                row.gone = true;
+                return row;
+            }
+            // the place of a gone system at the end of the list (the same one when it is already there)
+            function placeGone(row) {
+                const db = catalog(), text = JSON.stringify(row);
+                const i = db.findIndex(it => isGone(it) && JSON.stringify(it) === text);
+                return i >= 0 ? i : db.push(row) - 1;
+            }
+            // 'Not in the price list any more ...' for the Systems Sorter, the Price Breakdown and the Load window; '' for a system that is in the list
+            window.goneSystemNote = function (item, sp) {
+                if (!isGone(item)) return '';
+                const p = window.getSystemBasePriceResolution(item, sp || null).effectiveRawBasePrice;
+                return p > 0 ? window.page2Word('gone_note', { price: Math.round(p).toLocaleString('en-US') }) : window.page2Word('gone_note_no_price');
+            };
+            // Create and Update ask once before a quote with such a system goes out
+            window.confirmGoneSystemsBeforeSend = async function () {
+                if (isObj(window.proposalAppState) && window.proposalAppState.proposalType === 'custom') return true;
+                const nums = [];
+                (typeof selectedProposalRows !== 'undefined' ? selectedProposalRows : []).forEach((r, i) => {
+                    const sp = window.systemScratchpads && window.systemScratchpads[r];
+                    if (isGone(catalog()[sp ? sp.absoluteIndex : r])) nums.push(i + 1);
+                });
+                if (!nums.length) return true;
+                const list = nums.length === 1 ? String(nums[0]) : nums.slice(0, -1).join(', ') + ' and ' + nums[nums.length - 1];
+                return window.showPriceBookConfirmModal({
+                    title: window.page2Word('gone_send_title'),
+                    body: window.page2Word(nums.length === 1 ? 'gone_send_one' : 'gone_send_more', { options: list }),
+                    cancelLabel: window.page2Word('gone_send_back'),
+                    confirmLabel: window.page2Word('gone_send_go')
+                });
+            };
+            // THE ONE MATCHER (Load, the unfinished quote, a list that arrives while the page is open).
+            // exact = same position, same package; remapped = found elsewhere (by = 'id' | 'identity' | 'ahri-brand-size'); gone = not in the list any more.
+            // A saved Price Book ID that is gone never becomes another system: only a row where ALL nine fields agree is the same one.
+            function matchPackage(saved, absoluteIndex, savedPrice) {
                 const db = catalog();
-                const cur = Number.isInteger(absoluteIndex) ? db[absoluteIndex] : undefined;
+                saved = isObj(saved) ? saved : {};
+                const cur = Number.isInteger(absoluteIndex) && !isGone(db[absoluteIndex]) ? db[absoluteIndex] : undefined;
                 const at = (i, by) => ({ status: i === absoluteIndex ? 'exact' : 'remapped', index: i, item: db[i], from: absoluteIndex, by: by });
-                const pid = String(saved && saved.priceBookId || '').trim();
+                const pid = String(saved.priceBookId || '').trim();
                 if (pid) {
                     const byId = indexesWhere(db, it => bookIdOf(it) === pid);
                     if (byId.length === 1) return at(byId[0], 'id');
                 }
-                if (cur && sameIdentity(saved, cur)) return at(absoluteIndex, 'identity');
-                const hits = preferReal(indexesWhere(db, it => sameIdentity(saved, it)), db);
-                if (hits.length === 1) return at(hits[0], 'identity');
-                if (hits.length === 0) {
+                // a draft from before v10.59 knows only seven of the nine fields: enough without an ID, as before, but never enough to replace a gone ID
+                const known = pid ? ID_FIELDS : ID_FIELDS.filter(p => saved[p[0]] !== undefined);
+                const same = it => !!it && known.length >= 7 && known.every(p => fieldSame(p[0], saved[p[0]], it));
+                if (same(cur)) return at(absoluteIndex, 'identity');
+                const hits = preferReal(indexesWhere(db, same), db);
+                if (hits.length) return at(hits[0], 'identity');
+                if (!pid) {
                     const loose = preferReal(indexesWhere(db, it => looseSame(saved, it)), db);
                     if (loose.length === 1) return Object.assign(at(loose[0], 'ahri-brand-size'), { diffs: identityDiffs(saved, db[loose[0]]) });
                 }
-                return { status: hits.length > 1 ? 'ambiguous' : 'missing', index: null, item: null, diffs: identityDiffs(saved, cur), candidates: hits.length };
+                return { status: 'gone', index: null, item: goneRowOf(saved, savedPrice), from: absoluteIndex };
             }
-            // A working-draft reference { priceBookId, fingerprint 'ahri|brand|series|capacity|type|site|stage' } -> { index, by } or null.
-            function matchDraftRef(ref, absoluteIndex) {
-                const f = String(ref && ref.fingerprint || '').split('|');
-                const saved = { priceBookId: ref && ref.priceBookId, ahri: f[0], brand: f[1], seriesTier: f[2], capacity: f[3], systemType: f[4], site: f[5], mechanicalStage: f[6] };
-                const db = catalog();
-                const pid = String(saved.priceBookId || '').trim();
-                if (pid) {
-                    const byId = indexesWhere(db, it => bookIdOf(it) === pid);
-                    if (byId.length === 1) return { index: byId[0], by: 'id' };
-                }
-                if (!ref || !ref.fingerprint) return null;
-                const same = it => !!it && ['ahri', 'brand', 'seriesTier', 'systemType', 'site', 'mechanicalStage'].every(k => norm(saved[k]) === norm(it[k])) && capacityMatches(saved.capacity, it.capacity);
-                if (same(db[absoluteIndex])) return { index: absoluteIndex, by: 'identity' };
-                const hits = preferReal(indexesWhere(db, same), db);
-                if (hits.length === 1) return { index: hits[0], by: 'identity' };
-                if (hits.length === 0) {
-                    const loose = preferReal(indexesWhere(db, it => looseSame(saved, it)), db);
-                    if (loose.length === 1) return { index: loose[0], by: 'ahri-brand-size' };
-                }
-                return null;
+            // Where the systems of a quote are now: [{ key, from, saved, price }] -> { moves, gone: { key: row } }. place() puts the gone ones at the end of the list.
+            function findSystems(list) {
+                const out = { moves: [], gone: {}, by: [] };
+                list.forEach(q => {
+                    const m = matchPackage(q.saved, q.from, q.price);
+                    if (m.status === 'gone') out.gone[q.key] = m.item;
+                    else if (m.status === 'remapped') { out.moves.push({ key: q.key, from: q.from, to: m.index }); out.by.push(q.from + ' -> ' + m.index + ' by ' + m.by); }
+                });
+                out.place = function (sps, rows) {
+                    moveScratchpads(sps, rows, out.moves.concat(Object.keys(out.gone).map(k => ({ key: k, from: sps[k].absoluteIndex, to: placeGone(out.gone[k]) }))));
+                };
+                return out;
             }
+            // What a draft (and the open page) remembers of one system.
+            const refOf = item => Object.assign(identityOf(item, null), { row: rowOf(item) });
+            // A working draft: catalogItems since v10.59, before that only the fingerprint 'ahri|brand|series|capacity|type|site|stage' and the Price Book ID.
+            function findDraftSystems(d) {
+                const items = isObj(d.catalogItems) ? d.catalogItems : {}, refs = isObj(d.catalogRefs) ? d.catalogRefs : {}, ids = isObj(d.catalogIds) ? d.catalogIds : {};
+                return findSystems(Object.keys(d.systemScratchpads).filter(k => isObj(d.systemScratchpads[k])).map(k => {
+                    const ai = d.systemScratchpads[k].absoluteIndex, it = items[ai];
+                    if (isObj(it)) return { key: k, from: ai, saved: it, price: it.price };
+                    const f = String(refs[ai] || '').split('|');
+                    return { key: k, from: ai, saved: { priceBookId: ids[ai], ahri: f[0], brand: f[1], seriesTier: f[2], capacity: f[3], systemType: f[4], site: f[5], mechanicalStage: f[6] } };
+                }));
+            }
+            // The total of every chosen option as printed now; null where it has no price.
+            function optionTotals() {
+                const app = isObj(window.proposalAppState) ? window.proposalAppState : {};
+                if (app.proposalType === 'custom' || typeof selectedProposalRows === 'undefined') return [];
+                return selectedProposalRows.map(r => {
+                    const sp = window.systemScratchpads && window.systemScratchpads[r], item = catalog()[sp ? sp.absoluteIndex : r];
+                    return sp && item ? priceOption(sp, item, app).investment : null;
+                });
+            }
+            // Says once which options of an unfinished quote have another total than when it was last worked on.
+            function sayChangedTotals(before) {
+                if (!Array.isArray(before) || !before.length) return '';
+                const now = optionTotals(), parts = [];
+                before.forEach((b, i) => {
+                    if (b > 0 && now[i] > 0 && Math.round(b) !== Math.round(now[i])) parts.push(window.page2Word('prices_changed_option', { n: i + 1, old: Math.round(b).toLocaleString('en-US'), now: Math.round(now[i]).toLocaleString('en-US') }));
+                });
+                if (!parts.length) return '';
+                const text = window.page2Word('prices_changed_note', { list: parts.join(', ') });
+                window.showPriceBookConfirmModal({ title: window.page2Word('prices_changed_title'), body: text, confirmLabel: 'OK', cancelLabel: '' });
+                return text;
+            }
+            // A list that arrives while a quote is open (sign out and in again): remember its systems before the list goes, find them again in the new one.
+            let openQuote = null;
+            window.openQuoteSystems = {
+                remember: function () {
+                    const db = catalog(), sps = window.systemScratchpads || {};
+                    if (!db.length) return;
+                    openQuote = { list: Object.keys(sps).filter(k => isObj(sps[k]) && db[sps[k].absoluteIndex]).map(k => {
+                        const item = db[sps[k].absoluteIndex];
+                        return { key: k, from: sps[k].absoluteIndex, saved: refOf(item), price: num(item.price) };
+                    }), totals: optionTotals() };
+                },
+                findAgain: function () {
+                    if (!openQuote || !catalog().length) return null;
+                    const q = openQuote, sps = window.systemScratchpads || {};
+                    openQuote = null;
+                    findSystems(q.list.filter(x => isObj(sps[x.key]) && sps[x.key].absoluteIndex === x.from)).place(sps, selectedProposalRows);
+                    return q.totals;
+                }
+            };
             // Move scratchpads to their new catalog positions. A row id that IS a catalog position follows its position; all moves are
             // applied at once, so two options that swapped places stay right. Mutates sps and rows in place.
             function moveScratchpads(sps, rows, moves) {
@@ -53482,7 +53604,7 @@
                     if (to !== undefined) rows[i] = typeof r === 'number' ? Number(to) : to;
                 });
             }
-            window.catalogMatch = { bookIdOf: bookIdOf, matchDraftRef: matchDraftRef, moveScratchpads: moveScratchpads, capacityMatches: capacityMatches };
+            window.catalogMatch = { bookIdOf: bookIdOf, refOf: refOf, findDraftSystems: findDraftSystems, optionTotals: optionTotals, sayChangedTotals: sayChangedTotals, capacityMatches: capacityMatches };
 
             // ---- the pricing engine's numbers, itemized (a faithful port of the customer-price math in updateProposalCartUI) ----
             const ROUTED = ['installation-scope', 'optional', 'protection', 'hidden'];
@@ -53684,6 +53806,7 @@
                         snap.options[key] = {
                             index: i,
                             identity: identityOf(item, live),
+                            row: rowOf(item),
                             base: { databasePrice: res.databasePrice, effectiveRawBase: calc.raw, mode: modeAtSave, source: res.source, manualOverride: res.manualOverride, auditOld: res.auditOldPrice === undefined ? null : res.auditOldPrice, auditNew: res.auditNewPrice === undefined ? null : res.auditNewPrice },
                             investment: printedInv !== undefined ? printedInv : calc.investment,
                             otd: calc.otd,
@@ -53751,6 +53874,13 @@
                 if (d.kind === 'laborWarranty') return enhancementPrice(d.label);
                 return enhancementPrice(d.label);
             }
+
+            // the matcher for one option of a saved proposal
+            const savedPriceOf = so => isObj(so.base) ? (Number(so.base.effectiveRawBase) || Number(so.base.databasePrice)) : 0;
+            const matchSaved = (so, sp) => {
+                const idn = isObj(so.identity) ? so.identity : {};
+                return matchPackage(Object.assign({}, idn, { row: so.row }), Number.isInteger(sp.absoluteIndex) ? sp.absoluteIndex : idn.absoluteIndex, savedPriceOf(so));
+            };
 
             // ---- infer item-pricing treatment & routing for proposals saved before quote-owned settings (v10.50.00) ----
             window.inferLegacyQuoteTreatmentsAndRoutes = function (bs, applyInPlace) {
@@ -53854,9 +53984,7 @@
                     const so = snap.options[key];
                     const sp = sps[key];
                     if (!so || !isObj(sp)) return;
-                    const idn = so.identity || {};
-                    const m = matchPackage(idn, Number.isInteger(sp.absoluteIndex) ? sp.absoluteIndex : idn.absoluteIndex);
-                    if (m.status !== 'exact' && m.status !== 'remapped') return;
+                    const m = matchSaved(so, sp);
                     const spLoad = clone(sp);
                     spLoad.absoluteIndex = m.index;
                     const wouldLoad = priceOption(spLoad, m.item, app);
@@ -53908,7 +54036,7 @@
                 const evalBs = clone(bs);
                 window.inferLegacyQuoteTreatmentsAndRoutes(evalBs, true);
                 const app = isObj(evalBs.proposalAppState) ? evalBs.proposalAppState : {};
-                const out = { snapshot: snap, options: [], anyChange: false, blocked: [], reproduction: [], identityProblems: 0 };
+                const out = { snapshot: snap, options: [], anyChange: false, gone: 0, reproduction: [] };
                 (Array.isArray(evalBs.selectedProposalRows) ? evalBs.selectedProposalRows : []).forEach((rowId, i) => {
                     const key = String(rowId);
                     const so = snap.options[key];
@@ -53919,14 +54047,8 @@
                     const idn = so.identity || {};
                     opt.label = [idn.brand, idn.seriesTier, idn.capacity, idn.systemType].filter(Boolean).join(' ');
                     opt.ahri = idn.effectiveAhri || idn.ahri;
-                    const m = matchPackage(idn, Number.isInteger(sp.absoluteIndex) ? sp.absoluteIndex : idn.absoluteIndex);
+                    const m = matchSaved(so, sp), gone = m.status === 'gone';
                     opt.identity = m;
-                    if (m.status !== 'exact' && m.status !== 'remapped') {
-                        out.identityProblems++;
-                        out.blocked.push('Option ' + (i + 1) + ': ' + (idn.brand || '') + ' ' + (idn.capacity || '') + ' (AHRI ' + (idn.ahri || '?') + ') cannot be verified against the current catalog' +
-                            (m.diffs && m.diffs.length ? ' (' + m.diffs.map(d => d.label + ' saved "' + d.saved + '" now "' + d.current + '"').join('; ') + ')' : '') + '.');
-                        return;
-                    }
                     const item = m.item;
                     // reproduction check: would the engine print the saved Investment for this option if it were loaded right now?
                     const spLoad = clone(sp);
@@ -53942,12 +54064,12 @@
                     if (spCur.priceResolutionMode === 'updated' && Number((/^v10\.(\d+)/.exec(String(snap.appVersion || '')) || [])[1]) < 57) spCur.priceResolutionMode = undefined;
                     delete spCur.quotedPricing;
                     const curBaseRes = window.getSystemBasePriceResolution(item, spCur);
-                    const curBase = curBaseRes.effectiveRawBasePrice;
                     const savedBase = so.base ? Number(so.base.effectiveRawBase) : 0;
+                    const curBase = gone ? savedBase : curBaseRes.effectiveRawBasePrice;        // no price today: the saved one stays
                     const siteProfileId = isObj(app.activeSite) ? app.activeSite.profileId : null;
                     const ctx = { currentBase: curBase, siteProfileId: siteProfileId, item: item };
                     let dInvestment = curBase - savedBase, dOtd = curBase - savedBase;
-                    opt.lines.push({ label: 'Base System', kind: 'base', scope: 'investment', saved: savedBase, current: curBase, delta: curBase - savedBase, comparable: true, mode: so.base && so.base.mode });
+                    opt.lines.push({ label: 'Base System', kind: 'base', scope: 'investment', saved: savedBase, current: curBase, delta: curBase - savedBase, comparable: !gone, mode: so.base && so.base.mode });
                     (so.lines || []).forEach(l => {
                         const cur = currentLinePrice(l, ctx);
                         const comparable = cur !== null && cur !== undefined && isFinite(cur);
@@ -53965,26 +54087,34 @@
                     opt.otd = { saved: so.otd, current: so.otd + dOtd, delta: dOtd };
                     opt.changed = opt.lines.some(l => l.comparable && Math.round(l.delta) !== 0) || opt.display.some(l => l.comparable && Math.round(l.delta) !== 0);
                     if (opt.changed) out.anyChange = true;
+                    if (gone) { out.gone++; opt.goneNote = window.goneSystemNote(item, { priceResolutionMode: 'saved', quotedPricing: { basePrice: savedBase } }); }
                 });
                 return out;
             };
 
-            // Remaps saved catalog positions that moved (unique exact package match). Returns {errors, apply(sps, rows)} or null (legacy).
+            // Where the systems of a saved proposal are today: { moves, gone, itemOf(key), apply(sps, rows) }. Never a reason to refuse a proposal: a system that
+            // is not in the list any more comes along as saved. Before the snapshots only the place in the list was saved: a place that does not exist any more
+            // is a system nobody can name, so it is kept without a name and without a price.
             window.resolveSavedPackages = function (bs) {
                 const snap = isObj(bs) ? bs.pricingSnapshot : null;
-                if (!isObj(snap) || snap.schemaVersion !== SNAPSHOT_VERSION || !isObj(snap.options)) return null;
-                const errors = [], moves = [];
-                (Array.isArray(bs.selectedProposalRows) ? bs.selectedProposalRows : []).forEach((rowId, i) => {
-                    const key = String(rowId), so = snap.options[key], sp = isObj(bs.systemScratchpads) ? bs.systemScratchpads[key] : null;
-                    if (!so || !isObj(so.identity) || !isObj(sp)) return;
-                    const m = matchPackage(so.identity, sp.absoluteIndex);
-                    if (m.status === 'exact') return;
-                    if (m.status === 'remapped') { moves.push({ key: key, from: sp.absoluteIndex, to: m.index }); return; }
-                    errors.push('Option ' + (i + 1) + ' could not be matched to the current catalog.');
+                const options = isObj(snap) && snap.schemaVersion === SNAPSHOT_VERSION && isObj(snap.options) ? snap.options : {};
+                const sps = isObj(bs) && isObj(bs.systemScratchpads) ? bs.systemScratchpads : {};
+                const listed = window.listedSystems().length, unknown = {};
+                const found = [];
+                (isObj(bs) && Array.isArray(bs.selectedProposalRows) ? bs.selectedProposalRows : []).forEach(rowId => {
+                    const key = String(rowId), so = options[key], sp = sps[key];
+                    if (!isObj(sp)) return;
+                    if (so && isObj(so.identity)) found.push({ key: key, from: sp.absoluteIndex, saved: Object.assign({}, so.identity, { row: so.row }), price: savedPriceOf(so) });
+                    else if (Number.isInteger(sp.absoluteIndex) && sp.absoluteIndex >= listed) unknown[key] = goneRowOf({ brand: window.page2Word('gone_no_name'), site: sp.nativeSite || 'Standard' }, sp.quotedPricing && sp.quotedPricing.basePrice);
                 });
+                const r = findSystems(found);
+                Object.assign(r.gone, unknown);
+                const to = {};
+                r.moves.forEach(mv => { to[mv.key] = mv.to; });
                 return {
-                    errors: errors, moves: moves,
-                    apply: function (sps, rows) { moveScratchpads(sps, rows, moves); }
+                    moves: r.moves, gone: r.gone,
+                    itemOf: key => r.gone[key] || catalog()[to[key] !== undefined ? to[key] : (isObj(sps[key]) ? sps[key].absoluteIndex : -1)] || null,
+                    apply: r.place
                 };
             };
 
@@ -54032,16 +54162,7 @@
                     if (legacyInfo && legacyInfo.uncertain && legacyInfo.warnings.length) {
                         legacyInfo.warnings.forEach(w => res.warnings.push(w));
                     }
-                } else if (ev.blocked.length) {
-                    wrap.className += ' border-rose-500/60 bg-rose-900/20';
-                    wrap.setAttribute('data-pr-status', 'identity');
-                    wrap.appendChild(el('div', 'font-bold uppercase text-[10px] tracking-wider text-rose-300', 'Current package match could not be verified'));
-                    wrap.appendChild(el('div', 'text-rose-200 leading-relaxed', 'Prices are not compared for an option whose package cannot be confirmed, and this proposal cannot be loaded safely (it would show different equipment than was quoted). The saved PDF remains the record.'));
-                    const ul = el('ul', 'list-disc pl-4 text-rose-200');
-                    ev.blocked.forEach(t => ul.appendChild(el('li', '', t)));
-                    wrap.appendChild(ul);
-                    ev.blocked.forEach(t => res.errors.push(t));
-                } else if (!ev.anyChange) {
+                } else if (!ev.anyChange && !ev.gone) {
                     wrap.className += ' border-emerald-500/50 bg-emerald-900/20';
                     wrap.setAttribute('data-pr-status', 'none');
                     wrap.appendChild(el('div', 'font-bold uppercase text-[10px] tracking-wider text-emerald-300', 'Pricing check'));
@@ -54049,10 +54170,10 @@
                 } else {
                     wrap.className += ' border-amber-500/50 bg-amber-900/20';
                     wrap.setAttribute('data-pr-status', 'changes');
-                    wrap.appendChild(el('div', 'font-bold uppercase text-[10px] tracking-wider text-amber-300', 'Pricing changes detected'));
-                    wrap.appendChild(el('div', 'text-amber-100 leading-relaxed', 'Loading shows the SAVED quote. These are today\'s prices for comparison only and are not applied.'));
+                    wrap.appendChild(el('div', 'font-bold uppercase text-[10px] tracking-wider text-amber-300', ev.anyChange ? 'Pricing changes detected' : 'Pricing check'));
+                    if (ev.anyChange) wrap.appendChild(el('div', 'text-amber-100 leading-relaxed', 'Loading shows the SAVED quote. These are today\'s prices for comparison only and are not applied.'));
                 }
-                if (ev && !ev.blocked.length) {
+                if (ev) {
                     const savedBook = ev.snapshot && ev.snapshot.priceBook ? String(ev.snapshot.priceBook).toLowerCase() : '';
                     const curBook = (window.CHANGEOUT_BOOK_STATE && window.CHANGEOUT_BOOK_STATE.activeBook) || 'old';
                     if (savedBook && (savedBook !== curBook || ev.snapshot.priceBookWasLive === false)) {
@@ -54077,6 +54198,7 @@
                         box.appendChild(el('div', 'text-slate-100 font-bold', 'Option ' + (opt.index + 1) + ' · ' + opt.label + (opt.ahri ? ' · AHRI ' + opt.ahri : '')));
                         if (opt.identity.status === 'remapped') box.appendChild(el('div', 'text-sky-300 text-[10px]', (opt.identity.by === 'id' ? 'Matched by Price Book ID ' + (catalog()[opt.identity.index] || {}).sourceRow
                             : opt.identity.by === 'ahri-brand-size' ? 'Matched by AHRI + brand + size' : 'Matched by package identity') + ': catalog position ' + opt.identity.from + ' is now ' + opt.identity.index + '.'));
+                        if (opt.goneNote) { const g = el('div', 'text-amber-200 font-bold leading-snug', opt.goneNote); g.setAttribute('data-gone-note', '1'); box.appendChild(g); }
                         const changedLines = opt.lines.filter(l => l.comparable && Math.round(l.delta) !== 0);
                         const unchanged = opt.lines.filter(l => !(l.comparable && Math.round(l.delta) !== 0));
                         if (!opt.changed) box.appendChild(el('div', 'text-slate-400', 'No change (' + fmt(opt.investment.saved) + ').'));
@@ -55728,7 +55850,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.58.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.59.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -56397,7 +56519,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.58.00',
+                version: 'v10.59.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -56474,7 +56596,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.58.00';
+            const APP_VERSION = 'v10.59.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
