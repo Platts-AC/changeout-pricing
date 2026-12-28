@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.59.00 · 2026-12-27 19:49 | Prompts no. 104 Stage 1: a system that left the price list stays complete in its quote; one matcher for Load, unfinished quote and sign-in -->
+<!-- Changeout Lookup v10.60.00 · 2026-12-27 20:12 | Prompts no. 104 Stage 2: taken out and chosen again follows the checklist; New Quote and Load ask first; every login has its own unfinished quote -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.59.00</title>
+    <title>Changeout Lookup v10.60.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3072,7 +3072,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.59.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.60.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3114,7 +3114,7 @@
                     <i data-lucide="help-circle" class="w-4 h-4"></i>
                 </button>
                 <!-- New Quote Button -->
-                <button id="btnNewQuote" data-top-item="btn_newquote" onclick="masterNewQuote()"
+                <button id="btnNewQuote" data-top-item="btn_newquote" onclick="window.askNewQuote()"
                     class="flex items-center justify-center w-8 h-8 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors cursor-pointer text-rose-400 hover:text-rose-300 shadow-sm"
                     title="New Quote">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
@@ -3348,7 +3348,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.59.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.60.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5181,6 +5181,18 @@
             gone_send_more: 'Options {options} are not in the price list any more. Check that they can still be ordered. Send anyway?',
             gone_send_back: 'Go back',
             gone_send_go: 'Send anyway',
+            unsaved_title: 'Not Saved Yet',
+            unsaved_new: 'Start a new quote? {quote} has changes that are not saved.',
+            unsaved_load: 'Load this proposal? {quote} has changes that are not saved.',
+            unsaved_quote_of: 'The quote for {name}',
+            unsaved_quote: 'This quote',
+            unsaved_keep: 'Keep working',
+            unsaved_go_new: 'Throw away, start new',
+            unsaved_go_load: 'Throw away, load',
+            old_draft_title: 'Unfinished Quote',
+            old_draft_ask: 'There is an unfinished quote on this device from before drafts were kept per person. Open it?',
+            old_draft_open: 'Open it',
+            old_draft_leave: 'Leave it',
             prices_changed_title: 'Prices Changed',
             prices_changed_note: 'Prices changed since you worked on this: {list}.',
             prices_changed_option: 'Option {n} ${old} to ${now}'
@@ -5649,6 +5661,7 @@
             if (el) el.remove();
         };
         window.changeoutSignOut = function () {
+            if (window.proposalWorkingDraft) window.proposalWorkingDraft.signOut();       // the open quote is kept for this login, then the screen is empty
             window.saveChangeoutAuth(null);
             window.CHANGEOUT_USER = null;
             if (window.ChangeoutConnection && typeof window.ChangeoutConnection.markSignedOut === 'function') {
@@ -5656,7 +5669,6 @@
             }
             window.HVAC_ISSUE_DETAILS = {};
             window.HVAC_ISSUES = {};
-            if (window.openQuoteSystems) window.openQuoteSystems.remember();       // the open quote finds its systems again after the next sign-in
             HVAC_DATABASE = [];
             window.renderAuthUserPill();
             if (typeof renderGrid === 'function') renderGrid();
@@ -5690,6 +5702,7 @@
                     expires: json.expires
                 });
                 window.CHANGEOUT_USER = { email: json.email, name: json.name, role: json.role };
+                window.CHANGEOUT_SIGNED_IN_HERE = true;        // somebody signed in on this open page (not: the login was still valid)
                 window.renderAuthUserPill();
                 window.closeChangeoutSignIn();
                 await window.loadChangeoutCatalog();
@@ -8603,6 +8616,7 @@
                 if (typeof updateProposalCartUI === 'function') updateProposalCartUI();
                 window.catalogMatch.sayChangedTotals(totalsBefore);
             }
+            if (window.proposalWorkingDraft) window.proposalWorkingDraft.listReady();      // opens the unfinished quote of this login
 
             const waitingInfo = typeof window.getPriceCheckInfo === 'function' ? window.getPriceCheckInfo() : null;
             if (waitingInfo && waitingInfo.waiting > 0) {
@@ -9546,9 +9560,21 @@
                 }
                 applyActiveSiteToSelectedOptions({ skipGridRender: true, skipCartUI: true });
             } else {
-                // (R1-7): re-checked system: keep its own add-ons, but re-apply the CURRENT site so stale
-                // floor allowance / condo charges from an earlier site profile are not carried into this quote.
-                const spBack = window.systemScratchpads[rowIndex];
+                // Chosen again after it was taken out (Prompts no. 104, F10): the checklist and the building count as they are NOW. What belongs to the system
+                // itself stays: own / rule / saved price, AHRI choice, coastal match, edited text, and 'only for this system' for items that are still ticked.
+                const spBack = window.systemScratchpads[rowIndex], app = window.proposalAppState || {};
+                const copyTicks = src => { const o = JSON.parse(JSON.stringify(src || {})); delete o['Condenser Only Swap']; delete o['Air Handler Only Swap']; return o; };
+                spBack.addons = copyTicks(app.addons);
+                spBack.deductions = copyTicks(app.deductions);
+                spBack.saltShield = Array.isArray(app.saltShield) ? app.saltShield.slice() : [];
+                spBack.laborWarranty = null;
+                delete spBack.laborWarranties;
+                spBack.condo = { required: false, includedInBase: false, charge: 0, locked: false, source: 'none' };
+                const warranties = Array.isArray(app.laborWarranties) && app.laborWarranties.length ? app.laborWarranties : (app.laborWarranty ? [app.laborWarranty] : []);
+                const ticked = l => spBack.addons[l] !== undefined || spBack.deductions[l] !== undefined || spBack.saltShield.includes(l) || warranties.includes(l);
+                const ownShield = l => spBack.coastalMatch === true && l === 'Salt Shield (Infiniguard)';       // comes with the coastal match, not with a tick
+                ['infusedItems', 'taggedItems', 'removedGlobals'].forEach(k => { if (Array.isArray(spBack[k])) spBack[k] = spBack[k].filter(l => ticked(l) || (k === 'infusedItems' && ownShield(l))); });
+                if (spBack.pricingTreatments) Object.keys(spBack.pricingTreatments).forEach(l => { if (!ticked(l)) delete spBack.pricingTreatments[l]; });
                 checkSiteSetupTriggers(spBack.nativeSite || 'Standard');
                 applyActiveSiteToSelectedOptions({ skipGridRender: true, skipCartUI: true });
             }
@@ -11610,7 +11636,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.59.00',
+                appVersion: 'v10.60.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11804,7 +11830,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.59.00_${stamp}.json`;
+                `platts_config_v10.60.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -13450,6 +13476,7 @@
                     if (typeof selectedProposalRows !== 'undefined') {
                         selectedProposalRows.forEach(id => {
                             let sp = window.systemScratchpads[id];
+                            if (sp && sp.addons) delete sp.addons['Condo Install'];      // a system chosen while it was ticked holds it here
                             if (sp && sp.condo && sp.condo.source === 'manual') {
                                 sp.condo = { required: false, includedInBase: false, charge: 0, chargeMissing: false, locked: false, source: 'none' };
                             }
@@ -41374,7 +41401,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.59.00',
+                appVersion: 'v10.60.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -41384,7 +41411,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.59.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.60.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -41408,7 +41435,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.59.00',
+                appVersion: 'v10.60.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -41417,7 +41444,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.59.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.60.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42869,7 +42896,7 @@
             showToast("🚀 System & Scope sent to Proposal!");
         }
 
-        function masterNewQuote() {
+        function masterNewQuote(quiet) {
             window.proposalAppState = {
                 textOverrides: {},
                 textBases: {},
@@ -42936,7 +42963,7 @@
             } else if (typeof renderGrid === 'function') {
                 renderGrid();
             }
-            showToast("🧹 New Quote started - Cart and state cleared!");
+            if (quiet !== true) showToast("🧹 New Quote started - Cart and state cleared!");
         }
 
         function closePriceModal() {
@@ -51761,6 +51788,8 @@
 
             const originalLucide = typeof window.lucide !== "undefined" ? true : false;
 
+            const quoteAtStart = window.proposalAppState, stillOpen = () => window.proposalAppState === quoteAtStart;      // not after New Quote or signing out
+            const markAtStart = window.savedQuote.now();
             try {
                 const builderState = JSON.parse(JSON.stringify({
                     proposalAppState: window.proposalAppState || {},
@@ -51771,6 +51800,9 @@
                             ? selectedProposalRows
                             : []
                 }));
+                const keep = {};                          // systems that were taken out again are not saved along
+                builderState.selectedProposalRows.forEach(r => { if (builderState.systemScratchpads[r]) keep[r] = builderState.systemScratchpads[r]; });
+                builderState.systemScratchpads = keep;
 
                 if (builderState.proposalAppState && typeof builderState.proposalAppState === 'object') {
                     builderState.proposalAppState.noHassleVersion = 2;
@@ -51832,11 +51864,14 @@
                     statusEl.classList.remove("hidden", "text-rose-400");
                     statusEl.classList.add("text-emerald-400");
 
-                    docLink.href = json.googleDocUrl;
-                    pdfLink.href = json.pdfUrl;
-                    linksContainer.classList.remove("hidden");
+                    if (stillOpen()) {
+                        docLink.href = json.googleDocUrl;
+                        pdfLink.href = json.pdfUrl;
+                        linksContainer.classList.remove("hidden");
+                        window.savedQuote.set(markAtStart);
+                    }
 
-                    if (json.managed && typeof window.establishLoadedProposalFromCreate === 'function') {
+                    if (stillOpen() && json.managed && typeof window.establishLoadedProposalFromCreate === 'function') {
                         window.establishLoadedProposalFromCreate(json, destId, builderState);
                     }
 
@@ -51870,10 +51905,12 @@
                         expectedBaseName: expectedBaseName,
                         builderState: attemptBuilderState,
                         startedAt: attemptStartedAt,
+                        stillOpen: stillOpen,
                         loadedAtStart: loadedAtStart
                     });
                     showProposalExportStatus(recovery.message, recovery.kind !== 'recovered');
                     if (window.proposalBarMessages) window.proposalBarMessages.remove('recovery');
+                    if (recovery.kind === 'recovered') window.savedQuote.set(markAtStart);
                     if (recovery.kind === 'recovered' && typeof window.syncManagedProposalLinks === 'function') {
                         window.syncManagedProposalLinks(recovery.files, recovery.message);
                     }
@@ -52213,7 +52250,7 @@
                     }
 
                     // 4. Do not override a proposal the user loaded or cleared while the Create was in flight.
-                    if (window.retestLoadedProposal !== (ctx.loadedAtStart || null)) {
+                    if (window.retestLoadedProposal !== (ctx.loadedAtStart || null) || (ctx.stillOpen && !ctx.stillOpen())) {
                         return out('superseded', 'Proposal "' + expected + '" was created successfully, but the loaded proposal changed in the meantime, so it was not loaded automatically.' + MANUAL);
                     }
 
@@ -52424,6 +52461,9 @@
                 const candidateSystemScratchpads = bs.systemScratchpads;
                 const candidateSelectedProposalRows = bs.selectedProposalRows.slice();
                 const idr = typeof window.resolveSavedPackages === 'function' ? window.resolveSavedPackages(bs) : null;
+                // systems that were taken out before saving (older saves kept them) stay behind: their place in today's list can be another system
+                const chosen = new Set(candidateSelectedProposalRows.map(String));
+                Object.keys(candidateSystemScratchpads).forEach(k => { if (!chosen.has(k)) delete candidateSystemScratchpads[k]; });
                 if (idr) idr.apply(candidateSystemScratchpads, candidateSelectedProposalRows);
                 // Prompts no. 101 Stage 1 (Point 6): migrate pre-v10.55 place-based edits to their system/item & drop unprinted edits
                 if (window.quoteEdits && typeof window.quoteEdits.migrateLegacyEditsOnLoad === 'function') {
@@ -52765,14 +52805,16 @@
                 await fetchList();
             };
 
-            function onConfirmLoad() {
+            async function onConfirmLoad() {
                 if (mpl.busy || !mpl.pending) return;
                 const resp = mpl.pending;
+                if (!(await window.savedQuote.mayReplace('load')) || mpl.pending !== resp) return;
                 const result = window.applyLoadedBuilderState(resp);
                 if (!result.ok) {
                     setStatus(result.error, true);
                     return;
                 }
+                window.savedQuote.set(window.savedQuote.now());
                 const lp = window.retestLoadedProposal;
                 const diffSuffix = (lp && Array.isArray(lp.sentDiffWarnings) && lp.sentDiffWarnings.length)
                     ? (' · ' + lp.sentDiffWarnings.join(' · '))
@@ -52929,14 +52971,18 @@
                     const okStaleEdits = await window.confirmStaleEditsBeforeSend();
                     if (!okStaleEdits) return;
                 }
-                let builderState;
+                let builderState, markAtStart;
                 try {
+                    markAtStart = window.savedQuote.now();
                     builderState = JSON.parse(JSON.stringify({
                         proposalAppState: window.proposalAppState || {},
                         systemScratchpads: window.systemScratchpads || {},
                         selectedProposalRows: typeof selectedProposalRows !== 'undefined' &&
                             Array.isArray(selectedProposalRows) ? selectedProposalRows : []
                     }));
+                    const keep = {};                              // systems that were taken out again are not saved along
+                    builderState.selectedProposalRows.forEach(r => { if (builderState.systemScratchpads[r]) keep[r] = builderState.systemScratchpads[r]; });
+                    builderState.systemScratchpads = keep;
                     if (builderState.proposalAppState && typeof builderState.proposalAppState === 'object') {
                         builderState.proposalAppState.noHassleVersion = 2;
                         builderState.proposalAppState.editsVersion = 2;
@@ -52998,6 +53044,7 @@
                     lp.baseName = files.baseName;
                     lp.loadedBuilderState = builderState;
                     lp.loadedAt = new Date().toISOString();
+                    window.savedQuote.set(markAtStart);
                     lp.legacyPricingUncertain = false;
                     lp.legacyNoSnapshot = false;
                     lp.legacyNoHassle = false;
@@ -53037,9 +53084,11 @@
         //   - when it is saved: debounced after the app's own central redraw hooks (updateProposalCartUI, updateProposalTerminal,
         //     refreshSiteDependentUI, updateJobDataFromForm, clearJobDataForm), on a slow backstop poll, and on hide / unload. Only a
         //     changed draft is written (compared as text), a blank quote removes the key instead of writing one.
-        //   - when it is restored: once, after the equipment catalog has loaded, through the same validation the managed Load uses
+        //   - when it is restored: when the equipment catalog of a login has loaded, through the same validation the managed Load uses
         //     (validateLoadedBuilderState / normalizeLoadedProposalAppState) plus the fingerprint check. An unsafe draft is rejected
         //     with a console warning and a toast; nothing is half-restored. Saving stays off until that decision is made.
+        //   - whose it is (Prompts no. 104): every login has its own draft, stored under DRAFT_KEY + '::' + e-mail. Signing out saves it and empties the screen;
+        //     after signing in it opens by itself. A draft without an owner is from before v10.60 (see openOldDraft).
         //   - New Quote clears the draft (and re-syncs the customer fields with the cleared state); Clear Customer Info is saved like
         //     any other change.
         //   - every localStorage call is guarded: if storage is unavailable or full the app keeps working in memory.
@@ -53054,13 +53103,13 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.59.00';
+            const APP_VERSION = 'v10.60.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
-                armed: false, stored: false, lastJson: null, lastSavedAt: null, saves: 0, cleared: 0, skippedBlank: 0,
+                armed: false, owner: '', stored: false, lastJson: null, lastSavedAt: null, saves: 0, cleared: 0, skippedBlank: 0,
                 restore: { status: 'pending', rows: 0, warnings: [], errors: [], derivedFrom: null }, carried: null,
-                lastError: null, failures: 0, timer: 0, waitedMs: 0
+                lastError: null, failures: 0, timer: 0
             };
 
             // ---- guarded storage ------------------------------------------------------------------------------
@@ -53072,12 +53121,16 @@
                 warned[op] = Date.now();
                 console.warn('Proposal working draft: localStorage ' + op + ' failed; continuing in memory only.', err);
             }
-            function lsGet(key) { try { return window.localStorage.getItem(key); } catch (e) { warnOnce('read', e); return null; } }
-            function lsSet(key, val) { try { window.localStorage.setItem(key, val); return true; } catch (e) { warnOnce('write', e); return false; } }
-            function lsDel(key) { try { window.localStorage.removeItem(key); return true; } catch (e) { warnOnce('remove', e); return false; } }
+            const memory = {};                               // what the device refused to store lives here until the page is closed
+            function lsGet(key) { if (memory[key] !== undefined) return memory[key]; try { return window.localStorage.getItem(key); } catch (e) { warnOnce('read', e); return null; } }
+            function lsSet(key, val) { try { window.localStorage.setItem(key, val); delete memory[key]; return true; } catch (e) { warnOnce('write', e); memory[key] = val; return false; } }
+            function lsDel(key) { delete memory[key]; try { window.localStorage.removeItem(key); return true; } catch (e) { warnOnce('remove', e); return false; } }
 
             // ---- capture ----------------------------------------------------------------------------------------
             const currentRows = () => (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) ? selectedProposalRows : [];
+            const keyOf = owner => owner ? DRAFT_KEY + '::' + owner : DRAFT_KEY;
+            const myKey = () => keyOf(st.owner);
+            const loginNow = () => String((window.CHANGEOUT_USER && window.CHANGEOUT_USER.email) || '').trim().toLowerCase();
             const catalogOk = () => typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE) && HVAC_DATABASE.length > 0;
             // Identity of a catalog row independent of its position and price (a re-priced catalog is fine; a different system is not).
             function fingerprint(idx) {
@@ -53109,14 +53162,16 @@
                     catalogIds: ids,
                     catalogItems: items,
                     optionTotals: window.catalogMatch.optionTotals(),
-                    derivedFrom: derived || null
+                    derivedFrom: derived || null,
+                    savedMark: st.mark || null
                 };
             }
             function isBlank(d) {
                 const pas = isObj(d.proposalAppState) ? d.proposalAppState : {};
                 const job = isObj(pas.jobData) ? pas.jobData : {};
                 const jobEmpty = !['customerName', 'address', 'phone', 'email', 'jobNumber', 'advisor'].some(k => String(job[k] || '').trim());
-                const quiet = !(Array.isArray(pas.lineInjections) && pas.lineInjections.length) && !(Array.isArray(pas.customLines) && pas.customLines.length) &&
+                const ticked = ['addons', 'deductions', 'saltShield', 'laborWarranties'].some(k => pas[k] && Object.keys(pas[k]).length) || !!pas.laborWarranty;
+                const quiet = !ticked && !(Array.isArray(pas.lineInjections) && pas.lineInjections.length) && !(Array.isArray(pas.customLines) && pas.customLines.length) &&
                     !Object.keys(isObj(pas.textOverrides) ? pas.textOverrides : {}).length && !(isObj(pas.activeSite) && pas.activeSite.confirmed) &&
                     !(typeof window.customProposalHasContent === 'function' && window.customProposalHasContent(pas.customProposal));      // custom items are meaningful content
                 return d.selectedProposalRows.length === 0 && Object.keys(d.systemScratchpads).length === 0 && jobEmpty && quiet;
@@ -53128,14 +53183,14 @@
                 let d, text;
                 try { d = capture(); text = JSON.stringify(d); } catch (e) { warnOnce('serialize', e); return false; }
                 if (isBlank(d)) {
-                    if (st.stored) { lsDel(DRAFT_KEY); st.stored = false; }
+                    if (st.stored) { lsDel(myKey()); st.stored = false; }
                     st.lastJson = null; st.skippedBlank++;
                     return true;
                 }
                 if (text === st.lastJson) return true;       // nothing meaningful changed
-                if (text.length > MAX_BYTES) { warnOnce('size', 'draft is ' + text.length + ' characters (limit ' + MAX_BYTES + ')'); return false; }
+                if (text.length > MAX_BYTES) { warnOnce('size', 'draft is ' + text.length + ' characters (limit ' + MAX_BYTES + ')'); memory[myKey()] = text; return false; }
                 d.savedAt = new Date().toISOString();
-                if (!lsSet(DRAFT_KEY, JSON.stringify(d))) return false;
+                if (!lsSet(myKey(), JSON.stringify(d))) return false;
                 st.stored = true; st.lastJson = text; st.lastSavedAt = d.savedAt; st.saves++; st.lastError = null;
                 return true;
             }
@@ -53145,7 +53200,8 @@
             }
             function clearDraft() {
                 if (st.timer) { clearTimeout(st.timer); st.timer = 0; }
-                lsDel(DRAFT_KEY);
+                lsDel(myKey());
+                st.mark = null;
                 st.stored = false; st.lastJson = null; st.carried = null; st.cleared++;
             }
 
@@ -53236,9 +53292,10 @@
                 }
             }
             function arm() { st.armed = true; saveNow('arm'); }
+            const NONE = () => ({ status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null });
             function doRestore() {
-                const raw = lsGet(DRAFT_KEY);
-                if (raw === null) { consumeLegacyDeviceQuoteChoices(null); st.restore = { status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null }; arm(); return st.restore; }
+                const raw = lsGet(myKey());
+                if (raw === null) { consumeLegacyDeviceQuoteChoices(null); st.restore = NONE(); arm(); return st.restore; }
                 st.stored = true;
                 let d = null;
                 try { d = JSON.parse(raw); } catch (e) { consumeLegacyDeviceQuoteChoices(null); reject('the saved draft is unreadable', ['Unreadable JSON.']); arm(); return st.restore; }
@@ -53248,6 +53305,7 @@
                 const res = applyDraft(d, v);
                 if (!res.ok) { reject('applying it failed', [res.error]); arm(); return st.restore; }
                 st.carried = d.derivedFrom || null;
+                st.mark = d.savedMark || null;
                 st.restore = { status: 'restored', rows: d.selectedProposalRows.length, warnings: res.warnings, errors: [], derivedFrom: d.derivedFrom || null };
                 if (res.warnings.length) console.warn('Working draft restored with notes:', res.warnings);
                 st.lastJson = null;                          // the next save compares against the live state
@@ -53259,14 +53317,46 @@
                 }
                 return st.restore;
             }
-            function restoreWhenReady() {
-                if (lsGet(DRAFT_KEY) === null) { consumeLegacyDeviceQuoteChoices(null); st.restore = { status: 'none', rows: 0, warnings: [], errors: [], derivedFrom: null }; arm(); return; }
-                const tick = () => {
-                    if (catalogOk()) { doRestore(); return; }
-                    st.waitedMs += st.waitedMs < 30000 ? 200 : 2000;
-                    setTimeout(tick, st.waitedMs < 30000 ? 200 : 2000);
-                };
-                tick();
+            // A draft without an owner: from before v10.60, when every login on this device shared one. Belongs to the login that was still valid when the page
+            // opened; if somebody had to sign in first, that person is asked. 'Leave it' keeps it for the next login.
+            async function openOldDraft() {
+                const me = st.owner, raw = lsGet(DRAFT_KEY);
+                let d = null;
+                try { d = JSON.parse(raw); } catch (e) { return; }
+                if (!isObj(d) || (Array.isArray(d.leftBy) && d.leftBy.includes(me))) return;
+                if (window.CHANGEOUT_SIGNED_IN_HERE) {
+                    const w = window.page2Word;
+                    let open = false;
+                    await window.showPriceBookConfirmModal({ title: w('old_draft_title'), body: w('old_draft_ask'), cancelLabel: w('old_draft_open'), confirmLabel: w('old_draft_leave'), onCancelButton: () => { open = true; } });
+                    if (st.owner !== me || loginNow() !== me) return;                 // signed out again meanwhile
+                    if (!open) { d.leftBy = (Array.isArray(d.leftBy) ? d.leftBy : []).concat(me); lsSet(DRAFT_KEY, JSON.stringify(d)); return; }
+                }
+                if (lsSet(myKey(), raw)) lsDel(DRAFT_KEY);
+            }
+            // The price list has arrived for a login. The same person again: the quote on the screen simply stays.
+            async function listReady() {
+                if (!catalogOk()) return;
+                const who = loginNow();
+                if (st.opening === who || (st.armed && st.owner === who)) return;
+                if (st.armed) signOut();                         // the login ran out and somebody else signed in: the quote belongs to the person before
+                st.owner = who; st.opening = who; st.lastJson = null; st.stored = false; st.mark = null; st.carried = null;
+                if (who && lsGet(myKey()) === null && lsGet(DRAFT_KEY) !== null) await openOldDraft();
+                if (st.opening !== who) return;
+                st.opening = null;
+                doRestore();
+            }
+            // Saves the quote for its login, then nothing of it stays on the screen. Works without a connection.
+            function signOut() {
+                saveNow('signout');
+                if (st.timer) { clearTimeout(st.timer); st.timer = 0; }
+                st.armed = false; st.opening = null; st.mark = null; st.carried = null; st.lastJson = null; st.stored = false;
+                ['closeManagedProposalLoad', 'closeManagedProposalUpdate', 'closeFocusEditor', 'closeNewPriceModal', 'clearCustomerBulkPaste', 'clearDispatchImage'].forEach(n => { if (typeof window[n] === 'function') { try { window[n](); } catch (e) { /* was not open */ } } });
+                const q = $('price-book-confirm-modal'); if (q) q.remove();
+                prevNewQuote(true);
+                emptyCustomerFields();
+                const links = $('proposal-links-container'); if (links) links.classList.add('hidden');
+                ['proposal-doc-link', 'proposal-pdf-link'].forEach(id => { const a = $(id); if (a) a.removeAttribute('href'); });
+                const said = $('proposal-export-status'); if (said) { said.textContent = ''; said.classList.add('hidden'); }
             }
 
             // ---- hooks: the app's own central redraws schedule a save ---------------------------------------------
@@ -53281,19 +53371,57 @@
             // New Quote is the deliberate reset: after the app (and the managed-proposal layer) cleared its state, drop the draft and make the
             // customer fields follow the cleared state, so neither a refresh nor the next keystroke can bring the old quote back.
             const prevNewQuote = window.masterNewQuote;
-            if (typeof prevNewQuote === 'function') {
-                window.masterNewQuote = function () {
-                    const r = prevNewQuote.apply(this, arguments);
-                    try {
-                        clearDraft();
-                        if (typeof window.ensureProposalJobData === 'function') window.ensureProposalJobData();
-                        if (typeof window.hydrateJobDataForm === 'function') window.hydrateJobDataForm();
-                        if (typeof window.updateJobDataFromForm === 'function') window.updateJobDataFromForm();
-                        clearDraft();
-                    } catch (e) { console.warn('Proposal working draft: New Quote follow-up failed.', e); }
-                    return r;
-                };
+            function emptyCustomerFields() {
+                if (typeof window.ensureProposalJobData === 'function') window.ensureProposalJobData();
+                if (typeof window.hydrateJobDataForm === 'function') window.hydrateJobDataForm();
+                if (typeof window.updateJobDataFromForm === 'function') window.updateJobDataFromForm();
             }
+            window.masterNewQuote = function () {
+                const r = prevNewQuote.apply(this, arguments);
+                try {
+                    clearDraft();
+                    emptyCustomerFields();
+                    clearDraft();
+                } catch (e) { console.warn('Proposal working draft: New Quote follow-up failed.', e); }
+                return r;
+            };
+
+            // ---- is the open quote saved? ----------------------------------------------------------------------------
+            // now() is the quote as one text: what a person chose or typed, without empty values and without what the page fills in by itself while drawing.
+            // set() keeps the text of the last Create, Update or Load (also in the draft, so a page that is opened again still knows).
+            const BY_ITSELF = new Set(['sentTexts', 'sentKeep', 'customItemSent', 'textBases', 'calcTotal', 'quoteId', 'noHassleVersion', 'editsVersion', 'absoluteIndex']);
+            function plain(v) {
+                if (Array.isArray(v)) return v.length ? v.map(x => { const p = plain(x); return p === undefined ? null : p; }) : undefined;
+                if (isObj(v)) {
+                    const o = {};
+                    Object.keys(v).sort().forEach(k => { if (!BY_ITSELF.has(k)) { const p = plain(v[k]); if (p !== undefined) o[k] = p; } });
+                    return Object.keys(o).length ? o : undefined;
+                }
+                return v === null || v === '' || v === false || v === 0 ? undefined : v;
+            }
+            window.savedQuote = {
+                now: function () {
+                    const sps = window.systemScratchpads || {};
+                    return JSON.stringify([currentRows().map(r => [bookId(isObj(sps[r]) ? sps[r].absoluteIndex : r), plain(sps[r])]), plain(window.proposalAppState)]);
+                },
+                set: function (text) { st.mark = text; schedule(); },
+                isUnsaved: function () {
+                    const d = capture();
+                    if (isBlank(Object.assign({}, d, { systemScratchpads: {} }))) return false;       // systems taken out again are nothing to lose
+                    return window.savedQuote.now() !== st.mark;
+                },
+                // what: 'new' | 'load'. True when the open quote may go.
+                mayReplace: async function (what) {
+                    if (!window.savedQuote.isUnsaved()) return true;
+                    const w = window.page2Word, job = (window.proposalAppState && window.proposalAppState.jobData) || {}, name = String(job.customerName || '').trim();
+                    return window.showPriceBookConfirmModal({
+                        title: w('unsaved_title'),
+                        body: w('unsaved_' + what, { quote: name ? w('unsaved_quote_of', { name: name }) : w('unsaved_quote') }),
+                        cancelLabel: w('unsaved_keep'), confirmLabel: w('unsaved_go_' + what)
+                    });
+                }
+            };
+            window.askNewQuote = async function () { if (await window.savedQuote.mayReplace('new')) window.masterNewQuote(); };
             setInterval(() => saveNow('poll'), POLL_MS);
             document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveNow('hidden'); });
             window.addEventListener('pagehide', () => saveNow('pagehide'));
@@ -53345,15 +53473,15 @@
             renderIndex();
 
             window.proposalWorkingDraft = {
-                key: DRAFT_KEY, schemaVersion: SCHEMA, maxBytes: MAX_BYTES, state: st,
+                get key() { return myKey(); }, listReady: listReady, signOut: signOut, schemaVersion: SCHEMA, maxBytes: MAX_BYTES, state: st,
                 capture: capture, saveNow: saveNow, restore: doRestore, clear: clearDraft, validate: validateDraft, isBlank: isBlank,
-                read: function () { return lsGet(DRAFT_KEY); }
+                read: function () { return lsGet(myKey()); }
             };
             window.proposalTestData = {
                 key: TEST_KEY, generate: generate, fill: fill, set: setIndex, step: stepIndex,
                 get index() { return testIndex; }, get label() { return pad4(testIndex); }
             };
-            restoreWhenReady();
+            if (catalogOk()) listReady();
         })();
     </script>
     <script>
@@ -53388,7 +53516,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.59.00';
+            const APP_VERSION = 'v10.60.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -55850,7 +55978,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.59.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.60.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -56519,7 +56647,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.59.00',
+                version: 'v10.60.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -56596,7 +56724,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.59.00';
+            const APP_VERSION = 'v10.60.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
