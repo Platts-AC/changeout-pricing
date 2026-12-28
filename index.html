@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.63.00 · 2026-12-28 00:45 | Prompts no. 106 Round 3: Contents and Arrange in the header with the same window as on a card: choose what stands in a box, nine places, counters, Divide, Join, Move to, rows, Columns; the old second half of the window is gone -->
+<!-- Changeout Lookup v10.64.00 · 2026-12-28 01:42 | Prompts no. 106 Round 4: the filter row is edited like the header: height of a line, box width in px, gaps, up to 3 lines, columns; + More, Clear and the arrow are a column of their own; Clear keeps its place; a new column gets a fair width -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.63.00</title>
+    <title>Changeout Lookup v10.64.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3039,27 +3039,44 @@
         .top-grid-cell.fills-stack { align-self: stretch; }
         .top-grid-cell.is-placed > * { margin: 0 !important; }
         /* Prompts no. 106 round 1: what doesn't fit in its header box gets dots (window.TopFit) */
-        #master-header-inner .top-fit-cut {
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut {
             max-width: 100% !important;
             min-width: 0 !important;
             overflow: hidden !important;
             white-space: nowrap !important;
             text-overflow: ellipsis;
         }
-        #master-header-inner .top-fit-cut:not([class*="cfb-"]):not(#price-book-switch) { display: block !important; }
-        #master-header-inner .top-fit-cut[class*="cfb-"] { display: flex !important; }
-        #master-header-inner .top-fit-cut.top-fit-text { display: block !important; text-align: center; }
-        #master-header-inner .top-fit-cut > span:not(.cfb-toggle-track),
-        #master-header-inner .top-fit-cut > div,
-        #master-header-inner .top-fit-cut > .cfb-seg-btn {
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut:not([class*="cfb-"]):not(#price-book-switch) { display: block !important; }
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut[class*="cfb-"] { display: flex !important; }
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut.top-fit-text { display: block !important; text-align: center; }
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut > span:not(.cfb-toggle-track),
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut > div,
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut > .cfb-seg-btn {
             min-width: 0;
             max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        #master-header-inner .top-fit-cut > .cfb-seg-btn { display: block; flex: 1 1 0; }
-        #master-header-inner .top-fit-tight > button { padding-left: 4px; padding-right: 4px; }
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-cut > .cfb-seg-btn { display: block; flex: 1 1 0; }
+        :is(#master-header-inner, #compact-filter-bar) .top-fit-tight > button { padding-left: 4px; padding-right: 4px; }
+        /* Prompts no. 106 round 4: the tools at the right are a column of their own; a line height and gaps somebody has set */
+        #compact-filter-bar .top-grid-row.is-filter-row.has-tools { column-gap: 6px; row-gap: 0; }
+        #compact-filter-bar .has-tools > .top-grid-section { row-gap: 4px; align-items: stretch; justify-content: center; }
+        #compact-filter-bar .has-tools > .top-grid-section.is-tools { align-items: flex-end; }
+        #compact-filter-bar .is-own > .top-grid-section:not(.is-tools) { min-width: 44px; }
+        #compact-filter-bar .has-tools .top-grid-stack { gap: var(--cfb-gap, 6px); justify-content: flex-start; }
+        #compact-filter-bar .has-tools > .top-grid-section.is-tools { max-width: 70%; }
+        #compact-filter-bar .has-tools > .is-tools > .top-grid-stack { width: auto; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+        #compact-filter-bar .has-tools .is-first-line { padding-top: 2px; padding-bottom: 2px; }
+        #compact-filter-bar .has-tools .is-first-line.is-one-line { flex-wrap: nowrap; overflow-x: auto; }
+        #compact-filter-bar .has-line-h .top-grid-cell { height: var(--flt-line-h); }
+        #compact-filter-bar .has-line-h .top-grid-cell > * { max-height: var(--flt-line-h); }
+        #compact-filter-bar .top-grid-row.is-filter-row.has-gap-x,
+        #compact-filter-bar .has-gap-x > .top-grid-section > .top-grid-stack { column-gap: var(--flt-gap-x); }
+        #compact-filter-bar .has-gap-y > .top-grid-section,
+        #compact-filter-bar .has-gap-y > .top-grid-section > .top-grid-stack { row-gap: var(--flt-gap-y); }
+        #compact-filter-bar .top-grid-cell.keeps-place.is-empty-slot { display: inline-flex !important; min-width: 0; min-height: 0; background: none; outline: none; }
         /* Filter row auto-wrap styling (Stage 2: 0px diff with Pencil OFF, crisp dashed boxes with Pencil ON) */
         body:not(.card-edit-mode) .top-grid-row.is-filter-row {
             gap: 0;
@@ -3125,7 +3142,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.63.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.64.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3401,7 +3418,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.63.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.64.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11689,7 +11706,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.63.00',
+                appVersion: 'v10.64.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11883,7 +11900,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.63.00_${stamp}.json`;
+                `platts_config_v10.64.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -30355,7 +30372,7 @@
                     if (!r || r.kind !== 'filters') return;
                     fltRows.push({
                         rIdx,
-                        kind: r.kind,
+                        kind: r.kind, look: [r.tools, r.own, r.h, r.gapX, r.gapY],
                         sections: (r.sections || []).map(sec => ({
                             align: sec.align || 'left',
                             shrink: !!sec.shrink,
@@ -31059,7 +31076,30 @@
             function buildStarter(dev) {
                 const cfg = _starterRows(dev);
                 iterCells(cfg, c => { c.sub.id = `st:${c.r}:${c.sec}:${c.p}:${c.s}`; });
+                cfg.rows = cfg.rows.map(_toolsRow);
                 return cfg;
+            }
+
+            // + More, Clear and the arrow at the right end of the filter row are a column of their own, 'as wide as needed' (row.tools).
+            // Layouts saved before have them at the end of the one long stack: whoever reads such a row gets it with the column;
+            // the saved text itself changes only when somebody changes something.
+            function _toolsRow(row) {
+                if (!row || row.kind !== 'filters' || row.tools || !Array.isArray(row.sections) || row.sections.length !== 1) return row;
+                const sec = row.sections[0];
+                if (!sec || !Array.isArray(sec.pills) || sec.pills.length !== 1 || !sec.pills[0] || !Array.isArray(sec.pills[0].subdivisions) || window.ColumnGridMerge.hasMerges(sec)) return row;
+                const subs = sec.pills[0].subdivisions;
+                let at = subs.length;
+                while (at > 0 && subs[at - 1] && isFilterCtrl(subs[at - 1].item)) at--;
+                if (at === subs.length || at === 0) return row;
+                return Object.assign({}, row, { tools: 1, sections: [
+                    Object.assign({}, sec, { shrink: false, pills: [Object.assign({}, sec.pills[0], { subdivisions: subs.slice(0, at) })] }),
+                    { id: 'sec-filter-tools', align: 'right', flexWeight: 1, shrink: true, pills: [{ heightWeight: 1, subdivisions: subs.slice(at) }] }
+                ] });
+            }
+            function withTools(cfg) {
+                if (!cfg || !Array.isArray(cfg.rows)) return cfg;
+                const rows = cfg.rows.map(_toolsRow);
+                return rows.some((r, i) => r !== cfg.rows[i]) ? Object.assign({}, cfg, { rows }) : cfg;
             }
 
             // Read only: the header a layout has or, without one of its own, the starter it shows (kept until the next drawing)
@@ -31067,7 +31107,7 @@
             function read(dev, stateObj) {
                 const st = stateObj || appState;
                 const own = st && st.topGridLayout && st.topGridLayout[dev];
-                if (own && Array.isArray(own.rows) && own.rows.some(r => r && r.kind === 'filters')) return own;
+                if (own && Array.isArray(own.rows) && own.rows.some(r => r && r.kind === 'filters')) return withTools(own);
                 const draws = (window.__gridPerfStats && window.__gridPerfStats.headerDraws) || 0;
                 const leg = st && st.topBarLayout && st.topBarLayout[dev];
                 const m = st && typeof st === 'object' ? _readMemo.get(st) : null;
@@ -31316,7 +31356,9 @@
                     if (already) return already;
                 }
                 const fRow = cfg.rows[fRowIdx];
-                const fSecIdx = fRow.sections.length - 1;
+                let fSecIdx = fRow.sections.length - 1;
+                const onlyTools = (sec) => sec.pills.every(pl => pl.subdivisions.every(sb => isFilterCtrl(sb.item)));
+                while (fSecIdx > 0 && onlyTools(fRow.sections[fSecIdx])) fSecIdx--;
                 const fSec = fRow.sections[fSecIdx];
                 const fPIdx = fSec.pills.length - 1;
                 const fPill = fSec.pills[fPIdx];
@@ -31600,7 +31642,7 @@
                 const savedGrid = (st && st.topGridLayout && typeof st.topGridLayout === 'object') ? st.topGridLayout[d] : null;
                 if (savedGrid !== undefined && savedGrid !== null) {
                     if (fastRead && Array.isArray(savedGrid.rows) && savedGrid.rows.length > 0 && savedGrid.rows.some(r => r && r.kind === 'filters')) {
-                        return savedGrid;
+                        return withTools(savedGrid);
                     }
                     const res = validateAndRepair(savedGrid, d);
                     syncFilterRow(res.cfg, d);
@@ -31619,11 +31661,11 @@
                             showToast(`Moved ${names} back to the header so it cannot get lost.`);
                         }
                     }
-                    return res.cfg;
+                    return withTools(res.cfg);
                 }
                 const legacyDev = (st && st.topBarLayout && typeof st.topBarLayout === 'object') ? st.topBarLayout[d] : null;
                 if (d === 'phone' && hasLegacyData(legacyDev)) {
-                    return convertLegacyTopBarToGrid(legacyDev, 'phone');
+                    return withTools(convertLegacyTopBarToGrid(legacyDev, 'phone'));
                 }
                 const starter = buildStarter(d);
                 if (d === 'desktop' && hasLegacyData(legacyDev)) {
@@ -31649,6 +31691,7 @@
                 }
                 const res = validateAndRepair(st.topGridLayout[d], d);
                 syncFilterRow(res.cfg, d);
+                res.cfg.rows = res.cfg.rows.map(_toolsRow);
                 st.topGridLayout[d] = res.cfg;
                 return st.topGridLayout[d];
             }
@@ -31866,7 +31909,15 @@
                         ? (cfg.rows.find(r => r.kind === 'filters') || cfg.rows[0])
                         : (cfg.rows.find(r => r.kind !== 'filters') || cfg.rows[0]);
                     const targetRIdx = cfg.rows.indexOf(targetRow);
-                    const lastSec = targetRow.sections[targetRow.sections.length - 1];
+                    let at = targetRow.sections.length - 1;
+                    while (at > 0 && targetRow.kind === 'filters' && targetRow.sections[at].shrink) at--;
+                    const lastSec = targetRow.sections[at];
+                    if (targetRow.kind === 'filters') {
+                        const pl = lastSec.pills[lastSec.pills.length - 1];
+                        pl.subdivisions.push(makeSub(itemId));
+                        if (prev) prev.sub.item = '';
+                        return { ok: true, pos: { r: targetRIdx, sec: at, p: lastSec.pills.length - 1, s: pl.subdivisions.length - 1 } };
+                    }
                     lastSec.pills.push(makePill([itemId]));
                     if (prev) prev.sub.item = '';
                     if (!dryRun && isFilterItem(itemId) && !isFilterCtrl(itemId) && typeof window.setFilterBarPlaceSilent === 'function') {
@@ -32160,13 +32211,39 @@
                     rowEl.className = 'top-grid-row is-filter-row';
                     if (row.sections.length === 1) rowEl.classList.add('is-single-section');
                     rowEl.setAttribute('data-top-row', String(rIdx));
+                    if (row.tools) rowEl.classList.add('has-tools');
+                    if (row.own) rowEl.classList.add('is-own');   // somebody has changed this row with the pencil window
+                    // Sizes of its own: height of one line, gaps
+                    [['h', 'has-line-h', '--flt-line-h'], ['gapX', 'has-gap-x', '--flt-gap-x'], ['gapY', 'has-gap-y', '--flt-gap-y']].forEach(([k, cls, v]) => {
+                        if (row[k] === undefined || row[k] === null || !Number.isFinite(Number(row[k]))) return;
+                        rowEl.classList.add(cls);
+                        rowEl.style.setProperty(v, Number(row[k]) + 'px');
+                    });
+                    const buildCell = (secIdx, pIdx, sIdx, sub) => {
+                        const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, ctx);
+                        // Clear comes and goes. In a filter row somebody has changed it keeps its place, so nothing else moves then.
+                        if (row.own && sub.item === 'flt:__clear' && cellEl.classList.contains('is-empty-slot') && isItemPermitted(sub.item)) {
+                            const ghost = window.renderFilterGridItemElement('__clear', Object.assign({}, ctx, { hasAnyActive: true }));
+                            if (ghost) {
+                                _applyTopItemStyles(getMeta(sub.item), ghost, itemsCfg[sub.item], dev, isStarterDesktop);
+                                ghost.removeAttribute('id'); ghost.tabIndex = -1; ghost.setAttribute('aria-hidden', 'true'); ghost.style.visibility = 'hidden'; ghost.onclick = null;
+                                cellEl.appendChild(ghost);
+                                cellEl.classList.add('keeps-place');
+                            }
+                        }
+                        return cellEl;
+                    };
 
                     row.sections.forEach((section, secIdx) => {
                         if (!section || !Array.isArray(section.pills)) return;
                         const secEl = document.createElement('div');
                         secEl.className = `top-grid-section align-${section.align || 'left'}`;
                         secEl.setAttribute('data-top-section', `${rIdx}:${secIdx}`);
-                        if (row.sections.length > 1) {
+                        const asNeeded = !!(row.tools && section.shrink && row.sections.some(x => x && !x.shrink));   // alone in its row it takes the room
+                        if (asNeeded) {
+                            secEl.classList.add('is-tools');
+                            secEl.style.flex = '0 0 auto';
+                        } else if (row.sections.length > 1) {
                             const fw = Number(section.flexWeight) > 0 ? Number(section.flexWeight) : 1;
                             secEl.style.flex = `${fw} 1 0%`;
                         } else {
@@ -32191,10 +32268,11 @@
 
                         section.pills.forEach((pill, pIdx) => {
                             if (!pill || !Array.isArray(pill.subdivisions)) return;
-                            const isPrimaryTrack = !chipsTrackRendered && secIdx === 0 && pIdx === 0;
+                            const isPrimaryTrack = !chipsTrackRendered && !asNeeded && pIdx === 0;
                             const subs = pill.subdivisions;
 
-                            if (isPrimaryTrack && row.sections.length === 1) {
+                            // A row saved with lines of its own before the tools had their column: stays as it was
+                            if (isPrimaryTrack && row.sections.length === 1 && !row.tools) {
                                 chipsTrackRendered = true;
                                 // Split trailing control boxes (+ More, Clear, Collapse) into right-pinned group for 0px diff vs previous release!
                                 let ctrlStart = subs.length;
@@ -32249,11 +32327,12 @@
                                 chipsTrackRendered = true;
                                 stackEl.id = 'filter-bar-chips';
                                 stackEl.classList.add('cfb-chips-track');
+                                if (row.tools) stackEl.classList.add('is-first-line', ...(dev === 'phone' ? ['is-one-line'] : []));
                             }
                             let stackHasVisible = false;
                             subs.forEach((sub, sIdx) => {
                                 if (!sub || sub.mergedInto) return;
-                                const cellEl = _buildTopCellEl(rIdx, secIdx, pIdx, sIdx, sub, elMap, itemsCfg, dev, isStarterDesktop, isEdit, ctx);
+                                const cellEl = buildCell(secIdx, pIdx, sIdx, sub);
                                 if (!cellEl.classList.contains('is-empty-slot')) stackHasVisible = true;
                                 stackEl.appendChild(cellEl);
                             });
@@ -32284,7 +32363,7 @@
                 validateAndRepair, resolveConfig, ensureEditableConfig, getUnplacedItems, read,
                 moveOrSwap, moveArrow, addSection, addRow, addBox,
                 takeOutItem, placeItem, removeCell, removeCells, joinCells, divideCell,
-                rescueHeaderItemsFrom, renderFilterRowInto
+                rescueHeaderItemsFrom, renderFilterRowInto, withTools
             };
         })();
 
@@ -32464,7 +32543,7 @@
             const inner = document.getElementById('master-header-inner');
             if (!inner || !window.TopGrid || typeof window.renderFilterGridItemElement !== 'function') return;
             const cells = inner.querySelectorAll('.top-grid-cell[data-top-cell-item^="flt:"]');
-            if (!cells.length) return;
+            if (!cells.length) { window.TopFit.run(); return; }
             const dev = (typeof window.getCardNudgeDeviceKind === 'function')
                 ? window.getCardNudgeDeviceKind()
                 : (window.innerWidth < 768 ? 'phone' : 'desktop');
@@ -32806,6 +32885,13 @@
                         const cells = rowEl.querySelectorAll('.top-grid-cell');
                         cells.forEach(c => fitCell(c, dev));
                         cells.forEach(c => fitCell(c, dev));   // what got smaller may have made its line lower
+                    });
+                    // Filter row: its boxes are as wide as needed; only what sticks out of its box is fitted in
+                    document.querySelectorAll('#compact-filter-bar .top-grid-row.is-own .top-grid-cell').forEach(c => {
+                        const el = itemOf(c) && c.firstElementChild;
+                        if (!el || c.classList.contains('keeps-place')) return;
+                        const er = el.getBoundingClientRect();
+                        if (er.width > 0 && sticksOut(er, c.getBoundingClientRect())) { measureBook(); fitCell(c, dev); }
                     });
                 }
                 watch(inner);
@@ -33286,7 +33372,7 @@
                     Promise.resolve().then(() => {
                         const n = cewState.newCopy;
                         cewState.newCopy = null;
-                        if (n && !n.used) n.drop(n.dev);
+                        if (n && !n.used) n.drop(n.dev, n.before);
                     });
                 }
                 const rs = a ? a.open(_devKind()) : [];
@@ -33516,6 +33602,7 @@
 
             function _commitLayoutChange(skipRenderWindow) {
                 if (cewState.newCopy) cewState.newCopy.used = true;
+                if (_area() && _area().touched) _area().touched();
                 if (_area() && _area().takeOver) _area().stale = true;
                 const run = (isHolding) => {
                     const a = _area();
@@ -35990,7 +36077,7 @@
                     const next = _rebalancePcts(info.raw, selIdxSet, val, isExact, a.minColPcts(rowObj, cols));
                     const k = Array.from(selIdxSet)[0];
                     _noteStop(info.raw[k], next[k], val, isExact);
-                    rowObj.columns.forEach((col, i) => { col.flexWeight = Math.round(next[i] * 10000) / 10000; col.shrink = false; });
+                    cols.forEach(({ c }, i) => { const col = rowObj.columns[c]; col.flexWeight = Math.round(next[i] * 10000) / 10000; col.shrink = false; });
                     _commitLayoutChange();
                     return;
                 }
@@ -36121,7 +36208,7 @@
             function _setRowHeight(rowObj, lim, want) {
                 const low = cewState.editArea === 'top' ? Math.min(lim.rowHeightMin, rowObj.height) : lim.rowHeightMin;
                 const next = Math.max(low, Math.min(lim.rowHeightMax, want));
-                cewState.sizeMsg = (cewState.editArea === 'top' && want < next) ? window.getAppWording('edit_row_smallest', 'Smaller doesn\u2019t fit: the boxes of the highest column are at their smallest size') : '';
+                cewState.sizeMsg = (cewState.editArea === 'top' && want !== next && rowObj.kind === 'filters') ? (want < next ? window.getAppWording('edit_smallest_size', 'This is the smallest size here') : window.getAppWording('edit_line_highest', 'A line can be 72 px high at most')) : (cewState.editArea === 'top' && want < next) ? window.getAppWording('edit_row_smallest', 'Smaller doesn\u2019t fit: the boxes of the highest column are at their smallest size') : '';
                 rowObj.setHeight(next);
             }
             function _applyCardHeightDelta(delta) {
@@ -36782,12 +36869,16 @@
                 };
             }
 
+            // The filter row: a stack is a line there
+            function _isLineRow() { const a = _area(); return !!(a && a.lineRow && a.lineRow.on()); }
+
             function _getSideCountInfo() {
                 if (cewState.scope !== 'box' || !window.ColumnGridMerge) return null;
                 const picks = _ensureValidPicked();
                 if (picks.length !== 1) return null;
                 const pk = picks[0];
                 const a = _area();
+                if (_isLineRow()) return a.lineRow.counts(pk);
                 const rowObj = _viewRow();
                 const col = rowObj && rowObj.columns[pk.c];
                 if (!col) return null;
@@ -36832,6 +36923,7 @@
                 const sz = _shapePx(sc.c);
                 const top = !!_area().tooMuch;
                 const refuse = (reason) => { cewState.arrangeMsg = reason; window.refreshCardEditWindowUI(); };
+                if (_isLineRow()) { _onCopy(cfg => _area().lineRow.setCount(cfg, { row: _ensureValidPicked()[0].row, c: sc.c, p: sc.p, s: sc.s }, mode, nextN)); return; }
                 const ev = window.ColumnGridMerge.evaluateAreaRedivide(_viewRow().columns[sc.c], areaOf(), mode, nextN, { colPxW: sz.w, colPxH: sz.h });
                 if (!ev.ok) { refuse(ev.reason); return; }
                 const opts = () => Object.assign(_divideOpts(sz, dropIds), top ? {} : { actualRowWidths: _measureDomBoxWidths(sc.c, sc.p), actualRowP: sc.p });
@@ -36888,6 +36980,7 @@
                 }
                 const colIdx = picks[0].c;
                 const a = _area();
+                if (_isLineRow()) return { ok: false, maxCount: 1, reason: a.lineRow.noDivide() };
                 const rowObj = _viewRow();
                 const col = rowObj && rowObj.columns[colIdx];
                 if (!col || !window.ColumnGridMerge) return { ok: false, maxCount: 1, reason: 'Pick a box to divide' };
@@ -37170,6 +37263,7 @@
                     window.refreshCardEditWindowUI();
                     return;
                 }
+                if (_isLineRow()) { const pk0 = Object.assign({}, _ensureValidPicked()[0]); cewState.scope = 'box'; _onCopy(cfg => _area().lineRow.addBeside(cfg, pk0)); return; }
                 const at = _ensureValidPicked()[0];
                 if (at && _area().takeOver) _beforeShape(cols => window.ColumnGridMerge.addBeside(cols[at.c], at.p, at.s, { colPxW: _shapePx(at.c).w, colPxH: _shapePx(at.c).h, makeFreshSub: () => _makeFreshSub() }));
                 const picks = _ensureValidPicked();
@@ -37204,6 +37298,7 @@
                     window.refreshCardEditWindowUI();
                     return;
                 }
+                if (_isLineRow()) { const pk0 = Object.assign({}, _ensureValidPicked()[0]); cewState.scope = 'box'; _onCopy(cfg => _area().lineRow.addLine(cfg, pk0, 'above')); return; }
                 const at = _ensureValidPicked()[0];
                 if (at && _area().takeOver) _beforeShape(cols => window.ColumnGridMerge.addAbove(cols[at.c], at.p, at.s, { colPxW: _shapePx(at.c).w, colPxH: _shapePx(at.c).h, makeFreshSub: () => _makeFreshSub() }));
                 const picks = _ensureValidPicked();
@@ -37238,6 +37333,7 @@
                     window.refreshCardEditWindowUI();
                     return;
                 }
+                if (_isLineRow()) { const pk0 = Object.assign({}, _ensureValidPicked()[0]); cewState.scope = 'box'; _onCopy(cfg => _area().lineRow.addLine(cfg, pk0, 'below')); return; }
                 const at = _ensureValidPicked()[0];
                 if (at && _area().takeOver) _beforeShape(cols => window.ColumnGridMerge.addBelow(cols[at.c], at.p, at.s, { colPxW: _shapePx(at.c).w, colPxH: _shapePx(at.c).h, makeFreshSub: () => _makeFreshSub() }));
                 const picks = _ensureValidPicked();
@@ -37832,6 +37928,7 @@
                         }
                     }
                 });
+                window.EditAreas.get('top').touched();
                 _commitTopLayoutChange();
             }
             // Takes what stands in the picked boxes out; the boxes stay
@@ -38739,6 +38836,21 @@
                             html += _renderAttachColSection();
                         }
                     }
+
+                    // What makes no sense here: grey, with the reason
+                    const grey = ctrls.grey || {};
+                    const greyCard = (label, why, key) => `
+                        <div class="cew-card-sec" data-cew-grey="${key}">
+                            <span class="cew-sec-lbl" style="opacity:.55;">${_esc(label)}</span>
+                            <div class="flex items-center justify-center gap-1">
+                                ${['-5%', '-1%', '+1%', '+5%'].map(x => `<button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" disabled title="${_esc(why)}">${x}</button>`).join('')}
+                            </div>
+                            <div class="text-[10px] text-slate-400 text-center">${_esc(why)}</div>
+                        </div>`;
+                    if (!ctrls.showColWidth && grey.colWidth) html += greyCard('Column width (% of row)', grey.colWidth, 'colWidth');
+                    if (!ctrls.showStackHeight && grey.stackHeight) html += greyCard('Stack height (% of row)', grey.stackHeight, 'stackHeight');
+                    // In the filter row a box has its width in px, or as needed
+                    if (ctrls.lines && cewState.scope === 'box') html += _topThingSizes(baseSt, bWord, _amberBadge, _dotBtn, 'box');
 
                     // 3) Stack height (% of row / % of this side — Prompts no. 75 unified rule)
                     if (ctrls.showStackHeight && firstCol) {
@@ -40229,7 +40341,7 @@
             };
 
             // What stands in the picked boxes of the header: its own width, height and icon / text size (the box has its sizes above)
-            function _topThingSizes(baseSt, bWord, amber, dot) {
+            function _topThingSizes(baseSt, bWord, amber, dot, only) {
                 const dev = _devKind();
                 const ids = _topTargetIds();
                 const isFilterRow = (_areaRow() || {}).kind === 'filters';
@@ -40259,17 +40371,18 @@
                     const m0 = _getTopMeta(ids[0]);
                     const who = ids.length === 1 && m0 ? m0.label : `${ids.length} things`;
                     const square = (!uW.mixed && !uH.mixed && uW.value === uH.value) ? { mixed: false, value: uW.value } : { mixed: true, value: null };
+                    const boxW = () => {
+                        const fixed = cur.some(m => m.hasFixedW), wasFixed = old.some(m => m.hasFixedW), asN = window.getAppWording('edit_as_needed', 'as needed');
+                        const chW = cur.some((m, i) => m.hasFixedW !== old[i].hasFixedW || (m.hasFixedW && m.w !== old[i].w));
+                        return row('top_w', 'w', 'Box width (px)', uW, wasFixed ? was('w') : (chW ? asN : null), chW, [1, 4], fixed ? '' : `${uW.mixed ? 'Mixed' : uW.value + ' px'} \u00b7 ${asN}`);
+                    };
+                    if (only === 'box') return boxW();
                     out += `<div class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">What stands in it: ${_esc(who)}</div>`;
-                    out += row('top_size', 'size', 'Size (width & height, px)', square, ids.length === 1 ? `${old[0].w}\u00d7${old[0].h}` : null, ch('w') || ch('h'), [1, 4], dev === 'phone' ? 'Min 32 px on phone' : '');
-                    out += row('top_w', 'w', ids.length === 1 && m0 && m0.isFilter ? 'Fixed width (px)' : 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? 'Auto' : '');
+                    if (!isFilterRow) out += row('top_size', 'size', 'Size (width & height, px)', square, ids.length === 1 ? `${old[0].w}\u00d7${old[0].h}` : null, ch('w') || ch('h'), [1, 4], dev === 'phone' ? 'Min 32 px on phone' : '');
+                    if (!isFilterRow) out += row('top_w', 'w', ids.length === 1 && m0 && m0.isFilter ? 'Fixed width (px)' : 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? 'Auto' : '');
                     out += row('top_h', 'h', 'Height (px)', uH, was('h'), ch('h'), [1, 4]);
                     const txt = ids.map((id, i) => i).filter(i => ids[i] !== 'logo');
                     if (txt.length) out += row('top_iconPx', 'iconPx', 'Icon / text size (px)', _uniformOrMixed(txt.map(i => cur[i].iconPx)), txt.length === 1 ? old[txt[0]].iconPx : null, txt.some(i => cur[i].iconPx !== old[i].iconPx), [1, 2]);
-                }
-                if (isFilterRow) {
-                    const gapOf = (st) => { const c = _getTopDevObj(st, dev); return c && Number.isFinite(Number(c.gap)) ? Number(c.gap) : 6; };
-                    const g = gapOf(appState), b = gapOf(baseSt || appState);
-                    out += row('top_gap', 'gap', 'Space between (px)', { mixed: false, value: g }, b, g !== b, [1, 4]);
                 }
                 return out;
             }
@@ -40312,6 +40425,13 @@
                         </div>
                     </div>`;
                 out += _topThingSizes(baseSt, bWord, amber, dot);
+                const noPlace = ((area.controls(cewState.scope, subs, {}).grey) || {}).place;
+                if (noPlace) return out + `
+                    <div class="cew-card-sec" data-cew-grey="place">
+                        <span class="cew-sec-lbl" style="opacity:.55;">Place in the box</span>
+                        <div class="text-[10px] text-slate-400 leading-snug">${_esc(noPlace)}</div>
+                    </div>
+                </div>`;
                 const spots = _uniformOrMixed(subs.map(({ col, sub }) => area.spotOf(sub, col)));
                 const plCh = changed('top_place');
                 out += `
@@ -41327,7 +41447,7 @@
                 isTaxOnlyCol: () => false,
                 makeColumn: (fresh) => {
                     const col = T().makeSection([{ heightWeight: 1, subdivisions: [fresh || box.empty()] }], { flexWeight: 1 });
-                    delete col.align;   // side and width come from where it lands: retagColumns()
+                    col.fresh = 1;   // side and width come from where it lands: retagColumns()
                     return col;
                 },
                 keepAll: true,   // whatever is protected stays, not only the last one (a card: the last Price)
@@ -41338,9 +41458,19 @@
                 }
             };
 
+            // The filter row: its boxes are as wide as needed and slip into the next line, so there a height is the height of one line
+            const isLines = (row) => !!(row && row.kind === 'filters');
+            const asNeeded = (row, col) => !!(isLines(row) && col.shrink && row.sections.some(x => !x.shrink));
+            const fltGap = () => num(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cfb-gap'))) || 6;
+            const wrapWhy = () => say('edit_filter_wrap', 'Filters may slip into the next line');
+            function lineHeight(r) {
+                const el = rowEl(r);
+                return el ? Math.round(Math.max(24, ...Array.from(el.querySelectorAll('.top-grid-cell')).map(c => c.getBoundingClientRect().height))) : 30;
+            }
+
             function rowOf(cfg, r, dev, isLive) {
                 const row = cfg.rows[r];
-                const gap = num(cfg.gap) === null ? 6 : Number(cfg.gap);
+                const gap = isLines(row) ? fltGap() : (num(cfg.gap) === null ? 6 : Number(cfg.gap));
                 const o = {
                     key: 'top:' + r, r, row, cfg, dev, isLive, kind: row.kind,
                     get columns() { return row.sections; },
@@ -41348,9 +41478,9 @@
                     get rawColCount() { return row.sections.length; },
                     get totalCols() { return row.sections.length; },
                     setColCount(n) { if (row.sections.length > n) row.sections.length = n; },
-                    get height() { const el = isLive && rowEl(r); return num(row.h) || (el ? Math.round(el.getBoundingClientRect().height) : 0); },
+                    get height() { if (isLines(row)) return num(row.h) || lineHeight(r); const el = isLive && rowEl(r); return num(row.h) || (el ? Math.round(el.getBoundingClientRect().height) : 0); },
                     get rawHeight() { return o.height; },
-                    setHeight(v) { area.takeOver(o, 'h', null, 'row'); row.h = v; },
+                    setHeight(v) { if (!isLines(row)) area.takeOver(o, 'h', null, 'row'); row.h = v; },
                     width: 0, rawWidth: 0,
                     get gapX() { return num(row.gapX) === null ? gap : Number(row.gapX); },
                     get rawGapX() { return o.gapX; },
@@ -41359,11 +41489,13 @@
                     get rawGapY() { return o.gapY; },
                     setGapY(v) { row.gapY = v; },
                     stripH: 0, rawStripH: 0, setStripH() { },
-                    visibleCols() { return row.sections.map((col, c) => ({ c, col })); },
+                    visibleCols() { return row.sections.map((col, c) => ({ c, col })).filter(x => !isLines(row) || !asNeeded(row, x.col)); },
                     retagColumns() {
-                        const cols = row.sections, wide = cols.filter(x => x.align && !x.shrink).map(x => Number(x.flexWeight) || 1);
+                        const cols = row.sections, wide = cols.filter(x => !x.fresh && !x.shrink).map(x => Number(x.flexWeight) || 1);
                         cols.forEach((x, i) => {
-                            if (x.align) return;
+                            if (!x.fresh) return;
+                            delete x.fresh;
+                            if (isLines(row)) { x.align = 'left'; x.flexWeight = wide.length ? px2(wide.reduce((a, b) => a + b, 0) / wide.length) : 1; return; }
                             x.align = i === 0 ? 'left' : (i === cols.length - 1 ? 'right' : 'center');
                             if (wide.length) x.flexWeight = px2(wide.reduce((a, b) => a + b, 0) / wide.length);
                         });
@@ -41459,8 +41591,81 @@
                 return pills.length - 1;
             }
 
+            // Steps of Arrange in the filter row: a stack is a line there, and a new line goes over the whole column
+            const lineRow = {
+                on() {
+                    const pk = st().picked[0];
+                    const row = pk && T().read(devNow(), appState).rows[pk.row];
+                    return isLines(row) && !!row.sections[pk.c] && !hasJoin(row.sections[pk.c]);
+                },
+                addBeside: (cfg, pk) => lineRow._fits(cfg, pk, T().addBox(cfg, { r: pk.row, sec: pk.c, p: pk.p, s: pk.s }, 'beside', devNow())),
+                addLine(cfg, pk, where) {
+                    const pills = cfg.rows[pk.row].sections[pk.c].pills;
+                    if (pills.length >= 3) return { ok: false, reason: say('edit_filter_lines', 'At most 3 lines of filters') };
+                    const p = where === 'above' ? pk.p : pk.p + 1, sb = T().makeSub('');
+                    pills.splice(p, 0, { heightWeight: 1, subdivisions: [sb] });
+                    return { ok: true, newSubId: sb.id, pos: { r: pk.row, sec: pk.c, p, s: 0 } };
+                },
+                _fits(cfg, pk, res) {
+                    if (res.ok) res.newSubId = T().getCell(cfg, res.pos.r, res.pos.sec, res.pos.p, res.pos.s).sub.id;
+                    return res;
+                },
+                // One line less: what stood in the last one goes to the end of the line above. One box less: an empty one goes.
+                setCount(cfg, pk, mode, n) {
+                    const col = cfg.rows[pk.row].sections[pk.c];
+                    const at = (p, s) => ({ ok: true, pos: { r: pk.row, sec: pk.c, p, s } });
+                    if (mode === 'stack') {
+                        if (n > 3) return { ok: false, reason: say('edit_filter_lines', 'At most 3 lines of filters') };
+                        while (col.pills.length < n) col.pills.push({ heightWeight: 1, subdivisions: [T().makeSub('')] });
+                        const id = col.pills[pk.p].subdivisions[pk.s].id;
+                        while (col.pills.length > n) {
+                            const last = col.pills.pop(), keep = last.subdivisions.filter(sb => sb.item);
+                            const to = col.pills[col.pills.length - 1].subdivisions;
+                            to.push(...keep);
+                        }
+                        for (let p = 0; p < col.pills.length; p++) { const s = col.pills[p].subdivisions.findIndex(sb => sb.id === id); if (s >= 0) return at(p, s); }
+                        return at(col.pills.length - 1, 0);
+                    }
+                    const list = col.pills[pk.p].subdivisions, max = T().getLimits(devNow()).filterSplits;
+                    if (n > max) return { ok: false, reason: `Max ${max} boxes across on ${devNow() === 'phone' ? 'phone' : 'computer'}` };
+                    const id = list[pk.s].id;
+                    while (list.length < n) list.push(T().makeSub(''));
+                    while (list.length > n) {
+                        let i = list.length - 1;
+                        while (i >= 0 && list[i].item) i--;
+                        if (i < 0) return { ok: false, reason: say('edit_no_empty_box', 'No box is empty. Move or take out what stands in one first') };
+                        list.splice(i, 1);
+                    }
+                    return at(pk.p, Math.max(0, list.findIndex(sb => sb.id === id)));
+                },
+                counts(pk) {
+                    const cfg = T().read(devNow(), appState), col = cfg.rows[pk.row].sections[pk.c];
+                    const n = col.pills.length, m = col.pills[pk.p].subdivisions.length, max = T().getLimits(devNow()).filterSplits;
+                    return {
+                        c: pk.c, p: pk.p, s: pk.s, multiSide: false, stackCount: n, splitCount: m, maxStacks: 3, maxSplits: max,
+                        canIncStack: n < 3, incStackReason: n < 3 ? '' : say('edit_filter_lines', 'At most 3 lines of filters'), canDecStack: n > 1,
+                        canIncSplit: m < max, incSplitReason: m < max ? '' : `Max ${max} boxes across`, canDecSplit: m > 1,
+                        stackLabel: 'Stacks in this column', splitLabel: 'Splits in this stack'
+                    };
+                },
+                noDivide: () => wrapWhy(),
+                guard(pk, scope) {
+                    if (scope === 'card' || scope === 'column') return { canJoinAbove: false, joinAboveReason: wrapWhy() };
+                    const cfg = T().read(devNow(), appState), copy = () => JSON.parse(JSON.stringify(cfg));
+                    const a = lineRow.addBeside(copy(), pk), b = lineRow.addLine(copy(), pk, 'below');
+                    return { addBesideOk: a.ok, addBesideReason: a.reason || '', addAboveOk: b.ok, addAboveReason: b.reason || '', addBelowOk: b.ok, addBelowReason: b.reason || '', canJoinAbove: false, joinAboveReason: wrapWhy() };
+                }
+            };
+
             const area = {
                 id: 'top',
+                lineRow,
+                // Somebody changes the filter row: from now on Clear keeps its place there, and what doesn't fit its box is fitted in
+                touched() {
+                    const cfg = appState.topGridLayout && appState.topGridLayout[devNow()];
+                    const row = cfg && cfg.rows && cfg.rows[(st().picked[0] || {}).row || 0];
+                    if (isLines(row)) row.own = 1;
+                },
 
                 // 1. name
                 name(where, opts) {
@@ -41502,8 +41707,13 @@
                     T().iterCells(cfg, x => { if (T().isFilterItem(x.sub.item)) area.homes[T().filterKeyOf(x.sub.item)] = { r: x.r, sec: x.sec, p: x.p, s: x.s }; });
                     return cfg.rows.map((_, r) => rowOf(cfg, r, d, true));
                 },
-                hasOwn: (dev) => !!(appState.topGridLayout && appState.topGridLayout[dev || devNow()]),
-                dropOwn(dev) { if (appState.topGridLayout) delete appState.topGridLayout[dev || devNow()]; },
+                // (one saved before the tools had their column counts as 'not yet': the first change writes it anew, Undo brings the old text back)
+                hasOwn: (dev) => { const own = appState.topGridLayout && appState.topGridLayout[dev || devNow()]; return !!own && T().withTools(own) === own; },
+                dropOwn(dev, before) {
+                    if (!appState.topGridLayout) return;
+                    const was = before ? (JSON.parse(before).topGridLayout || {})[dev || devNow()] : null;
+                    if (was) appState.topGridLayout[dev || devNow()] = was; else delete appState.topGridLayout[dev || devNow()];
+                },
                 // The row a pick means; in a saved layout the row with the same id, else the same place
                 rowIndex(rows, curRow) {
                     const want = (st().picked && st().picked[0]) ? Number(st().picked[0].row) || 0 : 0;
@@ -41594,14 +41804,13 @@
                     const row = cfg.rows[at];
                     if (c.action === 'addColumn') {
                         const lim = T().getLimits(dev);
-                        if (row.kind === 'filters') return say('edit_filter_one_column', 'The filters stay in one column');
                         if (c.colCount >= lim.sections) return `Max ${lim.sections} columns on ${dev === 'phone' ? 'phone' : 'computer'}`;
                         const o = rowOf(cfg, at, dev, true), el = rowEl(at);
                         const need = o.columns.reduce((a, _, i) => a + area.minColW(o, i) + o.gapX + 2, 0) + 24;
                         return el && need > el.clientWidth ? say('edit_no_room_column', 'No room for another column') : '';
                     }
                     if (c.action === 'join' && Array.isArray(c.picks)) {
-                        if (row.kind === 'filters') return say('edit_filter_wrap', 'Filters may slip into the next line');
+                        if (isLines(row)) return wrapWhy();
                         if (c.scope && c.scope !== 'box') return 'Switch to Box to join boxes';
                         if (c.picks.length < 2) return 'Use Pick several to pick 2 or more boxes';
                         if (new Set(c.picks.map(k => k.c)).size > 1) return "Boxes of two columns can't be joined";
@@ -41624,7 +41833,7 @@
                         const rects = M().toRects(cols[c]).rects;
                         const across = (a, b, lo, hi) => Math.max(...rects.map(r => rects.filter(q => q[lo] <= (r[lo] + r[hi]) / 2 && q[hi] >= (r[lo] + r[hi]) / 2).length));
                         const tall = across('x', 'y', 'x0', 'x1'), wide = Math.max(...cols[c].pills.map((_, p) => rects.filter(q => q.p <= p && q.p + q.rs > p).length));
-                        const maxTall = filters ? 3 : lim.stacks, maxWide = filters ? lim.filterSplits : lim.splits;
+                        const maxTall = filters ? Math.max(3, row.columns[c] && row.colCount === cols.length ? row.columns[c].pills.length : 0) : lim.stacks, maxWide = filters ? lim.filterSplits : lim.splits;
                         if ((hasJoin(cols[c]) ? tall : cols[c].pills.length) > maxTall) return filters ? say('edit_filter_lines', 'At most 3 lines of filters') : `Max ${maxTall} stacks tall on ${where}`;
                         if (wide > maxWide) return `Max ${maxWide} boxes across on ${where}`;
                     }
@@ -41639,8 +41848,8 @@
                 // Arrows at the edge go on into the next row; Whole row moves among the header rows
                 moreGuard(pk, scope, row, mv) {
                     const cfg = T().read(row.dev, appState), via = {};
-                    const out = { viaRow: via };
                     const filters = row.kind === 'filters';
+                    const out = Object.assign({ viaRow: via }, lineRow.on() ? lineRow.guard(pk, scope) : {});
                     const hdr = cfg.rows.filter(x => x.kind !== 'filters').length;
                     if (scope === 'card') {
                         const stay = say('edit_filter_row_stays', 'The filter row stays under the header');
@@ -41696,7 +41905,10 @@
                 changeCols(cfg, r, delta) {
                     const row = cfg.rows[r], dev = devNow();
                     if (delta > 0) {
+                        const why = area.accepts(null, null, { action: 'addColumn', colCount: row.sections.length });
+                        if (why) return { ok: false, reason: why };
                         const res = T().addSection(cfg, r, row.sections.length - 1, 'right', dev);
+                        if (res.ok) { const col = row.sections[res.pos.sec]; col.fresh = 1; rowOf(cfg, r, dev, false).retagColumns(); }
                         return res;
                     }
                     if (row.sections.length <= 1) return { ok: false, reason: 'Keep at least 1 column' };
@@ -41726,6 +41938,12 @@
                 limits(dev, row) {
                     const lim = T().getLimits(dev);
                     let low = 0;
+                    if (row && isLines(row.row)) return {
+                        minRows: 1, maxRows: lim.rows, minCols: 1, maxCols: lim.sections, maxStacks: 3, maxSplits: lim.filterSplits,
+                        minBoxW: 24, minBoxH: 14, rowHeightMin: dev === 'phone' ? 32 : 24, rowHeightMax: 72,
+                        colWidthMin: 0, colWidthMax: 2000, colOffsetMin: 0, colOffsetMax: 0, colShareOffsetMax: 0,
+                        colGapMin: 0, colGapMax: 24, rowGapMin: 0, rowGapMax: 24, stripHMin: 0, stripHMax: 0, minSharePct: 1
+                    };
                     if (row && row.row) row.columns.forEach((col, c) => { low = Math.max(low, area.minColH(row, c)); });
                     return {
                         minRows: 1, maxRows: lim.rows, minCols: 1, maxCols: lim.sections, maxStacks: lim.stacks, maxSplits: lim.splits,
@@ -41753,7 +41971,7 @@
                     const cfg = appState.topGridLayout && appState.topGridLayout[dev || devNow()];
                     if (!cfg || !Array.isArray(cfg.rows)) return;
                     cfg.rows.forEach((row, r) => {
-                        if (num(row.h) === null) return;
+                        if (num(row.h) === null || isLines(row)) return;
                         const o = rowOf(cfg, r, dev || devNow(), false);
                         const low = Math.max(...row.sections.map((_, c) => area.minColH(o, c, true)));
                         if (row.h < low - 0.5) row.h = px2(low);
@@ -41778,6 +41996,12 @@
                 minColW(o, c) {
                     const col = o.columns[c], gx = o.gapX;
                     let need = 0;
+                    if (isLines(o.row)) {
+                        const el = secEl(o.r, c);
+                        if (asNeeded(o.row, col) && el) return el.getBoundingClientRect().width;
+                        eachBox(col, sb => { need = Math.max(need, minOf(sb, o.dev).w); });
+                        return need;
+                    }
                     if (hasJoin(col)) M().toRects(col).rects.forEach(r => { need = Math.max(need, (minOf(r.sub, o.dev).w + gx) / ((r.x1 - r.x0) / 100) - gx); });
                     else col.pills.forEach(pl => {
                         const list = pl.subdivisions.filter(live).map(sb => minOf(sb, o.dev).w);
@@ -41790,10 +42014,17 @@
                 controls(scope, boxes, ctx) {
                     const row = area.rows(appState)[(st().picked[0] || {}).row || 0];
                     const isFilter = !!(row && row.kind === 'filters');
+                    const picked = row && row.columns[(st().picked[0] || {}).c || 0];
                     return {
                         scopes: ['box', 'line', 'column', 'card'], halves: ['box', 'contents', 'arrange'], hasBadgeTab: false, availableBadges: [],
-                        showRowHeight: !isFilter, showGaps: !isFilter,
-                        showColWidth: !isFilter && scope !== 'card', colWidthUnit: '%', showAttachCol: false,
+                        // what makes no sense in the filter row stands there grey, with the reason
+                        grey: isFilter ? {
+                            colWidth: scope === 'card' ? '' : (picked && asNeeded(row.row, picked) ? say('edit_as_wide_as_needed', 'As wide as needed') : (row.visibleCols().length < 2 ? say('edit_only_column', 'The only column takes the room that is left') : '')),
+                            stackHeight: scope === 'box' || scope === 'line' ? say('edit_line_height_above', 'Lines are as high as set above') : '',
+                            place: say('edit_box_as_needed', 'The box is as wide as what stands in it')
+                        } : null,
+                        lines: isFilter, showRowHeight: true, showGaps: true,
+                        showColWidth: scope !== 'card' && (!isFilter || (picked && !asNeeded(row.row, picked) && row.visibleCols().length > 1)), colWidthUnit: '%', showAttachCol: false,
                         showStackHeight: !isFilter && (scope === 'box' || scope === 'line'), showBoxWidth: !isFilter && scope === 'box',
                         showStripH: false, showColTheme: false, showRowAdd: true, showItemSize: true
                     };
@@ -41850,6 +42081,7 @@
                     row.sections.forEach((col, c) => {
                         const m = measureCol(o, c);
                         if (!m) return;
+                        if (isLines(o.row)) { if (!asNeeded(o.row, col)) col.flexWeight = m.w; return; }
                         col.flexWeight = m.w;
                         if (m.joined) {
                             const sh = joinedShares(col, m);
@@ -41879,6 +42111,10 @@
                 },
                 takeOver(o, kind, picks, why) {
                     if (!o) return;
+                    if (isLines(o.row)) {
+                        if (kind === 'w' && !area.stale) o.columns.forEach((col, c) => { const el = secEl(o.r, c); if (el && !asNeeded(o.row, col)) col.flexWeight = px2(el.getBoundingClientRect().width); });
+                        return;
+                    }
                     const fresh = num(o.row.h) === null;
                     if (kind === 'h' && !fresh) area.auto(o.row, why === 'row' ? 'h' : 's', false);
                     if (kind === 'w') area.auto(o.row, 'w', false);
@@ -42492,7 +42728,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.63.00',
+                appVersion: 'v10.64.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -42502,7 +42738,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.63.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.64.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42526,7 +42762,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.63.00',
+                appVersion: 'v10.64.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -42535,7 +42771,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.63.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.64.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -54194,7 +54430,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.63.00';
+            const APP_VERSION = 'v10.64.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -54607,7 +54843,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.63.00';
+            const APP_VERSION = 'v10.64.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -57069,7 +57305,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.63.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.64.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -57738,7 +57974,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.63.00',
+                version: 'v10.64.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -57815,7 +58051,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.63.00';
+            const APP_VERSION = 'v10.64.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
