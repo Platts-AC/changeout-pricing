@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.64.00 · 2026-12-28 01:42 | Prompts no. 106 Round 4: the filter row is edited like the header: height of a line, box width in px, gaps, up to 3 lines, columns; + More, Clear and the arrow are a column of their own; Clear keeps its place; a new column gets a fair width -->
+<!-- Changeout Lookup v10.65.00 · 2026-12-28 02:12 | Prompts no. 106 Round 5: the same words and the same steps on card, header and filter row; a grey arrow says why; Back to before brings filters back too; unused header code is out -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.64.00</title>
+    <title>Changeout Lookup v10.65.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3142,7 +3142,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.64.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.65.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3418,7 +3418,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.64.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.65.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -11706,7 +11706,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.64.00',
+                appVersion: 'v10.65.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11900,7 +11900,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.64.00_${stamp}.json`;
+                `platts_config_v10.65.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -31745,75 +31745,12 @@
                 return { ok: true, pos: { r: b.r, sec: b.sec, p: b.p, s: b.s } };
             }
 
-            function moveArrow(cfg, pos, dir, dev) {
-                const cur = getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
-                if (!cur) return { ok: false, reason: 'Pick a box first' };
-                const cgm = window.ColumnGridMerge;
-                const row = cur.row;
-                const section = cur.section;
-
-                if (dir === 'left' || dir === 'right') {
-                    const sLen = cur.pill.subdivisions.length;
-                    const nextS = dir === 'left' ? cur.s - 1 : cur.s + 1;
-                    if (!cgm.hasMerges(section) && nextS >= 0 && nextS < sLen) {
-                        const dstCell = getCell(cfg, cur.r, cur.sec, cur.p, nextS);
-                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
-                    }
-                    if (cgm.hasMerges(section)) {
-                        const mRes = cgm.moveArrow([section], 1, 'box', 0, cur.p, cur.s, dir, { makeFreshSub: () => makeSub('') });
-                        if (mRes && mRes.ok) {
-                            return { ok: true, pos: { r: cur.r, sec: cur.sec, p: mRes.p, s: mRes.s } };
-                        }
-                    }
-                    const nextSecIdx = dir === 'left' ? cur.sec - 1 : cur.sec + 1;
-                    if (nextSecIdx >= 0 && nextSecIdx < row.sections.length) {
-                        const dstSec = row.sections[nextSecIdx];
-                        const dstP = Math.min(cur.p, dstSec.pills.length - 1);
-                        const dstPill = dstSec.pills[dstP];
-                        const dstS = dir === 'left' ? (dstPill.subdivisions.length - 1) : 0;
-                        const dstCell = getCell(cfg, cur.r, nextSecIdx, dstP, dstS);
-                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
-                    }
-                    return { ok: false, reason: dir === 'left' ? 'Already on the left' : 'Already on the right' };
-                }
-
-                if (dir === 'up' || dir === 'down') {
-                    const pLen = section.pills.length;
-                    const nextP = dir === 'up' ? cur.p - 1 : cur.p + 1;
-                    if (!cgm.hasMerges(section) && nextP >= 0 && nextP < pLen) {
-                        const dstPill = section.pills[nextP];
-                        const dstS = Math.min(cur.s, dstPill.subdivisions.length - 1);
-                        const dstCell = getCell(cfg, cur.r, cur.sec, nextP, dstS);
-                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
-                    }
-                    if (cgm.hasMerges(section)) {
-                        const mRes = cgm.moveArrow([section], 1, 'box', 0, cur.p, cur.s, dir, { makeFreshSub: () => makeSub('') });
-                        if (mRes && mRes.ok) {
-                            return { ok: true, pos: { r: cur.r, sec: cur.sec, p: mRes.p, s: mRes.s } };
-                        }
-                    }
-                    const nextR = dir === 'up' ? cur.r - 1 : cur.r + 1;
-                    if (nextR >= 0 && nextR < cfg.rows.length) {
-                        const dstRow = cfg.rows[nextR];
-                        const dstSecIdx = Math.min(cur.sec, dstRow.sections.length - 1);
-                        const dstSec = dstRow.sections[dstSecIdx];
-                        const dstP = dir === 'up' ? (dstSec.pills.length - 1) : 0;
-                        const dstPill = dstSec.pills[dstP];
-                        const dstS = Math.min(cur.s, dstPill.subdivisions.length - 1);
-                        const dstCell = getCell(cfg, nextR, dstSecIdx, dstP, dstS);
-                        if (dstCell) return moveOrSwap(cfg, cur, dstCell);
-                    }
-                    return { ok: false, reason: dir === 'up' ? 'Already at the top' : 'Already at the bottom' };
-                }
-                return { ok: false, reason: 'Invalid direction' };
-            }
-
             function addSection(cfg, r, sec, side, dev) {
                 const lim = getLimits(dev);
                 const row = cfg && cfg.rows ? cfg.rows[r] : null;
                 if (!row) return { ok: false, reason: 'Row not found' };
                 if (row.sections.length >= lim.sections) {
-                    return { ok: false, reason: `Max ${lim.sections} sections on ${dev === 'phone' ? 'phone' : 'computer'}` };
+                    return { ok: false, reason: `Max ${lim.sections} columns on ${dev === 'phone' ? 'phone' : 'computer'}` };
                 }
                 const insertAt = side === 'left' ? Math.max(0, sec) : Math.min(row.sections.length, sec + 1);
                 const align = insertAt === 0 ? 'left' : (insertAt === row.sections.length ? 'right' : 'center');
@@ -31840,55 +31777,15 @@
                 return { ok: true, pos: { r: insertAt, sec: 0, p: 0, s: 0 } };
             }
 
-            function addBox(cfg, pos, dir, dev) {
+            // A new empty box beside this one
+            function addBeside(cfg, pos, dev) {
                 const lim = getLimits(dev);
                 const cur = getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
                 if (!cur) return { ok: false, reason: 'Pick a box first' };
-                const cgm = window.ColumnGridMerge;
-                const makeFreshSub = () => makeSub('');
-                const maxSplits = (cur.row.kind === 'filters') ? (lim.filterSplits || 24) : lim.splits;
-                if (dir === 'beside') {
-                    if (cur.pill.subdivisions.length >= maxSplits) {
-                        return { ok: false, reason: `Max ${maxSplits} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}` };
-                    }
-                    if (cur.row.kind === 'filters' && !cgm.hasMerges(cur.section)) {
-                        cur.pill.subdivisions.splice(cur.s + 1, 0, makeFreshSub());
-                        return { ok: true, pos: { r: cur.r, sec: cur.sec, p: cur.p, s: cur.s + 1 } };
-                    }
-                    const res = cgm.addBeside(cur.section, cur.p, cur.s, { colPxW: dev === 'phone' ? 220 : 480, makeFreshSub });
-                    if (!res || !res.ok) return { ok: false, reason: (res && res.reason) || 'Cannot add box beside' };
-                    return { ok: true, pos: { r: cur.r, sec: cur.sec, p: res.p, s: res.s } };
-                }
-                if (dir === 'below' || dir === 'above') {
-                    if (cur.section.pills.length >= lim.stacks) {
-                        return { ok: false, reason: `Max ${lim.stacks} stacks tall on ${dev === 'phone' ? 'phone' : 'computer'}` };
-                    }
-                    const fn = dir === 'above' ? cgm.addAbove : cgm.addBelow;
-                    const res = fn(cur.section, cur.p, cur.s, { colPxH: 180, makeFreshSub });
-                    if (!res || !res.ok) return { ok: false, reason: (res && res.reason) || 'Cannot add box' };
-                    return { ok: true, pos: { r: cur.r, sec: cur.sec, p: res.p, s: res.s } };
-                }
-                return { ok: false, reason: 'Unknown direction' };
-            }
-
-            function takeOutItem(cfg, pos, dev) {
-                const cur = getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
-                if (!cur || !cur.sub.item) return { ok: false, reason: 'Box is already empty' };
-                if (isLocked(cur.sub.item)) {
-                    const m = getMeta(cur.sub.item);
-                    return { ok: false, reason: `${m ? m.label : 'This item'} cannot be removed` };
-                }
-                const removed = cur.sub.item;
-                cur.sub.item = '';
-                if (isFilterItem(removed) && !isFilterCtrl(removed)) {
-                    const k = filterKeyOf(removed);
-                    if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
-                    cfg.filterHome[k] = { r: cur.r, sec: cur.sec, p: cur.p, s: cur.s };
-                    if (typeof window.setFilterBarPlaceSilent === 'function') {
-                        window.setFilterBarPlaceSilent(k, 'off', dev);
-                    }
-                }
-                return { ok: true, removed };
+                const max = (cur.row.kind === 'filters') ? (lim.filterSplits || 24) : lim.splits;
+                if (cur.pill.subdivisions.length >= max) return { ok: false, reason: `Max ${max} boxes across on ${dev === 'phone' ? 'phone' : 'computer'}` };
+                cur.pill.subdivisions.splice(cur.s + 1, 0, makeSub(''));
+                return { ok: true, pos: { r: cur.r, sec: cur.sec, p: cur.p, s: cur.s + 1 } };
             }
 
             function placeItem(cfg, itemId, pos, dev, opts) {
@@ -32078,91 +31975,6 @@
                 if (!dryRes || !dryRes.ok) return dryRes;
                 if (opts && opts.dryRun) return dryRes;
                 return runOn(cfg, false);
-            }
-
-            // Join selected boxes inside one section (same ColumnGridMerge engine as cards!)
-            function joinCells(cfg, cells, opts) {
-                const o = opts || {};
-                const dev = o.dev || ((typeof window.getCardNudgeDeviceKind === 'function') ? window.getCardNudgeDeviceKind() : (window.innerWidth < 768 ? 'phone' : 'desktop'));
-                if (!Array.isArray(cells) || cells.length < 2) return { ok: false, reason: 'Pick 2 or more touching boxes in one section to join' };
-                const r0 = cells[0].r, sec0 = cells[0].sec;
-                if (!cells.every(c => c.r === r0 && c.sec === sec0)) {
-                    return { ok: false, reason: 'Pick boxes inside the same section to join' };
-                }
-                const section = cfg.rows[r0] && cfg.rows[r0].sections[sec0];
-                if (!section) return { ok: false, reason: 'Section not found' };
-                const cgm = window.ColumnGridMerge;
-                const ps = cells.map(c => ({ p: c.p, s: c.s }));
-                // As on a card: stacks with the same number of boxes that are joined take the widths of the upper one
-                const lines = [...new Set(ps.map(x => x.p))].sort((a, b) => a - b);
-                if (section.set && lines.length > 1 && !cgm.hasMerges(section)) {
-                    const up = section.pills[lines[0]].subdivisions;
-                    const low = lines.slice(1).map(p => section.pills[p]);
-                    if (low.every(pl => pl.subdivisions.length === up.length)) low.forEach(pl => pl.subdivisions.forEach((sb, i) => { sb.flexWeight = up[i].flexWeight; }));
-                }
-                const ev = cgm.evaluateRectSelection(section, ps);
-                if (!ev || !ev.ok) return { ok: false, reason: (ev && ev.reason) || 'Picked boxes must form a rectangle' };
-
-                const resolved = cells.map(c => getCell(cfg, c.r, c.sec, c.p, c.s)).filter(Boolean);
-                const filled = resolved.filter(c => c.sub && c.sub.item);
-                const lockedFilled = filled.filter(c => isLocked(c.sub.item));
-                if (lockedFilled.length >= 2) {
-                    return { ok: false, reason: 'Pencil, Cart, and Name cannot be joined together.' };
-                }
-
-                let keepItem = '';
-                if (lockedFilled.length === 1) {
-                    keepItem = lockedFilled[0].sub.item;
-                } else if (filled.length > 1) {
-                    if (o.keepItemId && filled.some(c => c.sub.item === o.keepItemId)) {
-                        keepItem = o.keepItemId;
-                    } else if (o.requireChoice) {
-                        return {
-                            ok: false,
-                            needsChoice: true,
-                            choices: filled.map(c => {
-                                const m = getMeta(c.sub.item);
-                                return { itemId: c.sub.item, name: m ? m.label : c.sub.item, key: `${c.r}:${c.sec}:${c.p}:${c.s}` };
-                            })
-                        };
-                    } else {
-                        keepItem = filled[0].sub.item;
-                    }
-                } else if (filled.length === 1) {
-                    keepItem = filled[0].sub.item;
-                }
-
-                // Non-chosen filled items go to 'Not shown'; filters return to their place (Off)
-                filled.forEach(ex => {
-                    if (ex.sub.item === keepItem) return;
-                    const dropped = ex.sub.item;
-                    if (isFilterItem(dropped) && !isFilterCtrl(dropped)) {
-                        const k = filterKeyOf(dropped);
-                        if (!cfg.filterHome || typeof cfg.filterHome !== 'object') cfg.filterHome = {};
-                        cfg.filterHome[k] = { r: ex.r, sec: ex.sec, p: ex.p, s: ex.s };
-                        if (!o.dryRun && typeof window.setFilterBarPlaceSilent === 'function') {
-                            window.setFilterBarPlaceSilent(k, 'off', dev);
-                        }
-                    }
-                });
-                resolved.forEach(c => { c.sub.item = ''; });
-                if (resolved[0]) resolved[0].sub.item = keepItem;
-
-                const dropIds = ev.rects.slice(1).map(r => r.sub && r.sub.id).filter(Boolean);
-                const res = cgm.redivideRectArea(section, ev.rects, 'split', 1, {
-                    colPxW: 600,
-                    colPxH: 300,
-                    dropIds,
-                    makeFreshSub: () => makeSub('')
-                });
-                if (!res || !res.ok) return { ok: false, reason: (res && res.reason) || 'Cannot join boxes' };
-                const joinedCell = getCell(cfg, r0, sec0, res.p || 0, res.s || 0);
-                if (joinedCell) joinedCell.sub.item = keepItem;
-                return { ok: true, pos: { r: r0, sec: sec0, p: res.p || 0, s: res.s || 0 }, keepItem };
-            }
-
-            function divideCell(cfg, pos, axis, dev) {
-                return addBox(cfg, pos, axis === 'vertical' ? 'below' : 'beside', dev);
             }
 
             function rescueHeaderItemsFrom(containerEl) {
@@ -32361,8 +32173,8 @@
                 copyLegacyItemSizes, hasLegacyData, convertLegacyTopBarToGrid,
                 iterCells, findItem, findFirstEmpty, getCell,
                 validateAndRepair, resolveConfig, ensureEditableConfig, getUnplacedItems, read,
-                moveOrSwap, moveArrow, addSection, addRow, addBox,
-                takeOutItem, placeItem, removeCell, removeCells, joinCells, divideCell,
+                moveOrSwap, addSection, addRow, addBeside,
+                placeItem, removeCell, removeCells,
                 rescueHeaderItemsFrom, renderFilterRowInto, withTools
             };
         })();
@@ -33169,7 +32981,6 @@
             } catch (e) { }
             const cewState = {
                 editArea: 'card',    // 'card' | 'top'
-                topPicked: ['btn_bell'],
                 scope: 'box',        // 'box' | 'line' | 'column' | 'card'
                 multi: false,
                 picked: [],          // Array of { c, p, s, row }
@@ -33193,6 +33004,8 @@
                 textUndoPending: false,
                 geomLoadedDev: null,
                 editStartBaseline: null,
+                editStartTop: null,          // header and filter row, and the places of the filters, when the pencil was switched on
+                editStartFilters: null,
                 divideCount: 2,      // unlimited (Prompts no. 71 Item 1)
                 gridLinesOn: _initGridLines, // ON by default, remembered (Item 4f)
                 moveToSource: null,  // { c, p, s } when 'Move to ...' tap mode is active (Item 4d)
@@ -33216,16 +33029,6 @@
                 cewState.arrangeMsg = '';
                 cewState.sizeMsg = '';
             }
-            // The header picks in the words of TopGrid: { r, sec, p, s }
-            Object.defineProperty(cewState, 'topPickedCells', {
-                get() { return (cewState.editArea === 'top' ? cewState.picked : _resting.top.picked).map(k => ({ r: k.row, sec: k.c, p: k.p, s: k.s })); },
-                set(list) {
-                    const picks = (list || []).map(k => ({ c: k.sec, p: k.p, s: k.s, row: k.r }));
-                    if (cewState.editArea === 'top') { cewState.picked = picks; cewState.lastRow = picks[0] ? picks[0].row : 0; }
-                    else _resting.top = { picked: picks, lastRow: picks[0] ? picks[0].row : 0 };
-                }
-            });
-
             function _getPrimaryGroupForTarget() {
                 if (cewState.target === 'badge') return 'badges';
                 if (cewState.target === 'label') return 'label';
@@ -33552,6 +33355,8 @@
                 cewState.undoStack = [];
                 cewState.redoStack = [];
                 cewState.editStartBaseline = null;
+                cewState.editStartTop = null;
+                cewState.editStartFilters = null;
                 cewState.arrangeMsg = '';
                 cewState.pendingJoin = null;
                 cewState.pendingDrop = null;
@@ -33600,9 +33405,9 @@
                 }
             }
 
-            function _commitLayoutChange(skipRenderWindow) {
+            function _commitLayoutChange(skipRenderWindow, isRestore) {
                 if (cewState.newCopy) cewState.newCopy.used = true;
-                if (_area() && _area().touched) _area().touched();
+                if (!isRestore && _area() && _area().touched) _area().touched();
                 if (_area() && _area().takeOver) _area().stale = true;
                 const run = (isHolding) => {
                     const a = _area();
@@ -33798,9 +33603,9 @@
                 const h = Math.max(240, Math.min(440, availBelow >= 240 ? availBelow : Math.round(vh * 0.44)));
                 // Prompts no. 106 round 1: of the free places it takes the one that covers the picked box least, then the header, then the card
                 const pk = (cewState.picked && cewState.picked[0]) || { c: 0, p: 0, s: 0 };
-                const tk = cewState.editArea === 'top' && cewState.topPickedCells && cewState.topPickedCells[0];
+                const tk = cewState.editArea === 'top' && cewState.picked && cewState.picked[0];
                 const pickedEl = tk
-                    ? document.querySelector(`.top-grid-cell[data-top-cell="${tk.r}:${tk.sec}:${tk.p}:${tk.s}"]`)
+                    ? document.querySelector(`.top-grid-cell[data-top-cell="${tk.row}:${tk.c}:${tk.p}:${tk.s}"]`)
                     : document.querySelector(`#canvasGrid [data-edit-cell="${pk.c}:${pk.p}:${pk.s}"]`);
                 const fltEl = document.getElementById('compact-filter-bar');
                 const hdrEl = document.getElementById('page1-header');
@@ -34465,7 +34270,15 @@
             }
 
             const _topDevMemo = new WeakMap();
+            // A layout without a header of its own shows the starter, and the starter follows the places of the filters now.
+            // To compare with 'before', the one that was there when the pencil was switched on counts.
+            function _rememberTopStart() {
+                cewState.editStartTop = {};
+                ['desktop', 'phone'].forEach(d => { cewState.editStartTop[d] = JSON.parse(JSON.stringify(window.TopGrid.read(d, appState))); });
+                cewState.editStartFilters = JSON.parse(JSON.stringify(_readFilterBarLayoutsForUndo() || null));
+            }
             function _getTopDevObj(st, dev) {
+                if (st && st !== appState && cewState.editStartTop && cewState.editStartTop[dev] && !(st.topGridLayout && st.topGridLayout[dev])) return cewState.editStartTop[dev];
                 if (window.TopGrid && typeof window.TopGrid.resolveConfig === 'function') {
                     if (st && typeof st === 'object' && window.TopGrid.read) return window.TopGrid.read(dev, st);
                     if (st && typeof st === 'object') {
@@ -34624,7 +34437,7 @@
                     gridArea: 'both',
                     deviceSplit: false,
                     defaultVal: 12,
-                    screenLabel: 'Space between columns (px)',
+                    screenLabel: 'Gap between columns (px)',
                     compare: _cmpNumEq(0),
                     countChanges(curSt, baseSt) {
                         return this.compare(curSt.colGap, baseSt.colGap) ? 0 : 1;
@@ -34642,7 +34455,7 @@
                     gridArea: 'both',
                     deviceSplit: false,
                     defaultVal: 12,
-                    screenLabel: 'Space between rows (px)',
+                    screenLabel: 'Gap between rows (px)',
                     compare: _cmpNumEq(0),
                     countChanges(curSt, baseSt) {
                         return this.compare(curSt.rowGap, baseSt.rowGap) ? 0 : 1;
@@ -35533,7 +35346,7 @@
                     gridArea: 'top',
                     deviceSplit: true,
                     defaultVal: 6,
-                    screenLabel: 'Space between (px)',
+                    screenLabel: 'Gap between boxes (px)',
                     compare: _cmpNumEq(0),
                     countChanges(curSt, baseSt, dev) {
                         const cCfg = _getTopDevObj(curSt, dev);
@@ -36442,10 +36255,19 @@
                 if (!base.state || !Array.isArray(base.state.columns)) return;
                 _pushUndoSnapshot();
                 window.LayoutSettings.applyState(appState, base.state);
+                // The filters go back to their places too: as they were, or as the saved header has them
+                const store = window.LayoutStore, was = cewState.editStartFilters;
+                ['desktop', 'phone'].forEach(d => {
+                    const own = appState.topGridLayout && appState.topGridLayout[d];
+                    if (base.mode === 'before' || !own) { if (was && was[d] && store && store.saveFilterBarLayout) store.saveFilterBarLayout(d, was[d]); return; }
+                    const there = new Set();
+                    window.TopGrid.iterCells(own, c => { if (window.TopGrid.isFilterItem(c.sub.item) && !window.TopGrid.isFilterCtrl(c.sub.item)) there.add(window.TopGrid.filterKeyOf(c.sub.item)); });
+                    window.resolveFilterBarItems(d).items.forEach(it => { if (there.has(it.key) && it.place !== 'bar') window.setFilterBarPlaceSilent(it.key, 'bar', d); });
+                });
                 cewState.arrangeMsg = '';
                 cewState.justAddedSubId = null;
                 if (typeof sanitizeAppState === 'function') sanitizeAppState();
-                _commitLayoutChange();
+                _commitLayoutChange(false, true);
                 if (typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar();
                 if (typeof showToast === 'function') showToast(base.mode === 'saved' ? `Restored "${base.name}"` : 'Restored to before editing');
             }
@@ -37703,58 +37525,6 @@
             function _topCellKey(c) {
                 return `${c.r}:${c.sec}:${c.p}:${c.s}`;
             }
-            function _ensureTopPickedCellsValid() {
-                const dev = _devKind();
-                const cfg = (window.TopGrid && typeof window.TopGrid.resolveConfig === 'function')
-                    ? window.TopGrid.resolveConfig(dev, appState, { silent: true })
-                    : null;
-                if (!cfg || !window.TopGrid) return [];
-                const out = [];
-                const seen = new Set();
-                (cewState.topPickedCells || []).forEach(pos => {
-                    if (!pos) return;
-                    const cell = window.TopGrid.getCell(cfg, pos.r, pos.sec, pos.p, pos.s);
-                    if (!cell) return;
-                    const k = _topCellKey(cell);
-                    if (seen.has(k)) return;
-                    seen.add(k);
-                    const rawItem = cell.sub.item || '';
-                    const visItem = (rawItem && window.TopGrid.isItemPermitted(rawItem)) ? rawItem : '';
-                    out.push({ r: cell.r, sec: cell.sec, p: cell.p, s: cell.s, key: k, itemId: visItem, rawItemId: rawItem });
-                });
-                if (!out.length && Array.isArray(cewState.topPicked) && cewState.topPicked.length) {
-                    cewState.topPicked.forEach(id => {
-                        const hit = window.TopGrid.findItem(cfg, id);
-                        if (!hit) return;
-                        const k = _topCellKey(hit);
-                        if (seen.has(k)) return;
-                        seen.add(k);
-                        out.push({ r: hit.r, sec: hit.sec, p: hit.p, s: hit.s, key: k, itemId: id, rawItemId: id });
-                    });
-                }
-                if (!out.length) {
-                    const bell = window.TopGrid.findItem(cfg, 'btn_bell');
-                    if (bell) {
-                        out.push({ r: bell.r, sec: bell.sec, p: bell.p, s: bell.s, key: _topCellKey(bell), itemId: 'btn_bell', rawItemId: 'btn_bell' });
-                    } else {
-                        let first = null;
-                        window.TopGrid.iterCells(cfg, c => { if (!first) first = c; });
-                        if (first) {
-                            const rawItem = first.sub.item || '';
-                            const visItem = (rawItem && window.TopGrid.isItemPermitted(rawItem)) ? rawItem : '';
-                            out.push({ r: first.r, sec: first.sec, p: first.p, s: first.s, key: _topCellKey(first), itemId: visItem, rawItemId: rawItem });
-                        }
-                    }
-                }
-                cewState.topPickedCells = out.map(c => ({ r: c.r, sec: c.sec, p: c.p, s: c.s }));
-                cewState.topPicked = out.map(c => c.itemId).filter(Boolean);
-                return out;
-            }
-            function _ensureTopPickedValid() {
-                const cells = _ensureTopPickedCellsValid();
-                const ids = cells.map(c => c.itemId).filter(id => id && _isTopItemAvailable(id, _devKind()));
-                return ids;
-            }
             function _ensureTopDevCfg(dev) {
                 const d = dev || _devKind();
                 if (window.TopGrid && typeof window.TopGrid.ensureEditableConfig === 'function') {
@@ -37878,14 +37648,6 @@
                 const cfg = _ensureTopDevCfg(dev);
                 const ids = _topTargetIds();
                 cewState.sizeMsg = '';
-                if (act === 'gap') {
-                    const cur = Number.isFinite(Number(cfg.gap)) ? Number(cfg.gap) : 6;
-                    const next = isExact ? Math.round(Number(delta)) : Math.round(cur + delta);
-                    if (!Number.isFinite(next)) return;
-                    cfg.gap = Math.max(0, Math.min(24, next));
-                    _commitTopLayoutChange();
-                    return;
-                }
                 if (!ids.length) return;
                 ids.forEach(id => {
                     const meta = _getTopMeta(id);
@@ -37970,21 +37732,10 @@
                 if (!appState.topGridLayout || typeof appState.topGridLayout !== 'object') appState.topGridLayout = {};
                 appState.topGridLayout[dev] = window.TopGrid.convertLegacyTopBarToGrid(legacyDev, dev);
                 cewState.arrangeMsg = '';
-                cewState.topPickedCells = [];
+                cewState.picked = [];
                 _commitTopLayoutChange();
                 window.syncCardEditSelectionHighlights();
                 if (typeof showToast === 'function') showToast('Brought back your old header in boxes.');
-            }
-            function _resetTopBar() {
-                const dev = _devKind();
-                _pushUndoSnapshot();
-                if (!appState.topGridLayout || typeof appState.topGridLayout !== 'object') appState.topGridLayout = {};
-                appState.topGridLayout[dev] = window.TopGrid.buildStarter(dev);
-                cewState.arrangeMsg = '';
-                cewState.moveToSource = null;
-                cewState.topPickedCells = [];
-                _commitTopLayoutChange();
-                window.syncCardEditSelectionHighlights();
             }
             function _resetTopSettingToBaseline(key) {
                 const dev = _devKind();
@@ -39137,7 +38888,7 @@
                         newHiddenOpt = `<option value="${_esc(curNewMap)}" selected>${_esc(oldName)} (not in the list)</option>`;
                     }
                     const newBoxOpts = newHiddenOpt +
-                        `<option value="unmapped" ${(!firstSub || !firstSub[newKey] || firstSub[newKey] === 'unmapped') ? 'selected' : ''}>Empty (leave blank)</option>` +
+                        `<option value="unmapped" ${(!firstSub || !firstSub[newKey] || firstSub[newKey] === 'unmapped') ? 'selected' : ''}>${_esc(window.getAppWording('edit_empty', 'Empty'))}</option>` +
                         pickerFields.map(f => `<option value="${_esc(f.key)}" ${firstSub && firstSub[newKey] === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
 
                     const isCardScope = cewState.scope === 'card';
@@ -39263,7 +39014,7 @@
                             ${(isColScope || cewState.scope === 'box') && !isTop ? _renderAttachColSection() : ''}
 
                             <div class="cew-card-sec">
-                                <span class="cew-sec-lbl">Join boxes</span>
+                                <span class="cew-sec-lbl">${_esc(window.getAppWording('edit_join', 'Join'))}</span>
                                 <div class="grid grid-cols-2 gap-1.5">
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-arrange="joinBoxes" ${joinEval.ok ? '' : 'disabled'} title="${_esc(joinEval.ok ? 'Join picked boxes into one' : joinEval.reason)}">Join</button>
                                     <button type="button" class="cew-arrange-btn" data-cew-arrange="splitBox" ${canUndoJoin ? '' : 'disabled'} title="${canUndoJoin ? 'Separate this joined box back into parts' : 'Pick a joined box first'}">Undo join</button>
@@ -39301,6 +39052,7 @@
                                     <button type="button" class="cew-arrange-btn" data-cew-move="down" ${guard.canDown ? '' : 'disabled'} title="${_esc(guard.downReason || 'Move down')}">&darr; Down</button>
                                     <button type="button" class="cew-arrange-btn" data-cew-move="right" ${guard.canRight ? '' : 'disabled'} title="${_esc(guard.rightReason || 'Move right')}">Right &rarr;</button>
                                 </div>
+                                ${(() => { const why = [...new Set([[guard.canUp, guard.upReason], [guard.canLeft, guard.leftReason], [guard.canDown, guard.downReason], [guard.canRight, guard.rightReason]].filter(x => !x[0] && x[1]).map(x => x[1]))]; return why.length ? `<div class="text-[10px] text-slate-400 leading-snug" data-cew-move-why="1">${_esc(why.join(' \u00b7 '))}</div>` : ''; })()}
                                 <div class="flex items-center gap-1.5 pt-1">
                                     <button type="button" class="cew-arrange-btn flex-1" data-cew-arrange="joinAbove" ${guard.canJoinAbove ? '' : 'disabled'} title="${_esc(guard.joinAboveReason || 'Move box onto stack above')}">Join stack above</button>
                                     <button type="button" class="cew-arrange-btn is-danger" data-cew-arrange="remove" ${guard.removeOk ? '' : 'disabled'} title="${_esc(guard.removeReason || 'Remove')}">Remove</button>
@@ -39432,7 +39184,7 @@
                     }
                     const fieldOptionsHtml = (uMap.mixed ? `<option value="" selected>Mixed fields</option>` : '') +
                         hiddenCurrentOpt +
-                        `<option value="unmapped" ${!uMap.mixed && uMap.value === 'unmapped' ? 'selected' : ''}>Custom / Empty</option>` +
+                        `<option value="unmapped" ${!uMap.mixed && uMap.value === 'unmapped' ? 'selected' : ''}>${_esc(window.getAppWording('edit_empty', 'Empty'))}</option>` +
                         pickerFields.map(f => `<option value="${_esc(f.key)}" ${!uMap.mixed && uMap.value === f.key ? 'selected' : ''}>${_esc(f.label || f.key)}</option>`).join('');
 
                     const isLogoSizeMode = fPart === 'value' && subs.length > 0 && subs.every(({ sub }) => cont.isLogoBox(sub));
@@ -39969,7 +39721,7 @@
                     body.querySelectorAll('[data-cew-top-act]').forEach(btn => {
                         _bindRepeatableButton(btn, () => _applyTopAct(btn.getAttribute('data-cew-top-act'), parseFloat(btn.getAttribute('data-cew-delta')), false));
                     });
-                    ['size', 'w', 'h', 'iconPx', 'gap'].forEach(act => {
+                    ['size', 'w', 'h', 'iconPx'].forEach(act => {
                         const inp = body.querySelector('#cew-top-inp-' + act);
                         if (inp) inp.addEventListener('change', () => { _pushUndoSnapshot(); _applyTopAct(act, inp.value, true); });
                     });
@@ -40379,7 +40131,7 @@
                     if (only === 'box') return boxW();
                     out += `<div class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">What stands in it: ${_esc(who)}</div>`;
                     if (!isFilterRow) out += row('top_size', 'size', 'Size (width & height, px)', square, ids.length === 1 ? `${old[0].w}\u00d7${old[0].h}` : null, ch('w') || ch('h'), [1, 4], dev === 'phone' ? 'Min 32 px on phone' : '');
-                    if (!isFilterRow) out += row('top_w', 'w', ids.length === 1 && m0 && m0.isFilter ? 'Fixed width (px)' : 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? 'Auto' : '');
+                    if (!isFilterRow) out += row('top_w', 'w', 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? `${uW.value} px \u00b7 ${window.getAppWording('edit_as_needed', 'as needed')}` : '');
                     out += row('top_h', 'h', 'Height (px)', uH, was('h'), ch('h'), [1, 4]);
                     const txt = ids.map((id, i) => i).filter(i => ids[i] !== 'logo');
                     if (txt.length) out += row('top_iconPx', 'iconPx', 'Icon / text size (px)', _uniformOrMixed(txt.map(i => cur[i].iconPx)), txt.length === 1 ? old[txt[0]].iconPx : null, txt.some(i => cur[i].iconPx !== old[i].iconPx), [1, 2]);
@@ -40459,6 +40211,7 @@
                 if (want && win) {
                     if (typeof window.ensureBadgeSettings === 'function') window.ensureBadgeSettings(appState);
                     try { cewState.editStartBaseline = JSON.parse(JSON.stringify(appState)); } catch (e) { cewState.editStartBaseline = null; }
+                    _rememberTopStart();
                     _ensureValidPicked();
                     if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
                     win.classList.add('cew-open');
@@ -41598,7 +41351,7 @@
                     const row = pk && T().read(devNow(), appState).rows[pk.row];
                     return isLines(row) && !!row.sections[pk.c] && !hasJoin(row.sections[pk.c]);
                 },
-                addBeside: (cfg, pk) => lineRow._fits(cfg, pk, T().addBox(cfg, { r: pk.row, sec: pk.c, p: pk.p, s: pk.s }, 'beside', devNow())),
+                addBeside: (cfg, pk) => lineRow._fits(cfg, pk, T().addBeside(cfg, { r: pk.row, sec: pk.c, p: pk.p, s: pk.s }, devNow())),
                 addLine(cfg, pk, where) {
                     const pills = cfg.rows[pk.row].sections[pk.c].pills;
                     if (pills.length >= 3) return { ok: false, reason: say('edit_filter_lines', 'At most 3 lines of filters') };
@@ -42728,7 +42481,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.64.00',
+                appVersion: 'v10.65.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -42738,7 +42491,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.64.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.65.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42762,7 +42515,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.64.00',
+                appVersion: 'v10.65.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -42771,7 +42524,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.64.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.65.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -54430,7 +54183,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.64.00';
+            const APP_VERSION = 'v10.65.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -54843,7 +54596,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.64.00';
+            const APP_VERSION = 'v10.65.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -57305,7 +57058,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.64.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.65.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -57974,7 +57727,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.64.00',
+                version: 'v10.65.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -58051,7 +57804,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.64.00';
+            const APP_VERSION = 'v10.65.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
