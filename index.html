@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.65.00 · 2026-12-28 02:12 | Prompts no. 106 Round 5: the same words and the same steps on card, header and filter row; a grey arrow says why; Back to before brings filters back too; unused header code is out -->
+<!-- Changeout Lookup v10.66.00 · 2026-12-28 18:53 | Prompts no. 108 Round 2: the page knows its checklist items by kind, not by name; one table holds the names; nothing looks or prints different -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.65.00</title>
+    <title>Changeout Lookup v10.66.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3142,7 +3142,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.65.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.66.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3418,7 +3418,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.65.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.66.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5241,8 +5241,8 @@
             arc_btn_ok: 'OK',
             arc_btn_remove: 'Remove',
             arc_btn_cancel: 'Cancel',
-            crane_required_site: 'Crane Services is required by the {site} site profile.',
-            condo_required_site: 'Condo Install is controlled by the active site profile.',
+            crane_required_site: '{item} is required by the {site} site profile.',
+            condo_required_site: '{item} is controlled by the active site profile.',
             gone_note: 'Not in the price list any more. The saved price ${price} is kept. Check that it can still be ordered.',
             gone_note_no_price: 'Not in the price list any more, and no price was saved. Type a price in the Price Breakdown.',
             gone_no_name: 'System no longer in the list',
@@ -5283,6 +5283,108 @@
         // The systems of the price list, without the ones a quote keeps after they left the list ({ gone: true }, see the matcher in part 33).
         window.listedSystems = function () { return HVAC_DATABASE.filter(it => !(it && it.gone)); };
 
+        // === THE CHECKLIST: ONE TABLE (Prompts no. 108) ===
+        // The only place in the page where the items are written with their names. Everywhere else: kindOf() says what an item is,
+        // itemName() how it is shown, SAVE_NAME which name a proposal is saved with.
+        //   key        fixed, never shown; the row of the sheet tab Smart_Scope is found by it
+        //   save       the name inside every saved proposal ('addons: { "...": 100 }'). Fixed forever, also when the shown name changes.
+        //   name       on the screen (today's word when left out: save)         printName   in the proposal
+        //   receipt    in the price breakdown                                   ids         Price Book ID(s); two = added up, or [split, package]
+        //   place      where it is printed at the start; left out = the page decides (crane, condo, attic, credits ...)
+        // The order in this list is the order on the page. choice = the 13 choices of the tab Installation, save = their key in the quote.
+        window.SCOPE_ITEMS = [
+            { key: 'crane_services', save: 'Crane Services', kind: 'crane', tab: 'outdoor', ids: ['ADD-021'] },
+            { key: 'condenser_only_swap', save: 'Condenser Only Swap', kind: 'only_condenser', tab: 'outdoor', fixedPrice: 0 },
+            { key: 'condo_install', save: 'Condo Install', kind: 'condo', tab: 'outdoor', ids: ['ADD-012'] },
+            { key: 'overhead_copper_run', save: 'Overhead Copper Run', kind: 'add-on', tab: 'outdoor', ids: ['ADD-008'], place: 'optional',
+                reg: { id: 'overhead-copper-run', category: 'copper', mode: 'addition' } },
+            { key: 'copper_line_set_100ft', save: '100 ft Copper Line Set', kind: 'copper_100', tab: 'outdoor', ids: ['ADD-006'], place: 'optional',
+                reg: { id: 'copper-line-set-100ft', category: 'copper', mode: 'addition' } },
+            { key: 'attic_installation', save: 'Attic Installation', kind: 'attic', tab: 'outdoor', ids: ['ADD-009'] },
+            { key: 'no_pad', save: 'No Pad', kind: 'deduction', tab: 'outdoor', ids: ['ADD-016'], printName: 'No Pad Necessary', receipt: 'Reuse Existing Pad',
+                reg: { id: 'reuse-existing-pad', category: 'pad', mode: 'deduction' } },
+            { key: 'ground_rod', save: 'Ground Rod', kind: 'add-on', tab: 'outdoor', ids: ['ADD-007'], place: 'optional' },
+            { key: 'non_fused_disconnect_box', save: 'Non-Fused Disconnect Box', kind: 'allowance_disconnect', tab: 'outdoor', fixedPrice: 96,
+                reg: { id: 'disconnect', category: 'electrical', mode: 'included-allowance', type: 'disconnect' } },
+            { key: 'electrical_whip', save: 'Electrical Whip (High Voltage)', kind: 'allowance_whip', tab: 'outdoor', fixedPrice: 109,
+                reg: { id: 'electrical-whip', category: 'electrical', mode: 'included-allowance', type: 'whip' } },
+            { key: 'air_handler_only_swap', save: 'Air Handler Only Swap', kind: 'only_airhandler', tab: 'indoor', fixedPrice: 0 },
+            { key: 'no_copper', save: 'No Copper', kind: 'deduction', tab: 'indoor', ids: ['ADD-014'], printName: 'Reuse Existing Copper Line Set', receipt: 'Reuse Existing Copper Line Set',
+                reg: { id: 'reuse-existing-copper', category: 'copper', mode: 'deduction' } },
+            { key: 'no_thermostat', save: 'No Thermostat', kind: 'deduction', tab: 'indoor', ids: ['ADD-015'], printName: 'Reuse Existing Thermostat', receipt: 'Reuse Existing Thermostat',
+                reg: { id: 'reuse-existing-thermostat', category: 'thermostat', mode: 'deduction' } },
+            { key: 'uv_coil_bulb_system', save: 'UV Coil Bulb System', kind: 'add-on', tab: 'indoor', ids: ['ADD-001'], place: 'optional' },
+            { key: 'whole_house_sanitizer', save: 'Whole House Sanitizer', kind: 'add-on', tab: 'indoor', ids: ['ADD-002'], place: 'optional' },
+            { key: 'merv_11_filter_kit', save: '4-inch Merv 11 Filter Kit', kind: 'add-on', tab: 'indoor', ids: ['ADD-003'], place: 'optional' },
+            { key: 'condensate_pump', save: 'Condensate Pump', kind: 'add-on', tab: 'indoor', ids: ['ADD-010'], place: 'optional' },
+            { key: 'duct_sealing_per_drop', save: 'Duct Sealing (Per Drop)', kind: 'add-on', tab: 'indoor', ids: ['ADD-011'], place: 'optional' },
+            { key: 'emerson_wifi_thermostat', save: 'Emerson Wi-Fi Thermostat', kind: 'add-on', tab: 'indoor', ids: ['ADD-004'], place: 'optional',
+                reg: { id: 'emerson-wifi-thermostat', category: 'thermostat', mode: 'addition' } },
+            { key: 'wifi_thermostat_upgrade', save: 'Wi-Fi Thermostat Upgrade', kind: 'add-on', tab: 'indoor', ids: ['ADD-005'], place: 'optional',
+                reg: { id: 'wifi-thermostat-upgrade', category: 'thermostat', mode: 'addition' } },
+            { key: 'salt_shield_heresite', save: 'Salt Shield (Heresite)', name: 'Salt Shield (HereShield)', kind: 'shield_here', tab: 'warranty', ids: ['ADD-025', 'ADD-026'], place: 'protection' },
+            { key: 'salt_shield_infiniguard', save: 'Salt Shield (Infiniguard)', kind: 'shield_infi', tab: 'warranty', ids: ['ADD-027', 'ADD-028'], place: 'protection' },
+            { key: 'labor_warranty_std_ac', save: '10-Year Labor Warranty (Standard AC)', kind: 'labor_ac', tab: 'warranty', ids: ['ADD-017'], place: 'protection' },
+            { key: 'labor_warranty_coastal_ac', save: '10-Year Labor Warranty (Coastal AC)', kind: 'labor_coastal_ac', tab: 'warranty', ids: ['ADD-017', 'ADD-019'], place: 'protection' },
+            { key: 'labor_warranty_std_hp', save: '10-Year Labor Warranty (Standard HP)', kind: 'labor_hp', tab: 'warranty', ids: ['ADD-018'], place: 'protection' },
+            { key: 'labor_warranty_coastal_hp', save: '10-Year Labor Warranty (Coastal HP)', kind: 'labor_coastal_hp', tab: 'warranty', ids: ['ADD-018', 'ADD-020'], place: 'protection' },
+            { key: 'inst_ductwork', save: 'ductwork', name: 'Ductwork', kind: 'choice', tab: 'installation' },
+            { key: 'inst_copper', save: 'copper', name: 'Copper / Refrigerant Line Set', kind: 'choice', tab: 'installation' },
+            { key: 'inst_drain', save: 'drain', name: 'Drain Line', kind: 'choice', tab: 'installation' },
+            { key: 'inst_high_voltage', save: 'highVoltage', name: 'High-Voltage Wiring', kind: 'choice', tab: 'installation' },
+            { key: 'inst_thermostat', save: 'thermostat', name: 'Thermostat', kind: 'choice', tab: 'installation' },
+            { key: 'inst_pad', save: 'pad', name: 'Hurricane Pad', kind: 'choice', tab: 'installation' },
+            { key: 'inst_platform_top', save: 'platformTop', name: 'Platform Top', kind: 'choice', tab: 'installation' },
+            { key: 'inst_float_switch', save: 'floatSwitch', name: 'Primary Float Switch', kind: 'choice', tab: 'installation' },
+            { key: 'inst_aux_float_switch', save: 'auxFloatSwitch', name: 'Auxiliary Float Switch', kind: 'choice', tab: 'installation' },
+            { key: 'inst_aux_drain_pan', save: 'auxDrainPan', name: 'Auxiliary Drain Pan', kind: 'choice', tab: 'installation' },
+            { key: 'inst_disconnect', save: 'disconnect', name: 'Disconnect', kind: 'choice', tab: 'installation' },
+            { key: 'inst_whip', save: 'whip', name: 'Electrical Whip', kind: 'choice', tab: 'installation' },
+            { key: 'inst_duct_transitions', save: 'ductTransitions', name: 'Duct Transitions / Modifications', kind: 'choice', tab: 'installation' }
+        ];
+        const SAVE_NAME = {};            // kind -> save name, for the kinds that exist once: SAVE_NAME.crane, .condo, .attic, .shield_infi ...
+        const SCOPE_BY_NAME = Object.create(null);      // save name or key -> item
+        function indexScopeItems() {
+            Object.keys(SCOPE_BY_NAME).forEach(k => { delete SCOPE_BY_NAME[k]; });
+            window.SCOPE_ITEMS.forEach(it => {
+                if (it.name === undefined) it.name = it.save;
+                if (it.printName === undefined) it.printName = it.name;
+                if (it.receipt === undefined) it.receipt = it.name;
+                if (it.savedPrint === undefined) it.savedPrint = it.printName;
+                if (it.kind === 'choice') return;
+                if (!SAVE_NAME[it.kind]) SAVE_NAME[it.kind] = it.save;
+                SCOPE_BY_NAME[it.save] = it;
+                SCOPE_BY_NAME[it.key] = it;
+            });
+        }
+        indexScopeItems();
+        window.SAVE_NAME = SAVE_NAME;
+        // Fixed key of 'one price for all' (priceOverrides) inside saved proposals: the printed name of today, also when the item gets another name.
+        window.savedPrintName = function (label) { const it = window.scopeItem(label); return it ? it.savedPrint : String(label || ''); };
+        window.scopeItem = function (label) { return SCOPE_BY_NAME[String(label === null || label === undefined ? '' : label)] || null; };
+
+        // What an item is. A name that is not in the table (an older save, a line typed by hand) is still told by its words, as always.
+        window.kindOf = function (label) {
+            const it = window.scopeItem(label);
+            if (it) return it.kind;
+            const n = String(label === null || label === undefined ? '' : label).toLowerCase();
+            if (n.includes('condo')) return 'condo';
+            if (n.includes('attic')) return 'attic';
+            if (n.includes('crane')) return 'crane';
+            if (/salt shield|heresite|infiniguard/.test(n)) return n.includes('heresite') ? 'shield_here' : 'shield_infi';
+            if (n.includes('labor')) return 'labor_' + (n.includes('coastal') ? 'coastal_' : '') + (/\bac\b/.test(n) ? 'ac' : (/\bhp\b/.test(n) ? 'hp' : 'any'));
+            return '';
+        };
+        window.isShieldItem = function (label) { return window.kindOf(label).indexOf('shield_') === 0; };
+        window.isLaborItem = function (label) { return window.kindOf(label).indexOf('labor_') === 0; };
+
+        // How an item is shown: where = 'screen', 'proposal' or 'receipt'. A name that is not in the table is shown as it was saved.
+        window.itemName = function (label, where) {
+            const it = window.scopeItem(label);
+            if (!it) return String(label === null || label === undefined ? '' : label);
+            return where === 'proposal' ? it.printName : (where === 'receipt' ? it.receipt : it.name);
+        };
+
         window.HVAC_PRICE_LIST_LOADED = false;
         window.isPriceListLoaded = function () { return window.HVAC_PRICE_LIST_LOADED === true; };
 
@@ -5302,19 +5404,12 @@
             }
             return null;
         };
-        // the add-on lists (dummyEnhancements) take the book's prices; the labels stay as the page names them
-        const BOOK_ADDON_IDS = {
-            'Crane Services': 'ADD-021', 'Condo Install': 'ADD-012', 'Overhead Copper Run': 'ADD-008', '100 ft Copper Line Set': 'ADD-006',
-            'Attic Installation': 'ADD-009', 'No Pad': 'ADD-016', 'Ground Rod': 'ADD-007', 'No Copper': 'ADD-014', 'No Thermostat': 'ADD-015',
-            'UV Coil Bulb System': 'ADD-001', 'Whole House Sanitizer': 'ADD-002', '4-inch Merv 11 Filter Kit': 'ADD-003', 'Condensate Pump': 'ADD-010',
-            'Duct Sealing (Per Drop)': 'ADD-011', 'Emerson Wi-Fi Thermostat': 'ADD-004', 'Wi-Fi Thermostat Upgrade': 'ADD-005',
-            '10-Year Labor Warranty (Standard AC)': 'ADD-017', '10-Year Labor Warranty (Standard HP)': 'ADD-018'
-        };
-        // a coastal labor warranty = the standard warranty + the book's Coastal Add (straight cool ADD-019, heat pump ADD-020)
-        const BOOK_COASTAL_WARRANTY = { '10-Year Labor Warranty (Coastal AC)': ['ADD-017', 'ADD-019'], '10-Year Labor Warranty (Coastal HP)': ['ADD-018', 'ADD-020'] };
+        // Price Book IDs of an item. One ID, or two that are added up (a coastal labor warranty = the standard one + the book's Coastal Add).
+        // A salt shield has two IDs to choose from (split, package) and is priced further down.
+        const bookIdsOf = label => { const it = window.scopeItem(label); return it && it.ids && !window.isShieldItem(label) ? it.ids : null; };
 
         window.isScopeModeSwapItem = function (label) {
-            return label === 'Condenser Only Swap' || label === 'Air Handler Only Swap';
+            return /^only_/.test(window.kindOf(label));
         };
         window.isProposalFlagItemActive = function (label) {
             const app = window.proposalAppState || {};
@@ -5327,28 +5422,21 @@
         // Single authoritative price resolver for every checklist / Smart Scope item (Prompts no. 90, 1a-1f).
         window.getItemBookPrice = function (label, opts) {
             const loaded = window.isPriceListLoaded();
-            if (label === 'Non-Fused Disconnect Box') return { hasId: false, loaded: loaded, price: 96, missing: false, ids: [] };
-            if (label === 'Electrical Whip (High Voltage)') return { hasId: false, loaded: loaded, price: 109, missing: false, ids: [] };
-            if (label === 'Condenser Only Swap' || label === 'Air Handler Only Swap') return { hasId: false, loaded: loaded, price: 0, missing: false, ids: [] };
-            if (BOOK_ADDON_IDS[label]) {
-                const id = BOOK_ADDON_IDS[label];
-                const p = window.bookPrice(id);
-                return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: [id] };
+            const it = window.scopeItem(label);
+            if (it && it.fixedPrice !== undefined) return { hasId: false, loaded: loaded, price: it.fixedPrice, missing: false, ids: [] };
+            const ownIds = bookIdsOf(label);
+            if (ownIds) {
+                const each = ownIds.map(id => window.bookPrice(id));
+                const p = each.some(v => v === null) ? null : each.reduce((a, v) => a + v, 0);
+                return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: ownIds.slice() };
             }
-            if (BOOK_COASTAL_WARRANTY[label]) {
-                const ids = BOOK_COASTAL_WARRANTY[label].slice();
-                const w = window.bookPrice(ids[0]);
-                const add = window.bookPrice(ids[1]);
-                const p = (w !== null && add !== null) ? (w + add) : null;
-                return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: ids };
-            }
-            if (String(label || '').includes('Salt Shield')) {
-                const isHere = String(label).includes('Heresite');
+            if (window.isShieldItem(label)) {
+                const [idSplit, idPackage] = ((it && it.ids) || window.scopeItem(SAVE_NAME[window.kindOf(label)]).ids);
                 const sysItem = opts && opts.item ? opts.item : null;
                 if (sysItem) {
                     const style = String(sysItem.applicationStyle || sysItem.style || '');
                     const pkg = typeof window.isPackageSystem === 'function' ? window.isPackageSystem(style, sysItem.systemType) : false;
-                    const id = pkg ? (isHere ? 'ADD-026' : 'ADD-028') : (isHere ? 'ADD-025' : 'ADD-027');
+                    const id = pkg ? idPackage : idSplit;
                     const p = window.bookPrice(id);
                     return { hasId: true, loaded: loaded, price: p, missing: loaded && p === null, ids: [id] };
                 }
@@ -5360,10 +5448,10 @@
                         if (!sys) return;
                         const style = String(sys.applicationStyle || sys.style || '');
                         const pkg = typeof window.isPackageSystem === 'function' ? window.isPackageSystem(style, sys.systemType) : false;
-                        neededIds.add(pkg ? (isHere ? 'ADD-026' : 'ADD-028') : (isHere ? 'ADD-025' : 'ADD-027'));
+                        neededIds.add(pkg ? idPackage : idSplit);
                     });
                 }
-                if (neededIds.size === 0) neededIds.add(isHere ? 'ADD-025' : 'ADD-027');
+                if (neededIds.size === 0) neededIds.add(idSplit);
                 const ids = Array.from(neededIds);
                 const vals = ids.map(id => window.bookPrice(id));
                 const anyMissing = vals.some(v => v === null);
@@ -5390,7 +5478,7 @@
             const app = window.proposalAppState || {};
             if (app.proposalType === 'custom') return [];
             const missing = [];
-            const addMiss = name => { if (name && missing.indexOf(name) < 0) missing.push(name); };
+            const addMiss = label => { const name = window.itemName(label, 'screen'); if (name && missing.indexOf(name) < 0) missing.push(name); };
             const rows = (typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) ? selectedProposalRows : [];
             const isPinnedSp = sp => !!(sp && sp.priceResolutionMode === 'saved' && sp.quotedPricing);
             const allSavedPinned = rows.length > 0 && rows.every(rIdx => isPinnedSp(window.systemScratchpads && window.systemScratchpads[rIdx]));
@@ -5400,7 +5488,7 @@
             if (site.craneSource === 'profile-required') {
                 const hasSavedCrane = allSavedPinned && Number.isFinite(Number(site.craneFee)) && site.craneFee !== null && Number(site.craneFee) >= 0 && !site.craneMissing;
                 if (!hasSavedCrane && (site.craneMissing || site.craneFee === null || site.craneFee === undefined || !Number.isFinite(Number(site.craneFee)))) {
-                    addMiss('Crane Services');
+                    addMiss(SAVE_NAME.crane);
                 }
             }
             // 2. Building / site floor charge (unless typed by hand)
@@ -5433,7 +5521,7 @@
                 if (sp.condo && sp.condo.required && !sp.condo.includedInBase) {
                     const hasSavedCondo = pinned && !sp.condo.chargeMissing && sp.condo.charge !== null && sp.condo.charge !== undefined && Number.isFinite(Number(sp.condo.charge));
                     if (!hasSavedCondo && (sp.condo.chargeMissing || sp.condo.charge === null || sp.condo.charge === undefined || !Number.isFinite(Number(sp.condo.charge)))) {
-                        addMiss('Condo Install');
+                        addMiss(SAVE_NAME.condo);
                     }
                 }
                 // Floor allowance
@@ -5459,7 +5547,7 @@
                     if (removed(lbl) || (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(lbl))) return;
                     if (hasPinDisplay(lbl)) return;
                     const r = window.getItemBookPrice(lbl, { item: item });
-                    if (r.missing) addMiss(lbl.replace('Heresite', 'HereShield'));
+                    if (r.missing) addMiss(lbl);
                 });
                 // Labor warranties
                 const warsList = typeof window.getEffectiveLaborWarranties === 'function' ? window.getEffectiveLaborWarranties(sp) : [];
@@ -5596,10 +5684,8 @@
         };
         // Smart Scope / add-on labels -> their Price Book IDs (coatings: split and package rows)
         window.bookIdsForLabel = function (label) {
-            if (BOOK_ADDON_IDS[label]) return [BOOK_ADDON_IDS[label]];
-            if (BOOK_COASTAL_WARRANTY[label]) return BOOK_COASTAL_WARRANTY[label].slice();
-            if (/Salt Shield \(Heresite\)/.test(label)) return ['ADD-025', 'ADD-026'];
-            if (/Salt Shield \(Infiniguard\)/.test(label)) return ['ADD-027', 'ADD-028'];
+            const it = window.scopeItem(label);
+            if (it && it.ids) return it.ids.slice();
             return [];
         };
 
@@ -8841,8 +8927,8 @@
                 const missing = !!(active.craneMissing || active.craneFee === null || active.craneFee === undefined || !Number.isFinite(Number(active.craneFee)));
                 return { active: true, source: 'profile-required', fee: missing ? null : Number(active.craneFee), missing: missing };
             }
-            if (window.proposalAppState?.addons && window.proposalAppState.addons['Crane Services'] !== undefined) {
-                const v = window.proposalAppState.addons['Crane Services'];
+            if (window.proposalAppState?.addons && window.proposalAppState.addons[SAVE_NAME.crane] !== undefined) {
+                const v = window.proposalAppState.addons[SAVE_NAME.crane];
                 const missing = v === null || v === undefined || !Number.isFinite(Number(v));
                 return { active: true, source: 'manual', fee: missing ? null : Number(v), missing: missing };
             }
@@ -8851,8 +8937,8 @@
 
         function getSelectedCondoSummary() {
             if (!selectedProposalRows || selectedProposalRows.length === 0) {
-                if (window.proposalAppState?.addons && window.proposalAppState.addons['Condo Install'] !== undefined) {
-                    const v = window.proposalAppState.addons['Condo Install'];
+                if (window.proposalAppState?.addons && window.proposalAppState.addons[SAVE_NAME.condo] !== undefined) {
+                    const v = window.proposalAppState.addons[SAVE_NAME.condo];
                     const missing = v === null || v === undefined || !Number.isFinite(Number(v));
                     return { active: true, source: 'manual', charge: missing ? null : Number(v), missing: missing, mix: false };
                 }
@@ -8879,8 +8965,8 @@
             });
 
             if (requiredCount === 0) {
-                if (window.proposalAppState?.addons && window.proposalAppState.addons['Condo Install'] !== undefined) {
-                    const v = window.proposalAppState.addons['Condo Install'];
+                if (window.proposalAppState?.addons && window.proposalAppState.addons[SAVE_NAME.condo] !== undefined) {
+                    const v = window.proposalAppState.addons[SAVE_NAME.condo];
                     const missing = v === null || v === undefined || !Number.isFinite(Number(v));
                     return { active: true, source: 'manual', charge: missing ? null : Number(v), missing: missing, mix: false };
                 }
@@ -9225,12 +9311,12 @@
                     const condoBook = window.bookPrice('ADD-012');
                     const allowHtml = (allowance === null && loaded) ? missSpan : `<span class="font-bold text-emerald-400">+$${allowance || 0}</span>`;
                     const craneHtml = (craneBook === null && loaded) ? `<span class="font-bold text-rose-400" data-price-missing="1">Required (${missTag})</span>` : `<span class="font-bold text-amber-400">Required${craneBook !== null ? ' (+$' + craneBook.toLocaleString() + ')' : ''}</span>`;
-                    const condoHtml = (condoBook === null && loaded) ? `<div class="flex justify-between"><span>Condo Install (non-Oceana):</span> ${missSpan}</div>` : '';
+                    const condoHtml = (condoBook === null && loaded) ? `<div class="flex justify-between"><span>${window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.condo))} (non-Oceana):</span> ${missSpan}</div>` : '';
                     content = `
             <div class="flex justify-between"><span>Equipment Floor:</span> <span class="font-bold text-white">${f}</span></div>
             <div class="flex justify-between"><span>Vertical Travel:</span> <span class="font-bold text-white">${travel} Floors</span></div>
             <div class="flex justify-between"><span>Additional Refrigerant Charge:</span> ${allowHtml}</div>
-            <div class="flex justify-between"><span>Crane Services:</span> ${craneHtml}</div>
+            <div class="flex justify-between"><span>${window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.crane))}:</span> ${craneHtml}</div>
             ${condoHtml}
             `;
                 }
@@ -9257,12 +9343,12 @@
                 const needCrane = !!(document.getElementById('setup-custom-crane') && document.getElementById('setup-custom-crane').checked);
                 const refHtml = (!q.manual && q.calc && q.calc.missing && loaded) ? missSpan : `<span class="font-bold text-emerald-400">+$${q.amount || 0}${q.manual ? ' (manual)' : ''}</span>`;
                 const condoHtml = !q.condo ? `<span class="font-bold text-slate-500">No</span>` : ((condoBook === null && loaded) ? missSpan : `<span class="font-bold text-amber-400">+$${(condoBook || 0).toLocaleString()}</span>`);
-                const craneHtml = needCrane ? `<div class="flex justify-between"><span>Crane Services:</span> ${(craneBook === null && loaded) ? missSpan : `<span class="font-bold text-amber-400">+$${(craneBook || 0).toLocaleString()}</span>`}</div>` : '';
+                const craneHtml = needCrane ? `<div class="flex justify-between"><span>${window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.crane))}:</span> ${(craneBook === null && loaded) ? missSpan : `<span class="font-bold text-amber-400">+$${(craneBook || 0).toLocaleString()}</span>`}</div>` : '';
                 content = `
             <div class="flex justify-between"><span>Condensers:</span> <span class="font-bold text-white">${q.condenserFloor ? (q.loc === 'roof' ? 'Roof = floor ' + q.condenserFloor : q.loc === 'ground' ? 'Ground = floor 1' : 'Floor ' + q.condenserFloor) : '-'}</span></div>
             <div class="flex justify-between"><span>Unit floor:</span> <span class="font-bold text-white">${q.unit || '-'}</span></div>
             <div class="flex justify-between"><span>Additional Refrigerant Charge:</span> ${refHtml}</div>
-            <div class="flex justify-between"><span>Condo Install:</span> ${condoHtml}</div>
+            <div class="flex justify-between"><span>${window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.condo))}:</span> ${condoHtml}</div>
             ${craneHtml}`;
             }
 
@@ -9507,21 +9593,21 @@
                 // Sync Crane Services: building profile crane wins (never both); manual crane stays synced across systems & site resets
                 const profileCraneActive = !!(active.craneSource === 'profile-required' || Number(active.craneFee) > 0);
                 if (profileCraneActive) {
-                    if (sp.addons && sp.addons['Crane Services'] !== undefined) {
-                        delete sp.addons['Crane Services'];
+                    if (sp.addons && sp.addons[SAVE_NAME.crane] !== undefined) {
+                        delete sp.addons[SAVE_NAME.crane];
                     }
                 } else {
-                    const manualCraneVal = window.proposalAppState && window.proposalAppState.addons ? window.proposalAppState.addons['Crane Services'] : undefined;
-                    const isRemoved = Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes('Crane Services');
+                    const manualCraneVal = window.proposalAppState && window.proposalAppState.addons ? window.proposalAppState.addons[SAVE_NAME.crane] : undefined;
+                    const isRemoved = Array.isArray(sp.removedGlobals) && sp.removedGlobals.includes(SAVE_NAME.crane);
                     if (manualCraneVal !== undefined && !isRemoved) {
                         sp.addons = sp.addons || {};
-                        sp.addons['Crane Services'] = manualCraneVal;
-                    } else if (sp.addons && sp.addons['Crane Services'] !== undefined) {
-                        delete sp.addons['Crane Services'];
+                        sp.addons[SAVE_NAME.crane] = manualCraneVal;
+                    } else if (sp.addons && sp.addons[SAVE_NAME.crane] !== undefined) {
+                        delete sp.addons[SAVE_NAME.crane];
                     }
                 }
-                if (sp.addons && sp.addons['Condo Install'] !== undefined && sp.condo.locked) {
-                    delete sp.addons['Condo Install']; // Transferred to sp.condo
+                if (sp.addons && sp.addons[SAVE_NAME.condo] !== undefined && sp.condo.locked) {
+                    delete sp.addons[SAVE_NAME.condo]; // Transferred to sp.condo
                 }
             });
 
@@ -9587,13 +9673,13 @@
                 // Inherit global universal checkboxes currently active on the Dashboard
                 if (window.proposalAppState && window.proposalAppState.addons) {
                     globalAddons = JSON.parse(JSON.stringify(window.proposalAppState.addons));
-                    delete globalAddons['Condenser Only Swap'];
-                    delete globalAddons['Air Handler Only Swap'];
+                    delete globalAddons[SAVE_NAME.only_condenser];
+                    delete globalAddons[SAVE_NAME.only_airhandler];
                 }
                 if (window.proposalAppState && window.proposalAppState.deductions) {
                     globalDeductions = JSON.parse(JSON.stringify(window.proposalAppState.deductions));
-                    delete globalDeductions['Condenser Only Swap'];
-                    delete globalDeductions['Air Handler Only Swap'];
+                    delete globalDeductions[SAVE_NAME.only_condenser];
+                    delete globalDeductions[SAVE_NAME.only_airhandler];
                 }
 
                 const _initRef = (window.proposalAppState && window.proposalAppState.refrigerant) || { feet: 0, fee: 0, missing: false };
@@ -9633,7 +9719,7 @@
                 // Chosen again after it was taken out (Prompts no. 104, F10): the checklist and the building count as they are NOW. What belongs to the system
                 // itself stays: own / rule / saved price, AHRI choice, coastal match, edited text, and 'only for this system' for items that are still ticked.
                 const spBack = window.systemScratchpads[rowIndex], app = window.proposalAppState || {};
-                const copyTicks = src => { const o = JSON.parse(JSON.stringify(src || {})); delete o['Condenser Only Swap']; delete o['Air Handler Only Swap']; return o; };
+                const copyTicks = src => { const o = JSON.parse(JSON.stringify(src || {})); delete o[SAVE_NAME.only_condenser]; delete o[SAVE_NAME.only_airhandler]; return o; };
                 spBack.addons = copyTicks(app.addons);
                 spBack.deductions = copyTicks(app.deductions);
                 spBack.saltShield = Array.isArray(app.saltShield) ? app.saltShield.slice() : [];
@@ -9642,7 +9728,7 @@
                 spBack.condo = { required: false, includedInBase: false, charge: 0, locked: false, source: 'none' };
                 const warranties = Array.isArray(app.laborWarranties) && app.laborWarranties.length ? app.laborWarranties : (app.laborWarranty ? [app.laborWarranty] : []);
                 const ticked = l => spBack.addons[l] !== undefined || spBack.deductions[l] !== undefined || spBack.saltShield.includes(l) || warranties.includes(l);
-                const ownShield = l => spBack.coastalMatch === true && l === 'Salt Shield (Infiniguard)';       // comes with the coastal match, not with a tick
+                const ownShield = l => spBack.coastalMatch === true && window.kindOf(l) === 'shield_infi';       // comes with the coastal match, not with a tick
                 ['infusedItems', 'taggedItems', 'removedGlobals'].forEach(k => { if (Array.isArray(spBack[k])) spBack[k] = spBack[k].filter(l => ticked(l) || (k === 'infusedItems' && ownShield(l))); });
                 if (spBack.pricingTreatments) Object.keys(spBack.pricingTreatments).forEach(l => { if (!ticked(l)) delete spBack.pricingTreatments[l]; });
                 checkSiteSetupTriggers(spBack.nativeSite || 'Standard');
@@ -9681,285 +9767,45 @@
         }
 
         // === ZONE B: CHECKLIST DATA & SETTINGS ENGINE ===
-        window.DEFAULT_PROPOSAL_ITEM_ROUTING = {
-            'UV Coil Bulb System': 'optional',
-            'Whole House Sanitizer': 'optional',
-            '4-inch Merv 11 Filter Kit': 'optional',
-            'Condensate Pump': 'optional',
-            'Duct Sealing (Per Drop)': 'optional',
-            'Emerson Wi-Fi Thermostat': 'optional',
-            'Wi-Fi Thermostat Upgrade': 'optional',
-            'Overhead Copper Run': 'optional',
-            '100 ft Copper Line Set': 'optional',
-            'Ground Rod': 'optional',
-
-            'Salt Shield (Heresite)': 'protection',
-            'Salt Shield (Infiniguard)': 'protection',
-
-            '10-Year Labor Warranty (Standard AC)': 'protection',
-            '10-Year Labor Warranty (Coastal AC)': 'protection',
-            '10-Year Labor Warranty (Standard HP)': 'protection',
-            '10-Year Labor Warranty (Coastal HP)': 'protection'
-        };
-        const dummyEnhancements = {
-            outdoor: [
-                { label: 'Crane Services', price: null },
-                { label: 'Condenser Only Swap', price: 0 },
-                { label: 'Condo Install', price: null },
-                { label: 'Overhead Copper Run', price: null },
-                { label: '100 ft Copper Line Set', price: null },
-                { label: 'Attic Installation', price: null },
-                { label: 'No Pad', price: null },
-                { label: 'Ground Rod', price: null },
-                { label: 'Non-Fused Disconnect Box', price: 96 },
-                { label: 'Electrical Whip (High Voltage)', price: 109 }
-            ],
-            indoor: [
-                { label: 'Air Handler Only Swap', price: 0 },
-                { label: 'No Copper', price: null },
-                { label: 'No Thermostat', price: null },
-                { label: 'UV Coil Bulb System', price: null },
-                { label: 'Whole House Sanitizer', price: null },
-                { label: '4-inch Merv 11 Filter Kit', price: null },
-                { label: 'Condensate Pump', price: null },
-                { label: 'Duct Sealing (Per Drop)', price: null },
-                { label: 'Emerson Wi-Fi Thermostat', price: null },
-                { label: 'Wi-Fi Thermostat Upgrade', price: null }
-            ],
-            warranty: [
-                { label: 'Salt Shield (Heresite)', price: null },
-                { label: 'Salt Shield (Infiniguard)', price: null },
-                { label: '10-Year Labor Warranty (Standard AC)', price: null },
-                { label: '10-Year Labor Warranty (Coastal AC)', price: null },
-                { label: '10-Year Labor Warranty (Standard HP)', price: null },
-                { label: '10-Year Labor Warranty (Coastal HP)', price: null }
-            ]
-        };
-
+        // These three lists are made from the one table SCOPE_ITEMS (part 12); the names inside are the save names.
+        // where an item is printed at the start
+        window.DEFAULT_PROPOSAL_ITEM_ROUTING = {};
+        // the items of the three tabs with their prices (null until the Price Book is there)
+        const dummyEnhancements = { outdoor: [], indoor: [], warranty: [] };
         // === SMART SCOPE DOMAIN REGISTRY ===
         // Canonical item definitions. Pricing/runtime adapters remain separate.
-        window.SMART_SCOPE_ITEM_DEFS = {
-            'Non-Fused Disconnect Box': {
-                id: 'disconnect',
-                label: 'Non-Fused Disconnect Box',
-                domain: 'scope',
-                category: 'electrical',
-                scope: {
-                    type: 'disconnect',
-                    defaultLocation: 'condenser'
-                },
-                pricing: {
-                    mode: 'included-allowance',
-                    allowance: 96,
-                    source: 'local-config'
-                },
-                proposal: {
-                    defaultPlacement: 'installation-scope',
-                    supportsNotes: true
-                }
-            },
-            'Electrical Whip (High Voltage)': {
-                id: 'electrical-whip',
-                label: 'Electrical Whip (High Voltage)',
-                domain: 'scope',
-                category: 'electrical',
-                scope: {
-                    type: 'whip',
-                    defaultLocation: 'condenser'
-                },
-                pricing: {
-                    mode: 'included-allowance',
-                    allowance: 109,
-                    source: 'local-config'
-                },
-                proposal: {
-                    defaultPlacement: 'installation-scope',
-                    supportsNotes: true
-                }
-            },
-            'No Copper': {
-                id: 'reuse-existing-copper',
-                label: 'No Copper',
-                domain: 'scope',
-                category: 'copper',
-                scope: {
-                    system: 'copper',
-                    effect: 'reuse-existing',
-                    includedByDefault: true
-                },
-                pricing: {
-                    mode: 'deduction',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'installation-scope',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: 'Reuse Existing Copper Line Set',
-                    receiptGroup: 'credits',
-                    proposalLabel: 'Reuse Existing Copper Line Set'
-                },
-                source: {
-                    kind: 'standard-row'
-                }
-            },
-            'No Thermostat': {
-                id: 'reuse-existing-thermostat',
-                label: 'No Thermostat',
-                domain: 'scope',
-                category: 'thermostat',
-                scope: {
-                    system: 'thermostat',
-                    effect: 'reuse-existing',
-                    includedByDefault: true
-                },
-                pricing: {
-                    mode: 'deduction',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'installation-scope',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: 'Reuse Existing Thermostat',
-                    receiptGroup: 'credits',
-                    proposalLabel: 'Reuse Existing Thermostat'
-                },
-                source: {
-                    kind: 'standard-row'
-                }
-            },
-            'No Pad': {
-                id: 'reuse-existing-pad',
-                label: 'No Pad',
-                domain: 'scope',
-                category: 'pad',
-                scope: {
-                    system: 'pad',
-                    effect: 'reuse-existing',
-                    includedByDefault: true
-                },
-                pricing: {
-                    mode: 'deduction',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'installation-scope',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: 'Reuse Existing Pad',
-                    receiptGroup: 'credits',
-                    proposalLabel: 'No Pad Necessary'
-                },
-                source: {
-                    kind: 'standard-row'
-                }
-            },
-            'Overhead Copper Run': {
-                id: 'overhead-copper-run',
-                label: 'Overhead Copper Run',
-                domain: 'scope',
-                category: 'copper',
-                scope: {
-                    system: 'copper',
-                    effect: 'upgrade'
-                },
-                pricing: {
-                    mode: 'addition',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'optional',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: 'Overhead Copper Run',
-                    receiptGroup: 'optional-enhancements',
-                    proposalLabel: 'Overhead Copper Run'
-                },
-                source: {
-                    kind: 'standard-row'
-                }
-            },
-            '100 ft Copper Line Set': {
-                id: 'copper-line-set-100ft',
-                label: '100 ft Copper Line Set',
-                domain: 'scope',
-                category: 'copper',
-                scope: {
-                    system: 'copper',
-                    effect: 'upgrade'
-                },
-                pricing: {
-                    mode: 'addition',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'optional',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: '100 ft Copper Line Set',
-                    receiptGroup: 'optional-enhancements',
-                    proposalLabel: '100 ft Copper Line Set'
-                },
-                source: {
-                    kind: 'standard-row'
-                }
-            },
-            'Emerson Wi-Fi Thermostat': {
-                id: 'emerson-wifi-thermostat',
-                label: 'Emerson Wi-Fi Thermostat',
-                domain: 'scope',
-                category: 'thermostat',
-                scope: {
-                    system: 'thermostat',
-                    effect: 'upgrade'
-                },
-                pricing: {
-                    mode: 'addition',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'optional',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: 'Emerson Wi-Fi Thermostat',
-                    receiptGroup: 'optional-enhancements',
-                    proposalLabel: 'Emerson Wi-Fi Thermostat'
-                },
-                source: {
-                    kind: 'standard-row'
-                }
-            },
-            'Wi-Fi Thermostat Upgrade': {
-                id: 'wifi-thermostat-upgrade',
-                label: 'Wi-Fi Thermostat Upgrade',
-                domain: 'scope',
-                category: 'thermostat',
-                scope: {
-                    system: 'thermostat',
-                    effect: 'upgrade'
-                },
-                pricing: {
-                    mode: 'addition',
-                    source: 'price-book'
-                },
-                proposal: {
-                    defaultPlacement: 'optional',
-                    supportsNotes: false
-                },
-                display: {
-                    receiptLabel: 'Wi-Fi Thermostat Upgrade',
-                    receiptGroup: 'optional-enhancements',
-                    proposalLabel: 'Wi-Fi Thermostat Upgrade'
-                }
-            }
+        window.SMART_SCOPE_ITEM_DEFS = {};
+
+        const SCOPE_EFFECTS = {
+            'included-allowance': r => ({ type: r.type, defaultLocation: 'condenser' }),
+            deduction: r => ({ system: r.category, effect: 'reuse-existing', includedByDefault: true }),
+            addition: r => ({ system: r.category, effect: 'upgrade' })
         };
+        function buildScopeLists() {
+            window.SCOPE_ITEMS.forEach(it => {
+                if (it.kind === 'choice') return;
+                if (it.place) window.DEFAULT_PROPOSAL_ITEM_ROUTING[it.save] = it.place;
+                dummyEnhancements[it.tab].push({ label: it.save, price: it.fixedPrice !== undefined ? it.fixedPrice : null });
+                const r = it.reg;
+                if (!r) return;
+                const fixed = r.mode === 'included-allowance';
+                const def = {
+                    id: r.id,
+                    label: it.save,
+                    domain: 'scope',
+                    category: r.category,
+                    scope: SCOPE_EFFECTS[r.mode](r),
+                    pricing: fixed ? { mode: r.mode, allowance: it.fixedPrice, source: 'local-config' } : { mode: r.mode, source: 'price-book' },
+                    proposal: { defaultPlacement: r.mode === 'addition' ? 'optional' : 'installation-scope', supportsNotes: fixed }
+                };
+                if (!fixed) {
+                    def.display = { receiptGroup: r.mode === 'deduction' ? 'credits' : 'optional-enhancements' };
+                    def.source = { kind: 'standard-row' };
+                }
+                window.SMART_SCOPE_ITEM_DEFS[it.save] = def;
+            });
+        }
+        buildScopeLists();
 
         window.getSmartScopeItemDef = function (label) {
             return window.SMART_SCOPE_ITEM_DEFS
@@ -10099,8 +9945,8 @@
                 return false;
             }
 
-            const isLabor = String(label || '').includes('Labor');
-            const isShield = String(label || '').includes('Salt Shield');
+            const isLabor = window.isLaborItem(label);
+            const isShield = window.isShieldItem(label);
             if (isLabor) {
                 const effW = typeof window.getEffectiveLaborWarranties === 'function' ? window.getEffectiveLaborWarranties(sp) : [];
                 if (!effW.includes(label)) return false;
@@ -10386,7 +10232,7 @@
             if (optScopeNote) {
                 const effPrice = (window.proposalAppState && window.proposalAppState.addons && window.proposalAppState.addons[label] !== undefined)
                     ? (Number(window.proposalAppState.addons[label]) || 0)
-                    : (String(label).includes('Salt Shield') ? 1 : (Number(price) || 0));
+                    : (window.isShieldItem(label) ? 1 : (Number(price) || 0));
                 const globalTr = (pricingEligible && typeof window.getGlobalAddonPricingTreatment === 'function')
                     ? window.getGlobalAddonPricingTreatment(label)
                     : 'customer-optional';
@@ -10447,8 +10293,7 @@
 
             if (title) {
                 title.textContent =
-                    String(label)
-                        .replace('Heresite', 'HereShield');
+                    window.itemName(label);
             }
 
             window.refreshSmartScopeItemConfigModal();
@@ -10574,23 +10419,7 @@
             return fallbackAmount;
         };
 
-        window.getSmartScopeReceiptLabel = function (label) {
-            const def =
-                typeof window.getSmartScopeItemDef === 'function'
-                    ? window.getSmartScopeItemDef(label)
-                    : null;
-
-            if (
-                def &&
-                def.display &&
-                typeof def.display.receiptLabel === 'string' &&
-                def.display.receiptLabel.trim()
-            ) {
-                return def.display.receiptLabel.trim();
-            }
-
-            return String(label || '').replace('Heresite', 'HereShield');
-        };
+        window.getSmartScopeReceiptLabel = function (label) { return window.itemName(label, 'receipt'); };
 
         window.getSmartScopeReceiptGroup = function (label, fallbackGroup = null) {
             const def =
@@ -10610,37 +10439,12 @@
             return fallbackGroup;
         };
 
-        window.getSmartScopeProposalLabel = function (label) {
-            const def =
-                typeof window.getSmartScopeItemDef === 'function'
-                    ? window.getSmartScopeItemDef(label)
-                    : null;
-
-            if (
-                def &&
-                def.display &&
-                typeof def.display.proposalLabel === 'string' &&
-                def.display.proposalLabel.trim()
-            ) {
-                return def.display.proposalLabel.trim();
-            }
-
-            if (
-                def &&
-                def.display &&
-                typeof def.display.receiptLabel === 'string' &&
-                def.display.receiptLabel.trim()
-            ) {
-                return def.display.receiptLabel.trim();
-            }
-
-            return String(label || '').replace('Heresite', 'HereShield');
-        };
+        window.getSmartScopeProposalLabel = function (label) { return window.itemName(label, 'proposal'); };
 
         // Synchronize registered Smart Scope addition/deduction state
         // from quote-level canonical state to every selected system.
         window.syncRegisteredSmartScopeItemToScratchpads = function (label) {
-            if (String(label || '').includes('Salt Shield')) {
+            if (window.isShieldItem(label)) {
                 const globalShields = window.proposalAppState && Array.isArray(window.proposalAppState.saltShield)
                     ? window.proposalAppState.saltShield
                     : [];
@@ -10659,13 +10463,13 @@
                             });
                         }
 
-                        const isCoastalInfi = sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes('Salt Shield (Infiniguard)');
+                        const isCoastalInfi = sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes(SAVE_NAME.shield_infi);
 
                         if (isActive) {
                             if (Array.isArray(sp.removedGlobals)) sp.removedGlobals = sp.removedGlobals.filter(i => i !== label);
                             if (!sp.saltShield.includes(label)) sp.saltShield.push(label);
                         } else {
-                            if (label === 'Salt Shield (Infiniguard)' && isCoastalInfi) {
+                            if (window.kindOf(label) === 'shield_infi' && isCoastalInfi) {
                                 // Do not remove package-included Coastal Match Infiniguard
                             } else {
                                 sp.saltShield = sp.saltShield.filter(x => x !== label);
@@ -11706,7 +11510,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.65.00',
+                appVersion: 'v10.66.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -11900,7 +11704,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.65.00_${stamp}.json`;
+                `platts_config_v10.66.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -12015,7 +11819,7 @@
                 let isChecked = false;
                 let isLocked = false;
                 let dFont = propSettings.descFont || 14;
-                let coastalNote = item.label.includes('Coastal') ? `<div class="smart-scope-secondary text-blue-400 italic font-normal mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Systems within 1 mile from Atlantic Coastline</div>` : '';
+                let coastalNote = /coastal/.test(window.kindOf(item.label)) ? `<div class="smart-scope-secondary text-blue-400 italic font-normal mt-0.5 tracking-wide" style="font-size: ${dFont}px;">Systems within 1 mile from Atlantic Coastline</div>` : '';
 
                 const loaded = typeof window.isPriceListLoaded === 'function' ? window.isPriceListLoaded() : true;
                 const bookRes = typeof window.getItemBookPrice === 'function' ? window.getItemBookPrice(item.label) : { hasId: false, loaded: loaded, price: item.price, missing: false };
@@ -12023,7 +11827,7 @@
                 let isPriceMissing = false;
 
                 // Dynamic Pricing UI Fix for Salt Shields
-                if (item.label.includes('Salt Shield')) {
+                if (window.isShieldItem(item.label)) {
                     let sPriceDisplay = loaded ? "(Dynamic Pricing)" : "";
                     if (!loaded) {
                         sPriceDisplay = "";
@@ -12038,7 +11842,7 @@
                                 const sysSeer = String(sys.seer2 || '').toUpperCase();
                                 const sysStyle = String(sys.applicationStyle || sys.style || '');
                                 let shields = calculateSystemSaltShield(sysCap, sysSeer, sysStyle, sys.systemType);
-                                let val = item.label.includes('Heresite') ? shields.here : shields.infi;
+                                let val = window.kindOf(item.label) === 'shield_here' ? shields.here : shields.infi;
                                 if (val === null || val === undefined) anyMiss = true;
                                 else prices.add(val);
                             }
@@ -12058,7 +11862,7 @@
                     isPriceMissing = loaded && (item.price === null || item.price === undefined);
                     priceColor = isPriceMissing ? "text-rose-400" : "text-emerald-400";
                     if (window.proposalAppState.travelFee === item.price) isChecked = true;
-                } else if (item.label.includes('Labor')) {
+                } else if (window.isLaborItem(item.label)) {
                     window.normalizeLaborWarrantyState();
                     if (!loaded && bookRes.price === null) {
                         priceText = '';
@@ -12072,7 +11876,7 @@
                         priceColor = "text-emerald-400";
                     }
                     if (window.proposalAppState.laborWarranties && window.proposalAppState.laborWarranties.includes(item.label)) isChecked = true;
-                } else if (item.label === 'Crane Services') {
+                } else if (window.kindOf(item.label) === 'crane') {
                     const craneState = getActiveCraneState();
                     if (craneState.active) {
                         isChecked = true;
@@ -12104,7 +11908,7 @@
                         priceText = `(Add $${bookRes.price})`;
                         priceColor = "text-emerald-400";
                     }
-                } else if (item.label === 'Condo Install') {
+                } else if (window.kindOf(item.label) === 'condo') {
                     const condoSum = getSelectedCondoSummary();
                     const condoBookPrice = window.bookPrice('ADD-012');
                     if (condoSum.active) {
@@ -12193,12 +11997,12 @@
                     }
                 }
 
-                let labelColor = item.label.includes('Coastal') ? 'text-blue-300' : 'text-slate-300';
+                let labelColor = /coastal/.test(window.kindOf(item.label)) ? 'text-blue-300' : 'text-slate-300';
                 const newPriceTag = typeof window.newPriceTagHtml === 'function' && typeof window.bookIdsForLabel === 'function' ? window.newPriceTagHtml(window.bookIdsForLabel(item.label)) : '';      // (no. 23) screen only
                 let disabledClass = (isLocked || (isPriceMissing && !isChecked)) ? 'opacity-50 cursor-not-allowed' : '';
 
-                let displayLabel = window.escapePage2HeaderHtml(item.label).replace('Heresite', 'HereShield');      // escaped first; the AC / HP colour spans below are the app's own
-                if (activePropTab === 'warranty' || displayLabel.includes('Labor')) {
+                let displayLabel = window.escapePage2HeaderHtml(window.itemName(item.label));      // escaped first; the AC / HP colour spans below are the app's own
+                if (window.isLaborItem(item.label)) {
                     displayLabel = displayLabel.replace(/\bAC\b/g, '<span class="text-blue-400 font-bold">AC</span>');
                     displayLabel = displayLabel.replace(/\bHP\b/g, '<span class="text-rose-400 font-bold">HP</span>');
                 }
@@ -12516,20 +12320,21 @@
             const align = propSettings.align || 'left';
             let html = `<div class="checklist-items-list flex flex-col ${densSpec.listGap}" data-checklist-density="${propSettings.density || 'standard'}" data-checklist-align="${align}">`;
 
+            const choiceName = key => window.SCOPE_ITEMS.find(it => it.kind === 'choice' && it.save === key).name;
             const scopeDefs = [
-                { key: 'ductwork', icon: 'wind', name: 'Ductwork', help: 'Proposal wording for duct connection', states: ['default', 'existing', 'new', 'modify', 'notIncluded'] },
-                { key: 'copper', icon: 'cable', name: 'Copper / Refrigerant Line Set', help: 'Proposal wording for refrigerant piping', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'drain', icon: 'droplets', name: 'Drain Line', help: 'Proposal wording for primary drain line', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'highVoltage', icon: 'zap', name: 'High-Voltage Wiring', help: 'Proposal wording for high-voltage wiring', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'thermostat', icon: 'thermometer', name: 'Thermostat', help: 'Proposal wording for thermostat', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'pad', icon: 'box', name: 'Hurricane Pad', help: 'Proposal wording for equipment pad', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'platformTop', icon: 'layout-template', name: 'Platform Top', help: 'Proposal wording for platform top', states: ['default', 'replace', 'existing', 'notIncluded'] },
-                { key: 'floatSwitch', icon: 'toggle-left', name: 'Primary Float Switch', help: 'Proposal wording for primary float switch', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'auxFloatSwitch', icon: 'toggle-right', name: 'Auxiliary Float Switch', help: 'Proposal wording for auxiliary float switch', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'auxDrainPan', icon: 'square', name: 'Auxiliary Drain Pan', help: 'Proposal wording for auxiliary drain pan', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'disconnect', icon: 'power', name: 'Disconnect', help: 'Proposal wording for safety disconnect', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'whip', icon: 'plug-2', name: 'Electrical Whip', help: 'Proposal wording for high-voltage whip', states: ['default', 'existing', 'new', 'notIncluded'] },
-                { key: 'ductTransitions', icon: 'milestone', name: 'Duct Transitions / Modifications', help: 'Proposal wording for duct connections', states: ['default', 'modify', 'new', 'notIncluded'] }
+                { key: 'ductwork', icon: 'wind', name: choiceName('ductwork'), help: 'Proposal wording for duct connection', states: ['default', 'existing', 'new', 'modify', 'notIncluded'] },
+                { key: 'copper', icon: 'cable', name: choiceName('copper'), help: 'Proposal wording for refrigerant piping', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'drain', icon: 'droplets', name: choiceName('drain'), help: 'Proposal wording for primary drain line', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'highVoltage', icon: 'zap', name: choiceName('highVoltage'), help: 'Proposal wording for high-voltage wiring', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'thermostat', icon: 'thermometer', name: choiceName('thermostat'), help: 'Proposal wording for thermostat', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'pad', icon: 'box', name: choiceName('pad'), help: 'Proposal wording for equipment pad', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'platformTop', icon: 'layout-template', name: choiceName('platformTop'), help: 'Proposal wording for platform top', states: ['default', 'replace', 'existing', 'notIncluded'] },
+                { key: 'floatSwitch', icon: 'toggle-left', name: choiceName('floatSwitch'), help: 'Proposal wording for primary float switch', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'auxFloatSwitch', icon: 'toggle-right', name: choiceName('auxFloatSwitch'), help: 'Proposal wording for auxiliary float switch', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'auxDrainPan', icon: 'square', name: choiceName('auxDrainPan'), help: 'Proposal wording for auxiliary drain pan', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'disconnect', icon: 'power', name: choiceName('disconnect'), help: 'Proposal wording for safety disconnect', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'whip', icon: 'plug-2', name: choiceName('whip'), help: 'Proposal wording for high-voltage whip', states: ['default', 'existing', 'new', 'notIncluded'] },
+                { key: 'ductTransitions', icon: 'milestone', name: choiceName('ductTransitions'), help: 'Proposal wording for duct connections', states: ['default', 'modify', 'new', 'notIncluded'] }
             ];
 
             const stateLabels = {
@@ -12553,8 +12358,8 @@
                 : (align === 'right' ? 'flex flex-col items-end min-w-0 flex-1' : 'flex flex-col items-start min-w-0 flex-1');
             const selectWrapCls = align === 'center' ? 'w-full max-w-[220px]' : 'flex-shrink-0 w-1/2 max-w-[180px]';
 
-            const _isCondOnly = typeof window.isProposalFlagItemActive === 'function' && window.isProposalFlagItemActive('Condenser Only Swap');
-            const _isAhOnly = typeof window.isProposalFlagItemActive === 'function' && window.isProposalFlagItemActive('Air Handler Only Swap');
+            const _isCondOnly = typeof window.isProposalFlagItemActive === 'function' && window.isProposalFlagItemActive(SAVE_NAME.only_condenser);
+            const _isAhOnly = typeof window.isProposalFlagItemActive === 'function' && window.isProposalFlagItemActive(SAVE_NAME.only_airhandler);
             const visibleScopeDefs = scopeDefs.filter(def => {
                 if (_isAhOnly && def.key === 'pad') return false;
                 if (_isCondOnly && (def.key === 'platformTop' || def.key === 'ductwork' || def.key === 'ductTransitions')) return false;
@@ -12909,13 +12714,13 @@
             parts.push(placeMap[effPlace] || getW('smart_scope_build_into', 'Build into scope'));
             if (meta.type === 'disconnect') {
                 const whipSel = !!(window.proposalAppState.includedAllowances &&
-                    window.proposalAppState.includedAllowances['Electrical Whip (High Voltage)'] &&
-                    window.proposalAppState.includedAllowances['Electrical Whip (High Voltage)'].selected);
+                    window.proposalAppState.includedAllowances[SAVE_NAME.allowance_whip] &&
+                    window.proposalAppState.includedAllowances[SAVE_NAME.allowance_whip].selected);
                 parts.push(whipSel ? getW('smart_scope_whip_yes', 'whip: Yes') : getW('smart_scope_whip_no', 'whip: No'));
             } else if (meta.type === 'whip') {
                 const discSel = !!(window.proposalAppState.includedAllowances &&
-                    window.proposalAppState.includedAllowances['Non-Fused Disconnect Box'] &&
-                    window.proposalAppState.includedAllowances['Non-Fused Disconnect Box'].selected);
+                    window.proposalAppState.includedAllowances[SAVE_NAME.allowance_disconnect] &&
+                    window.proposalAppState.includedAllowances[SAVE_NAME.allowance_disconnect].selected);
                 parts.push(discSel ? 'disconnect: Yes' : 'disconnect: No');
             }
             const hasNote = !!(state.customNote && state.customNote.trim() !== '');
@@ -12942,7 +12747,7 @@
             <div id="ia-financial-header" class="flex items-center justify-between px-4 py-3 border-b border-slate-700 bg-slate-900 shrink-0">
                 <div class="min-w-0">
                     <h3 class="text-sm font-bold text-white uppercase tracking-wider truncate">Allowance Treatment</h3>
-                    <div class="text-xs text-slate-400 font-semibold truncate">${window.escapePage2HeaderHtml(label)}</div>
+                    <div class="text-xs text-slate-400 font-semibold truncate">${window.escapePage2HeaderHtml(window.itemName(label))}</div>
                 </div>
                 <button type="button" onclick="window.closeIncludedAllowanceModal()" class="text-slate-400 hover:text-white text-lg font-bold px-1.5 cursor-pointer shrink-0" title="Close">&times;</button>
             </div>
@@ -13060,11 +12865,11 @@
                 : '';
 
             const whipAlreadySel = !!(window.proposalAppState.includedAllowances &&
-                window.proposalAppState.includedAllowances['Electrical Whip (High Voltage)'] &&
-                window.proposalAppState.includedAllowances['Electrical Whip (High Voltage)'].selected);
+                window.proposalAppState.includedAllowances[SAVE_NAME.allowance_whip] &&
+                window.proposalAppState.includedAllowances[SAVE_NAME.allowance_whip].selected);
             const discAlreadySel = !!(window.proposalAppState.includedAllowances &&
-                window.proposalAppState.includedAllowances['Non-Fused Disconnect Box'] &&
-                window.proposalAppState.includedAllowances['Non-Fused Disconnect Box'].selected);
+                window.proposalAppState.includedAllowances[SAVE_NAME.allowance_disconnect] &&
+                window.proposalAppState.includedAllowances[SAVE_NAME.allowance_disconnect].selected);
 
             const placementHelp = getW('smart_scope_placement_help', 'Choose where this item appears in the proposal.');
             const lblPrintNote = getW('smart_scope_note_vis_print', 'Print this note');
@@ -13075,7 +12880,7 @@
             <div id="ia-scope-header" class="flex items-center justify-between px-4 py-3 border-b border-slate-700 bg-slate-900 shrink-0">
                 <div class="min-w-0">
                     <h3 class="text-sm font-bold text-white uppercase tracking-wider truncate">Scope Configuration</h3>
-                    <div class="text-xs text-slate-400 font-semibold truncate">${window.escapePage2HeaderHtml(label)}</div>
+                    <div class="text-xs text-slate-400 font-semibold truncate">${window.escapePage2HeaderHtml(window.itemName(label))}</div>
                 </div>
                 <button type="button" onclick="window.closeIncludedAllowanceModal()" class="text-slate-400 hover:text-white text-lg font-bold px-1.5 cursor-pointer shrink-0" title="Close">&times;</button>
             </div>
@@ -13201,21 +13006,21 @@
 
                 const linkWhip = document.querySelector('input[name="ia_link_whip"]:checked');
                 if (linkWhip && linkWhip.value === 'yes') {
-                    const whipState = window.ensureIncludedAllowanceState('Electrical Whip (High Voltage)');
+                    const whipState = window.ensureIncludedAllowanceState(SAVE_NAME.allowance_whip);
                     if (!whipState.selected) {
                         whipState.selected = true;
                         whipState.credit = 0;
-                        window.syncIncludedAllowanceToScratchpads('Electrical Whip (High Voltage)');
+                        window.syncIncludedAllowanceToScratchpads(SAVE_NAME.allowance_whip);
                     }
                 }
             } else if (meta.type === 'whip') {
                 const linkDisc = document.querySelector('input[name="ia_link_disc"]:checked');
                 if (linkDisc && linkDisc.value === 'yes') {
-                    const discState = window.ensureIncludedAllowanceState('Non-Fused Disconnect Box');
+                    const discState = window.ensureIncludedAllowanceState(SAVE_NAME.allowance_disconnect);
                     if (!discState.selected) {
                         discState.selected = true;
                         discState.credit = 0;
-                        window.syncIncludedAllowanceToScratchpads('Non-Fused Disconnect Box');
+                        window.syncIncludedAllowanceToScratchpads(SAVE_NAME.allowance_disconnect);
                     }
                 }
             }
@@ -13436,14 +13241,11 @@
 
         window.handleSmartScopeToggle = function (cb, label, price) {
             if (!cb.checked) {
-                const proposalDisplayLabel =
-                    typeof window.getSmartScopeProposalLabel === 'function'
-                        ? window.getSmartScopeProposalLabel(label)
-                        : String(label || '').replace('Heresite', 'HereShield');
+                const overrideKey = window.savedPrintName(label);
 
                 const out = typeof window.quoteOutput === 'function' ? window.quoteOutput() : null;
-                if (out && out.priceOverrides && out.priceOverrides[proposalDisplayLabel]) {
-                    delete out.priceOverrides[proposalDisplayLabel];
+                if (out && out.priceOverrides && out.priceOverrides[overrideKey]) {
+                    delete out.priceOverrides[overrideKey];
                 }
             }
 
@@ -13483,7 +13285,7 @@
             if (cb.checked && bookCheck && bookCheck.hasId && (bookCheck.missing || bookCheck.price === null)) {
                 cb.checked = false;
                 const msg = typeof window.page2Word === 'function'
-                    ? window.page2Word('price_missing_tap', { item: String(label).replace('Heresite', 'HereShield') })
+                    ? window.page2Word('price_missing_tap', { item: window.itemName(label) })
                     : (label + ' has no price in the Price Book.');
                 if (typeof showToast === 'function') showToast(msg);
                 return;
@@ -13491,7 +13293,7 @@
             const resolvedPrice = (bookCheck && bookCheck.hasId) ? bookCheck.price : price;
 
             if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(label)) {
-                const otherLabel = label === 'Condenser Only Swap' ? 'Air Handler Only Swap' : 'Condenser Only Swap';
+                const otherLabel = window.kindOf(label) === 'only_condenser' ? SAVE_NAME.only_airhandler : SAVE_NAME.only_condenser;
                 window.proposalAppState.addons = window.proposalAppState.addons || {};
                 window.proposalAppState.deductions = window.proposalAppState.deductions || {};
                 delete window.proposalAppState.deductions[label];
@@ -13514,18 +13316,18 @@
                 return;
             }
 
-            if (label === 'Crane Services') {
+            if (window.kindOf(label) === 'crane') {
                 const craneState = getActiveCraneState();
                 if (craneState.source === 'profile-required') {
                     cb.checked = true;
-                    alert("Crane Services is required by the Oceana site profile.");
+                    alert(window.page2Word('crane_required_site', { item: window.itemName(label), site: (window.proposalAppState.activeSite && window.proposalAppState.activeSite.name) || 'active' }));
                     return;
                 }
-            } else if (label === 'Condo Install') {
+            } else if (window.kindOf(label) === 'condo') {
                 const condoSum = getSelectedCondoSummary();
                 if (condoSum.source === 'native-included' || condoSum.source === 'profile-required' || condoSum.source === 'mixed') {
                     cb.checked = true;
-                    alert("Condo Install is controlled by the active site profile.");
+                    alert(window.page2Word('condo_required_site', { item: window.itemName(label) }));
                     return;
                 }
 
@@ -13537,7 +13339,7 @@
                             let sp = window.systemScratchpads[id];
                             if (sp) {
                                 sp.condo = { required: true, includedInBase: false, charge: condoAmt, chargeMissing: condoAmt === null, locked: false, source: 'manual' };
-                                if (sp.addons && sp.addons['Condo Install'] !== undefined) delete sp.addons['Condo Install'];
+                                if (sp.addons && sp.addons[SAVE_NAME.condo] !== undefined) delete sp.addons[SAVE_NAME.condo];
                             }
                         });
                     }
@@ -13546,7 +13348,7 @@
                     if (typeof selectedProposalRows !== 'undefined') {
                         selectedProposalRows.forEach(id => {
                             let sp = window.systemScratchpads[id];
-                            if (sp && sp.addons) delete sp.addons['Condo Install'];      // a system chosen while it was ticked holds it here
+                            if (sp && sp.addons) delete sp.addons[SAVE_NAME.condo];      // a system chosen while it was ticked holds it here
                             if (sp && sp.condo && sp.condo.source === 'manual') {
                                 sp.condo = { required: false, includedInBase: false, charge: 0, chargeMissing: false, locked: false, source: 'none' };
                             }
@@ -13562,17 +13364,17 @@
             const isDedItem = typeof window.isSmartScopeDeductionItem === 'function' && window.isSmartScopeDeductionItem(label);
             const isAddItem = typeof window.isSmartScopeAdditionItem === 'function' && window.isSmartScopeAdditionItem(label);
 
-            if (label.includes('Salt Shield')) {
+            if (window.isShieldItem(label)) {
                 if (!window.proposalAppState.saltShield) window.proposalAppState.saltShield = [];
                 if (cb.checked && !window.proposalAppState.saltShield.includes(label)) window.proposalAppState.saltShield.push(label);
                 else if (!cb.checked) window.proposalAppState.saltShield = window.proposalAppState.saltShield.filter(x => x !== label);
-            } else if (label.includes('Labor')) {
+            } else if (window.isLaborItem(label)) {
                 window.normalizeLaborWarrantyState();
                 if (cb.checked) {
-                    const isAC = label.includes('AC');
+                    const isAC = /_ac$/.test(window.kindOf(label));
                     window.proposalAppState.laborWarranties = window.proposalAppState.laborWarranties.filter(w => {
-                        if (isAC && w.includes('AC')) return false;
-                        if (!isAC && w.includes('HP')) return false;
+                        if (isAC && /_ac$/.test(window.kindOf(w))) return false;
+                        if (!isAC && /_hp$/.test(window.kindOf(w))) return false;
                         return true;
                     });
                     if (!window.proposalAppState.laborWarranties.includes(label)) {
@@ -13599,7 +13401,7 @@
 
             const isRegisteredFinancialItem = isAddItem || isDedItem;
 
-            const isSaltShield = String(label || '').includes('Salt Shield');
+            const isSaltShield = window.isShieldItem(label);
 
             if (
                 (isRegisteredFinancialItem || isSaltShield) &&
@@ -13623,7 +13425,7 @@
 
                 // Prompts no. 90 (5c): Ticking '100 ft Copper Line Set' opens ARC modal prefilled 100
                 // unless a building floor charge is active or ARC is already on with 100 ft or more.
-                if (cb.checked && label === '100 ft Copper Line Set' && typeof window.openArcModal === 'function') {
+                if (cb.checked && window.kindOf(label) === 'copper_100' && typeof window.openArcModal === 'function') {
                     const fl = typeof window.hasActiveFloorCharge === 'function' ? window.hasActiveFloorCharge() : { active: false };
                     const curFeet = Number(window.proposalAppState?.refrigerant?.feet) || 0;
                     const curFee = Number(window.proposalAppState?.refrigerant?.fee) || 0;
@@ -13640,7 +13442,7 @@
                 selectedProposalRows.forEach(id => {
                     let sp = window.systemScratchpads[id];
                     if (sp) {
-                        if (label.includes('Labor')) {
+                        if (window.isLaborItem(label)) {
                             if (!Array.isArray(sp.laborWarranties)) {
                                 sp.laborWarranties = [];
                                 if (typeof sp.laborWarranty === 'string' && sp.laborWarranty) {
@@ -13650,10 +13452,10 @@
                             const dbItem = HVAC_DATABASE[sp.absoluteIndex] || null;
                             if (window.isWarrantyApplicableToSystem(label, dbItem, sp)) {
                                 if (cb.checked) {
-                                    const isAC = label.includes('AC');
+                                    const isAC = /_ac$/.test(window.kindOf(label));
                                     sp.laborWarranties = sp.laborWarranties.filter(w => {
-                                        if (isAC && w.includes('AC')) return false;
-                                        if (!isAC && w.includes('HP')) return false;
+                                        if (isAC && /_ac$/.test(window.kindOf(w))) return false;
+                                        if (!isAC && /_hp$/.test(window.kindOf(w))) return false;
                                         return true;
                                     });
                                     if (!sp.laborWarranties.includes(label)) {
@@ -13674,7 +13476,7 @@
                                 sp.travelFee = 0;
                                 sp.travelText = "";
                             }
-                        } else if (!label.includes('Salt Shield') && !label.includes('Labor')) {
+                        } else if (!window.isShieldItem(label) && !window.isLaborItem(label)) {
                             if (isDedItem || (!isAddItem && resolvedPrice < 0)) {
                                 if (cb.checked) sp.deductions[label] = resolvedPrice;
                                 else delete sp.deductions[label];
@@ -15802,15 +15604,12 @@
                         window.DEFAULT_PROPOSAL_ITEM_ROUTING[label];
 
                     const displayLabel =
-                        label.replace(
-                            'Heresite',
-                            'HereShield'
-                        );
+                        window.escapePage2HeaderHtml(window.itemName(label));
 
                     const dispPrice = (window.proposalAppState && window.proposalAppState.addons && window.proposalAppState.addons[label] !== undefined)
                         ? (Number(window.proposalAppState.addons[label]) || 0)
                         : (typeof window.getSmartScopeConfiguredAmount === 'function' ? (Number(window.getSmartScopeConfiguredAmount(label, 0)) || 0) : 0);
-                    const effItemPrice = String(label).includes('Salt Shield') ? 1 : dispPrice;
+                    const effItemPrice = window.isShieldItem(label) ? 1 : dispPrice;
                     const elig = typeof window.isGlobalAddonPricingTreatmentEligible === 'function'
                         ? window.isGlobalAddonPricingTreatmentEligible(label, effItemPrice)
                         : false;
@@ -15964,7 +15763,7 @@
 
         function getProtectionPriceOverride(label) {
             const overrides = window.quoteOutput().priceOverrides || {};
-            return overrides[label] || null;
+            return overrides[window.savedPrintName(label)] || null;
         }
 
         function getProtectionDisplayGroups(
@@ -16024,7 +15823,7 @@
                 });
             }
             entries.sort();
-            return label + '|' + entries.join('|');
+            return window.savedPrintName(label) + '|' + entries.join('|');
         }
 
         function maybeOpenProtectionPriceConflict(
@@ -16045,13 +15844,14 @@
 
             const overrides = out.priceOverrides;
             const currentSignature = getProtectionConflictSignature(label, placement);
-            const override = overrides[label];
+            const key = window.savedPrintName(label);
+            const override = overrides[key];
 
             if (override) {
                 if (override.signature === currentSignature) {
                     return;
                 } else {
-                    delete overrides[label];
+                    delete overrides[key];
                 }
             }
 
@@ -16093,10 +15893,7 @@
 
             if (title) {
                 title.textContent =
-                    label.replace(
-                        'Heresite',
-                        'HereShield'
-                    );
+                    window.itemName(label, 'proposal');
             }
 
             if (summary) {
@@ -16202,7 +15999,7 @@
             }
 
             override.quoteId = window.getChangeoutQuoteId();
-            window.quoteOutput().priceOverrides[conflict.label] = override;
+            window.quoteOutput().priceOverrides[window.savedPrintName(conflict.label)] = override;
 
             closeProtectionPriceResolutionModal();
 
@@ -16788,9 +16585,7 @@
         };
 
         window.getSaltShieldIconSvg = function (label, className = 'w-4 h-4') {
-            const lbl = String(label || '').toLowerCase();
-
-            if (lbl.includes('infiniguard')) {
+            if (window.kindOf(label) === 'shield_infi') {
                 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#1d4ed8" stroke="#1e3a8a"></path>
             <path d="M12 22V2L4 5v7c0 6 8 10 8 10z" fill="#2563eb" stroke="none"></path>
@@ -16824,8 +16619,9 @@
 
         window.isWarrantyApplicableToSystem = function (warrantyLabel, item, sp) {
             const cat = window.getWarrantyEquipmentCategory(item);
-            if (warrantyLabel.includes('AC') && cat !== 'ac') return false;
-            if (warrantyLabel.includes('HP') && cat !== 'hp') return false;
+            const kind = window.kindOf(warrantyLabel);
+            if (/_ac$/.test(kind) && cat !== 'ac') return false;
+            if (/_hp$/.test(kind) && cat !== 'hp') return false;
             return true;
         };
 
@@ -17293,7 +17089,7 @@
                 // 1. Crane
                 let craneMissing = !!(window.proposalAppState.activeSite?.craneSource === 'profile-required' && window.proposalAppState.activeSite?.craneMissing);
                 let craneReq = craneMissing || Number(window.proposalAppState.activeSite?.craneFee) > 0;
-                let craneManual = window.proposalAppState.addons?.['Crane Services'] !== undefined;
+                let craneManual = window.proposalAppState.addons?.[SAVE_NAME.crane] !== undefined;
                 let craneState = craneReq ? 'profile' : (craneManual ? 'manual' : 'inactive');
                 let craneAmtStr = null;
                 if (craneMissing && _loaded) {
@@ -17301,15 +17097,15 @@
                 } else if (craneReq) {
                     craneAmtStr = `+$${window.proposalAppState.activeSite.craneFee}`;
                 } else if (craneManual) {
-                    craneAmtStr = window.proposalAppState.addons['Crane Services'] === null ? (_loaded ? _missTag : null) : `+$${window.proposalAppState.addons['Crane Services']}`;
+                    craneAmtStr = window.proposalAppState.addons[SAVE_NAME.crane] === null ? (_loaded ? _missTag : null) : `+$${window.proposalAppState.addons[SAVE_NAME.crane]}`;
                 }
-                let craneTooltip = craneReq ? "Required by active site profile" : (craneManual ? "Crane Services" : "Crane Services");
-                badgeHtml += createBadge('🏗️', 'CRANE', craneAmtStr, craneState, craneTooltip, "toggleFastAction('Crane Services')", 'crane');
+                let craneTooltip = craneReq ? "Required by active site profile" : window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.crane));
+                badgeHtml += createBadge('🏗️', 'CRANE', craneAmtStr, craneState, craneTooltip, "toggleFastAction(SAVE_NAME.crane)", 'crane');
 
                 // 2. Condo
-                let condoState = 'inactive';
+                let condoState = 'inactive'; const _condoNm = window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.condo));
                 let condoAmtStr = null;
-                let condoTooltip = "Condo Install";
+                let condoTooltip = _condoNm;
                 let condoReq = false; let condoInc = false; let condoMan = false; let condoMiss = false;
                 let condoAmts = new Set();
                 selectedProposalRows.forEach(rIdx => {
@@ -17322,29 +17118,29 @@
                         }
                     }
                 });
-                if (window.proposalAppState.addons?.['Condo Install'] !== undefined) {
+                if (window.proposalAppState.addons?.[SAVE_NAME.condo] !== undefined) {
                     condoMan = true;
-                    if (window.proposalAppState.addons['Condo Install'] === null) condoMiss = true;
-                    else condoAmts.add(Number(window.proposalAppState.addons['Condo Install']) || 0);
+                    if (window.proposalAppState.addons[SAVE_NAME.condo] === null) condoMiss = true;
+                    else condoAmts.add(Number(window.proposalAppState.addons[SAVE_NAME.condo]) || 0);
                 }
 
                 const condoCatalogGroups = Object.values(dummyEnhancements || {});
                 const condoCatalogItems = condoCatalogGroups.flatMap(group => Array.isArray(group) ? group : []);
-                const condoCatalogItem = condoCatalogItems.find(item => item.label === 'Condo Install');
+                const condoCatalogItem = condoCatalogItems.find(item => item.label === SAVE_NAME.condo);
                 const includedCondoDisplayPrice = (condoCatalogItem && condoCatalogItem.price !== null && Number.isFinite(Number(condoCatalogItem.price))) ? Number(condoCatalogItem.price) : 0;
 
                 if (condoInc && !condoReq && !condoMan) {
                     condoState = 'profile';
                     if (includedCondoDisplayPrice > 0) {
                         condoAmtStr = `+$${includedCondoDisplayPrice}`;
-                        condoTooltip = `Condo Install\n$${includedCondoDisplayPrice} value included in base system price`;
+                        condoTooltip = `${_condoNm}\n$${includedCondoDisplayPrice} value included in base system price`;
                     } else {
-                        condoTooltip = "Condo Install included in base system price";
+                        condoTooltip = _condoNm + " included in base system price";
                     }
                 } else if (condoReq || condoInc) {
                     condoState = 'profile';
-                    condoTooltip = "Condo Install required by active site profile";
-                    if (condoMan || (condoReq && condoInc)) condoTooltip = "Condo Install included or required by selected systems";
+                    condoTooltip = _condoNm + " required by active site profile";
+                    if (condoMan || (condoReq && condoInc)) condoTooltip = _condoNm + " included or required by selected systems";
                     if (condoMiss && _loaded) condoAmtStr = _missTag;
                     else {
                         let posAmts = Array.from(condoAmts).filter(a => a > 0);
@@ -17360,10 +17156,10 @@
                         else if (posAmts.length > 1) condoAmtStr = `VARIES`;
                     }
                 }
-                badgeHtml += createBadge('🏢', 'CONDO', condoAmtStr, condoState, condoTooltip, "toggleFastAction('Condo Install')", 'condo');
+                badgeHtml += createBadge('🏢', 'CONDO', condoAmtStr, condoState, condoTooltip, "toggleFastAction(SAVE_NAME.condo)", 'condo');
 
                 // 3. Attic
-                let atticManual = window.proposalAppState.addons?.['Attic Installation'] !== undefined;
+                let atticManual = window.proposalAppState.addons?.[SAVE_NAME.attic] !== undefined;
                 let atticTravel = (window.proposalAppState.travelText || '').toLowerCase().includes('attic');
                 let atticActive = atticManual || atticTravel;
                 let atticState = atticActive ? 'manual' : 'inactive';
@@ -17374,12 +17170,12 @@
                         const sp = window.systemScratchpads[rIdx];
                         if (sp) {
                             let val = 0;
-                            Object.entries(sp.addons).forEach(([n, v]) => { if (n.toLowerCase().includes('attic')) val = v; });
+                            Object.entries(sp.addons).forEach(([n, v]) => { if (window.kindOf(n) === 'attic') val = v; });
                             if (sp.travelText && sp.travelText.toLowerCase().includes('attic')) val = sp.travelFee;
                             if (val > 0) atticAmts.add(val);
                         }
                     });
-                    const globalAtticAmount = Number(window.proposalAppState.addons?.['Attic Installation']) || 0;
+                    const globalAtticAmount = Number(window.proposalAppState.addons?.[SAVE_NAME.attic]) || 0;
                     if (atticAmts.size === 0 && globalAtticAmount > 0) {
                         atticAmts.add(globalAtticAmount);
                     }
@@ -17387,7 +17183,7 @@
                     if (posAmts.length === 1) atticAmtStr = `+$${posAmts[0]}`;
                     else if (posAmts.length > 1) atticAmtStr = `VARIES`;
                 }
-                badgeHtml += createBadge('🪜', 'ATTIC', atticAmtStr, atticState, "Attic Installation", "toggleFastAction('Attic')", 'attic');
+                badgeHtml += createBadge('🪜', 'ATTIC', atticAmtStr, atticState, window.escapePage2HeaderHtml(window.itemName(SAVE_NAME.attic)), "toggleFastAction(SAVE_NAME.attic)", 'attic');
 
                 // 4. ARC
                 let arcManual = window.proposalAppState.refrigerant?.fee > 0 || !!window.proposalAppState.refrigerant?.missing;
@@ -17470,11 +17266,11 @@
 
             // --- The Wording Controller (Sentence Composer) ---
             let isCondenserOnly = typeof window.isProposalFlagItemActive === 'function'
-                ? window.isProposalFlagItemActive('Condenser Only Swap')
-                : (window.proposalAppState.addons['Condenser Only Swap'] !== undefined || window.proposalAppState.deductions['Condenser Only Swap'] !== undefined);
+                ? window.isProposalFlagItemActive(SAVE_NAME.only_condenser)
+                : (window.proposalAppState.addons[SAVE_NAME.only_condenser] !== undefined || window.proposalAppState.deductions[SAVE_NAME.only_condenser] !== undefined);
             let isAHOnly = typeof window.isProposalFlagItemActive === 'function'
-                ? window.isProposalFlagItemActive('Air Handler Only Swap')
-                : (window.proposalAppState.addons['Air Handler Only Swap'] !== undefined || window.proposalAppState.deductions['Air Handler Only Swap'] !== undefined);
+                ? window.isProposalFlagItemActive(SAVE_NAME.only_airhandler)
+                : (window.proposalAppState.addons[SAVE_NAME.only_airhandler] !== undefined || window.proposalAppState.deductions[SAVE_NAME.only_airhandler] !== undefined);
 
             let firstSystemSpecs = "HVAC system";
             let newSystemSpecs = "system";
@@ -17536,8 +17332,8 @@
             });
 
             // Disconnect/Whip explicit handling (merge with Smart Scope allowances; Part 5 I-47)
-            const disconnectScope = typeof window.ensureIncludedAllowanceState === 'function' ? window.ensureIncludedAllowanceState('Non-Fused Disconnect Box') : { selected: false };
-            const whipScope = typeof window.ensureIncludedAllowanceState === 'function' ? window.ensureIncludedAllowanceState('Electrical Whip (High Voltage)') : { selected: false };
+            const disconnectScope = typeof window.ensureIncludedAllowanceState === 'function' ? window.ensureIncludedAllowanceState(SAVE_NAME.allowance_disconnect) : { selected: false };
+            const whipScope = typeof window.ensureIncludedAllowanceState === 'function' ? window.ensureIncludedAllowanceState(SAVE_NAME.allowance_whip) : { selected: false };
 
             let includedScopeEndNotes = [];
             let includedScopeSeparateNotes = [];
@@ -17677,8 +17473,8 @@
                 allAddonLabels.forEach(label => {
                     const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : null;
                     if (route !== 'installation-scope') return;
-                    const isShield = String(label || '').includes('Salt Shield');
-                    const isLabor = String(label || '').includes('Labor');
+                    const isShield = window.isShieldItem(label);
+                    const isLabor = window.isLaborItem(label);
 
                     let isUniversal = true;
                     for (let i = 0; i < selectedProposalRows.length; i++) {
@@ -17721,18 +17517,19 @@
                         universalScopeLabels.push(label);
                         let displayLabel = typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : label;
                         if (isShield || isLabor) {
-                            if (isShield) displayLabel = String(displayLabel).replace('Heresite', 'HereShield');
                             if (!universalIncludedProtectionItems.includes(displayLabel)) {
                                 universalIncludedProtectionItems.push(displayLabel);
                             }
                             return;
                         }
-                        if (displayLabel.trim().toLowerCase() === 'ground rod') displayLabel = 'ground rod';
+                        if (displayLabel === window.savedPrintName(label) && (window.scopeItem(label) || {}).key === 'ground_rod') displayLabel = displayLabel.toLowerCase();
 
                         // Semantic Deduplication Check
                         let skip = false;
-                        if (displayLabel.toLowerCase().includes('disconnect') && (scopeStates.disconnect !== 'default' || disconnectScope.selected)) skip = true;
-                        if (displayLabel.toLowerCase().includes('whip') && (scopeStates.whip !== 'default' || whipScope.selected)) skip = true;
+                        // an item of the table is told by its kind, a name typed by hand by its words
+                        const sameAs = w => (window.scopeItem(label) ? window.kindOf(label) === 'allowance_' + w : displayLabel.toLowerCase().includes(w));
+                        if (sameAs('disconnect') && (scopeStates.disconnect !== 'default' || disconnectScope.selected)) skip = true;
+                        if (sameAs('whip') && (scopeStates.whip !== 'default' || whipScope.selected)) skip = true;
 
                         if (!skip) {
                             if (displayLabel.endsWith('s')) pluralNewItems.push(`new ${displayLabel}`);
@@ -17941,11 +17738,11 @@
                             return;
                         }
 
-                        let nm = name.toLowerCase();
+                        let nm = window.kindOf(name);
 
                         // (R1-2): a Condo Install add-on is baked into the system price, once. When the site profile
                         // already handles condo (sp.condo.required: charged or included in the native price), the add-on is ignored.
-                        if (nm.includes('condo')) {
+                        if (nm === 'condo') {
                             if (sp.condo && sp.condo.required) return;
                             bakedInTotal += Number(price) || 0;
                             return;
@@ -17992,13 +17789,13 @@
                         }
 
                         if (
-                            nm.includes('condo') ||
-                            nm.includes('attic')
+                            nm === 'condo' ||
+                            nm === 'attic'
                         ) {
                             bakedInTotal += price;
 
                         } else if (
-                            nm.includes('crane')
+                            nm === 'crane'
                         ) {
 
                             // Prevent legacy Crane duplication if handled globally.
@@ -18065,7 +17862,7 @@
                             if ((sp.removedGlobals && sp.removedGlobals.includes(sLbl)) || (sp.infusedItems && sp.infusedItems.includes(sLbl))) return;
                             const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, sLbl) : 'customer-optional';
                             if (tr === 'included-in-system-price') {
-                                const rawS = sLbl.includes('Heresite') ? _shP.here : _shP.infi;
+                                const rawS = window.kindOf(sLbl) === 'shield_here' ? _shP.here : _shP.infi;
                                 const sVal = window.getQuotedDisplayPrice(sp, sLbl, rawS);
                                 if (sVal !== null && sVal !== undefined && Number.isFinite(Number(sVal))) bakedInTotal += Number(sVal);
                             }
@@ -18101,8 +17898,8 @@
                 let otdFinalPrice = systemSubtotal + necessaryFeesTotal + globalCrane;
                 if (window.proposalAppState && window.proposalAppState.addons) {
                     Object.entries(window.proposalAppState.addons).forEach(([name, price]) => {
-                        let nm = name.toLowerCase();
-                        if (nm.includes('crane')) {
+                        let nm = window.kindOf(name);
+                        if (nm === 'crane') {
                             if (globalCrane > 0) return; // Prevent duplication
                             if (sp.addons && sp.addons[name] !== undefined) return;
                             if (sp.removedGlobals && sp.removedGlobals.includes(name)) return;
@@ -18164,10 +17961,10 @@
                 // 2. Manual / Legacy Addon Checks
                 if (sp.addons) {
                     Object.keys(sp.addons).forEach(name => {
-                        let nm = name.toLowerCase();
-                        if (nm.includes('crane') && !addedIcons.has('🏗️')) { emojiCluster.push('🏗️'); addedIcons.add('🏗️'); }
-                        if (nm.includes('condo') && !addedIcons.has('🏢')) { emojiCluster.push('🏢'); addedIcons.add('🏢'); }
-                        if (nm.includes('attic') && !addedIcons.has('🪜')) { emojiCluster.push('🪜'); addedIcons.add('🪜'); }
+                        let nm = window.kindOf(name);
+                        if (nm === 'crane' && !addedIcons.has('🏗️')) { emojiCluster.push('🏗️'); addedIcons.add('🏗️'); }
+                        if (nm === 'condo' && !addedIcons.has('🏢')) { emojiCluster.push('🏢'); addedIcons.add('🏢'); }
+                        if (nm === 'attic' && !addedIcons.has('🪜')) { emojiCluster.push('🪜'); addedIcons.add('🪜'); }
                     });
                 }
                 let activeSaltShield = false;
@@ -18183,15 +17980,15 @@
                     });
                 }
 
-                if (sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes('Salt Shield (Infiniguard)')) {
-                    if (!activeSaltShieldLabels.includes('Salt Shield (Infiniguard)')) activeSaltShieldLabels.push('Salt Shield (Infiniguard)');
+                if (sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes(SAVE_NAME.shield_infi)) {
+                    if (!activeSaltShieldLabels.includes(SAVE_NAME.shield_infi)) activeSaltShieldLabels.push(SAVE_NAME.shield_infi);
                 }
 
                 activeSaltShieldLabels.forEach(shieldLabel => {
-                    let sName = shieldLabel.replace('Heresite', 'HereShield');
+                    let sName = window.itemName(shieldLabel);
                     let dedupeKey = 'shield:' + shieldLabel;
                     if (!addedIcons.has(dedupeKey)) {
-                        emojiCluster.push(`<span title="Salt Shield (${window.escapePage2HeaderHtml(sName)})" class="inline-flex items-center justify-center translate-y-[1px]">${window.getSaltShieldIconSvg(shieldLabel, 'srt-flag-svg')}</span>`);
+                        emojiCluster.push(`<span title="${window.escapePage2HeaderHtml(sName)}" class="inline-flex items-center justify-center translate-y-[1px]">${window.getSaltShieldIconSvg(shieldLabel, 'srt-flag-svg')}</span>`);
                         addedIcons.add(dedupeKey);
                     }
                 });
@@ -18249,8 +18046,8 @@
                         ([addonLabel, addonPrice]) => {
 
                             if (
-                                addonLabel.includes('Salt Shield') ||
-                                addonLabel.includes('Labor')
+                                window.isShieldItem(addonLabel) ||
+                                window.isLaborItem(addonLabel)
                             ) {
                                 return;
                             }
@@ -18303,10 +18100,7 @@
                             const optionNumber =
                                 index + 1;
 
-                            const proposalDisplayLabel =
-                                typeof window.getSmartScopeProposalLabel === 'function'
-                                    ? window.getSmartScopeProposalLabel(addonLabel)
-                                    : String(addonLabel || '').replace('Heresite', 'HereShield');
+                            const proposalDisplayLabel = window.itemName(addonLabel, 'proposal');
 
                             if (route === 'optional') {
 
@@ -18320,7 +18114,7 @@
                                 ) {
                                     addProposalPlacement(
                                         placementEngine,
-                                        proposalDisplayLabel,
+                                        addonLabel,
                                         addonPrice,
                                         optionNumber
                                     );
@@ -18351,7 +18145,7 @@
 
                                     addProposalPlacement(
                                         protectionPlacementEngine,
-                                        proposalDisplayLabel,
+                                        addonLabel,
                                         addonPrice,
                                         optionNumber
                                     );
@@ -18378,14 +18172,11 @@
                         const sTr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
                         if (sTr === 'included-in-system-price') return;
 
-                        const rawS = label.includes('Heresite') ? shieldPrices.here : shieldPrices.infi;
+                        const rawS = window.kindOf(label) === 'shield_here' ? shieldPrices.here : shieldPrices.infi;
                         const sPrice = window.getQuotedDisplayPrice(sp, label, rawS);
                         if (sPrice === null || sPrice === undefined || !Number.isFinite(Number(sPrice))) return;
 
-                        const displayLabel =
-                            typeof window.getSmartScopeProposalLabel === 'function'
-                                ? window.getSmartScopeProposalLabel(label)
-                                : String(label || '').replace('Heresite', 'HereShield');
+                        const displayLabel = window.itemName(label, 'proposal');
 
                         let itemRoute =
                             typeof getProposalItemRoute === 'function'
@@ -18415,7 +18206,7 @@
                                     : placementEngine;
 
                             if (typeof addProposalPlacement === 'function') {
-                                addProposalPlacement(targetEngine, displayLabel, Number(sPrice), index + 1);
+                                addProposalPlacement(targetEngine, label, Number(sPrice), index + 1);
                             }
                         }
                     });
@@ -18436,6 +18227,7 @@
                         const wTr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, warrantyLabel) : 'customer-optional';
                         if (wTr === 'included-in-system-price') return;
 
+                        const warrantyName = window.itemName(warrantyLabel, 'proposal');
                         const warrantyItem = dummyEnhancements.warranty.find(
                             wItem => wItem.label === warrantyLabel
                         );
@@ -18458,12 +18250,12 @@
 
                             if (isTagged) {
                                 if (itemRoute === 'protection') {
-                                    optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyLabel}: $${Number(wPrice).toLocaleString()}`);
+                                    optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyName}: $${Number(wPrice).toLocaleString()}`);
                                 } else {
-                                    optionEnhancementLines.push(`    ▪ Optional Enhancement for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyLabel}: $${Number(wPrice).toLocaleString()}`);
+                                    optionEnhancementLines.push(`    ▪ Optional Enhancement for System Option ${index + 1}\n        ${selectionMarker} Add ${warrantyName}: $${Number(wPrice).toLocaleString()}`);
                                 }
                             } else if (itemRoute === 'protection' && protectionPlacement === 'under-option') {
-                                optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}: ${selectionMarker} Add ${warrantyLabel}: $${Number(wPrice).toLocaleString()}`);
+                                optionProtectionLines.push(`    ▪ Warranty / Protection for System Option ${index + 1}: ${selectionMarker} Add ${warrantyName}: $${Number(wPrice).toLocaleString()}`);
                             } else {
                                 const targetEngine =
                                     itemRoute === 'protection'
@@ -18482,10 +18274,10 @@
                 let optionIncludedProtectionItems = [];
                 if (Array.isArray(sp.infusedItems)) {
                     sp.infusedItems.forEach(item => {
-                        if (item === 'Salt Shield (Infiniguard)' && sp.coastalMatch === true) {
+                        if (window.kindOf(item) === 'shield_infi' && sp.coastalMatch === true) {
                             // Handled inline in system option description
                         } else {
-                            includedScopeItems.push(item);
+                            includedScopeItems.push(window.itemName(item, 'proposal'));
                         }
                     });
                 }
@@ -18506,7 +18298,6 @@
                                 : 'customer-optional';
                             // N3+N4 (I-201): optional item with price > 0 is offered under Enhancement Options, not promised as included
                             if (itemPrice > 0 && tr === 'customer-optional') return;
-                            if (includedScopeItems.includes(label)) return;
                             const displayLabel =
                                 typeof window.getSmartScopeProposalLabel === 'function'
                                     ? window.getSmartScopeProposalLabel(label)
@@ -18523,7 +18314,7 @@
                     const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
                     const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : 'protection';
                     if (tr === 'included-in-system-price' && route !== 'hidden') {
-                        const displayLabel = typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : String(label).replace('Heresite', 'HereShield');
+                        const displayLabel = window.itemName(label, 'proposal');
                         if (!optionIncludedProtectionItems.includes(displayLabel)) optionIncludedProtectionItems.push(displayLabel);
                     }
                 });
@@ -18534,7 +18325,8 @@
                     const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, label) : 'customer-optional';
                     const route = typeof getProposalItemRoute === 'function' ? getProposalItemRoute(label) : 'protection';
                     if (tr === 'included-in-system-price' && route !== 'hidden') {
-                        if (!optionIncludedProtectionItems.includes(label)) optionIncludedProtectionItems.push(label);
+                        const nm = window.itemName(label, 'proposal');
+                        if (!optionIncludedProtectionItems.includes(nm)) optionIncludedProtectionItems.push(nm);
                     }
                 });
 
@@ -18592,7 +18384,7 @@
 
                 let effectiveAhriForProposal = typeof window.getEffectiveAhri === 'function' ? window.getEffectiveAhri(item, sp) : ahri;
                 let rawOptText = `■ System Option ${index + 1}\n${selectionMarker} SEER2 ${seer2} ${proposalBrand} ${proposalStyle} ${proposalSeries} ${proposalCapacity} ${proposalStage} ${printSysType} R-454B system`;
-                if (sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes('Salt Shield (Infiniguard)')) {
+                if (sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes(SAVE_NAME.shield_infi)) {
                     rawOptText += ` (with Salt-Shield Infiniguard protection for condenser included)`;
                 }
                 rawOptText += ` AHRI #: ${effectiveAhriForProposal}`;
@@ -18638,7 +18430,7 @@
 
             const activeCraneState = typeof getActiveCraneState === 'function' ? getActiveCraneState() : { active: false };
             if (activeCraneState.active && Number(activeCraneState.fee) > 0) {
-                globalNecessaryFees.set('Crane Services', Number(activeCraneState.fee));
+                globalNecessaryFees.set(SAVE_NAME.crane, Number(activeCraneState.fee));
             }
             window._lastActiveNecessaryFees = Array.from(globalNecessaryFees.entries()).map(([name, amount]) => ({ name: String(name), amount: Number(amount) || 0 }));
 
@@ -18651,7 +18443,7 @@
                 let feesText = `${feesHeading}\n`;
                 let lines = [];
                 globalNecessaryFees.forEach((val, name) => {
-                    lines.push(`■ ${name}: add $${val.toLocaleString()}`);
+                    lines.push(`■ ${window.itemName(name, 'proposal')}: add $${val.toLocaleString()}`);
                 });
                 window.proposalBlocks.push({ target: 'Fees', text: feesText + lines.join('\n') });
             }
@@ -18672,14 +18464,14 @@
                     if (sortedPrices.length === 1) {
                         let optGroup = pEngine.priceGroups.get(sortedPrices[0]).sort((a, b) => a - b);
                         let optStr = optGroup.length === selectedProposalRows.length ? '' : ` for ${formatProposalOptionNumbers(optGroup)}`;
-                        lines.push(`■ ${selectionMarker} Add ${label}${optStr}: $${sortedPrices[0].toLocaleString()}`);
+                        lines.push(`■ ${selectionMarker} Add ${window.itemName(label, 'proposal')}${optStr}: $${sortedPrices[0].toLocaleString()}`);
                     } else if (sortedPrices.length > 1) {
                         let groupedStrs = [];
                         sortedPrices.forEach(p => {
                             let opts = pEngine.priceGroups.get(p).sort((a, b) => a - b);
                             groupedStrs.push(`${formatProposalOptionNumbers(opts)}: $${p.toLocaleString()}`);
                         });
-                        lines.push(`■ ${selectionMarker} Add ${label} for ${groupedStrs.join('; ')}`);
+                        lines.push(`■ ${selectionMarker} Add ${window.itemName(label, 'proposal')} for ${groupedStrs.join('; ')}`);
                     }
                 });
 
@@ -18724,7 +18516,7 @@
                                     : ` for ${formatProposalOptionNumbers(optGroup)}`;
 
                             protLines.push(
-                                `${selectionMarker} Add ${label}${optStr}: $${groups[0].price.toLocaleString()}`
+                                `${selectionMarker} Add ${window.itemName(label, 'proposal')}${optStr}: $${groups[0].price.toLocaleString()}`
                             );
                         } else if (groups.length > 1) {
                             maybeOpenProtectionPriceConflict(
@@ -18741,7 +18533,7 @@
                                 });
 
                             protLines.push(
-                                `${selectionMarker} Add ${label} for ${groupedStrs.join('; ')}`
+                                `${selectionMarker} Add ${window.itemName(label, 'proposal')} for ${groupedStrs.join('; ')}`
                             );
                         }
                     }
@@ -19411,7 +19203,7 @@
             }
             if (typeof getActiveCraneState === 'function') {
                 const cs = getActiveCraneState();
-                if (cs && cs.active && Number(cs.fee) > 0) addFee('Crane Services', Number(cs.fee));
+                if (cs && cs.active && Number(cs.fee) > 0) addFee(SAVE_NAME.crane, Number(cs.fee));
             }
             if (typeof window.priceOption === 'function' && typeof selectedProposalRows !== 'undefined' && Array.isArray(selectedProposalRows)) {
                 selectedProposalRows.forEach(rowIdx => {
@@ -19434,7 +19226,7 @@
         window.confirmHiddenNecessaryFeesBeforeSend = async function () {
             const hiddenFees = window.findHiddenNecessaryFees();
             if (!hiddenFees.length) return true;
-            const parts = hiddenFees.map(f => `${f.name} $${Math.round(f.amount).toLocaleString()}`);
+            const parts = hiddenFees.map(f => `${window.itemName(f.name)} $${Math.round(f.amount).toLocaleString()}`);
             const body = hiddenFees.length === 1
                 ? `${parts[0]} is not printed. Send anyway?`
                 : `${parts.join(', ')} are not printed. Send anyway?`;
@@ -20329,14 +20121,14 @@
 
         function syncPageOneToPageTwo() {
             document.querySelectorAll('#proposal-tab-content input[type="checkbox"]').forEach(cb => {
-                const label = cb.nextElementSibling.innerText.trim();
+                const label = cb.dataset.label || cb.nextElementSibling.innerText.trim();
                 if (window.proposalAppState.addons[label] !== undefined || window.proposalAppState.deductions[label] !== undefined) {
                     cb.checked = true;
-                } else if (label.includes('Crane') && window.proposalAppState.addons['Crane Services'] !== undefined) {
+                } else if (window.kindOf(label) === 'crane' && window.proposalAppState.addons[SAVE_NAME.crane] !== undefined) {
                     cb.checked = true;
-                } else if (label.includes('Salt Shield') && window.proposalAppState.saltShield && window.proposalAppState.saltShield.includes(label)) {
+                } else if (window.isShieldItem(label) && window.proposalAppState.saltShield && window.proposalAppState.saltShield.includes(label)) {
                     cb.checked = true;
-                } else if (label.includes('Labor') && window.proposalAppState.laborWarranty && window.proposalAppState.laborWarranty === label) {
+                } else if (window.isLaborItem(label) && window.proposalAppState.laborWarranty && window.proposalAppState.laborWarranty === label) {
                     cb.checked = true;
                 } else if (label.includes('Floors') && window.proposalAppState.travelText && label.includes(window.proposalAppState.travelText)) {
                     cb.checked = true;
@@ -42481,7 +42273,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.65.00',
+                appVersion: 'v10.66.00',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -42491,7 +42283,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.65.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.66.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42515,7 +42307,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.65.00',
+                appVersion: 'v10.66.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -42524,7 +42316,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.65.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.66.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -43224,7 +43016,7 @@
                 condoRequired: true,
                 // Price Book (Prompts no. 90, F1): strict IDs, no silent backups (null when missing in Price Book)
                 requiredUniversalFees: {
-                    get 'Crane Services'() { return window.bookPrice('ADD-021'); }
+                    get [SAVE_NAME.crane]() { return window.bookPrice('ADD-021'); }
                 },
                 floorPricingTiers: [
                     { minTravel: 1, maxTravel: 3, get fee() { return window.bookPrice('ADD-024'); } },
@@ -43710,9 +43502,10 @@
         };
         window.calculateSystemSaltShield = function (capacity, seer, applicationStyle = "", systemType = "") {
             const pkg = window.isPackageSystem(applicationStyle, systemType);
+            const shieldPrice = (kind, at) => window.bookPrice(window.scopeItem(SAVE_NAME[kind]).ids[at]);
             return pkg
-                ? { here: window.bookPrice('ADD-026'), infi: window.bookPrice('ADD-028') }
-                : { here: window.bookPrice('ADD-025'), infi: window.bookPrice('ADD-027') };
+                ? { here: shieldPrice('shield_here', 1), infi: shieldPrice('shield_infi', 1) }
+                : { here: shieldPrice('shield_here', 0), infi: shieldPrice('shield_infi', 0) };
         }
 
         function autoSelectWarranty(siteName) {
@@ -43942,8 +43735,8 @@
             document.querySelectorAll('.calc-commit-opt').forEach(cb => {
                 if (cb.checked) {
                     const label = cb.getAttribute('data-label') || cb.nextElementSibling.innerText;
-                    if (label.includes('Salt Shield')) window.proposalAppState.saltShield.push(label);
-                    if (label.includes('Labor')) window.proposalAppState.laborWarranty = label;
+                    if (window.isShieldItem(label)) window.proposalAppState.saltShield.push(label);
+                    if (window.isLaborItem(label)) window.proposalAppState.laborWarranty = label;
                 }
             });
 
@@ -44211,7 +44004,7 @@
             if (type === 'coastal') {
                 sp.coastalMatch = false;
                 sp.coastalPriceOverride = 0;
-                if (sp.infusedItems) sp.infusedItems = sp.infusedItems.filter(i => !i.includes('Infiniguard'));
+                if (sp.infusedItems) sp.infusedItems = sp.infusedItems.filter(i => window.kindOf(i) !== 'shield_infi');
             } else if (type === 'removedGlobals') {
                 // 1. Remove it from the removed list
                 sp.removedGlobals = sp.removedGlobals.filter(i => i !== item);
@@ -44294,8 +44087,8 @@
             sp.coastalMatch = true;
             sp.coastalPriceOverride = newPrice;
             if (!sp.infusedItems) sp.infusedItems = [];
-            if (!sp.infusedItems.includes('Salt Shield (Infiniguard)')) {
-                sp.infusedItems.push('Salt Shield (Infiniguard)');
+            if (!sp.infusedItems.includes(SAVE_NAME.shield_infi)) {
+                sp.infusedItems.push(SAVE_NAME.shield_infi);
             }
             if (typeof showToast === 'function') showToast("Coastal Match Applied!");
             updateProposalCartUI();
@@ -44308,7 +44101,7 @@
             sp.coastalMatch = false;
             sp.coastalPriceOverride = null;
             if (Array.isArray(sp.infusedItems)) {
-                sp.infusedItems = sp.infusedItems.filter(item => item !== 'Salt Shield (Infiniguard)');
+                sp.infusedItems = sp.infusedItems.filter(item => item !== SAVE_NAME.shield_infi);
             }
             if (typeof showToast === 'function') showToast("Coastal Match Removed");
             updateProposalCartUI();
@@ -44484,19 +44277,19 @@
         };
 
         window.toggleFastAction = function (label) {
-            if (label === 'Crane Services') {
+            if (window.kindOf(label) === 'crane') {
                 const craneState = getActiveCraneState();
                 if (craneState.source === 'profile-required') {
                     const siteNm = (window.proposalAppState.activeSite && window.proposalAppState.activeSite.name) || 'active';
-                    alert(typeof window.page2Word === 'function' ? window.page2Word('crane_required_site', { site: siteNm }) : ("Crane Services is required by the " + siteNm + " site profile."));
+                    alert(typeof window.page2Word === 'function' ? window.page2Word('crane_required_site', { item: window.itemName(label), site: siteNm }) : (window.itemName(label) + " is required by the " + siteNm + " site profile."));
                     return;
                 }
             }
 
-            if (label === 'Condo Install') {
+            if (window.kindOf(label) === 'condo') {
                 const condoSum = getSelectedCondoSummary();
                 if (condoSum.source === 'native-included' || condoSum.source === 'profile-required' || condoSum.source === 'mixed') {
-                    alert(typeof window.page2Word === 'function' ? window.page2Word('condo_required_site') : "Condo Install is controlled by the active site profile.");
+                    alert(typeof window.page2Word === 'function' ? window.page2Word('condo_required_site', { item: window.itemName(label) }) : window.itemName(label) + " is controlled by the active site profile.");
                     return;
                 }
                 const active = window.proposalAppState.activeSite;
@@ -44526,7 +44319,7 @@
 
                 ['outdoor', 'indoor', 'warranty'].forEach(category => {
                     if (dummyEnhancements[category]) {
-                        const match = dummyEnhancements[category].find(item => item.label === label || (label === 'Attic' && item.label.includes('Attic')));
+                        const match = dummyEnhancements[category].find(item => item.label === label || (label === 'Attic' && window.kindOf(item.label) === 'attic'));
                         if (match) foundItem = match;
                     }
                 });
@@ -44544,8 +44337,8 @@
                 } else {
                     if (_bRes && _bRes.hasId && (_bRes.missing || _bRes.price === null)) {
                         const msg = typeof window.page2Word === 'function'
-                            ? window.page2Word('price_missing_tap', { item: actualLabel })
-                            : (actualLabel + ' has no price in the Price Book.');
+                            ? window.page2Word('price_missing_tap', { item: window.itemName(actualLabel) })
+                            : (window.itemName(actualLabel) + ' has no price in the Price Book.');
                         if (typeof showToast === 'function') showToast(msg);
                         return;
                     }
@@ -44555,7 +44348,7 @@
 
                 const cbs = document.querySelectorAll('#proposal-tab-content input[type="checkbox"]');
                 cbs.forEach(cb => {
-                    let text = cb.nextElementSibling.innerText.trim();
+                    let text = cb.dataset.label || cb.nextElementSibling.innerText.trim();
                     if (text === actualLabel) {
                         cb.checked = isAdding;
                     }
@@ -44764,21 +44557,19 @@
             let bakedEnhancementAddons = {};
 
             Object.entries(sp.addons).forEach(([name, val]) => {
-                let nm = name.toLowerCase();
+                let nm = window.kindOf(name);
 
                 // (R1-1): an item marked Removed is not counted (same rule as the cart / proposal)
                 if (sp.removedGlobals && sp.removedGlobals.includes(name)) return;
                 if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(name)) return;
 
                 if (
-                    nm.includes('salt shield') ||
-                    nm.includes('infiniguard') ||
-                    nm.includes('heresite')
+                    window.isShieldItem(name)
                 ) {
                     return;
                 }
 
-                if (nm.includes('condo')) {
+                if (nm === 'condo') {
                     // (R1-2): counted once; when the site profile handles condo (sp.condo.required) it is shown from sp.condo
                     if (sp.condo && sp.condo.required) return;
                     isCondo = true;
@@ -44786,13 +44577,13 @@
                     return;
                 }
 
-                if (nm.includes('attic')) {
+                if (nm === 'attic') {
                     isAttic = true;
                     stealthTotal += val;
                     return;
                 }
 
-                if (nm.includes('crane')) {
+                if (nm === 'crane') {
                     necessaryFees[name] = val;
                     return;
                 }
@@ -44884,7 +44675,7 @@
                         if ((sp.removedGlobals && sp.removedGlobals.includes(sLbl)) || (sp.infusedItems && sp.infusedItems.includes(sLbl))) return;
                         const tr = typeof window.getAddonPricingTreatment === 'function' ? window.getAddonPricingTreatment(sp, sLbl) : 'customer-optional';
                         if (tr === 'included-in-system-price') {
-                            const rawS = sLbl.includes('Heresite') ? _shP.here : _shP.infi;
+                            const rawS = window.kindOf(sLbl) === 'shield_here' ? _shP.here : _shP.infi;
                             const sVal = window.getQuotedDisplayPrice(sp, sLbl, rawS);
                             if (sVal !== null && sVal !== undefined && Number.isFinite(Number(sVal))) {
                                 stealthTotal += Number(sVal);
@@ -44998,21 +44789,21 @@
 
             if (sp.condo && sp.condo.required) {
                 if (sp.condo.includedInBase) {
-                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Included">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">INCLUDED</span></div>`;
-                    breakdownHtml += `<div class="flex justify-between text-emerald-400/80 mb-1"><span>🏢 Condo Install</span><span>Included in Base Price</span></div>`;
+                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="${esc(window.itemName(SAVE_NAME.condo, 'receipt'))} Included">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">INCLUDED</span></div>`;
+                    breakdownHtml += `<div class="flex justify-between text-emerald-400/80 mb-1"><span>🏢 ${esc(window.itemName(SAVE_NAME.condo, 'receipt'))}</span><span>Included in Base Price</span></div>`;
                 } else if ((sp.condo.chargeMissing || sp.condo.charge === null) && _loaded) {
-                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install">🏢</span><span class="text-[9px] text-rose-400 font-bold salesman-math">${_missTag}</span></div>`;
-                    breakdownHtml += `<div class="flex justify-between text-rose-400 mb-1"><span>🏢 Condo Install</span>${_missHtml}</div>`;
+                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="${esc(window.itemName(SAVE_NAME.condo, 'receipt'))}">🏢</span><span class="text-[9px] text-rose-400 font-bold salesman-math">${_missTag}</span></div>`;
+                    breakdownHtml += `<div class="flex justify-between text-rose-400 mb-1"><span>🏢 ${esc(window.itemName(SAVE_NAME.condo, 'receipt'))}</span>${_missHtml}</div>`;
                 } else {
                     let val = Number(sp.condo.charge) || 0;
-                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${val.toLocaleString()}</span></div>`;
-                    breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🏢 Condo Install</span><span>+$${val.toLocaleString()} (Baked In)</span></div>`;
+                    stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="${esc(window.itemName(SAVE_NAME.condo, 'receipt'))} Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${val.toLocaleString()}</span></div>`;
+                    breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🏢 ${esc(window.itemName(SAVE_NAME.condo, 'receipt'))}</span><span>+$${val.toLocaleString()} (Baked In)</span></div>`;
                 }
             } else if (isCondo) {
                 let val = 0;
-                Object.entries(sp.addons).forEach(([n, v]) => { if (n.toLowerCase().includes('condo')) val = v; });
-                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Condo Install Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${(Number(val) || 0).toLocaleString()}</span></div>`;
-                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🏢 Condo Install</span><span>+$${(Number(val) || 0).toLocaleString()} (Baked In)</span></div>`;
+                Object.entries(sp.addons).forEach(([n, v]) => { if (window.kindOf(n) === 'condo') val = v; });
+                stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="${esc(window.itemName(SAVE_NAME.condo, 'receipt'))} Baked In">🏢</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${(Number(val) || 0).toLocaleString()}</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🏢 ${esc(window.itemName(SAVE_NAME.condo, 'receipt'))}</span><span>+$${(Number(val) || 0).toLocaleString()} (Baked In)</span></div>`;
             }
 
             if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && sp.siteFloorAllowance.missing && !sp.siteFloorAllowance.manual && _loaded) {
@@ -45027,10 +44818,10 @@
 
             if (isAttic) {
                 let val = 0;
-                Object.entries(sp.addons).forEach(([n, v]) => { if (n.toLowerCase().includes('attic')) val = v; });
+                Object.entries(sp.addons).forEach(([n, v]) => { if (window.kindOf(n) === 'attic') val = v; });
                 if (sp.travelText && sp.travelText.toLowerCase().includes('attic')) val = sp.travelFee;
                 stealthIconsInner += `<div class="flex flex-col items-center leading-none"><span title="Attic Fee Baked In">🪜</span><span class="text-[9px] text-slate-500 font-bold salesman-math">+$${(Number(val) || 0).toLocaleString()}</span></div>`;
-                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🪜 Attic Installation</span><span>+$${(Number(val) || 0).toLocaleString()} (Baked In)</span></div>`;
+                breakdownHtml += `<div class="flex justify-between text-amber-400/80 mb-1"><span>🪜 ${esc(window.itemName(SAVE_NAME.attic, 'receipt'))}</span><span>+$${(Number(val) || 0).toLocaleString()} (Baked In)</span></div>`;
             }
 
             if (!_hasBakedFloorBd && sp.refrigerantMissing && _loaded) {
@@ -45090,7 +44881,7 @@
                 let currentTotalDeductions = 0;
                 html += `<div class="mt-3"><span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Credits & Deductions</span>`;
                 Object.entries(sp.deductions).forEach(([name, val]) => {
-                    const receiptLabel = typeof window.getSmartScopeReceiptLabel === 'function' ? window.getSmartScopeReceiptLabel(name) : name;
+                    const receiptLabel = window.itemName(name, 'receipt');
                     subtotal += val;
                     currentTotalDeductions += Math.abs(val);
                     html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0">
@@ -45109,7 +44900,7 @@
             }
 
             function render4WayRow(name, val, isOptional) {
-                const receiptLabel = typeof window.getSmartScopeReceiptLabel === 'function' ? window.getSmartScopeReceiptLabel(name) : name;
+                const receiptLabel = window.itemName(name, 'receipt');
                 let isTagged = sp.taggedItems && sp.taggedItems.includes(name);
                 let isInfused = sp.infusedItems && sp.infusedItems.includes(name);
                 let isRemoved = sp.removedGlobals && sp.removedGlobals.includes(name);
@@ -45136,7 +44927,7 @@
                 let controlsHtml = '';
                 if (isInfused) {
                     let statusText = "PACKAGE INCLUDED";
-                    if (name === 'Salt Shield (Infiniguard)' && sp.coastalMatch === true) {
+                    if (window.kindOf(name) === 'shield_infi' && sp.coastalMatch === true) {
                         statusText = "COASTAL MATCH &middot; INCLUDED IN PRICE";
                     }
                     controlsHtml = `<span class="text-[9px] bg-slate-800 text-emerald-400 border border-emerald-500/30 rounded px-1.5 py-1 font-bold uppercase tracking-wider">${statusText}</span>`;
@@ -45207,7 +44998,7 @@
                 craneHandled = true;
                 necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0">
             <div class="flex flex-col min-w-0 flex-1 pr-2">
-                <span class="text-slate-300 text-xs break-words">Crane Services</span>
+                <span class="text-slate-300 text-xs break-words">${esc(window.itemName(SAVE_NAME.crane))}</span>
                 <span class="text-[9px] text-amber-500 italic font-bold">Required by ${esc(window.proposalAppState.activeSite.name || 'Site')} Profile</span>
             </div>
             ${_missHtml}
@@ -45218,7 +45009,7 @@
                 necessaryTotal += cFee;
                 necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0">
             <div class="flex flex-col min-w-0 flex-1 pr-2">
-                <span class="text-slate-300 text-xs break-words">Crane Services</span>
+                <span class="text-slate-300 text-xs break-words">${esc(window.itemName(SAVE_NAME.crane))}</span>
                 <span class="text-[9px] text-amber-500 italic font-bold">Required by Oceana Profile</span>
             </div>
             <span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${cFee.toLocaleString()}</span>
@@ -45227,29 +45018,29 @@
 
             if (Object.keys(necessaryFees).length > 0) {
                 Object.entries(necessaryFees).forEach(([name, val]) => {
-                    if (name.toLowerCase().includes('crane')) {
+                    if (window.kindOf(name) === 'crane') {
                         if (craneHandled) return;
                         craneHandled = true;
                     }
                     if (val === null || val === undefined || !Number.isFinite(Number(val))) {
-                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span>${_missHtml}</div>`;
+                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(window.itemName(name, 'receipt'))}</span>${_missHtml}</div>`;
                         return;
                     }
                     necessaryTotal += Number(val);
-                    necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${Number(val).toLocaleString()}</span></div>`;
+                    necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(window.itemName(name, 'receipt'))}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${Number(val).toLocaleString()}</span></div>`;
                 });
             }
 
             if (!craneHandled && window.proposalAppState && window.proposalAppState.addons) {
                 Object.entries(window.proposalAppState.addons).forEach(([name, val]) => {
-                    if (!name.toLowerCase().includes('crane') || craneHandled) return;
+                    if (window.kindOf(name) !== 'crane' || craneHandled) return;
                     if (sp.removedGlobals && sp.removedGlobals.includes(name)) return;
                     craneHandled = true;
                     if (val === null || val === undefined || !Number.isFinite(Number(val))) {
-                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span>${_missHtml}</div>`;
+                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(window.itemName(name, 'receipt'))}</span>${_missHtml}</div>`;
                     } else {
                         necessaryTotal += Number(val);
-                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(name)}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${Number(val).toLocaleString()}</span></div>`;
+                        necessaryFeesHtml += `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center py-1.5 border-b border-slate-700/50 last:border-0 gap-1 sm:gap-0"><span class="text-slate-300 text-xs min-w-0 flex-1 pr-2 break-words">${esc(window.itemName(name, 'receipt'))}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide shrink-0 self-end sm:self-auto">+$${Number(val).toLocaleString()}</span></div>`;
                     }
                 });
             }
@@ -45263,7 +45054,7 @@
             let protectionHtml = '';
 
             function renderOptionalEnhancementRow(name, sPrice) {
-                const receiptLabel = typeof window.getSmartScopeReceiptLabel === 'function' ? window.getSmartScopeReceiptLabel(name) : name.replace('Heresite', 'HereShield');
+                const receiptLabel = window.itemName(name, 'receipt');
                 let isTagged = sp.taggedItems && sp.taggedItems.includes(name);
                 let isInfused = sp.infusedItems && sp.infusedItems.includes(name);
                 let isRemoved = sp.removedGlobals && sp.removedGlobals.includes(name);
@@ -45343,7 +45134,7 @@
                 let applicabilityDropdownHtml = '';
                 if (isInfused) {
                     let statusText = "PACKAGE INCLUDED";
-                    if (name === 'Salt Shield (Infiniguard)' && sp.coastalMatch === true) {
+                    if (window.kindOf(name) === 'shield_infi' && sp.coastalMatch === true) {
                         statusText = "COASTAL MATCH &middot; INCLUDED IN PRICE";
                     }
                     applicabilityDropdownHtml = `<span class="text-[9px] bg-slate-800 text-emerald-400 border border-emerald-500/30 rounded px-1.5 py-1 font-bold uppercase tracking-wider block text-center h-full flex items-center justify-center">${statusText}</span>`;
@@ -45404,10 +45195,10 @@
 
             let effectiveSaltShieldsRows = typeof window.getEffectiveSaltShields === 'function' ? window.getEffectiveSaltShields(sp) : (Array.isArray(sp.saltShield) ? sp.saltShield : []);
 
-            if (sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes('Salt Shield (Infiniguard)')) {
+            if (sp.coastalMatch === true && sp.infusedItems && sp.infusedItems.includes(SAVE_NAME.shield_infi)) {
                 const newRows = [];
                 for (let i = 0; i < effectiveSaltShieldsRows.length; i++) newRows.push(effectiveSaltShieldsRows[i]);
-                if (!newRows.includes('Salt Shield (Infiniguard)')) newRows.push('Salt Shield (Infiniguard)');
+                if (!newRows.includes(SAVE_NAME.shield_infi)) newRows.push(SAVE_NAME.shield_infi);
                 effectiveSaltShieldsRows = newRows;
             }
 
@@ -45417,7 +45208,7 @@
                 let shields = calculateSystemSaltShield(capacity, seer2, sysStyle, itemObj.systemType);
                 effectiveSaltShieldsRows.forEach(shieldLabel => {
                     if (Object.prototype.hasOwnProperty.call(bakedEnhancementAddons, shieldLabel)) return;
-                    let sPrice = window.getQuotedDisplayPrice(sp, shieldLabel, shieldLabel.includes('Heresite') ? shields.here : shields.infi);
+                    let sPrice = window.getQuotedDisplayPrice(sp, shieldLabel, window.kindOf(shieldLabel) === 'shield_here' ? shields.here : shields.infi);
                     protectionHtml += renderOptionalEnhancementRow(shieldLabel, sPrice);      // (R1-4): label is made inside
                 });
             }
@@ -45435,14 +45226,14 @@
             }
 
             if (sp.infusedItems && sp.infusedItems.length > 0) {
-                sp.infusedItems.forEach(itemName => {
+                sp.infusedItems.forEach(infused => {
                     // Skip items that are already handled by the 4-way renderer
-                    if (itemName.includes('Salt Shield') || itemName.includes('Labor')) return;
+                    if (window.isShieldItem(infused) || window.isLaborItem(infused)) return;
 
                     optionalEnhancementsHtml += `<div class="flex justify-between items-center py-2 border-b border-slate-700/50 last:border-0 px-1 rounded">
                 <div class="flex items-center gap-2">
                     <input type="checkbox" data-price="0" disabled checked class="w-4 h-4 rounded border-slate-600 bg-emerald-900/50 text-emerald-500 cursor-not-allowed">
-                    <span class="text-slate-300 text-xs select-none">${esc(itemName)}</span>
+                    <span class="text-slate-300 text-xs select-none">${esc(window.itemName(infused))}</span>
                 </div>
                 <span class="text-emerald-400 font-bold text-xs">(INFUSED) $0</span>
             </div>`;
@@ -45493,8 +45284,8 @@
                 let renderedShields = new Set();
                 activeShields.forEach(sLabel => {
                     if (!renderedShields.has(sLabel)) {
-                        let sName = sLabel.replace('Heresite', 'HereShield');
-                        modalBadges.push(`<span title="Salt Shield (${window.escapePage2HeaderHtml(sName)})" class="inline-flex items-center justify-center translate-y-[2px]">${window.getSaltShieldIconSvg(sLabel, 'w-4 h-4')}</span>`);
+                        let sName = window.itemName(sLabel);
+                        modalBadges.push(`<span title="${window.escapePage2HeaderHtml(sName)}" class="inline-flex items-center justify-center translate-y-[2px]">${window.getSaltShieldIconSvg(sLabel, 'w-4 h-4')}</span>`);
                         renderedShields.add(sLabel);
                     }
                 });
@@ -45592,19 +45383,19 @@
             const makeRow = (name, val, isDeduct = false) => {
                 if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(name)) {
                     const npc = typeof window.page2Word === 'function' ? window.page2Word('no_price_change') : 'No price change';
-                    return `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(name)}</span><span class="text-slate-400 text-[11px] font-bold tracking-wide">${esc(npc)}</span></div>`;
+                    return `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(window.itemName(name))}</span><span class="text-slate-400 text-[11px] font-bold tracking-wide">${esc(npc)}</span></div>`;
                 }
-                return `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(name)}</span><span class="${isDeduct ? 'text-rose-400' : 'text-emerald-400'} text-[11px] font-bold tracking-wide">${isDeduct ? '-' : '+'}$${Math.abs(Number(val) || 0).toLocaleString()}</span></div>`;
+                return `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(window.itemName(name))}</span><span class="${isDeduct ? 'text-rose-400' : 'text-emerald-400'} text-[11px] font-bold tracking-wide">${isDeduct ? '-' : '+'}$${Math.abs(Number(val) || 0).toLocaleString()}</span></div>`;
             };
 
             let craneHandled = false;
             if (window.proposalAppState.activeSite && Number(window.proposalAppState.activeSite.craneFee) > 0) {
                 craneHandled = true;
-                outHtml += makeRow('Crane Services (' + window.proposalAppState.activeSite.name + ')', window.proposalAppState.activeSite.craneFee);
+                outHtml += makeRow(window.itemName(SAVE_NAME.crane) + ' (' + window.proposalAppState.activeSite.name + ')', window.proposalAppState.activeSite.craneFee);
             }
 
             dummyEnhancements.outdoor.forEach(item => {
-                if (item.label.includes('Crane') && craneHandled) return;
+                if (window.kindOf(item.label) === 'crane' && craneHandled) return;
                 if (window.proposalAppState.addons[item.label] !== undefined) outHtml += makeRow(item.label, window.proposalAppState.addons[item.label]);
                 if (window.proposalAppState.deductions[item.label] !== undefined) outHtml += makeRow(item.label, window.proposalAppState.deductions[item.label], true);
             });
@@ -45640,7 +45431,7 @@
                     const sp = window.systemScratchpads[rowIndex];
                     if (!sp) return;
 
-                    if (label.includes('Labor')) {
+                    if (window.isLaborItem(label)) {
                         const item = HVAC_DATABASE[sp.absoluteIndex];
                         if (!window.isWarrantyApplicableToSystem(label, item, sp)) return;
                     }
@@ -45671,18 +45462,18 @@
                 if (placement.universal.size > 0) {
                     placement.universal.forEach((opts, price) => {
                         let optStr = opts.length === selectedProposalRows.length ? '' : ` (Opt ${opts.join(', ')})`;
-                        html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(label)}${optStr}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide">+$${price.toLocaleString()}</span></div>`;
+                        html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(window.itemName(label))}${optStr}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide">+$${price.toLocaleString()}</span></div>`;
                     });
                 }
 
                 if (placement.tagged.length > 0) {
                     let optStr = ` (Opt ${placement.tagged.join(', ')})`;
-                    html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(label)}${optStr}</span><span class="text-blue-400 text-[11px] font-bold tracking-wide">TAGGED</span></div>`;
+                    html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(window.itemName(label))}${optStr}</span><span class="text-blue-400 text-[11px] font-bold tracking-wide">TAGGED</span></div>`;
                 }
 
                 if (placement.included.length > 0) {
                     let optStr = ` (Opt ${placement.included.join(', ')})`;
-                    html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(label)}${optStr}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide">INCLUDED</span></div>`;
+                    html += `<div class="flex justify-between items-center py-1.5 border-b border-slate-700/50 last:border-0"><span class="text-slate-300 text-xs">${esc(window.itemName(label))}${optStr}</span><span class="text-emerald-400 text-[11px] font-bold tracking-wide">INCLUDED</span></div>`;
                 }
 
                 return html;
@@ -45696,9 +45487,9 @@
                         const sysSeer = String(item.seer2 || '').toUpperCase();
                         const sysStyle = String(item.applicationStyle || item.style || '');
                         let shields = calculateSystemSaltShield(sysCap, sysSeer, sysStyle, item.systemType);
-                        return window.getQuotedDisplayPrice(sp, shieldLabel, shieldLabel.includes('Heresite') ? Number(shields.here) : Number(shields.infi));
+                        return window.getQuotedDisplayPrice(sp, shieldLabel, window.kindOf(shieldLabel) === 'shield_here' ? Number(shields.here) : Number(shields.infi));
                     });
-                    warHtml += renderQuickSummaryPlacement(shieldLabel.replace('Heresite', 'HereShield'), placement);
+                    warHtml += renderQuickSummaryPlacement(shieldLabel, placement);
                 });
             }
 
@@ -54183,7 +53974,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.65.00';
+            const APP_VERSION = 'v10.66.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -54596,14 +54387,14 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.65.00';
+            const APP_VERSION = 'v10.66.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
             const fmt = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
             const fmtDelta = n => (n > 0 ? '+$' : n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
             const catalog = () => (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? HVAC_DATABASE : [];
-            const displayName = label => (typeof window.getSmartScopeProposalLabel === 'function' ? window.getSmartScopeProposalLabel(label) : String(label || '').replace('Heresite', 'HereShield'));
+            const displayName = label => window.itemName(label, 'proposal');
 
             // ---- package identity -----------------------------------------------------------------------------
             const ID_FIELDS = [['ahri', 'AHRI'], ['brand', 'Brand'], ['seriesTier', 'Series'], ['capacity', 'Capacity'], ['systemType', 'Equipment'],
@@ -54861,13 +54652,13 @@
                     if (removed(name)) return;
                     if (typeof window.isScopeModeSwapItem === 'function' && window.isScopeModeSwapItem(name)) return;
                     const price = Number(rawPrice) || 0;
-                    const nm = name.toLowerCase();
-                    if (nm.includes('condo')) { if (sp.condo && sp.condo.required) return; baked += price; add('baked', 'condoAddon', name, price); return; }      // (R1-2)
+                    const nm = window.kindOf(name);
+                    if (nm === 'condo') { if (sp.condo && sp.condo.required) return; baked += price; add('baked', 'condoAddon', name, price); return; }      // (R1-2)
                     const route = routeOf(name, app);
                     if (ROUTED.indexOf(route) >= 0 && treatmentOf(sp, name, app) === 'included-in-system-price') { baked += price; add('baked', 'enhancement', name, price); return; }
                     if (ROUTED.indexOf(route) >= 0) return;
-                    if (nm.includes('condo') || nm.includes('attic')) { baked += price; add('baked', nm.includes('condo') ? 'condoAddon' : 'atticAddon', name, price); }
-                    else if (nm.includes('crane')) { if (globalCrane > 0) return; necessary += price; add('necessary', 'crane', name, price); }
+                    if (nm === 'condo' || nm === 'attic') { baked += price; add('baked', nm === 'condo' ? 'condoAddon' : 'atticAddon', name, price); }
+                    else if (nm === 'crane') { if (globalCrane > 0) return; necessary += price; add('necessary', 'crane', name, price); }
                     else { visible += price; add('visible', 'addon', name, price); }
                 });
                 if (sp.travelFee > 0) {
@@ -54882,7 +54673,7 @@
                 const hasBakedFloor = !!(sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && Number(sp.siteFloorAllowance.amount) > 0);
                 if (!hasBakedFloor && sp.refrigerantFee > 0) { baked += sp.refrigerantFee; add('baked', 'refrigerant', 'Additional Refrigerant Charge', sp.refrigerantFee); }
                 if (sp.coastalMatch && sp.coastalPriceOverride > 0) { const d = sp.coastalPriceOverride - raw; baked += d; add('baked', 'coastalOverride', 'Coastal match price', d, { override: sp.coastalPriceOverride }); }
-                if (sp.condo && sp.condo.required && !sp.condo.includedInBase && Number(sp.condo.charge) > 0) { baked += Number(sp.condo.charge); add('baked', 'condoCharge', 'Condo Install', Number(sp.condo.charge)); }
+                if (sp.condo && sp.condo.required && !sp.condo.includedInBase && Number(sp.condo.charge) > 0) { baked += Number(sp.condo.charge); add('baked', 'condoCharge', SAVE_NAME.condo, Number(sp.condo.charge)); }
                 if (sp.siteFloorAllowance && sp.siteFloorAllowance.bakedIn && Number(sp.siteFloorAllowance.amount) > 0) {
                     baked += Number(sp.siteFloorAllowance.amount);
                     add('baked', 'floorAllowance', typeof window.floorChargeLabel === 'function' ? window.floorChargeLabel(sp.siteFloorAllowance) : 'Oceana Additional Refrigerant Charge', Number(sp.siteFloorAllowance.amount), { profileId: sp.siteFloorAllowance.profileId, floor: sp.siteFloorAllowance.equipmentFloor, condenserFloor: sp.siteFloorAllowance.condenserFloor, manual: !!sp.siteFloorAllowance.manual });
@@ -54897,7 +54688,7 @@
                 effectiveShields(sp, app).forEach(label => {
                     if ((Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) || removed(label)) return;
                     const route = routeOf(label, app) || 'protection';
-                    const liveRaw = label.includes('Heresite') ? sh.here : sh.infi;
+                    const liveRaw = window.kindOf(label) === 'shield_here' ? sh.here : sh.infi;
                     const live = (liveRaw !== null && liveRaw !== undefined && isFinite(Number(liveRaw))) ? Number(liveRaw) : 0;
                     const pin = pinnedDisplay(sp, label);
                     const amt = pin !== null ? pin : live;
@@ -54939,10 +54730,10 @@
                 const inflatedBase = raw + baked;
                 const investment = inflatedBase + visible + signedDeductions;
                 let otd = investment + necessary + globalCrane;
-                if (globalCrane > 0) add('necessary', 'crane', 'Crane Services', globalCrane, { scope: 'site', source: site.craneSource || '' });
+                if (globalCrane > 0) add('necessary', 'crane', SAVE_NAME.crane, globalCrane, { scope: 'site', source: site.craneSource || '' });
                 if (isObj(app.addons)) {
                     Object.entries(app.addons).forEach(([name, price]) => {
-                        if (!name.toLowerCase().includes('crane')) return;
+                        if (window.kindOf(name) !== 'crane') return;
                         if (globalCrane > 0) return;
                         if (sp.addons && sp.addons[name] !== undefined) return;
                         if (removed(name)) return;      // (R1-6)
@@ -54952,7 +54743,7 @@
                 }
                 // customer-optional prices printed beside the option
                 Object.entries(sp.addons || {}).forEach(([label, price]) => {
-                    if (label.includes('Salt Shield') || label.includes('Labor') || removed(label)) return;
+                    if (window.isShieldItem(label) || window.isLaborItem(label) || removed(label)) return;
                     if (Array.isArray(sp.infusedItems) && sp.infusedItems.includes(label)) return;
                     let route = routeOf(label, app);
                     if (!route || route === 'hidden') return;
@@ -55050,20 +54841,20 @@
                     case 'saltShield': {
                         if (!ctx.item) return null;
                         const sh = shieldPrices(ctx.item);
-                        const v = line.label.includes('Heresite') ? sh.here : sh.infi;
+                        const v = window.kindOf(line.label) === 'shield_here' ? sh.here : sh.infi;
                         return v === null || v === undefined ? null : Number(v);
                     }
                     case 'crane': {
                         if (line.scope === 'site') {
                             if (ctx.siteProfileId === 'oceana' && typeof BUILT_IN_SITE_PROFILES !== 'undefined') {
-                                const cf = BUILT_IN_SITE_PROFILES.oceana.requiredUniversalFees['Crane Services'];
+                                const cf = BUILT_IN_SITE_PROFILES.oceana.requiredUniversalFees[SAVE_NAME.crane];
                                 return cf === null || cf === undefined ? null : Number(cf);
                             }
-                            return enhancementPrice('Crane Services');
+                            return enhancementPrice(SAVE_NAME.crane);
                         }
                         return enhancementPrice(line.label);
                     }
-                    case 'condoCharge': return enhancementPrice('Condo Install');
+                    case 'condoCharge': return enhancementPrice(SAVE_NAME.condo);
                     case 'floorAllowance':
                         if (line.profileId === 'oceana' && typeof BUILT_IN_SITE_PROFILES !== 'undefined' && typeof getSiteFloorAllowance === 'function' && line.floor !== null && line.floor !== undefined) return getSiteFloorAllowance(BUILT_IN_SITE_PROFILES.oceana, line.floor);
                         // other condos with computed (not typed) amounts follow the same tiers
@@ -55076,7 +54867,7 @@
             function currentDisplayPrice(d, item) {
                 if (d.kind === 'saltShield') {
                     const sh = shieldPrices(item);
-                    const v = d.label.includes('Heresite') ? sh.here : sh.infi;
+                    const v = window.kindOf(d.label) === 'shield_here' ? sh.here : sh.infi;
                     return v === null || v === undefined ? null : Number(v);
                 }
                 if (d.kind === 'laborWarranty') return enhancementPrice(d.label);
@@ -57058,7 +56849,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.65.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.66.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -57727,7 +57518,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.65.00',
+                version: 'v10.66.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -57804,7 +57595,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.65.00';
+            const APP_VERSION = 'v10.66.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
