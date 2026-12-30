@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.69.00 · 2026-12-29 12:50 | Prompts no. 120: with ?script=new one tab talks to the new script, only for the Owner, with its own sign-in; every other tab as before -->
+<!-- Changeout Lookup v10.69.01 · 2026-12-30 06:29 | Prompts no. 121: the folder list comes by itself after a sign-in, Create waits for it, a tap asks again; plain words in the Update and Load windows -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.69.00</title>
+    <title>Changeout Lookup v10.69.01</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -793,6 +793,7 @@
         .owner-notes-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; min-height: 0; padding: 0 6px 5px; }
         .owner-note { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 5px; padding: 4px 6px; border-radius: 6px; background: rgba(120, 53, 15, 0.55); overflow-wrap: anywhere; }
         .owner-note .cfb-warn-close { min-width: 28px; min-height: 24px; }
+        .folders-again { pointer-events: none; }
         .script-try-line { padding: 3px 12px; background: #0c4a6e; color: #e0f2fe; font-size: 12px; line-height: 16px; font-weight: 700; text-align: center; }
         body.light-theme .script-try-line { background: #e0f2fe; color: #0c4a6e; }
         #changeout-signin-overlay .script-try-line { border-radius: 6px; }
@@ -3161,7 +3162,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.69.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.69.01</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3439,7 +3440,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.69.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.69.01</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -5282,6 +5283,23 @@
             unsaved_keep: 'Keep working',
             unsaved_go_new: 'Throw away, start new',
             unsaved_go_load: 'Throw away, load',
+            folders_loading: 'Loading folders...',
+            folders_again: 'No folders. Tap to try again',
+            folders_getting: 'Getting folders...',
+            folders_missing: 'The list of folders did not come. Nothing was saved or opened. Check the internet connection, then try again.',
+            update_ask: 'Save your changes as revision {revision}? The old one is kept.',
+            update_no_name: 'This proposal',
+            update_not_ready: 'This quote could not be made ready to save. Nothing was sent. ({why})',
+            update_not_sure: 'No clear answer came back. Revision {revision} may be saved or not. Open Load and look at the revision before you save again.',
+            update_half: 'Saving stopped halfway and could not be put back completely. Please tell Dan V before you save again.',
+            load_none: 'No saved proposals in this folder yet.',
+            load_too_old: 'This proposal can not be opened with Load: it is not there any more, or it is from before Load existed. Your quote is as it was.',
+            load_refused: 'This proposal can not be loaded: {why}',
+            load_no_quote: 'There is no quote in the saved file.',
+            load_part_missing: 'The saved file is not complete: {part} missing.',
+            load_skipped: 'Saved proposals that could not be read and are not in the list: {count}.',
+            saved_not_found: 'The saved file of this proposal was not found.',
+            saved_damaged: 'The saved file of this proposal is damaged or there twice. Please tell Dan V.',
             script_try_line: 'Trying the new script',
             script_try_title_owner: 'Only for the Owner',
             script_try_owner: 'Trying the new script is only for the Owner. The normal page works as always.',
@@ -6302,6 +6320,7 @@
             // why: 'owner', 'no_answer' or 'not_here'
             function stop(why, again) {
                 window.closeChangeoutSignIn();
+                if (typeof window.proposalFoldersNotAsked === 'function') window.proposalFoldersNotAsked();
                 const box = document.createElement('div');
                 box.id = 'changeout-signin-overlay';
                 box.setAttribute('role', 'dialog');
@@ -6337,13 +6356,15 @@
             }
             return { draw, stop, refuse, toNormal, word };
         })();
-        // A script that hangs counts as no answer after 40 seconds in the try tab. A normal tab waits as long as the browser does.
-        const askScript = !TRY_NEW_SCRIPT ? (...a) => fetch(...a) : (url, init) => {
+        // A script that hangs counts as no answer after 40 seconds: for the folder list everywhere, for sign-in and prices in the try tab. A normal tab
+        // waits for these two as long as the browser does.
+        const askLimited = (url, init) => {
             const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 40000);
             return fetch(url, Object.assign({}, init, { signal: stop.signal })).then(r => r.text())
                 .then(text => { const said = JSON.parse(text); return { ok: true, json: async () => said }; })
                 .catch(err => { throw Object.assign(new Error('no answer: ' + err), { noAnswer: true }); }).finally(() => clearTimeout(timer));
         };
+        const askScript = TRY_NEW_SCRIPT ? askLimited : (...a) => fetch(...a);
 
         // Prompts no. 44 (I-3): Google Sign-In reusing PMI's OAuth client (https://platts-ac.github.io already authorized) + 30-day device pass
         const CHANGEOUT_GOOGLE_CLIENT_ID = '749216554812-9ilhkbahknb1b9eiil025ao27mb1n6u7.apps.googleusercontent.com';
@@ -6468,6 +6489,7 @@
                 window.CHANGEOUT_SIGNED_IN_HERE = true;        // somebody signed in on this open page (not: the login was still valid)
                 window.renderAuthUserPill();
                 window.closeChangeoutSignIn();
+                window.loadProposalDestinationFolders();        // Page 2 can be open already, nobody has to touch anything
                 await window.loadChangeoutCatalog();
             } catch (err) {
                 if (window.ScriptTry && err.noAnswer) return window.ScriptTry.stop('no_answer', () => window.openChangeoutSignIn(''));
@@ -6477,6 +6499,7 @@
         window.openChangeoutSignIn = function (errorMsg, opts) {
             opts = opts || {};
             window.closeChangeoutSignIn();
+            if (typeof window.proposalFoldersNotAsked === 'function') window.proposalFoldersNotAsked();
             const cur = window.CHANGEOUT_USER;
             const escH = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             const isAccountMenu = !!(opts.accountMenu && cur);
@@ -9368,6 +9391,7 @@
             }
             window.HVAC_ENHANCEMENTS = Array.isArray(result.enhancements) ? result.enhancements : [];
             window.HVAC_PRICE_LIST_LOADED = true;
+            if (typeof window.loadProposalDestinationFolders === 'function') window.loadProposalDestinationFolders();      // the login counts: the price list came
             FURNACE_LISTING_AHRIS = null;
             window.applyBookAddonPrices();
             window.HVAC_PRICE_CHANGES = (result.priceChanges && typeof result.priceChanges === 'object' && !Array.isArray(result.priceChanges)) ? result.priceChanges : {};
@@ -12149,7 +12173,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.69.00',
+                appVersion: 'v10.69.01',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -12343,7 +12367,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.69.00_${stamp}.json`;
+                `platts_config_v10.69.01_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -17668,7 +17692,7 @@
         }
         function managedProposalTypeChangeText(tc) {
             return 'This proposal was loaded as a ' + CP_TYPE_LABEL[tc.from] + ' proposal and is now set to ' + CP_TYPE_LABEL[tc.to] + '.\n\n' +
-                'Updating will save the new proposal type as the next revision of this managed proposal.\n\nContinue with Update?';
+                'Updating will save it with the new type as the next revision.\n\nContinue with Update?';
         }
         window.managedProposalLoadedType = managedProposalLoadedType;
         window.managedProposalTypeChange = managedProposalTypeChange;
@@ -42855,7 +42879,7 @@
             const payload = {
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.69.00',
+                appVersion: 'v10.69.01',
                 profileName: name,
                 exportedAt: new Date().toISOString(),
                 layoutState: bundle.layoutState,
@@ -42865,7 +42889,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.69.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.69.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42889,7 +42913,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.69.00',
+                appVersion: 'v10.69.01',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -42898,7 +42922,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.69.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.69.01.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -53072,73 +53096,95 @@
             }
         };
 
-        window.loadProposalDestinationFolders = async function () {
-            if (window.plattsProposalFoldersLoaded) return;
-            const selectEl = document.getElementById("proposal-destination-folder");
-            if (!selectEl) return;
-
-            try {
-                const reqBody = typeof window.attachChangeoutAuth === 'function' ? window.attachChangeoutAuth({ action: 'getProposalFolders' }) : { action: 'getProposalFolders' };
-                const response = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(reqBody)
+        // The folder list. Asked for as soon as the login counts (after a sign-in, and when the price list came), never before. One request at a time,
+        // whoever asks waits for the same one. True = the list is there. While it is missing the box says so and a tap asks again.
+        (function () {
+            let asking = null;
+            const box = () => document.getElementById('proposal-destination-folder');
+            const mayAsk = () => !!window.getChangeoutSession() || HVAC_DATABASE.length > 0;      // a server that wants no login: the prices are there
+            function show(key) {
+                const el = box();
+                if (!el) return;
+                el.textContent = '';
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = window.page2Word(key);
+                el.appendChild(opt);
+                el.classList.toggle('folders-again', key === 'folders_again');      // taps go through it, so no picker opens over the old text
+            }
+            function fill(folders) {
+                const el = box();
+                el.classList.remove('folders-again');
+                el.textContent = '';
+                folders.forEach(f => {      // folder names are text, ids are values (no HTML parsing of Drive names)
+                    const opt = document.createElement('option');
+                    opt.value = String(f.id);
+                    opt.textContent = String(f.name);
+                    el.appendChild(opt);
                 });
-
-                if (!response.ok) throw new Error("Network response was not ok");
-                const json = await response.json();
-                if (typeof window.handleChangeoutAuthResponse === 'function' && window.handleChangeoutAuthResponse(json)) return;
-
-                if (json.success && Array.isArray(json.folders)) {
+                // the saved one, then the one with the year of the proposal, then the first
+                const savedId = localStorage.getItem("plattsProposalDestinationFolderId");
+                const job = typeof window.ensureProposalJobData === 'function' ? window.ensureProposalJobData() : ((window.proposalAppState && window.proposalAppState.jobData) || {});
+                const year = String(job.proposalDate || '').split('-')[0] || new Date().getFullYear().toString();
+                const pick = folders.find(f => String(f.id) === savedId) || folders.find(f => String(f.name).includes(year)) || folders[0];
+                el.value = String(pick.id);
+                window.saveProposalDestinationPref();
+            }
+            async function ask() {
+                for (;;) {
+                    const session = window.getChangeoutSession();
+                    const response = await askLimited(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(window.attachChangeoutAuth({ action: 'getProposalFolders' }))
+                    });
+                    const json = await response.json();
+                    if (json && json.needSignIn) {
+                        if (window.getChangeoutSession() && window.getChangeoutSession() !== session) continue;      // signed in meanwhile: the refusal was for the login before
+                        window.handleChangeoutAuthResponse(json);
+                        return false;
+                    }
+                    if (!json || !json.success || !Array.isArray(json.folders)) throw new Error((json && json.error) || 'Invalid folder list returned.');
+                    if (!json.folders.length) return false;      // an answer, but nothing to pick from
                     window.plattsProposalFolders = json.folders;
                     window.plattsProposalFoldersLoaded = true;
-
-                    selectEl.innerHTML = "";
-                    window.plattsProposalFolders.forEach(f => {      // folder names are text, ids are values (no HTML parsing of Drive names)
-                        const opt = document.createElement('option');
-                        opt.value = String(f.id);
-                        opt.textContent = String(f.name);
-                        selectEl.appendChild(opt);
-                    });
-
-                    // Selection logic
-                    const savedId = localStorage.getItem("plattsProposalDestinationFolderId");
-                    const hasSaved = window.plattsProposalFolders.some(f => f.id === savedId);
-
-                    const job = typeof window.ensureProposalJobData === 'function' ? window.ensureProposalJobData() : ((window.proposalAppState && window.proposalAppState.jobData) || {});
-                    let propYear = new Date().getFullYear().toString();
-                    if (job.proposalDate) {
-                        propYear = String(job.proposalDate).split('-')[0] || propYear;
-                    }
-
-                    if (hasSaved) {
-                        selectEl.value = savedId;
-                    } else {
-                        const yearMatch = window.plattsProposalFolders.find(f => f.name.includes(propYear));
-                        if (yearMatch) {
-                            selectEl.value = yearMatch.id;
-                        } else if (window.plattsProposalFolders.length > 0) {
-                            selectEl.value = window.plattsProposalFolders[0].id;
-                        }
-                    }
-
-                    window.saveProposalDestinationPref();
-                } else {
-                    throw new Error(json.error || "Invalid folder list returned.");
+                    fill(json.folders);
+                    return true;
                 }
-            } catch (err) {
-                console.error("Failed to load proposal folders:", err);
-                selectEl.innerHTML = `<option value="">Load Failed. Tap to Retry.</option>`;
-                selectEl.onclick = function () {
-                    if (!window.plattsProposalFoldersLoaded) {
-                        selectEl.innerHTML = '<option value="">Retrying...</option>';
-                        selectEl.onclick = null;
-                        window.loadProposalDestinationFolders();
-                    }
-                };
             }
-        };
+            window.loadProposalDestinationFolders = function () {
+                if (window.plattsProposalFoldersLoaded) return Promise.resolve(true);
+                if (!box()) return Promise.resolve(false);
+                if (asking) return asking;
+                if (!mayAsk()) { show('folders_again'); return Promise.resolve(false); }
+                show('folders_loading');
+                asking = ask().catch(err => { console.error('Failed to load proposal folders:', err); return false; }).then(there => {
+                    asking = null;
+                    if (!there) show('folders_again');
+                    return there;
+                });
+                return asking;
+            };
+            // the login or the price list didn't work out: nobody is loading folders then
+            window.proposalFoldersNotAsked = function () { if (!asking && !window.plattsProposalFoldersLoaded) show('folders_again'); };
+            setTimeout(window.proposalFoldersNotAsked, 40000);      // a price list that never answers
 
+            function again() {
+                if (mayAsk()) window.loadProposalDestinationFolders(); else window.openChangeoutSignIn('');
+            }
+            document.addEventListener('pointerup', e => {
+                const el = box();
+                if (!el || !el.classList.contains('folders-again') || el.closest('.pb-editing') || !(e.target instanceof Element) || !e.target.contains(el)) return;
+                const r = el.getBoundingClientRect();
+                if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) again();
+            });
+            document.addEventListener('keydown', e => {
+                const el = box();
+                if (!el || e.target !== el || !el.classList.contains('folders-again') || !['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+                e.preventDefault();
+                again();
+            });
+        })();
 
         function showProposalExportStatus(message, isError) {
             const statusEl = document.getElementById('proposal-export-status');
@@ -53148,8 +53194,20 @@
             statusEl.classList.add(isError ? 'text-rose-400' : 'text-emerald-400');
         }
 
+        let createWaits = false;      // Create was tapped before the folder list was there
         window.createProposalExportFromRetest = async function () {
-            if (window.tryOutStops()) return;
+            if (createWaits || window.tryOutStops()) return;
+            if (!window.plattsProposalFoldersLoaded) {
+                const quote = window.proposalAppState, btn = document.getElementById("btn-create-proposal"), label = btn.innerHTML;
+                createWaits = true;
+                btn.disabled = true;
+                btn.textContent = window.page2Word('folders_getting');
+                let there = false;
+                try { there = await window.loadProposalDestinationFolders(); }
+                finally { createWaits = false; btn.disabled = false; btn.innerHTML = label; }
+                if (window.proposalAppState !== quote) return;      // another quote is open now: the tap was not for that one
+                if (!there) { showProposalExportStatus(window.page2Word('folders_missing'), true); return; }
+            }
             if (typeof window.fillEmptyProposalDate === "function") window.fillEmptyProposalDate();
             if (typeof window.updateJobDataFromForm === "function") {
                 window.updateJobDataFromForm();
@@ -53394,23 +53452,6 @@
                 btnEl.classList.add("bg-emerald-700", "hover:bg-emerald-600");
             }
         };
-
-        // Auto-trigger folder fetch when clicking into Page 2 the first time
-        const origSwitchToPage = window.switchToPage;
-        if (origSwitchToPage) {
-            window.switchToPage = function (pageNum) {
-                origSwitchToPage(pageNum);
-                if (pageNum === 2) {
-                    window.loadProposalDestinationFolders();
-                }
-            };
-        } else {
-            // Fallback if switchToPage is defined differently
-            document.addEventListener("DOMContentLoaded", () => {
-                setTimeout(window.loadProposalDestinationFolders, 2000);
-            });
-        }
-
     </script>
     <script>
         // === MANAGED PROPOSAL LOAD (isolated; does not touch Create Proposal) ===
@@ -53427,6 +53468,16 @@
             const json = await response.json();
             if (typeof window.handleChangeoutAuthResponse === 'function') window.handleChangeoutAuthResponse(json);
             return json;
+        };
+
+        // What the script says about a saved file, in plain words. Its own names (manifest, managed, PROP number) are for the console only.
+        const SAVED_FILE_TALK = /manifest|managed|builder ?state|proposal ?id|payload|PROP-\d/i;
+        window.plainServerText = function (text) {
+            const t = String(text || '');
+            const half = /recovery needs review/i.test(t);
+            if (!half && !SAVED_FILE_TALK.test(t)) return t;
+            console.error('The script said: ' + t);
+            return window.page2Word(half ? 'update_half' : /not found/i.test(t) ? 'saved_not_found' : 'saved_damaged');
         };
 
         (function () {
@@ -53672,7 +53723,7 @@
                         }
                         return out('none', 'The Create request could not be confirmed and no matching proposal was found. It is safe to retry.' +
                             ' If a "name already exists" message appears, the earlier request did finish: use Load.' +
-                            (listWarnings.length ? ' (Some saved manifests could not be read.)' : ''));
+                            (listWarnings.length ? ' (Some saved proposals could not be read.)' : ''));
                     }
                     if (matches.length > 1) {
                         return out('ambiguous', 'The Create request could not be confirmed, and more than one saved proposal matches "' + expected +
@@ -53824,11 +53875,11 @@
                 const errors = [];
                 const warnings = [];
                 if (!isObj(bs)) {
-                    return { ok: false, errors: ['Builder State is missing or not an object.'], warnings: warnings };
+                    return { ok: false, errors: [window.page2Word('load_no_quote')], warnings: warnings };
                 }
-                if (!isObj(bs.proposalAppState)) errors.push('proposalAppState is missing or not an object.');
-                if (!isObj(bs.systemScratchpads)) errors.push('systemScratchpads is missing or not an object.');
-                if (!Array.isArray(bs.selectedProposalRows)) errors.push('selectedProposalRows is missing or not an array.');
+                if (!isObj(bs.proposalAppState)) errors.push(window.page2Word('load_part_missing', { part: 'the quote is' }));
+                if (!isObj(bs.systemScratchpads)) errors.push(window.page2Word('load_part_missing', { part: 'the systems are' }));
+                if (!Array.isArray(bs.selectedProposalRows)) errors.push(window.page2Word('load_part_missing', { part: 'the options are' }));
                 if (errors.length) return { ok: false, errors: errors, warnings: warnings };
 
                 const dbLen = (typeof HVAC_DATABASE !== 'undefined' && Array.isArray(HVAC_DATABASE)) ? window.listedSystems().length : 0;
@@ -53901,7 +53952,7 @@
                 if (!resp || typeof resp !== 'object') return { ok: false, error: 'No proposal state to apply.' };
 
                 const check = window.validateLoadedBuilderState(resp.builderState);
-                if (!check.ok) return { ok: false, error: 'Saved Builder State is invalid: ' + check.errors.join(' ') };
+                if (!check.ok) return { ok: false, error: window.page2Word('load_refused', { why: check.errors.join(' ') }) };
 
                 const bs = JSON.parse(JSON.stringify(resp.builderState));
                 const legacyInfo = typeof window.inferLegacyQuoteTreatmentsAndRoutes === 'function'
@@ -54151,7 +54202,7 @@
                     });
                     if (token !== mpl.stateToken || !mpl.open) return;
                     if (json && json.success === false && (json.notFound || json.managed === false)) {
-                        setStatus('That is not a saved managed proposal (it was created before managed saves, or it no longer exists). Nothing was changed.', true);
+                        setStatus(window.page2Word('load_too_old'), true);
                         return;
                     }
                     if (!json || json.success !== true || json.managed !== true) {
@@ -54162,7 +54213,7 @@
                     renderConfirm(json, window.validateLoadedBuilderState(json.builderState));
                 } catch (err) {
                     if (token !== mpl.stateToken || !mpl.open) return;
-                    setStatus('Could not load that proposal: ' + errMsg(err) + ' Your current proposal is unchanged.', true);
+                    setStatus('Could not load that proposal: ' + window.plainServerText(errMsg(err)) + ' Your current proposal is unchanged.', true);
                 } finally {
                     if (token === mpl.stateToken && mpl.open) setBusy(false);
                 }
@@ -54178,7 +54229,10 @@
 
                 const warnings = Array.isArray(result && result.warnings) ? result.warnings : [];
                 if (warnings.length) {
-                    warnings.forEach(w => warnBox.appendChild(h('div', '', String(w))));
+                    const skipped = warnings.filter(w => SAVED_FILE_TALK.test(String(w)));
+                    if (skipped.length) console.warn('Saved proposals left out of the list:', skipped);
+                    warnings.filter(w => !skipped.includes(w)).map(String).concat(skipped.length ? [window.page2Word('load_skipped', { count: skipped.length })] : [])
+                        .forEach(w => warnBox.appendChild(h('div', '', w)));
                     warnBox.classList.remove('hidden');
                 }
 
@@ -54192,7 +54246,7 @@
                     });
 
                 if (!proposals.length) {
-                    setStatus('No saved managed proposals exist in this destination folder.');
+                    setStatus(window.page2Word('load_none'));
                     return;
                 }
                 setStatus(`${proposals.length} saved proposal${proposals.length === 1 ? '' : 's'}, newest first. Select one to review it before loading.`);
@@ -54233,7 +54287,7 @@
                     window.renderManagedProposalList(json);
                 } catch (err) {
                     if (token !== mpl.listToken || !mpl.open) return;
-                    setStatus('Could not load saved proposals: ' + errMsg(err) + ' Use Refresh to retry.', true);
+                    setStatus('Could not load saved proposals: ' + window.plainServerText(errMsg(err)) + ' Use Refresh to retry.', true);
                 } finally {
                     if (token === mpl.listToken && mpl.open) setBusy(false);
                 }
@@ -54258,7 +54312,7 @@
                 if (!sel || !sel.value) {
                     showProposalExportStatus(window.plattsProposalFoldersLoaded
                         ? 'Select a valid Proposal Destination.'
-                        : 'Proposal destination folders did not load. Tap the destination selector to retry.', true);
+                        : window.page2Word('folders_missing'), true);
                     return;
                 }
                 mpl.destinationFolderId = sel.value;
@@ -54360,10 +54414,14 @@
                     !Number.isSafeInteger(lp.currentRevision) || !lp.destinationFolderId) return;
                 pending = {proposalId: lp.proposalId, revision: lp.currentRevision,
                     destinationFolderId: lp.destinationFolderId};
-                byId('mpu-summary').textContent =
-                    'Save the current Builder State to ' + (lp.baseName || lp.proposalId) +
-                    ' (' + lp.proposalId + '), creating revision ' + (lp.currentRevision + 1) +
-                    '. The current revision will be archived. Create Proposal remains a separate new proposal.';
+                byId('mpu-summary').textContent = '';
+                [[lp.baseName || window.page2Word('update_no_name'), 'font-bold break-words mb-2'],
+                    [window.page2Word('update_ask', { revision: lp.currentRevision + 1 }), '']].forEach(([text, look]) => {
+                    const line = document.createElement('span');
+                    line.className = 'block ' + look;
+                    line.textContent = text;
+                    byId('mpu-summary').appendChild(line);
+                });
                 setStatus('', false);
                 // the proposal type changed since this proposal was loaded / last saved: say so and ask for an explicit "Continue Update"
                 const typeChange = typeof window.managedProposalTypeChange === 'function' ? window.managedProposalTypeChange() : null;
@@ -54462,7 +54520,7 @@
                     if (typeof window.attachPricingSnapshot === 'function') window.attachPricingSnapshot(builderState);
                     if (typeof window.attachQuoteWords === 'function') window.attachQuoteWords(builderState);
                 } catch (err) {
-                    setStatus('Could not capture Builder State: ' + err.message, true);
+                    setStatus(window.page2Word('update_not_ready', { why: err.message }), true);
                     return;
                 }
                 busy = true;
@@ -54470,6 +54528,7 @@
                 cancelButton.disabled = true;
                 updateButton.disabled = true;
                 setStatus('Saving revision…', false);
+                let answered = false;      // false: the connection broke or the answer can't be read, so nobody knows whether it was saved
                 try {
                     const result = await window.retestPostAction({
                         action: 'updateProposalExport',
@@ -54479,6 +54538,7 @@
                         proposalText: proposalText,
                         builderState: builderState
                     });
+                    answered = !!(result && typeof result === 'object');
                     if (result && result.error === 'STALE_REVISION') {
                         throw new Error('A newer revision exists (Rev ' +
                             result.currentRevision + '). Reload the proposal before updating.');
@@ -54524,7 +54584,7 @@
                     modal.classList.remove('flex');
                 } catch (err) {
                     console.error('Managed proposal Update failed:', err);
-                    setStatus(err.message || 'Update failed. Builder State was not changed.', true);
+                    setStatus(answered && err.message ? window.plainServerText(err.message) : window.page2Word('update_not_sure', { revision: pending.revision + 1 }), true);
                 } finally {
                     busy = false;
                     confirmButton.disabled = false;
@@ -54567,7 +54627,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.69.00';
+            const APP_VERSION = 'v10.69.01';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -54993,7 +55053,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.69.00';
+            const APP_VERSION = 'v10.69.01';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -57453,7 +57513,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.69.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.69.01 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -58122,7 +58182,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.69.00',
+                version: 'v10.69.01',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -58199,7 +58259,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.69.00';
+            const APP_VERSION = 'v10.69.01';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
