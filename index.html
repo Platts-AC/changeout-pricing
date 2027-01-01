@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.70.00 · 2027-01-01 09:14 | Prompts no. 124, stage 1: a saved layout is complete, with the places of the filters and the look of the checklist -->
+<!-- Changeout Lookup v10.71.00 · 2027-01-01 09:27 | a layout saved on one computer is there on the other, under the login; the phone stays by itself (no. 124) -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.70.00</title>
+    <title>Changeout Lookup v10.71.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1909,6 +1909,27 @@
             transition: background 0.12s, border-color 0.12s;
         }
         .cew-foot-btn:hover:not(:disabled) { background: rgba(51, 65, 85, 0.95); }
+        /* Layouts under the login (Prompts no. 124): the small line under the name, the list in My layouts, the bar at the bottom */
+        .lay-line, .lay-ask, .lay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 11px; line-height: 1.35; color: #94a3b8; }
+        .lay-line.hidden, #myLayoutsLogin.hidden { display: none; }
+        .lay-text { min-width: 0; }
+        .lay-btn { flex-shrink: 0; min-height: 28px; padding: 3px 9px; border-radius: 7px; border: 1px solid #0891b2; background: #164e63; color: #ecfeff; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .lay-btn:hover { background: #0e7490; }
+        #myLayoutsLogin { display: flex; flex-direction: column; gap: 6px; }
+        .lay-head { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #94a3b8; }
+        .lay-ask { padding: 6px 8px; border: 1px solid #0891b2; border-radius: 8px; color: #e2e8f0; }
+        .lay-what { flex: 1 1 110px; min-width: 0; display: flex; flex-direction: column; }
+        .lay-what b { color: #e2e8f0; overflow-wrap: anywhere; }
+        .lay-inuse { font-weight: 700; color: #34d399; }
+        .lay-copies { display: flex; flex-direction: column; gap: 4px; padding-left: 10px; border-left: 2px solid #334155; }
+        #layoutsLoginBar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 85; max-width: calc(100vw - 20px); width: max-content; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+            padding: 8px 12px; border-radius: 12px; border: 1px solid #0891b2; background: #0f172a; color: #f1f5f9; font-size: 13px; line-height: 1.35; box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45); }
+        body:has(#card-edit-window.cew-open) #layoutsLoginBar { display: none; }      /* the same words and buttons stand in the pencil window then */
+        #layoutsLoginBar .lay-btn { min-height: 36px; font-size: 13px; padding: 5px 12px; }
+        body.light-theme .lay-line, body.light-theme .lay-row, body.light-theme .lay-head { color: #475569; }
+        body.light-theme .lay-what b, body.light-theme .lay-ask { color: #0f172a; }
+        body.light-theme .lay-inuse { color: #047857; }
+        body.light-theme .lay-copies { border-left-color: #cbd5e1; }
         .cew-foot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .cew-foot-btn.is-primary {
             background: #0891b2;
@@ -3159,7 +3180,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.70.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.71.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3437,7 +3458,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.70.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.71.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -8746,7 +8767,7 @@
                             cloned.json().then(json => {
                                 settled = true;
                                 const good = !!(resp.ok && json && !json.needSignIn && json.status !== 'auth_required'
-                                    && (json.status === 'success' || json.success === true || json.ok === true));
+                                    && (json.status === 'success' || json.success === true || json.ok === true || (json.scriptVersion && json.code)));      // a 'no' with a reason is an answer too
                                 endCall(good, !!(json && (json.session || json.user || json.email)));
                             }).catch(() => {
                                 if (!settled) endCall(!!resp.ok, false);
@@ -9306,6 +9327,7 @@
             if (result.user && result.user.email && window.LayoutStore) {
                 window.LayoutStore.activateForUser(result.user.email);
             }
+            if (window.LayoutsLogin) window.LayoutsLogin.fromCatalog(result);      // before the first card is drawn
             if (typeof window.populateInspectorMappingOptions === 'function') window.populateInspectorMappingOptions();
             if (typeof window.applyPagePermissionsUI === 'function') window.applyPagePermissionsUI();
             renderGrid();
@@ -9337,6 +9359,7 @@
                     const reqBody = { action: 'getCatalog', session: ses };
                     const tabBook = window.readTabPriceBookChoice();
                     if (tabBook) reqBody.requestedBook = tabBook;
+                    if (window.LayoutsLogin) Object.assign(reqBody, window.LayoutsLogin.ask());      // which layout is in use here; a script without them doesn't look
                     const response = await fetch(API_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -12065,7 +12088,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.70.00',
+                appVersion: 'v10.71.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -12259,7 +12282,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.70.00_${stamp}.json`;
+                `platts_config_v10.71.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -34192,6 +34215,7 @@
                                 <span class="text-slate-500">Current: <strong id="myLayoutsCurrentName" class="text-slate-800">Unsaved layout</strong></span>
                                 <span id="myLayoutsChangedBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[9px] font-bold">Changed since saved</span>
                             </div>
+                            <div data-lay-line="1" class="lay-line hidden"></div>
                             <div id="myLayoutsImportPrompt" class="hidden rounded-lg bg-blue-50 border border-blue-200 p-2 space-y-1.5 text-[11px]">
                                 <div id="myLayoutsImportPromptText" class="font-bold text-blue-900">Use this layout now?</div>
                                 <div class="flex gap-1.5">
@@ -34207,6 +34231,7 @@
                                 <select id="profileSelectDropdown" class="flex-1 text-xs px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-800 cursor-pointer"><option value="">Select Layout...</option></select>
                                 <button type="button" id="btn-my-layouts-load" onclick="loadLayoutProfile()" class="px-2.5 py-1 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 rounded-lg cursor-pointer shrink-0">Load</button>
                             </div>
+                            <div id="myLayoutsLogin" class="hidden"></div>
                             <div class="flex gap-1.5">
                                 <button type="button" id="btn-my-layouts-save" onclick="updateLayoutProfile()" class="flex-1 py-1 px-2 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg cursor-pointer">Save</button>
                                 <button type="button" onclick="renameLayoutProfile()" class="flex-1 py-1 px-2 text-[11px] font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg cursor-pointer">Rename</button>
@@ -39872,6 +39897,7 @@
                     const chCount = _countLayoutChanges(baseSt, dev) || (baseInfo.filterBars && typeof window.sameFilterBars === 'function' && !window.sameFilterBars(baseInfo.filterBars) ? 1 : 0);
                     const chText = chCount === 0 ? 'No changes' : (chCount === 1 ? '1 change' : `${chCount} changes`);
                     const hasNamed = baseInfo.mode === 'saved' && !!baseInfo.name;
+                    const layLine = window.LayoutsLogin.line();      // is it under the login (Prompts no. 124)
                     footerEl.innerHTML = `
                         <div class="flex items-center justify-between gap-2 text-[11px]">
                             <button type="button" id="cew-mylayouts-toggle" class="flex items-center gap-1 font-extrabold truncate text-left cursor-pointer hover:underline ${hasNamed ? 'text-slate-200' : 'text-slate-400'}" title="Open My Layouts">
@@ -39879,7 +39905,8 @@
                                 <span class="text-[10px] text-cyan-400 shrink-0">${cewState.myLayoutsOpen ? '&#9652;' : '&#9662;'} Layouts</span>
                             </button>
                             <span class="${chCount > 0 ? 'cew-amber-saved' : 'text-[10px] font-bold text-slate-400'} shrink-0">${_esc(chText)}</span>
-                        </div>
+                        </div>${layLine ? `
+                        <div data-lay-line="1" class="lay-line">${layLine}</div>` : ''}
                         <div class="flex items-center gap-1.5 flex-wrap">
                             ${hasNamed ? `<button type="button" id="cew-save-btn" class="cew-foot-btn is-primary flex-1">Save</button>` : ''}
                             <button type="button" id="cew-save-new-btn" class="cew-foot-btn ${hasNamed ? '' : 'is-primary flex-1'}">Save as new</button>
@@ -42323,6 +42350,601 @@
 
             window.EditAreas.register('top', area);
         })();
+        // ===== What a layout under the login may hold: the same lines stand in the web app script, tests/gas/no124_same_list.test.js compares them =====
+        const LAYOUT_PARTS = (function () {
+          const spot = 'w top-left top-center top-right middle-left middle-center middle-right bottom-left bottom-center bottom-right';
+          const side = 'w left center right', level = 'w top middle bottom', share = 'n 0 10000', letters = 'n 4 72';
+          const labelAt = 'w inherit stacked-top stacked-bottom inline-left inline-right hidden';
+          const move = { x: 'n -240 240', y: 'n -240 240' }, moves = { value: move, label: move, header: move };
+          const badge = { show: 'yes', sizePx: 'n 6 36', place: 'w above below left right', lines: 'w one two auto', nudge: move, userPlaced: 'yes' };
+          const badges = { priceDiff: badge, issue: badge, newPrice: badge, siteTag: badge, seriesTier: badge };
+          const joined = { rowSpan: 'n 1 30', colSpan: 'n 1 30', mergedInto: { p: 'n 0 30', s: 'n 0 30' }, mergedIntoId: 'id' };
+          const box = Object.assign({
+            id: 'id', mapping: 'field', label: 'text', flexWeight: share, fontSize: letters, dataFontSize: letters, labelFontSize: letters, inlineLabelFontSize: letters,
+            phoneFontSizes: { value: letters, label: letters, header: letters },
+            headerAlign: side, headerValign: level, dataAlign: side, dataValign: level, inlineLabelAlign: side, inlineLabelValign: level,
+            labelPosition: labelAt, _lastVisibleLabelPos: labelAt, labelSpot: spot, valueSpot: spot, headerSpot: spot, valueColor: 'color', labelColor: 'color',
+            logoScalePct: 'n 1 100', logoScalePctMobile: 'n 1 100', nudge: { desktop: moves, phone: moves }
+          }, joined);
+          const column = {
+            tag: 'text', theme: 'w dark sky mint amber rose indigo', offset: 'n -400 400', flexWeight: share, labelPosition: labelAt, masterLabelPos: labelAt,
+            attachLeft: 'yes', attachLeftMobile: 'yes',
+            pills: [30, { heightWeight: share, wrapRow: 'yes', subdivisions: [30, box] }]
+          };
+          const sizes = { '*item': { w: 'n 0 2000', h: 'n 0 2000', iconPx: 'n 0 400', hidden: 'yes' } };
+          const headBox = Object.assign({ id: 'id', item: 'item', flexWeight: share, place: spot, placed: 'yes' }, joined);
+          const headRow = {
+            id: 'id', kind: 'w header filters', phoneStarter: 'yes', tools: 'yes', own: 'yes', h: 'n 0 2000', gapX: 'n 0 400', gapY: 'n 0 400',
+            auto: { w: 'yes', h: 'yes', s: 'yes' },
+            sections: [12, { id: 'id', align: side, flexWeight: share, shrink: 'yes', set: 'yes', auto: 'yes',
+              pills: [30, { heightWeight: share, wrapRow: 'yes', set: 'yes', auto: 'yes', subdivisions: [80, headBox] }] }]
+          };
+          const head = { version: 'n 1 9', gap: 'n 0 400', items: sizes, filterHome: { '*field': { r: 'n 0 30', sec: 'n 0 30', p: 'n 0 30', s: 'n 0 99' } },
+            knownSheetFilterKeys: [200, 'field'], rows: [12, headRow] };
+          const oldHead = { items: sizes, gap: 'n 0 400', toolbarRows: 'w auto 1 2 stack', toolbarOrder: [40, 'item'], brandOrder: [40, 'item'], rightOrder: [40, 'item'],
+            zoneOrder: [10, 'w brand toolbar right'] };
+          const filters = { custom: 'yes', places: { '*field': 'w bar logo off' }, order: [200, 'field'] };
+          return {
+            schemaVersion: 'n 4 4',
+            layoutState: {
+              columns: [12, column], colCount: 'n 1 8', rowCount: 'n 1 200', universalWidth: 'n 50 2000', universalHeight: 'n 20 2000', colGap: 'n 0 400', rowGap: 'n 0 400',
+              indicatorStripHeight: 'n 0 200', layoutArrangement: 'w tabbed scrolling', uiDensity: 'w cozy spacious', siteTagFont: letters,
+              siteTagPos: 'w inline-right inline-left stacked-top stacked-bottom', versionBadgeStyle: 'w oneline stacked', showCoastalDiff: 'yes', coastalDiffBadgeScale: 'n 0.1 2',
+              desktopFontCalibratedV1: 'yes', desktopFontCalibratedV2: 'yes', desktopFontCalibratedV3: 'yes',
+              badgeSettingsVersion: 'n 1 9', badgeSettings: { legacyGapPx: 'n 0 400', desktop: badges, phone: badges },
+              topGridLayout: { desktop: head, phone: head }, topBarLayout: { desktop: oldHead, phone: oldHead }
+            },
+            issueCardLayout: [40, 'card'],
+            checklistStyle: { brandFont: 'n 8 30', descFont: 'n 8 30', priceFont: 'n 8 40', density: 'w compact standard relaxed', align: side },
+            filterBars: { desktop: filters, phone: filters }
+          };
+        })();
+        // What stands in the list above, looked at part by part. Answers '' or { part, why }: why = 'words' (something typed), 'value' or 'unknown'.
+        const LAYOUT_THINGS = ['logo', 'title', 'verBadge', 'matchCount', 'userPill', 'bookSwitch', 'btn_bell', 'btn_mic', 'btn_help', 'btn_newquote', 'btn_pencil', 'btn_gear',
+          'btn_theme', 'btn_fullscreen', 'site', 'cart'];
+        const LAYOUT_COST_WORDS = /(?:^|[^a-z])(?:costs?|mark[\s_-]?ups?|margins?|profits?|wholesale|dealer|labor|formula)(?![a-z])/i;
+        function layoutWordsOk(s) {
+          return typeof s === 'string' && s.length <= 60 && !/[$%@\u0000-\u001f\u007f]/.test(s) && !LAYOUT_COST_WORDS.test(s) && !/\d{4,}/.test(s.replace(/(\d)[,.\s](?=\d{3}(?!\d))/g, '$1'));
+        }
+        function layoutFieldOk(s) { return typeof s === 'string' && /^(?:__)?[A-Za-z][A-Za-z0-9_]{0,59}$/.test(s) && !LAYOUT_COST_WORDS.test(s) && !/\d{4,}/.test(s); }
+        function layoutWrongPart(val, def, path) {
+          const d = def === undefined ? LAYOUT_PARTS : def, at = path || '', no = why => ({ part: at, why: why });
+          if (typeof d === 'string') {
+            const t = d.split(' ');
+            if (t[0] === 'n') return typeof val === 'number' && isFinite(val) && val >= Number(t[1]) && val <= Number(t[2]) ? '' : no('value');
+            if (t[0] === 'w') return typeof val === 'string' && t.slice(1).indexOf(val) >= 0 ? '' : no('value');
+            if (d === 'yes') return val === true || val === false || val === 1 || val === 0 ? '' : no('value');
+            if (d === 'id') return typeof val === 'string' && /^[A-Za-z0-9_:.-]{1,40}$/.test(val) ? '' : no('value');
+            if (d === 'field') return layoutFieldOk(val) ? '' : no('value');
+            if (d === 'color') return typeof val === 'string' && /^(?:#[0-9a-f]{3,8})?$/i.test(val) ? '' : no('value');
+            if (d === 'card') return typeof val === 'string' && (/^(?:causes|system|sellingPrice|ahriRating|models|references)$/.test(val) || (val.slice(0, 6) === 'field:' && layoutFieldOk(val.slice(6)))) ? '' : no('value');
+            if (d === 'item') return val === '' || LAYOUT_THINGS.indexOf(val) >= 0 || (typeof val === 'string' && val.slice(0, 4) === 'flt:' && layoutFieldOk(val.slice(4))) ? '' : no('value');
+            return layoutWordsOk(val) ? '' : no('words');
+          }
+          if (Array.isArray(d)) {
+            if (!Array.isArray(val) || val.length > d[0]) return no('value');
+            for (let i = 0; i < val.length; i++) { const w = layoutWrongPart(val[i], d[1], at); if (w) return w; }
+            return '';
+          }
+          if (!val || typeof val !== 'object' || Array.isArray(val)) return no('value');
+          const keys = Object.keys(val), any = Object.keys(d)[0], map = any.charAt(0) === '*';
+          if (map && keys.length > 200) return no('value');
+          for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (map ? !!layoutWrongPart(k, any.slice(1), at) || !k : !Object.prototype.hasOwnProperty.call(d, k)) return no('unknown');
+            const w = layoutWrongPart(val[k], map ? d[any] : d[k], map ? at : (at ? at + ' > ' : '') + k);
+            if (w) return w;
+          }
+          return '';
+        }
+        // ===== end of what a layout may hold =====
+
+        // ===== LAYOUTS UNDER THE LOGIN (Prompts no. 124, stage 3) =====
+        // A Save a person taps is kept on the device first, then under the login. Everything else the page does to a layout never goes up.
+        // Phone and computer are two worlds: a device is only offered, and only changes, layouts of its own kind.
+        // Kept per login in 'changeout_layouts_login_v2_<e-mail>': { on, drop: [numbers to delete], notNow, phone|computer: { links, bad } }
+        //   links[name] = { no, copy, saved, behind, want } · wait = this save hasn't gone up yet · ask = the other one, until somebody chose
+        window.LayoutsLogin = (function () {
+            const KIND_NO = 4, NAME_MOST = 60;
+            const W = (key, fallback, more) => Object.keys(more || {}).reduce((s, k) => s.split('{' + k + '}').join(more[k]), window.getAppWording(key, fallback));
+            const esc = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const plain = v => !!v && typeof v === 'object' && !Array.isArray(v);
+            const store = window.LayoutStore;
+            let on = false, list = [], newest = null, openedFor = '', undo = null, barTimer = null, copies = null, sending = false, timer = null, wait = 0;
+
+            // ---- which device is this ----
+            // The device, not the width of the window: a narrow window on a computer is a computer, a phone held sideways or in 'Desktop view' a phone
+            function kind() { return Math.min(Number(screen.width) || 0, Number(screen.height) || 0) < 600 ? 'phone' : 'computer'; }
+            function deviceName() {
+                const ua = navigator.userAgent || '', phone = kind() === 'phone';
+                if (/iPhone|iPod/.test(ua)) return 'iPhone';
+                if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad';
+                if (/Android/.test(ua)) return phone ? 'Android phone' : 'Android tablet';
+                if (phone) return 'Phone';
+                return /Windows/.test(ua) ? 'Windows computer' : /CrOS/.test(ua) ? 'Chromebook' : /Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux computer' : 'Computer';
+            }
+
+            // ---- what is kept on this device, per login ----
+            const mail = () => store.getActiveEmail();
+            const keyOf = em => 'changeout_layouts_login_v2_' + em;
+            function read(em) {
+                let o = null;
+                try { o = JSON.parse(localStorage.getItem(keyOf(em || mail())) || 'null'); } catch (e) { o = null; }
+                if (!plain(o)) o = {};
+                if (!Array.isArray(o.drop)) o.drop = [];
+                ['phone', 'computer'].forEach(k => { if (!plain(o[k])) o[k] = {}; ['links', 'bad'].forEach(p => { if (!plain(o[k][p])) o[k][p] = {}; }); });
+                return o;
+            }
+            // change(o => ...) reads, changes and writes in one go; nobody signed in: nothing is kept
+            function change(fn, em) {
+                em = em || mail();
+                if (!em) return;
+                const o = read(em);
+                fn(o[kind()], o);
+                try { localStorage.setItem(keyOf(em), JSON.stringify(o)); } catch (e) { /* full: it stays as it was */ }
+            }
+            const mine = () => read()[kind()];
+            const activeName = () => String((store.getActiveProfileMeta() || {}).name || '');
+            const ofLogin = no => list.find(x => x.no === no) || null;
+
+            // ---- layouts ----
+            // Only what the list allows; numbers into their range. Words somebody typed stay as they are.
+            function onlyParts(v, d) {
+                if (v === undefined || v === null) return undefined;
+                if (typeof d === 'string') {
+                    const t = d.split(' ');
+                    if (t[0] === 'n') { const n = typeof v === 'boolean' || v === '' ? NaN : Number(v); return Number.isFinite(n) ? Math.max(Number(t[1]), Math.min(Number(t[2]), n)) : undefined; }
+                    if (t[0] === 'w') v = String(v);
+                    if (d === 'text') return String(v).trim();
+                    return layoutWrongPart(v, d) ? undefined : v;
+                }
+                if (Array.isArray(d)) return Array.isArray(v) ? v.map(x => onlyParts(x, d[1])).filter(x => x !== undefined) : undefined;
+                if (!plain(v)) return undefined;
+                const any = Object.keys(d)[0], map = any.charAt(0) === '*', out = {};
+                Object.keys(v).forEach(k => {
+                    if (map ? !k || layoutWrongPart(k, any.slice(1)) : !Object.prototype.hasOwnProperty.call(d, k)) return;
+                    const x = onlyParts(v[k], map ? d[any] : d[k]);
+                    if (x !== undefined) out[k] = x;
+                });
+                return out;
+            }
+            const forLogin = bundle => onlyParts(Object.assign({}, bundle, { schemaVersion: KIND_NO }), LAYOUT_PARTS);
+            const saved = name => _unpackProfileBundle(_loadUserProfiles()[name]);
+            // Has somebody changed the screen since it was saved? What the page itself does (size of the logos, the picked box) is no change.
+            function unsaved() {
+                const meta = store.getActiveProfileMeta() || {};
+                if (!meta.name || !meta.snapshot) return !isBuiltIn();
+                let then = null;
+                try { then = JSON.parse(meta.snapshot); } catch (e) { return true; }
+                return !sameLook(_captureCurrentLayoutBundle(), then);
+            }
+            function sameLook(a, b) {
+                const clean = x => { const u = _unpackProfileBundle(x), o = u ? forLogin(u) : {}; return o; };
+                const x = clean(a), y = clean(b);
+                ['issueCardLayout', 'checklistStyle', 'filterBars'].forEach(k => { if (!x[k] || !y[k]) { delete x[k]; delete y[k]; } });
+                return _sameJson(x, y);
+            }
+            // Nothing of its own: no saved layout, and the screen is the one the page comes with
+            function isBuiltIn() {
+                try {
+                    const look = st => {
+                        const o = onlyParts(_cleanGridStateForProfile(st), LAYOUT_PARTS.layoutState);
+                        ['desktopFontCalibratedV1', 'desktopFontCalibratedV2', 'desktopFontCalibratedV3', 'badgeSettings', 'badgeSettingsVersion'].forEach(k => delete o[k]);
+                        o.columns.forEach(c => c.pills.forEach(p => p.subdivisions.forEach(s => { if (s.mapping === 'brand') delete s.logoScalePct; delete s.phoneFontSizes; delete s.id; })));
+                        return o;
+                    };
+                    return _sameJson(look(appState), look(JSON.parse(_DEFAULT_APP_STATE_SNAP))) && !store.loadFilterBarLayout('desktop').custom && !store.loadFilterBarLayout('phone').custom;
+                } catch (e) { return false; }
+            }
+            const nothingOwn = () => !Object.keys(_loadUserProfiles()).length && !activeName() && isBuiltIn();
+            function freeName(name) {
+                const all = _loadUserProfiles(), taken = n => !!all[n] || list.some(x => x.name === n);
+                for (let i = 2; ; i++) { const n = name.slice(0, NAME_MOST - 4).trim() + ' ' + i; if (!taken(n)) return n; }
+            }
+            // A layout of this device gives its name to one from the login
+            function moveAway(name, no) {
+                const all = _loadUserProfiles(), link = mine().links[name];
+                if (!all[name] || (link && link.no === no)) return '';
+                const to = freeName(name);
+                renameHere(name, to);
+                return to;
+            }
+            function renameHere(from, to) {
+                const all = _loadUserProfiles(), meta = store.getActiveProfileMeta();
+                if (all[from]) { all[to] = all[from]; delete all[from]; _saveUserProfiles(all); }
+                change(k => ['links', 'bad'].forEach(p => { if (k[p][from]) { k[p][to] = k[p][from]; delete k[p][from]; } }));
+                if (meta && meta.name === from) store.setActiveProfileMeta(Object.assign({}, meta, { name: to }));
+                refreshProfileDropdown();
+            }
+            const canRead = layout => plain(layout) && !layoutWrongPart(layout) && layoutHasBoxes(layout.layoutState);
+
+            // ---- put a layout of the login on this device, with a way back ----
+            function remember() {
+                const name = activeName();
+                return { screen: JSON.stringify(_captureCurrentLayoutBundle()), meta: store.getActiveProfileMeta(), profiles: JSON.stringify(_loadUserProfiles()), links: JSON.stringify(mine()), name: name, mail: mail() };
+            }
+            function put(it, quiet) {
+                const local = Object.assign({}, it.layout, { layoutState: Object.assign({ selectedColIndex: 0, activePillIndex: 0, activeSubIndex: 0 }, it.layout.layoutState) });
+                moveAway(it.name, it.no);
+                const all = _loadUserProfiles();
+                all[it.name] = local;
+                _saveUserProfiles(all);
+                change(k => {
+                    Object.keys(k.links).forEach(n => { if (k.links[n].no === it.no) delete k.links[n]; });
+                    k.links[it.name] = { no: it.no, copy: it.copy, saved: it.saved };
+                    delete k.bad[it.name];
+                });
+                loadLayoutProfile(it.name, { quiet: true, noDraw: quiet });
+                refreshProfileDropdown();
+            }
+            // Use one of the login: keepMine = what is on the screen is kept as a saved layout first
+            function use(it, keepMine, quiet) {
+                const before = remember();
+                if (keepMine && (!activeName() ? !isBuiltIn() : unsaved())) {
+                    const name = activeName() ? freeName(activeName()) : freeName(W('lay_kept_name', 'My layout')), all = _loadUserProfiles();
+                    all[name] = _captureCurrentLayoutBundle();
+                    _saveUserProfiles(all);
+                }
+                put(it, quiet);
+                undo = Object.assign(before, { no: it.no, copy: it.copy, used: it.name });
+                newest = null;
+                say(W('lay_from_other', kind() === 'phone' ? 'Your layout from your login, {time}' : 'Your layout from the other computer, {time}', { time: when(it.saved) }), [['undo', W('lay_undo', 'Undo')]], 30000);      // after that Undo stands in the line under the name
+            }
+            function takeBack() {
+                const u = undo;
+                undo = null; say('');
+                if (!u || u.mail !== mail()) return;
+                _saveUserProfiles(JSON.parse(u.profiles));
+                const now = (mine().links[u.used] || {}).copy;
+                change((k, o) => {
+                    o[kind()] = JSON.parse(u.links);
+                    // The one that was taken back doesn't come again by itself; the next newer one does
+                    const links = o[kind()].links, n = Object.keys(links).find(x => links[x].no === u.no);
+                    if (n) Object.assign(links[n], { copy: now || u.copy, behind: true });
+                    else o.notNow = (o.notNow || []).concat(u.no + ':' + u.copy).slice(-30);
+                });
+                // The screen of before, also what wasn't saved
+                const all = _loadUserProfiles(), name = u.name || u.used, was = all[name];
+                all[name] = JSON.parse(u.screen);
+                _saveUserProfiles(all);
+                loadLayoutProfile(name, { quiet: true });
+                const back = _loadUserProfiles();
+                if (was) back[name] = was; else delete back[name];
+                _saveUserProfiles(back);
+                store.setActiveProfileMeta(u.meta);
+                refreshProfileDropdown();
+                if (u.again && back[u.used] && linked(u.used)) kept(u.used);
+                show();
+            }
+
+            // ---- talking to the script ----
+            function ask() {
+                const o = { layoutDevice: kind() }, link = mail() ? mine().links[activeName()] : null;
+                if (link && link.no) Object.assign(o, { layoutNo: link.no, layoutCopy: link.copy });
+                return o;
+            }
+            const signedIn = () => { const a = window.readChangeoutAuth(); return !!a && !!a.session && !!mail() && String(a.email || '').trim().toLowerCase() === mail(); };
+            async function call(body) {
+                if (!signedIn()) throw new Error('not signed in');
+                const r = await askLimited(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ session: window.getChangeoutSession() }, body)) });
+                return r.json();
+            }
+            const yes = a => !!a && a.ok === true && plain(a.layout);
+            const fits = x => plain(x) && typeof x.no === 'string' && !!x.no && x.copy >= 1 && x.kind === kind() && layoutWordsOk(x.name) && !!x.name;
+            function know(x) { if (fits(x)) { list = [x].concat(list.filter(y => y.no !== x.no)); } }
+
+            // Somebody tapped Save: it is on this device already, now it goes under the login
+            function kept(name, keepUndo) {
+                if (!name || !mail() || (!on && !read().on)) return;
+                if (undo && !keepUndo) { undo = null; say(''); }
+                change(k => {
+                    const l = k.links[name] = k.links[name] || {};
+                    l.wait = Date.now();
+                    delete l.behind; delete k.bad[name];
+                });
+                wait = 0;
+                show();
+                send();
+            }
+            function later() {
+                clearTimeout(timer);
+                wait = Math.min(wait ? wait * 3 : 5000, 300000);
+                timer = setTimeout(send, wait);
+            }
+            async function send() {
+                if (sending || !on || !signedIn()) return;
+                const em = mail(), k = kind();
+                sending = true;
+                try {
+                    for (let turn = 0; turn < 40 && mail() === em; turn++) {
+                        const o = read(em), links = o[k].links;
+                        if (o.drop.length) {
+                            const a = await call({ action: 'deleteLayout', no: o.drop[0] });
+                            if (!a || (!a.ok && a.code !== 'gone')) return later();
+                            change((_, all) => { all.drop = all.drop.filter(n => n !== o.drop[0]); }, em);
+                            continue;
+                        }
+                        const renamed = Object.keys(links).find(n => links[n].want && links[n].no);
+                        if (renamed) {
+                            const a = await call({ action: 'renameLayout', no: links[renamed].no, name: renamed });
+                            if (!a || (!a.ok && !/^(gone|name|name_taken)$/.test(a.code))) return later();
+                            change(x => { const l = x.links[renamed]; if (l) { delete l.want; if (!a.ok) x.bad[renamed] = a.code; } }, em);
+                            if (yes(a) && mail() === em) know(a.layout);
+                            continue;
+                        }
+                        const name = Object.keys(links).find(n => links[n].wait && !links[n].ask);
+                        if (!name) { wait = 0; return; }
+                        if (!(await sendOne(em, name, links[name]))) return later();
+                    }
+                } catch (e) { later(); } finally { sending = false; show(); }
+            }
+            async function sendOne(em, name, link) {
+                const bundle = saved(name), stop = code => { change(x => { if (x.links[name]) { delete x.links[name].wait; if (!x.links[name].no) delete x.links[name]; } x.bad[name] = code; }, em); return true; };
+                if (!bundle) { change(x => { delete x.links[name]; }, em); return true; }
+                const layout = forLogin(bundle), wrong = layoutWrongPart(layout);
+                if (!layoutWordsOk(name)) return stop('name');
+                if (wrong) return stop(wrong.why === 'words' ? 'words' : 'part');
+                const a = await call({ action: 'saveLayout', kind: kind(), name: name, no: link.no || '', copy: link.copy || 0, device: deviceName(), page: pageVersion(), layout: layout });
+                if (yes(a)) {
+                    change(x => {
+                        const l = x.links[name];
+                        if (!l) return;
+                        Object.assign(l, { no: a.layout.no, copy: a.layout.copy, saved: a.layout.saved });
+                        if (l.wait === link.wait) delete l.wait;      // saved again in the meantime: that one goes up next
+                    }, em);
+                    if (mail() === em) know(a.layout);
+                    return true;
+                }
+                if (!a || !a.code || a.code === 'later' || a.code === 'failed') return false;
+                if (a.code === 'newer' || a.code === 'name_taken') {
+                    change(x => { if (x.links[name]) x.links[name].ask = a.there; }, em);
+                    if (mail() === em) { know(a.there); question(name); }
+                    return true;
+                }
+                if (a.code === 'gone') { change(x => { delete x.links[name]; }, em); if (mail() === em) list = list.filter(x => x.no !== link.no); return true; }
+                return stop(a.code);
+            }
+            const pageVersion = () => (/v\d\d\.\d\d\.\d\d/.exec(document.title) || [''])[0];
+
+            // ---- the price list came: what is under this login ----
+            function fromCatalog(result) {
+                const em = mail(), first = !!em && openedFor !== em, had = on;
+                if (em && openedFor !== em) { undo = null; copies = null; say(''); }
+                list = []; newest = null;
+                on = !!em && plain(result) && plain(result.layouts) && Array.isArray(result.layouts.list);
+                if (em) openedFor = em;
+                if (!on) { if (em && plain(result) && read().on) change((_, o) => { delete o.on; }); if (had) show(); return; }
+                try {
+                    const gone = read().drop;
+                    list = result.layouts.list.filter(fits).filter(x => !gone.includes(x.no));
+                    change((_, o) => { o.on = 1; });
+                    tidy(result.layouts.list);
+                    look(result.layouts.newer, first);
+                } catch (e) { console.warn('Layouts under the login: ' + e); }
+                show();
+                wait = 0; setTimeout(send, 0);
+            }
+            // Renamed or deleted on another computer
+            function tidy(all) {
+                const links = mine().links;
+                Object.keys(links).forEach(name => {
+                    const l = links[name];
+                    if (!l.no) return;
+                    const there = ofLogin(l.no);
+                    if (!there) {
+                        if (all.some(x => x && x.no === l.no)) return;
+                        change(k => { delete k.links[name]; });      // deleted: what is here stays here, as a layout of this device
+                    } else if (there.name !== name && !l.want) {
+                        moveAway(there.name, l.no);
+                        renameHere(name, there.name);
+                    }
+                });
+            }
+            function look(newer, first) {
+                const name = activeName(), link = mine().links[name], there = link && link.no ? ofLogin(link.no) : null;
+                const busy = !first || window.CARD_EDIT_MODE;
+                if (there && there.copy > link.copy) {
+                    if (fits(newer) && newer.no === there.no && canRead(newer.layout)) newest = newer;
+                    if (link.wait && !link.ask) return;      // going up now: the script says if it is the same one
+                    if (link.wait || unsaved()) { change(k => { k.links[name].ask = there; }); question(name); return; }
+                    if (link.ask) change(k => { delete k.links[name].ask; });
+                    if (newest && !busy) use(newest, false, true);
+                    return;
+                }
+                if (link && link.ask) {
+                    if (ofLogin(link.ask.no)) question(name); else change(k => { delete k.links[name].ask; });
+                    return;
+                }
+                // A device with nothing of its own takes the newest of its kind
+                const it = offered(), em = mail();
+                if (!busy && it && nothingOwn()) {
+                    fetchOne(it.no).then(got => { if (got && mail() === em && nothingOwn() && !window.CARD_EDIT_MODE) { use(got, false); show(); } });
+                }
+            }
+            // The newest one of this kind, unless somebody said 'Not now' or Undo to it
+            function offered() {
+                const it = list.slice().sort((a, b) => (a.saved < b.saved ? 1 : -1))[0];
+                return it && !(read().notNow || []).includes(it.no + ':' + it.copy) ? it : null;
+            }
+            async function fetchOne(no, copy) {
+                try {
+                    const a = await call(Object.assign({ action: 'getLayout', no: no }, copy ? { copy: copy } : {}));
+                    if (yes(a) && canRead(a.layout.layout) && fits(a.layout)) return Object.assign({}, a.layout, { copies: a.copies });
+                    if (a && a.code === 'gone') list = copy ? list : list.filter(x => x.no !== no);
+                    tell(yes(a) ? (a.layout.kindNo > KIND_NO ? 'newer_kind' : 'broken') : a && a.code);
+                } catch (e) { tell('later'); }
+                show();
+                return null;
+            }
+
+            // ---- changed on both: nobody's layout is replaced without a tap ----
+            function question(name) {
+                const l = mine().links[name];
+                if (!l || !l.ask) return;
+                say(questionText(l), choices());
+            }
+            const questionText = l => (l.no ? W('lay_which', kind() === 'phone' ? 'Also changed under your login, {time}. Which one?' : 'Also changed on your other computer, {time}. Which one?', { time: when(l.ask.saved) })
+                : W('lay_which_name', 'There is already one with this name under your login, {time}. Which one?', { time: when(l.ask.saved) }));
+            const choices = () => [['mine', W('lay_this_one', 'This one')], ['other', W('lay_other_one', 'The other one')], ['both', W('lay_keep_both', 'Keep both')]];
+            async function choose(what) {
+                const name = activeName(), link = mine().links[name], there = link && link.ask;
+                if (!there) { say(''); show(); return; }
+                if (what === 'mine') {
+                    change(k => { Object.assign(k.links[name], { no: there.no, copy: there.copy }); delete k.links[name].ask; });
+                    say('');
+                    window.saveActiveLayoutProfileDirect(name);
+                    return;
+                }
+                const got = newest && newest.no === there.no && newest.copy === there.copy ? newest : await fetchOne(there.no);
+                if (!got || activeName() !== name) return;
+                if (what === 'other') { change(k => { const l = k.links[name]; if (l) { delete l.ask; delete l.wait; Object.assign(l, { no: there.no }); } }); use(got, false); show(); return; }
+                // Both: what is on the screen stays there and gets a name of its own, the other one keeps the name
+                const own = freeName(name);
+                change(k => { delete k.links[name]; });
+                renameHere(name, own);
+                const all = _loadUserProfiles();
+                all[got.name] = got.layout;
+                _saveUserProfiles(all);
+                change(k => { k.links[got.name] = { no: got.no, copy: got.copy, saved: got.saved }; });
+                say('');
+                window.saveActiveLayoutProfileDirect(own);
+            }
+
+            // ---- Rename and Delete in My layouts ----
+            const linked = name => { const l = mail() ? mine().links[name] : null; return !!(l && l.no); };
+            // '' = go ahead; else the sentence why not
+            function mayRename(from, to) {
+                if (!on || !linked(from)) return '';
+                if (!layoutWordsOk(to)) return problem('name');
+                return list.some(x => x.name === to && x.no !== mine().links[from].no) ? W('lay_name_taken', 'There is already a layout with this name under your login.') : '';
+            }
+            function renamed(from, to) {
+                if (!mail()) return;
+                change(k => { delete k.links[to]; delete k.bad[to]; if (k.links[from]) { k.links[to] = k.links[from]; delete k.links[from]; if (k.links[to].no) k.links[to].want = 1; } });
+                send(); show();
+            }
+            const deleteQuestion = name => (linked(name) ? W('lay_delete_all', kind() === 'phone' ? 'Delete it under your login?' : 'Delete it on all your computers?') : '');
+            function deleted(name) {
+                if (!mail()) return;
+                change((k, o) => { const l = k.links[name]; if (l && l.no) o.drop.push(l.no); delete k.links[name]; delete k.bad[name]; });
+                const gone = read().drop;
+                list = list.filter(x => !gone.includes(x.no));
+                send(); show();
+            }
+
+            // ---- what the person reads ----
+            function when(s) {
+                const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(String(s || ''));
+                if (!m) return '';
+                const t = (Number(m[4]) % 12 || 12) + ':' + m[5] + (Number(m[4]) < 12 ? ' AM' : ' PM');
+                const today = _formatEasternFileStamp().slice(0, 10);
+                return today === m[0].slice(0, 10) ? t : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + t;
+            }
+            function problem(code) {
+                const stays = ' ' + W('lay_stays_here', 'It stays on this device.');
+                switch (code) {
+                    case 'name': return W('lay_bad_name', 'For your login it needs another name: no money or percent signs, no words about what we pay, no long numbers.') + stays;
+                    case 'words': return W('lay_bad_label', 'A label in it can\'t go under your login: no money or percent signs, no words about what we pay, no long numbers.') + stays;
+                    case 'name_taken': return W('lay_name_taken', 'There is already a layout with this name under your login.');
+                    case 'too_big': return W('lay_too_big', 'This layout is too big for your login.') + stays;
+                    case 'full': return W('lay_full', 'There are 20 layouts under your login. Delete one, then tap Save again.') + stays;
+                    case 'newer_kind': return W('lay_reload', 'Reload the page to use it.');
+                    case 'broken': return W('lay_broken', 'This one can\'t be read. Your screen stays as it is.');
+                    case 'gone': return W('lay_gone', 'It is not there any more.');
+                    case 'part': return W('lay_bad_part', 'Something in this layout can\'t go under your login.') + stays;
+                    default: return W('lay_no_answer', 'No answer right now. Please try again in a minute.');
+                }
+            }
+            function tell(code) { if (typeof showToast === 'function') showToast(problem(code)); }
+            const btn = (what, text, no, copy) => `<button type="button" data-lay-act="${what}"${no ? ` data-lay-no="${esc(no)}"` : ''}${copy ? ` data-lay-copy="${copy}"` : ''} class="lay-btn">${esc(text)}</button>`;
+            // The small line under the name: { text, buttons }
+            function state() {
+                const name = activeName(), k = mine(), l = k.links[name] || {}, there = l.no ? ofLogin(l.no) : null;
+                const here = W('lay_only_here', kind() === 'phone' ? 'Only on this device. Tap Save to keep it under your login.' : 'Only on this device. Tap Save to have it on your other computers.');
+                if (l.ask) return { text: questionText(l), buttons: choices() };
+                if (l.wait) return { text: sending ? W('lay_going_up', 'Saved here. Going up now.') : W('lay_waiting', 'Saved here. Goes up when there is a signal.'), buttons: [] };
+                if (k.bad[name]) return { text: problem(k.bad[name]), buttons: [] };
+                const back = undo && undo.used === name ? [['undo', W('lay_undo', 'Undo')]] : [];
+                if (there && there.copy > l.copy) return there.kindNo > KIND_NO ? { text: W('lay_reload', 'Reload the page to use it.'), buttons: [] } : { text: W('lay_newer', 'Newer one under your login'), buttons: [['newer', W('lay_use_it', 'Use it')]] };
+                if (there && !l.behind) return { text: W('lay_under_login', 'Under your login, {time}', { time: when(l.saved || there.saved) }), buttons: back };
+                return { text: here, buttons: back };
+            }
+            function line() {
+                if (!on || !mail()) return '';
+                const s = state();
+                return `<span class="lay-text">${esc(s.text)}</span>${s.buttons.map(b => btn(b[0], b[1])).join('')}`;
+            }
+            // My layouts: everything of this login for this kind of device, and the one-time question on a computer that had layouts before
+            function rows() {
+                if (!on || !mail()) return '';
+                const o = read(), links = o[kind()].links, known = Object.keys(links).some(n => links[n].no);
+                let h = '';
+                const it = offered();
+                if (it && !known) {
+                    h += `<div class="lay-ask"><span class="lay-text">${esc(W('lay_first', kind() === 'phone' ? 'There is one under your login.' : 'There is one under your login from your other computer.'))}</span>${btn('here', W('lay_use_here', 'Use it here'), it.no)}${btn('notnow', W('lay_not_now', 'Not now'))}</div>`;
+                }
+                if (!list.length) return h;
+                h += `<div class="lay-head">${esc(W('lay_list', 'Under your login'))}</div>`;
+                list.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(x => {
+                    const inUse = links[activeName()] && links[activeName()].no === x.no;
+                    h += `<div class="lay-row"><div class="lay-what"><b>${esc(x.name)}</b><span>${esc(when(x.saved))}${x.device ? ' · ' + esc(x.device) : ''}</span></div>` +
+                        (inUse ? `<span class="lay-inuse">${esc(W('lay_in_use', 'In use'))}</span>` : btn('here', W('lay_use_it', 'Use it'), x.no)) + btn('copies', W('lay_copies', 'Earlier copies'), x.no) + '</div>';
+                    if (copies && copies.no === x.no) {
+                        h += '<div class="lay-copies">' + (copies.list.length < 2 ? `<span class="lay-text">${esc(W('lay_no_copies', 'No earlier copies yet.'))}</span>` : copies.list.slice(1).map(c =>
+                            `<div class="lay-row"><div class="lay-what"><span>${esc(when(c.saved))}${c.device ? ' · ' + esc(c.device) : ''}</span></div>${btn('earlier', W('lay_use_this', 'Use this one'), x.no, c.copy)}</div>`).join('')) + '</div>';
+                    }
+                });
+                return h;
+            }
+            function show() {
+                document.querySelectorAll('[data-lay-line]').forEach(el => { const h = line(); el.innerHTML = h; el.classList.toggle('hidden', !h); });
+                const box = document.getElementById('myLayoutsLogin');
+                if (box) { const h = rows(); box.innerHTML = h; box.classList.toggle('hidden', !h); }
+                if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
+            }
+            // One small bar at the bottom. It never covers the page with a window and can be closed.
+            function say(text, buttons, forMs) {
+                let el = document.getElementById('layoutsLoginBar');
+                clearTimeout(barTimer);
+                if (forMs) barTimer = setTimeout(() => say(''), forMs);
+                if (!text) { if (el) el.remove(); return; }
+                if (!el) { el = document.createElement('div'); el.id = 'layoutsLoginBar'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+                el.innerHTML = `<span class="lay-text">${esc(text)}</span>${(buttons || []).map(b => btn(b[0], b[1])).join('')}<button type="button" data-lay-act="close" class="lay-btn" aria-label="${esc(W('lay_close', 'Close'))}">&times;</button>`;
+            }
+
+            async function act(what, no, copy) {
+                if (what === 'close') return say('');
+                if (what === 'undo') return takeBack();
+                if (what === 'mine' || what === 'other' || what === 'both') return choose(what);
+                if (what === 'notnow') { change((_, o) => { o.notNow = (o.notNow || []).concat(list.map(x => x.no + ':' + x.copy)).slice(-30); }); return show(); }
+                if (what === 'newer') { const l = mine().links[activeName()]; no = l && l.no; }
+                if (what === 'copies' && copies && copies.no === no) { copies = null; return show(); }
+                if (!no) return;
+                const em = mail(), started = activeName();
+                if (what === 'newer' && unsaved()) { change(k => { k.links[started].ask = ofLogin(no); }); question(started); return show(); }
+                const got = what === 'newer' && newest && newest.no === no ? newest : await fetchOne(no, copy);
+                if (!got || mail() !== em) return;
+                if (what === 'copies') { copies = { no: no, list: Array.isArray(got.copies) ? got.copies : [] }; return show(); }
+                if (what === 'earlier') {
+                    const top = ofLogin(no);
+                    use(Object.assign({}, got, { copy: top ? top.copy : got.copy }), true);
+                    undo.again = true; copies = null;
+                    kept(got.name, true);      // it becomes the newest; the ones in between stay
+                    return;
+                }
+                use(got, what === 'here'); show();
+            }
+            document.addEventListener('click', e => {
+                const b = e.target && e.target.closest ? e.target.closest('[data-lay-act]') : null;
+                if (!b) return;
+                e.preventDefault(); e.stopPropagation();
+                act(b.getAttribute('data-lay-act'), b.getAttribute('data-lay-no') || '', Number(b.getAttribute('data-lay-copy')) || 0);
+            }, true);
+            window.addEventListener('online', () => { wait = 0; send(); });
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') send(); });
+
+            return { ask, fromCatalog, kept, mayRename, renamed, deleteQuestion, deleted, line, show, kind, forLogin, unsaved, isBuiltIn, _list: () => list };
+        })();
         // â”€â”€ TOAST NOTIFICATIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function showToast(message) {
             const container = document.getElementById('toast-container');
@@ -42660,10 +43282,13 @@
             if (dd) dd.value = name;
             if (nameInput) nameInput.value = '';
             refreshLayoutVaultStorageInfo();
+            window.LayoutsLogin.kept(name);
             if (typeof showToast === 'function') showToast(`Saved layout: ${name}`);
         }
 
-        function loadLayoutProfile(explicitName) {
+        // quiet: no message; noDraw: the cards are drawn right after this anyway
+        function loadLayoutProfile(explicitName, opts) {
+            const o = opts || {};
             const dd = document.getElementById('profileSelectDropdown');
             const name = explicitName || (dd ? dd.value : '');
             if (!name) return;
@@ -42699,7 +43324,7 @@
                     window.LayoutStore.setActiveProfileMeta({ name: name, snapshot: snap });
                 }
                 if (typeof saveAppState === 'function') saveAppState();
-                if (typeof renderGrid === 'function') renderGrid();
+                if (typeof renderGrid === 'function' && !o.noDraw) renderGrid();
                 if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
                 if (bundle.filterBars && typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar(null, { force: true });
                 if (typeof window.runDesktopFontCalibrationIfNeeded === 'function') {
@@ -42710,7 +43335,8 @@
                 if (dd) dd.value = name;
                 window.updateMyLayoutsStatusUI();
                 if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
-                if (typeof showToast === 'function') showToast(`Loaded layout: ${name}`);
+                window.LayoutsLogin.show();
+                if (typeof showToast === 'function' && !o.quiet) showToast(`Loaded layout: ${name}`);
             }
         }
 
@@ -42733,6 +43359,7 @@
             const dd = document.getElementById('profileSelectDropdown');
             if (dd) dd.value = name;
             refreshLayoutVaultStorageInfo();
+            window.LayoutsLogin.kept(name);
             if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
             if (typeof showToast === 'function') showToast(`Saved layout: ${name}`);
             return true;
@@ -42761,6 +43388,7 @@
             refreshProfileDropdown();
             if (dd) dd.value = name;
             refreshLayoutVaultStorageInfo();
+            window.LayoutsLogin.kept(name);
             if (typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
             if (typeof showToast === 'function') showToast(`Saved updates to: ${name}`);
         }
@@ -42777,6 +43405,8 @@
             if (newName === null) return;
             newName = newName.trim();
             if (!newName || newName === oldName) return;
+            const not = window.LayoutsLogin.mayRename(oldName, newName);
+            if (not) { if (typeof showToast === 'function') showToast(not); return; }
 
             const profiles = _loadUserProfiles();
 
@@ -42799,6 +43429,7 @@
 
             refreshProfileDropdown();
             if (dd) dd.value = newName;
+            window.LayoutsLogin.renamed(oldName, newName);
             refreshLayoutVaultStorageInfo();
             if (typeof showToast === 'function') showToast(`Renamed layout to ${newName}`);
         }
@@ -42810,7 +43441,7 @@
                 if (typeof showToast === 'function') showToast('Select a layout to delete.');
                 return;
             }
-            if (!confirm(`Delete layout "${name}"?\nYour current screen will remain unchanged.`)) return;
+            if (!confirm(`Delete layout "${name}"?\n${window.LayoutsLogin.deleteQuestion(name) || 'Your current screen will remain unchanged.'}`)) return;
 
             const profiles = _loadUserProfiles();
             delete profiles[name];
@@ -42825,6 +43456,7 @@
 
             refreshProfileDropdown();
             if (dd) dd.value = '';
+            window.LayoutsLogin.deleted(name);
             refreshLayoutVaultStorageInfo();
             if (typeof showToast === 'function') showToast(`Deleted layout: ${name}`);
         }
@@ -42863,7 +43495,7 @@
             const payload = Object.assign({
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.70.00',
+                appVersion: 'v10.71.00',
                 profileName: name,
                 exportedAt: new Date().toISOString()
             }, _bundleForFile(bundle));
@@ -42871,7 +43503,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.70.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.71.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42895,7 +43527,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.70.00',
+                appVersion: 'v10.71.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -42904,7 +43536,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.70.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.71.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -54600,7 +55232,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.70.00';
+            const APP_VERSION = 'v10.71.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -55026,7 +55658,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.70.00';
+            const APP_VERSION = 'v10.71.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -57486,7 +58118,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.70.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.71.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -58155,7 +58787,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.70.00',
+                version: 'v10.71.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -58232,7 +58864,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.70.00';
+            const APP_VERSION = 'v10.71.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
