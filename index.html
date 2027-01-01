@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.69.02 · 2026-12-31 22:34 | Prompts no. 123: everybody's page talks to the web app script v18 in a project of its own; one more sign-in, kept under a name of its own; the try-out with ?script=new is gone -->
+<!-- Changeout Lookup v10.70.00 · 2027-01-01 09:14 | Prompts no. 124, stage 1: a saved layout is complete, with the places of the filters and the look of the checklist -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.69.02</title>
+    <title>Changeout Lookup v10.70.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3159,7 +3159,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.69.02</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.70.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3437,7 +3437,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.69.02</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.70.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -6999,6 +6999,8 @@
                 if (activeEmail) migrateLegacyOnce(activeEmail);
                 if (changed && typeof loadAppState === 'function') loadAppState();
                 window.issueCardLayout = loadIssueCardLayout();
+                if (typeof window.checklistLookForLogin === 'function') window.checklistLookForLogin();
+                if (typeof window.completeLayoutSnapshot === 'function') window.completeLayoutSnapshot();
                 if (typeof refreshProfileDropdown === 'function') refreshProfileDropdown();
                 if (typeof refreshLayoutVaultStorageInfo === 'function') refreshLayoutVaultStorageInfo();
                 if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
@@ -7124,6 +7126,7 @@
                     : [];
                 const clean = { custom: !!l.custom, places: places, order: order, collapsed: !!l.collapsed };
                 writeJson(k3, clean);
+                if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                 return clean;
             }
             function resetFilterBarLayout(deviceKind) {
@@ -7133,6 +7136,7 @@
                 const k3 = keyFor('filter_bar_v3_' + dev, em);
                 const fresh = { custom: false, places: {}, order: [], collapsed: false };
                 writeJson(k3, fresh);
+                if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
                 return fresh;
             }
             function loadFilterBarPrefs() {
@@ -7171,6 +7175,13 @@
                 writeJson(keyFor('bell_prefs', em), clean);
                 return clean;
             }
+            // The look of the checklist, a place per login (Prompts no. 124). Nobody signed in: no place, the device's own settings count.
+            function loadChecklistLook() {
+                return activeEmail ? readJson(keyFor('checklist_look', activeEmail), null) : null;
+            }
+            function saveChecklistLook(look) {
+                if (activeEmail && look) writeJson(keyFor('checklist_look', activeEmail), look);
+            }
             function getActiveProfileMeta() {
                 const em = getActiveEmail();
                 return readJson(keyFor('active_profile', em), { name: '', snapshot: '' });
@@ -7197,6 +7208,7 @@
                 loadFilterBarLayout, saveFilterBarLayout, resetFilterBarLayout,
                 loadFilterBarPrefs, saveFilterBarPrefs,
                 loadBellPrefs, saveBellPrefs,
+                loadChecklistLook, saveChecklistLook,
                 getActiveProfileMeta, setActiveProfileMeta,
                 loadEditWindowGeom, saveEditWindowGeom
             };
@@ -11544,6 +11556,7 @@
                 });
             }
             localStorage.setItem('changeout_prop_settings_v1', JSON.stringify(propSettings));
+            if (typeof window.keepChecklistLook === 'function') window.keepChecklistLook();
         }
 
         // === USER SETTINGS ARCHITECTURE FOUNDATION v1 ===
@@ -12052,7 +12065,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.69.02',
+                appVersion: 'v10.70.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -12246,7 +12259,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.69.02_${stamp}.json`;
+                `platts_config_v10.70.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -21328,7 +21341,10 @@
                     : localStorage.getItem('changeout_state_v1');
                 if (saved) {
                     const parsed = JSON.parse(saved);
+                    // A layout without a single box would be a page without cards: the cards stay as they are then
+                    const noBoxes = typeof layoutHasBoxes === 'function' && !layoutHasBoxes(parsed);
                     Object.keys(parsed).forEach(key => {
+                        if (noBoxes && (key === 'columns' || key === 'colCount')) return;
                         if (key === 'columns') {
                             parsed.columns.forEach((savedCol, colIdx) => {
                                 if (appState.columns[colIdx]) {
@@ -34479,7 +34495,7 @@
                         const baseSt = (parsed && parsed.layoutState) ? parsed.layoutState : parsed;
                         if (baseSt && Array.isArray(baseSt.columns)) {
                             if (typeof sanitizeAppState === 'function') sanitizeAppState(baseSt);
-                            return { mode: 'saved', word: 'saved', name: String(meta.name), state: baseSt };
+                            return { mode: 'saved', word: 'saved', name: String(meta.name), state: baseSt, filterBars: (parsed && parsed.filterBars) || null };
                         }
                     } catch (e) { }
                 }
@@ -36551,6 +36567,7 @@
                 // The filters go back to their places too: as they were, or as the saved header has them
                 const store = window.LayoutStore, was = cewState.editStartFilters;
                 ['desktop', 'phone'].forEach(d => {
+                    if (base.filterBars && base.filterBars[d] && store) { store.saveFilterBarLayout(d, Object.assign({}, base.filterBars[d], { collapsed: store.loadFilterBarLayout(d).collapsed })); return; }
                     const own = appState.topGridLayout && appState.topGridLayout[d];
                     if (base.mode === 'before' || !own) { if (was && was[d] && store && store.saveFilterBarLayout) store.saveFilterBarLayout(d, was[d]); return; }
                     const there = new Set();
@@ -39851,7 +39868,8 @@
                 }
 
                 if (footerEl) {
-                    const chCount = _countLayoutChanges(baseSt, dev);
+                    // A filter that only changed its place counts too, when the saved layout knows the places
+                    const chCount = _countLayoutChanges(baseSt, dev) || (baseInfo.filterBars && typeof window.sameFilterBars === 'function' && !window.sameFilterBars(baseInfo.filterBars) ? 1 : 0);
                     const chText = chCount === 0 ? 'No changes' : (chCount === 1 ? '1 change' : `${chCount} changes`);
                     const hasNamed = baseInfo.mode === 'saved' && !!baseInfo.name;
                     footerEl.innerHTML = `
@@ -42324,8 +42342,13 @@
         const _LAYOUT_EXCLUDED_KEYS = [
             'activeFilters', 'activeFilterModes', 'resultSort', 'resultLimit', 'savedSelectedSystems',
             'scratchpads', 'projectDetails', 'page2State', 'smartScopeState',
-            'customerData', 'proposalData', 'jobData', 'quoteData', 'pricingData', 'prices'
+            'customerData', 'proposalData', 'jobData', 'quoteData', 'pricingData', 'prices',
+            'hideFiltered', 'isHeaderExpanded'      // how somebody is working right now, not a layout (Prompts no. 124)
         ];
+        // Is there a box to draw? A layout without one would be a page without cards.
+        function layoutHasBoxes(st) {
+            return !!st && Array.isArray(st.columns) && st.columns.some(c => c && Array.isArray(c.pills) && c.pills.length > 0);
+        }
 
         function _loadUserProfiles() {
             let profiles = {};
@@ -42401,15 +42424,96 @@
                 align: ['left', 'center', 'right'].includes(raw.align) ? raw.align : 'left'
             };
         }
+        // Which filters stand in the filter row, in the header or nowhere, and their order: for both sizes. Open or closed stays with the device.
+        const _FILTER_BAR_SIZES = ['desktop', 'phone'];
+        function _cleanFilterBarForProfile(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            const places = {}, order = [], isKey = k => typeof k === 'string' && /^[A-Za-z_][A-Za-z0-9_]{0,59}$/.test(k);
+            const src = raw.places && typeof raw.places === 'object' && !Array.isArray(raw.places) ? raw.places : {};
+            Object.keys(src).sort().forEach(k => { if (isKey(k) && ['bar', 'logo', 'off'].includes(src[k])) places[k] = src[k]; });
+            (Array.isArray(raw.order) ? raw.order : []).forEach(k => { if (isKey(k) && !order.includes(k)) order.push(k); });
+            return raw.custom ? { custom: true, places: places, order: order } : { custom: false, places: {}, order: [] };
+        }
+        function _cleanFilterBarsForProfile(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            const out = {};
+            _FILTER_BAR_SIZES.forEach(d => { const c = _cleanFilterBarForProfile(raw[d]); if (c) out[d] = c; });
+            return Object.keys(out).length ? out : null;
+        }
+        function _captureFilterBarsForProfile() {
+            if (!window.LayoutStore || typeof window.LayoutStore.loadFilterBarLayout !== 'function') return null;
+            return _cleanFilterBarsForProfile({ desktop: window.LayoutStore.loadFilterBarLayout('desktop'), phone: window.LayoutStore.loadFilterBarLayout('phone') });
+        }
+        window.sameFilterBars = function (bars) {
+            const now = _captureFilterBarsForProfile(), then = _cleanFilterBarsForProfile(bars);
+            return !then || !now || _FILTER_BAR_SIZES.every(d => !then[d] || _sameJson(then[d], now[d]));
+        };
+        function _applyFilterBars(bars) {
+            if (!bars || !window.LayoutStore) return;
+            _FILTER_BAR_SIZES.forEach(d => {
+                if (bars[d]) window.LayoutStore.saveFilterBarLayout(d, Object.assign({}, bars[d], { collapsed: window.LayoutStore.loadFilterBarLayout(d).collapsed }));
+            });
+        }
+        function _applyChecklistLook(look) {
+            if (!look || typeof propSettings === 'undefined' || !propSettings) return;
+            ['brandFont', 'descFont', 'priceFont', 'density', 'align'].forEach(k => { propSettings[k] = look[k]; });
+            [['prop-brand-font-val', 'brandFont'], ['prop-desc-font-val', 'descFont'], ['prop-price-font-val', 'priceFont']].forEach(([id, k]) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = propSettings[k] + 'px';
+            });
+            if (typeof setPropDensity === 'function') setPropDensity(propSettings.density);
+            if (typeof setPropAlign === 'function') setPropAlign(propSettings.align);
+            if (typeof renderProposalChecklist === 'function') renderProposalChecklist();
+            if (typeof savePropSettings === 'function') savePropSettings();
+        }
+        // The look of the checklist has a place per login. The first time a login starts with what is on the screen.
+        let _checklistLookOf = '';
+        window.checklistLookForLogin = function () {
+            const store = window.LayoutStore, who = store ? store.getActiveEmail() : '';
+            if (!who || who === _checklistLookOf) return;
+            const own = _cleanChecklistStyleForProfile(store.loadChecklistLook());
+            _checklistLookOf = who;
+            if (own && !_sameJson(own, _captureChecklistStyleForProfile())) _applyChecklistLook(own);
+            else window.keepChecklistLook();
+        };
+        window.keepChecklistLook = function () {
+            const store = window.LayoutStore;
+            if (_checklistLookOf && store && store.getActiveEmail() === _checklistLookOf) store.saveChecklistLook(_captureChecklistStyleForProfile());
+        };
+        // The same content, in whatever order it was written down; null and missing are the same
+        function _sameJson(a, b) {
+            const sorted = v => (v && typeof v === 'object' ? (Array.isArray(v) ? v.map(sorted) : Object.keys(v).sort().reduce((o, k) => { if (v[k] !== undefined && v[k] !== null) o[k] = sorted(v[k]); return o; }, {})) : v);
+            return JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
+        }
+        // Is the screen different from what was saved? Only what that save knew is compared: an older one doesn't know the filters.
+        function _differsFromSnapshot(snapshot) {
+            const now = _captureCurrentLayoutBundle();
+            if (JSON.stringify(now) === snapshot) return false;
+            const then = JSON.parse(snapshot), st = Object.assign({}, then.layoutState || then);
+            _LAYOUT_EXCLUDED_KEYS.forEach(k => delete st[k]);
+            return !_sameJson(st, now.layoutState)
+                || (!!then.issueCardLayout && !_sameJson(then.issueCardLayout, now.issueCardLayout))
+                || (!!then.checklistStyle && !_sameJson(then.checklistStyle, now.checklistStyle))
+                || (!!then.filterBars && !window.sameFilterBars(then.filterBars));
+        }
+        // A snapshot from an older page gets what it doesn't know yet, when nothing else is different: from here on a change of it counts too
+        window.completeLayoutSnapshot = function () {
+            try {
+                const meta = window.LayoutStore.getActiveProfileMeta();
+                if (!meta || !meta.name || !meta.snapshot || JSON.parse(meta.snapshot).filterBars || _differsFromSnapshot(meta.snapshot)) return;
+                window.LayoutStore.setActiveProfileMeta(Object.assign({}, meta, { snapshot: JSON.stringify(_captureCurrentLayoutBundle()) }));
+            } catch (e) { /* the snapshot stays as it is */ }
+        };
         function _captureCurrentLayoutBundle() {
             const curCard = Array.isArray(window.issueCardLayout) && window.issueCardLayout.length
                 ? window.issueCardLayout
                 : (window.LayoutStore && typeof window.LayoutStore.loadIssueCardLayout === 'function' ? window.LayoutStore.loadIssueCardLayout() : null);
             return {
-                schemaVersion: 3,
+                schemaVersion: 4,
                 layoutState: _cleanGridStateForProfile(appState),
                 issueCardLayout: _cleanIssueCardLayoutForProfile(curCard),
-                checklistStyle: _captureChecklistStyleForProfile()
+                checklistStyle: _captureChecklistStyleForProfile(),
+                filterBars: _captureFilterBarsForProfile()
             };
         }
         function _unpackProfileBundle(entry) {
@@ -42420,14 +42524,22 @@
                     issueCardLayout: Array.isArray(entry.issueCardLayout) && entry.issueCardLayout.length
                         ? _cleanIssueCardLayoutForProfile(entry.issueCardLayout)
                         : null,
-                    checklistStyle: _cleanChecklistStyleForProfile(entry.checklistStyle)
+                    checklistStyle: _cleanChecklistStyleForProfile(entry.checklistStyle),
+                    filterBars: _cleanFilterBarsForProfile(entry.filterBars)
                 };
             }
             return {
                 layoutState: _cleanGridStateForProfile(entry),
                 issueCardLayout: null,
-                checklistStyle: null
+                checklistStyle: null,
+                filterBars: null
             };
+        }
+        // What goes into a file and comes out of one: only the parts this layout really has. An older page reads the parts it knows.
+        function _bundleForFile(b) {
+            const out = { schemaVersion: 2, layoutState: b.layoutState };
+            ['issueCardLayout', 'checklistStyle', 'filterBars'].forEach(k => { if (b[k]) out[k] = b[k]; });
+            return out;
         }
         function _formatEasternFileStamp() {
             try {
@@ -42470,7 +42582,7 @@
                 let changed = false;
                 if (activeName && meta.snapshot) {
                     try {
-                        changed = JSON.stringify(_captureCurrentLayoutBundle()) !== meta.snapshot;
+                        changed = _differsFromSnapshot(meta.snapshot);
                     } catch (e) { changed = false; }
                 }
                 badgeEl.classList.toggle('hidden', !changed);
@@ -42557,7 +42669,12 @@
             if (!name) return;
             const profiles = _loadUserProfiles();
             const bundle = _unpackProfileBundle(profiles[name]);
+            if (bundle && !layoutHasBoxes(bundle.layoutState)) {
+                if (typeof showToast === 'function') showToast(window.getAppWording('lay_no_boxes', 'This layout has no boxes in it. Your screen stays as it is.'));
+                return;
+            }
             if (bundle) {
+                const preservedHide = appState.hideFiltered, preservedOpen = appState.isHeaderExpanded;
                 const preservedFilters = appState.activeFilters || {};
                 const preservedModes = appState.activeFilterModes || {};
                 const preservedSort = appState.resultSort || null;
@@ -42568,28 +42685,15 @@
                 appState.activeFilterModes = preservedModes;
                 appState.resultSort = preservedSort;
                 appState.resultLimit = preservedLimit;
+                if (preservedHide !== undefined) appState.hideFiltered = preservedHide;
+                if (preservedOpen !== undefined) appState.isHeaderExpanded = preservedOpen;
 
                 if (typeof sanitizeAppState === 'function') sanitizeAppState();
                 if (bundle.issueCardLayout && window.LayoutStore && typeof window.LayoutStore.saveIssueCardLayout === 'function') {
                     window.LayoutStore.saveIssueCardLayout(bundle.issueCardLayout);
                 }
-                if (bundle.checklistStyle && typeof propSettings !== 'undefined' && propSettings) {
-                    propSettings.brandFont = bundle.checklistStyle.brandFont;
-                    propSettings.descFont = bundle.checklistStyle.descFont;
-                    propSettings.priceFont = bundle.checklistStyle.priceFont;
-                    propSettings.density = bundle.checklistStyle.density;
-                    propSettings.align = bundle.checklistStyle.align;
-                    const bfEl = document.getElementById('prop-brand-font-val');
-                    if (bfEl) bfEl.innerText = propSettings.brandFont + 'px';
-                    const dfEl = document.getElementById('prop-desc-font-val');
-                    if (dfEl) dfEl.innerText = propSettings.descFont + 'px';
-                    const pfEl = document.getElementById('prop-price-font-val');
-                    if (pfEl) pfEl.innerText = propSettings.priceFont + 'px';
-                    if (typeof setPropDensity === 'function') setPropDensity(propSettings.density);
-                    if (typeof setPropAlign === 'function') setPropAlign(propSettings.align);
-                    if (typeof renderProposalChecklist === 'function') renderProposalChecklist();
-                    if (typeof savePropSettings === 'function') savePropSettings();
-                }
+                _applyFilterBars(bundle.filterBars);
+                _applyChecklistLook(bundle.checklistStyle);
                 const snap = JSON.stringify(_captureCurrentLayoutBundle());
                 if (window.LayoutStore && typeof window.LayoutStore.setActiveProfileMeta === 'function') {
                     window.LayoutStore.setActiveProfileMeta({ name: name, snapshot: snap });
@@ -42597,6 +42701,7 @@
                 if (typeof saveAppState === 'function') saveAppState();
                 if (typeof renderGrid === 'function') renderGrid();
                 if (typeof window.applyTopBarLayout === 'function') window.applyTopBarLayout();
+                if (bundle.filterBars && typeof window.renderCompactFilterBar === 'function') window.renderCompactFilterBar(null, { force: true });
                 if (typeof window.runDesktopFontCalibrationIfNeeded === 'function') {
                     window.runDesktopFontCalibrationIfNeeded(appState, { profileName: name });
                 }
@@ -42755,20 +42860,18 @@
             const stamp = _formatEasternFileStamp();
             const safeName = name.replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '').toLowerCase() || 'custom';
 
-            const payload = {
+            const payload = Object.assign({
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.69.02',
+                appVersion: 'v10.70.00',
                 profileName: name,
-                exportedAt: new Date().toISOString(),
-                layoutState: bundle.layoutState,
-                issueCardLayout: bundle.issueCardLayout || _cleanIssueCardLayoutForProfile(window.issueCardLayout)
-            };
+                exportedAt: new Date().toISOString()
+            }, _bundleForFile(bundle));
 
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.69.02.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.70.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42787,12 +42890,12 @@
             const cleanProfiles = {};
             Object.keys(profiles).forEach(k => {
                 const b = _unpackProfileBundle(profiles[k]);
-                if (b) cleanProfiles[k] = { schemaVersion: 2, layoutState: b.layoutState, issueCardLayout: b.issueCardLayout || _cleanIssueCardLayoutForProfile(null) };
+                if (b) cleanProfiles[k] = _bundleForFile(b);
             });
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.69.02',
+                appVersion: 'v10.70.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -42801,7 +42904,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.69.02.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.70.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -42853,12 +42956,7 @@
                             }
                         }
 
-                        const clonedState = _cleanGridStateForProfile(parsed.layoutState);
-                        const cardLayout = Array.isArray(parsed.issueCardLayout) && parsed.issueCardLayout.length
-                            ? _cleanIssueCardLayoutForProfile(parsed.issueCardLayout)
-                            : _cleanIssueCardLayoutForProfile(null);
-
-                        profiles[pName] = { schemaVersion: 2, layoutState: clonedState, issueCardLayout: cardLayout };
+                        profiles[pName] = _bundleForFile(_unpackProfileBundle(parsed));
                         _saveUserProfiles(profiles);
 
                         refreshProfileDropdown();
@@ -42888,11 +42986,7 @@
                         for (let pName of impKeys) {
                             const b = _unpackProfileBundle(parsed.profiles[pName]);
                             if (!b) continue;
-                            sanitizedImports[pName] = {
-                                schemaVersion: 2,
-                                layoutState: b.layoutState,
-                                issueCardLayout: b.issueCardLayout || _cleanIssueCardLayoutForProfile(null)
-                            };
+                            sanitizedImports[pName] = _bundleForFile(b);
                         }
 
                         const existKeys = Object.keys(profiles);
@@ -54506,7 +54600,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.69.02';
+            const APP_VERSION = 'v10.70.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -54932,7 +55026,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.69.02';
+            const APP_VERSION = 'v10.70.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -57392,7 +57486,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.69.02 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.70.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -58061,7 +58155,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.69.02',
+                version: 'v10.70.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -58138,7 +58232,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.69.02';
+            const APP_VERSION = 'v10.70.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
