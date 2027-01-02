@@ -1,4 +1,4 @@
-<!-- Changeout Lookup v10.72.00 · 2027-01-01 18:41 | a date can be the name of a layout (270101); the depth of air handler, furnace and coil stands next to width and height -->
+<!-- Changeout Lookup v10.73.00 · 2027-01-01 21:16 | the sizes in the pencil window stand on one line each; Layouts gets the whole window; button sizes come from the sheet tab Look -->
 <!doctype html>
 <html lang="en" style="overscroll-behavior: none;">
 
@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Changeout Lookup v10.72.00</title>
+    <title>Changeout Lookup v10.73.00</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2851,6 +2851,55 @@
         #card-edit-window.cew-pickers-compact #cew-body input[type="text"] {
             min-height: 32px;
         }
+        /* ===== One line per size (job no. 129). The sizes come from the tab Look (src/20o) ===== */
+        #card-edit-window .cew-body { padding: 6px 6px; gap: var(--pencil_line_space, 4px); }
+        #card-edit-window .cew-lines { gap: var(--pencil_line_space, 4px); }
+        #card-edit-window .cew-size-sec { padding: 2px 3px 2px 7px; gap: 3px; border-radius: 8px; }
+        #card-edit-window .cew-one {
+            display: flex; flex-wrap: wrap; align-items: center; column-gap: 5px; row-gap: 2px;
+            min-height: var(--pencil_button_height, 28px);
+        }
+        #card-edit-window .cew-one-name { position: relative; flex: 1 1 66px; min-width: 0; font-size: var(--pencil_name_size, 12px); line-height: 1.1; }
+        #card-edit-window .cew-one .cew-sec-lbl {
+            font-size: var(--pencil_name_size, 12px); font-weight: 700; letter-spacing: 0; text-transform: none; color: #e2e8f0;
+        }
+        #card-edit-window .cew-was, #card-edit-window .cew-under { display: block; font-size: 10px; line-height: 11px; white-space: nowrap; }
+        #card-edit-window .cew-under { color: #94a3b8; }
+        #card-edit-window .cew-one-name.is-long .cew-was, #card-edit-window .cew-one-name.is-long .cew-under { display: inline; }
+        #card-edit-window .cew-was { border: none; background: none; padding: 0; font-weight: 800; color: #fbbf24; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+        /* the whole name is the place to tap */
+        #card-edit-window .cew-was::after { content: ''; position: absolute; inset: -6px -2px -6px -7px; }
+        #card-edit-window .cew-one-set { display: flex; align-items: center; gap: 3px; max-width: 100%; margin-left: auto; }
+        #card-edit-window.cew-phone .cew-one-set { gap: 4px; }
+        #card-edit-window.cew-phone .cew-size-sec { padding-top: 3px; padding-bottom: 3px; }
+        #card-edit-window #cew-body .cew-one .cew-step-btn {
+            flex: 0 1 auto; min-width: var(--pencil_button_width, 28px); height: var(--pencil_button_height, 28px); min-height: 0; padding: 0 2px;
+            font-size: var(--pencil_number_size, 12px);
+        }
+        #card-edit-window #cew-body .cew-one .cew-num-input {
+            flex: 0 1 auto; width: var(--pencil_number_width, 46px); min-width: 0; height: var(--pencil_button_height, 28px); min-height: 0; padding: 0;
+            font-size: 13px; letter-spacing: -0.02em; appearance: textfield; -moz-appearance: textfield;
+        }
+        #card-edit-window .cew-one .cew-num-input::-webkit-inner-spin-button,
+        #card-edit-window .cew-one .cew-num-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        #card-edit-window #cew-body .cew-one .cew-num-input.is-changed { border-color: #f59e0b !important; }
+        #card-edit-window .cew-one .cew-num-only { display: inline-flex; align-items: center; justify-content: center; border-color: transparent; background: none; }
+        #card-edit-window .cew-one-val { font-size: 12px; font-weight: 800; }
+        #card-edit-window .cew-one-why { flex: 0 1 auto; max-width: 62%; padding-right: 6px; font-size: 10px; line-height: 1.15; color: #94a3b8; text-align: right; }
+        #card-edit-window .cew-size-sec.is-quiet .cew-sec-lbl { opacity: 0.6; }
+        #card-edit-window .cew-size-sec .cew-share-strip { padding: 1px 4px 0 0; }
+        #card-edit-window .cew-size-sec .cew-share-chip { min-width: 54px; padding: 3px 4px; }
+        #card-edit-window .cew-even-btn { flex: 0 0 auto; padding: 1px 8px; font-size: 10px; }
+        #card-edit-window.cew-phone .cew-size-sec .cew-share-chip, #card-edit-window.cew-phone .cew-even-btn { min-height: 32px; }
+        body.light-theme #card-edit-window .cew-one .cew-sec-lbl { color: #0f172a !important; }
+        body.light-theme #card-edit-window .cew-was { color: #92400e; }
+        body.light-theme #card-edit-window .cew-under, body.light-theme #card-edit-window .cew-one-why { color: #475569; }
+        body.light-theme #card-edit-window #cew-body .cew-one .cew-num-only { background: none !important; border-color: transparent !important; }
+        #card-edit-window .cew-scroll-cue.is-thin { height: 2px; background: #22d3ee; }
+        #card-edit-window .cew-scroll-cue.is-thin > span { display: none; }
+        /* Layouts open: the list takes the whole place of the controls */
+        #card-edit-window.cew-lay-open #cew-frozen-pickers, #card-edit-window.cew-lay-open .cew-body-wrap { display: none; }
+        #card-edit-window.cew-lay-open #cew-mylayouts-drawer { flex: 1 1 auto; min-height: 0; max-height: none; border-top: none; }
         /* ===== Prompts no. 92 & 94 (Stage 1 Calm Header): Page 1 Header & Filter Bar Grid ===== */
         #master-header-inner.top-grid-active {
             display: flex !important;
@@ -3180,7 +3229,7 @@
                 <div id="page1-ver-row" class="flex flex-wrap items-center gap-1.5 pl-1 mt-1">
                     <span id="navbarVerBadge" data-top-item="verBadge"
                         onclick="event.stopPropagation(); if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
-                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.72.00</span>
+                        class="bg-blue-600/30 text-blue-300 text-[11px] font-extrabold px-2 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] cursor-pointer">v10.73.00</span>
                     <span id="master-match-counter" data-top-item="matchCount"
                         class="bg-emerald-900/40 text-emerald-400 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-emerald-500/50 tracking-wider">...</span>
                     <button id="auth-user-pill" data-top-item="userPill" type="button" onclick="if (typeof window.openChangeoutSignIn === 'function') window.openChangeoutSignIn('', { accountMenu: true });"
@@ -3458,7 +3507,7 @@
                                         class="bg-blue-900/40 border border-blue-500/50 text-blue-400 font-extrabold px-1.5 py-0.5 rounded shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] uppercase tracking-widest backdrop-blur-sm cursor-pointer"
                                         onclick="if (typeof window.showVersionBadgeInfo === 'function') window.showVersionBadgeInfo(event);"
                                         ondblclick="window.handleConfigVersionBadgeDoubleClick(event)"
-                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.72.00</span>
+                                        title="Double-click: Diff Mode · Shift+Double-click: Export Configuration">v10.73.00</span>
                                     <div id="global-site-badge" data-page2-site-badge="true" data-pb-component="header:siteBadge"
                                         class="hidden items-center bg-blue-900/30 border border-blue-500/50 rounded px-2 py-1 cursor-pointer hover:bg-blue-800/40 transition-colors whitespace-nowrap"
                                         onclick="openSiteSetupModal('badge')">
@@ -9248,6 +9297,7 @@
             }
             window.layScopeRows();
             if (typeof window.syncTryOut === 'function') window.syncTryOut();
+            window.PageLook.use(result.look);        // sizes on the screen (tab Look)
             window.HVAC_COLORS = (result.colors && typeof result.colors === 'object') ? result.colors : {};
             window.HVAC_COLORS_WARNINGS = (result.user && result.user.role === 'Owner' && Array.isArray(result.colorsWarnings)) ? result.colorsWarnings : [];
             if (typeof window.applyPage1Colors === 'function') {
@@ -12089,7 +12139,7 @@
             return {
                 format: 'platts-proposal-config',
                 schemaVersion: 1,
-                appVersion: 'v10.72.00',
+                appVersion: 'v10.73.00',
                 exportedAt:
                     new Date().toISOString(),
 
@@ -12283,7 +12333,7 @@
             link.href = url;
 
             link.download =
-                `platts_config_v10.72.00_${stamp}.json`;
+                `platts_config_v10.73.00_${stamp}.json`;
 
             document.body.appendChild(link);
 
@@ -33962,6 +34012,23 @@
                 return { width: w, height: h, left: best.l, top: best.t };
             }
 
+            // Layouts take the whole place of the controls; closed again, the controls stand where they stood (job no. 129)
+            function _setLayoutsOpen(on, silent) {
+                const win = document.getElementById('card-edit-window');
+                const body = win && win.querySelector('#cew-body'), dr = win && win.querySelector('#cew-mylayouts-drawer');
+                if (!body || !dr || !!cewState.myLayoutsOpen === !!on) return;
+                if (on) cewState.layoutsFrom = body.scrollTop;
+                cewState.myLayoutsOpen = !!on;
+                dr.classList.toggle('hidden', !on);
+                win.classList.toggle('cew-lay-open', !!on && !cewState.mini);
+                if (on) {
+                    if (typeof refreshProfileDropdown === 'function') refreshProfileDropdown();
+                    if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
+                    if (typeof refreshLayoutVaultStorageInfo === 'function') refreshLayoutVaultStorageInfo();
+                }
+                if (!silent) window.refreshCardEditWindowUI({ preserveScrollTop: on ? 0 : (cewState.layoutsFrom || 0) });
+            }
+
             // Prompts no. 73 Stage 2 Item 10c: Show subtle top/bottom fade + arrow when #cew-body can scroll further
             function _updateScrollCues(win) {
                 const w = win || document.getElementById('card-edit-window');
@@ -33979,6 +34046,17 @@
                 const canDown = (body.scrollTop + body.clientHeight) < (body.scrollHeight - 4);
                 topCue.classList.toggle('is-visible', canUp);
                 botCue.classList.toggle('is-visible', canDown);
+                // The words may not stand on a button that is wholly in view: then only a thin line is left of them (job no. 129)
+                [[topCue, canUp], [botCue, canDown]].forEach(([cue, on]) => {
+                    cue.classList.remove('is-thin');
+                    if (!on) return;
+                    const box = body.getBoundingClientRect(), c = cue.getBoundingClientRect();
+                    const hit = [...body.querySelectorAll('button, input, select')].some(el => {
+                        const q = el.getBoundingClientRect();
+                        return q.height > 0 && q.top >= box.top - 0.5 && q.bottom <= box.bottom + 0.5 && q.bottom > c.top && q.top < c.bottom;
+                    });
+                    cue.classList.toggle('is-thin', hit);
+                });
             }
 
             // Prompts no. 70 Stage 3 Item 7d (I-157): On phone, ensure the Edit Window never covers the active card being edited
@@ -34264,10 +34342,7 @@
                 const mlClose = win.querySelector('#cew-mylayouts-close');
                 if (mlClose) {
                     mlClose.addEventListener('click', () => {
-                        cewState.myLayoutsOpen = false;
-                        const dr = win.querySelector('#cew-mylayouts-drawer');
-                        if (dr) dr.classList.add('hidden');
-                        window.refreshCardEditWindowUI();
+                        _setLayoutsOpen(false);
                     });
                 }
 
@@ -38283,6 +38358,7 @@
 
             // 'free' = the tap was on free space: 'line' (a stack), 'column' or 'card' (the row) is picked for this once
             window.handleTopCellEditPick = function (cellKey, ev, free) {
+                _setLayoutsOpen(false, true);      // another box: its controls, not the layouts
                 if (!window.CARD_EDIT_MODE) return;
                 const pos = _parseTopCellKey(cellKey);
                 if (!pos || !window.TopGrid) return;
@@ -38338,6 +38414,7 @@
             };
 
             window.handleCardEditPick = function (c, p, s, rowIdx, isHeader, ev) {
+                _setLayoutsOpen(false, true);      // another box: its controls, not the layouts
                 if (!window.CARD_EDIT_MODE) return;
                 if (cewState.editArea === 'top') cewState.moveToSource = null;
                 // Prompts no. 70 Item 4d: If 'Move to ...' tap mode is active, tapping any box moves (empty) or swaps (filled)!
@@ -38614,6 +38691,64 @@
                 _restoreSnapshotRaw(raw);
             };
 
+            // ONE LINE PER SIZE (job no. 129): name left, buttons and number right. Cards, header, filter row and the counters all use these.
+            // In brackets a name says what it counts in; the line shows it without, the whole name stays for the reader of the screen.
+            const _shortName = (name) => String(name).replace(/ \((px|%[^)]*|width & height, px)\)$/, '');
+            // 'before 21' under the name: a tap on it (or on the name) puts the size back
+            function _wasBtn(key, txt) {
+                return `<button type="button" class="cew-was" data-cew-reset="${_esc(key)}" data-cew-amber="${_esc(key)}" title="${_esc('Back to ' + txt)}" aria-label="${_esc('Back to ' + txt)}">${_esc(txt)}</button>`;
+            }
+            function _lineName(name, o) {
+                const short = _shortName(name), under = o.was ? _wasBtn(o.key, o.was) : (o.under ? `<span class="cew-under">${_esc(o.under)}</span>` : '');
+                return `<div class="cew-one-name ${short.length > 14 && under ? 'is-long' : ''}"><span class="cew-sec-lbl" ${o.lblAttr || ''} title="${_esc(name)}" aria-label="${_esc(name)}">${_esc(short)}</span>${under ? ' ' + under : ''}</div>`;
+            }
+            // o: key (what 'before' puts back), act, steps [1, 5], inp (id of the number), u (one value, or mixed), was, under, and for shares: chips, even
+            function _sizeLine(name, o) {
+                const attr = o.attr || 'data-cew-act', st = o.steps, val = o.u.mixed ? '' : o.u.value;
+                const b = (d) => `<button type="button" class="cew-step-btn" ${attr}="${o.act}" data-cew-delta="${d}">${d > 0 ? '+' + d : d}</button>`;
+                const line = `
+                        <div class="cew-one">
+                            ${_lineName(name, o)}
+                            <div class="cew-one-set">
+                                ${st.slice().reverse().map(d => b(-d)).join('')}
+                                <input type="number" step="${o.step || 1}" ${o.min === undefined ? '' : `min="${o.min}" max="${o.max}"`} id="${o.inp}" class="cew-num-input ${o.was ? 'is-changed' : ''}" value="${_esc(val)}" placeholder="${o.u.mixed ? '\u2014' : ''}" aria-label="${_esc(o.aria || name)}">
+                                ${st.map(b).join('')}
+                            </div>
+                        </div>`;
+                return `
+                    <div class="cew-card-sec cew-size-sec ${o.was ? 'is-changed' : ''}">${o.chips ? _shareStrip(o.chips, o.even) : ''}${line}${o.more || ''}
+                    </div>`;
+            }
+            function _shareStrip(chips, even) {
+                return `
+                        <div class="cew-share-strip">${chips}${even ? `<button type="button" class="cew-foot-btn cew-even-btn" data-cew-even="${even}">Even</button>` : ''}</div>`;
+            }
+            // Nothing to set here: one line with the reason
+            function _quietLine(name, why, o) {
+                const q = o || {};
+                return `
+                    <div class="cew-card-sec cew-size-sec ${q.was ? 'is-changed' : 'is-quiet'}" ${q.secAttr || ''} title="${_esc(why)}">${q.chips ? _shareStrip(q.chips, '') : ''}
+                        <div class="cew-one">
+                            ${_lineName(name, q)}
+                            ${q.value ? `<span class="cew-one-val">${_esc(q.value)}</span>` : ''}
+                            <span class="cew-one-why" ${q.whyAttr || ''}>${_esc(why)}</span>
+                        </div>
+                    </div>`;
+            }
+            // How many: minus, number, plus
+            function _countLine(name, o) {
+                const b = (d, on, title) => `<button type="button" class="cew-step-btn" ${o.btn} ${o.delta || 'data-cew-delta'}="${d}" ${on ? '' : 'disabled'} title="${_esc(title)}">${d < 0 ? '&minus;' : '+'}</button>`;
+                return `
+                        <div class="cew-one">
+                            ${_lineName(name, o)}
+                            <div class="cew-one-set">
+                                ${b(-1, o.canLess, o.lessTitle)}
+                                ${o.inp ? `<input type="number" step="1" min="${o.min || 1}" id="${o.inp}" class="cew-num-input" value="${o.value}" aria-label="${_esc(o.aria || name)}">` : `<span class="cew-num-input cew-num-only">${o.value}</span>`}
+                                ${b(1, o.canMore, o.moreTitle)}
+                            </div>
+                        </div>`;
+            }
+
             window.refreshCardEditWindowUI = function (opts) {
                 const win = document.getElementById('card-edit-window');
                 if (!win || !window.CARD_EDIT_MODE) return;
@@ -38630,6 +38765,9 @@
 
                 const winH = parseFloat(win.style.height) || win.getBoundingClientRect().height || 460;
                 win.classList.toggle('cew-pickers-compact', dev === 'phone' || winH <= 410);
+                win.classList.toggle('cew-lay-open', !!cewState.myLayoutsOpen && !cewState.mini);
+                win.classList.toggle('cew-phone', dev === 'phone');
+                window.PageLook.paint(win, dev);
 
                 const titleEl = win.querySelector('#cew-picked-title');
                 if (titleEl) titleEl.textContent = _getSelectionTitle();
@@ -38715,6 +38853,7 @@
                 const firstBaseHit = firstSub ? _findBaselineSub(baseSt, firstPick.c, firstPick.p, firstPick.s, firstSub) : { isNew: false, sub: null, col: null };
 
                 const _amberBadge = (key, txt) => `<span class="cew-amber-saved" data-cew-amber="${_esc(key)}">${_esc(txt)}</span>`;
+                const only = (key, own) => window.getAppWording(key, own);
                 const _dotBtn = (key, changed, title) => `<button type="button" class="cew-reset-dot ${changed ? 'is-changed' : ''}" data-cew-reset="${_esc(key)}" ${changed ? '' : 'disabled'} title="${_esc(title || 'Back to saved')}" aria-label="${_esc(title || 'Back to saved')}">&bull;</button>`;
 
                 const area = _area();
@@ -38804,7 +38943,7 @@
                 if (cewState.half === 'box') {
                     // Prompts no. 70 Item 5 (I-162): Order from big to small:
                     // 1) Row height (px), 2) Column width (% of row / px), 3) Stack height (% of row), 4) Box width (% of stack), then Gaps & Column style.
-                    html += `<div class="flex flex-col gap-2" data-cew-panel="box"${isTop ? ' data-cew-top-panel="1"' : ''}>`;
+                    html += `<div class="flex flex-col cew-lines" data-cew-panel="box"${isTop ? ' data-cew-top-panel="1"' : ''}>`;
                     if (cewState.sizeMsg) html += `<div class="px-2.5 py-1.5 rounded-lg border border-amber-500/60 bg-amber-950/50 text-amber-200 text-[11px] font-bold" data-cew-size-msg="1">${_esc(cewState.sizeMsg)}</div>`;
 
                     const curCardH = curRow ? curRow.rawHeight : 160;
@@ -38819,23 +38958,8 @@
                     const rowGapChanged = bRowGap !== null && Number.isFinite(bRowGap) && Number(curRowGap) !== bRowGap;
 
                     // 1) Row height (px)
-                    const heightNote = (isTop && curRow && !(Number(_areaRow().row.h) > 0)) ? `${curCardH} px \u00b7 ${window.getAppWording('edit_as_needed', 'as needed')}` : `${curCardH} px`;
-                    if (ctrls.showRowHeight !== false) html += `
-                        <div class="cew-card-sec">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="cew-sec-lbl">Row height (px)</span>
-                                ${cardHChanged ? _amberBadge('cardH', bText(cardHWas)) : `<span class="text-[10px] text-slate-400">${_esc(heightNote)}</span>`}
-                            </div>
-                            <div class="flex items-center justify-center gap-1">
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-10">-10</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="-5">-5</button>
-                                ${_dotBtn('cardH', cardHChanged, `Back to ${bText(cardHWas)}`)}
-                                <input type="number" step="1" id="cew-inp-cardH" class="cew-num-input" value="${curCardH}" aria-label="Row height">
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="5">+5</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="cardH" data-cew-delta="10">+10</button>
-                            </div>
-                        </div>
-                    `;
+                    const heightNote = (isTop && curRow && !(Number(_areaRow().row.h) > 0)) ? window.getAppWording('edit_as_needed', 'as needed') : '';
+                    if (ctrls.showRowHeight !== false) html += _sizeLine('Row height (px)', { key: 'cardH', act: 'cardH', steps: [5, 10], inp: 'cew-inp-cardH', u: { value: curCardH }, was: cardHChanged ? bText(cardHWas) : '', under: heightNote });
 
                     // 2) Column width (% of row / px)
                     if (ctrls.showColWidth) {
@@ -38853,22 +38977,7 @@
                                 return Math.abs(curPx - basPx) >= 1;
                             });
                             const colPxAmberText = (!uColW.mixed && bColPx !== null) ? `${bWord} ${bColPx} px` : 'changed';
-                            html += `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Column width (px)</span>
-                                        ${colPxChanged ? _amberBadge('colPx', colPxAmberText) : ''}
-                                    </div>
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="-20">-20</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="-5">-5</button>
-                                        ${_dotBtn('colPx', colPxChanged, `Back to ${bWord} ${(!uColW.mixed && bColPx !== null) ? bColPx + ' px' : ''}`)}
-                                        <input type="number" step="5" id="cew-inp-colW" class="cew-num-input" value="${uColW.mixed ? '' : uColW.value}" placeholder="${uColW.mixed ? '—' : ''}" aria-label="Column width">
-                                        <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="5">+5</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="colW" data-cew-delta="20">+20</button>
-                                    </div>
-                                </div>
-                            `;
+                            html += _sizeLine('Column width (px)', { key: 'colPx', act: 'colW', steps: [5, 20], step: 5, inp: 'cew-inp-colW', u: uColW, was: colPxChanged ? colPxAmberText : '' });
                         } else {
                             const cInfo = _getColSharePcts(appState);
                             const bInfo = baseSt ? _getColSharePcts(baseSt) : null;
@@ -38884,31 +38993,14 @@
                             const canStepColPct = cInfo.cols.length > 1 && pickedColSet.size < cInfo.cols.length;
                             const colStripHtml = cInfo.cols.map(({ c, col }, idx) => {
                                 const px = cInfo.domW[c] || Math.max(lim.colWidthMin, curBaseW + (Number(col.offset) || 0));
-                                return `<button type="button" class="cew-share-chip ${pickedColSet.has(c) ? 'is-picked' : ''}" data-cew-share-item="col" data-cew-share-idx="${c}" data-cew-share-pct="${cInfo.formatted[idx]}" data-cew-share-px="${px}">Col ${c + 1} ${_fmtPctNum(cInfo.formatted[idx])}% · ${px} px</button>`;
+                                return `<button type="button" class="cew-share-chip ${pickedColSet.has(c) ? 'is-picked' : ''}" data-cew-share-item="col" data-cew-share-idx="${c}" data-cew-share-pct="${cInfo.formatted[idx]}" data-cew-share-px="${px}" title="${px} px">Col ${c + 1} ${_fmtPctNum(cInfo.formatted[idx])}%</button>`;
                             }).join('');
                             const colPctAmberText = isTop ? bText(topWas('col')) : (!uColPct.mixed && bColPct !== null) ? `${bWord} ${_fmtPctNum(bColPct)}%` : 'changed';
-                            html += `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl">Column width (% of row)</span>
-                                        <div class="flex items-center gap-1">
-                                            ${colPctChanged ? _amberBadge('colPct', colPctAmberText) : ''}
-                                            ${!canStepColPct && colPctChanged ? _dotBtn('colPct', true, `Back to ${bWord}`) : ''}
-                                            ${cInfo.cols.length > 1 && canStepColPct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="col">Even</button>` : ''}
-                                        </div>
-                                    </div>
-                                    <div class="cew-share-strip">${colStripHtml}</div>
-                                    ${canStepColPct ? `
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="-5">-5%</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="-1">-1%</button>
-                                        ${_dotBtn('colPct', colPctChanged, isTop ? `Back to ${colPctAmberText}` : `Back to ${bWord} ${(!uColPct.mixed && bColPct !== null) ? _fmtPctNum(bColPct) + '%' : ''}`)}
-                                        <input type="number" step="1" min="5" max="95" id="cew-inp-colPct" class="cew-num-input" value="${uColPct.mixed ? '' : _fmtPctNum(uColPct.value)}" placeholder="${uColPct.mixed ? '—' : ''}" aria-label="Column width percent">
-                                        <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="1">+1%</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="colPct" data-cew-delta="5">+5%</button>
-                                    </div>` : ''}
-                                </div>
-                            `;
+                            const colMany = cInfo.cols.length > 1;
+                            const colLine = { key: 'colPct', was: colPctChanged ? colPctAmberText : '', chips: colMany ? colStripHtml : '' };
+                            html += canStepColPct
+                                ? _sizeLine('Column width (% of row)', Object.assign(colLine, { act: 'colPct', steps: [1, 5], min: 5, max: 95, inp: 'cew-inp-colPct', aria: 'Column width percent', even: 'col', u: uColPct.mixed ? uColPct : { value: _fmtPctNum(uColPct.value) } }))
+                                : _quietLine('Column width (% of row)', colMany ? only('edit_all_columns_picked', 'All columns are picked, unpick one to share the width') : only('edit_only_column', 'the only column here'), Object.assign(colLine, { value: colMany ? '' : '100%' }));
                         }
                         if (ctrls.showAttachCol) {
                             html += _renderAttachColSection();
@@ -38917,18 +39009,11 @@
 
                     // What makes no sense here: grey, with the reason
                     const grey = ctrls.grey || {};
-                    const greyCard = (label, why, key) => `
-                        <div class="cew-card-sec" data-cew-grey="${key}">
-                            <span class="cew-sec-lbl" style="opacity:.55;">${_esc(label)}</span>
-                            <div class="flex items-center justify-center gap-1">
-                                ${['-5%', '-1%', '+1%', '+5%'].map(x => `<button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" disabled title="${_esc(why)}">${x}</button>`).join('')}
-                            </div>
-                            <div class="text-[10px] text-slate-400 text-center">${_esc(why)}</div>
-                        </div>`;
+                    const greyCard = (label, why, key) => _quietLine(label, why, { secAttr: `data-cew-grey="${key}"` });
                     if (!ctrls.showColWidth && grey.colWidth) html += greyCard('Column width (% of row)', grey.colWidth, 'colWidth');
                     if (!ctrls.showStackHeight && grey.stackHeight) html += greyCard('Stack height (% of row)', grey.stackHeight, 'stackHeight');
                     // In the filter row a box has its width in px, or as needed
-                    if (ctrls.lines && cewState.scope === 'box') html += _topThingSizes(baseSt, bWord, _amberBadge, _dotBtn, 'box');
+                    if (ctrls.lines && cewState.scope === 'box') html += _topThingSizes(baseSt, bWord, 'box');
 
                     // 3) Stack height (% of row / % of this side — Prompts no. 75 unified rule)
                     if (ctrls.showStackHeight && firstCol) {
@@ -38976,49 +39061,23 @@
                             const pickedSlicesInBand = hInfo.slices.filter(sl => sl.members.some(m => pickedSubKeys.has(`${m.p}:${m.s}`))).length;
                             const canStepLinePct = hInfo.slices.length > 1 && pickedSlicesInBand < hInfo.slices.length;
                             const heightDisabledReason = hInfo.slices.length <= 1
-                                ? (hInfo.multiSide ? 'This is the only stack on this side' : 'This is the only stack')
-                                : (pickedSlicesInBand >= hInfo.slices.length ? 'All stacks are picked — unpick one to share height' : '');
+                                ? (hInfo.multiSide ? only('edit_only_stack_side', 'the only stack on this side') : only('edit_only_stack', 'the only stack here'))
+                                : (pickedSlicesInBand >= hInfo.slices.length ? only('edit_all_stacks_picked', 'All stacks are picked, unpick one to share the height') : '');
                             const lineStripHtml = hInfo.slices.map((sl, idx) => {
                                 const rep = sl.rep || { p: firstPick.p, s: firstPick.s };
                                 const lbl = sl.label || `Stack ${idx + 1}`;
                                 const pxVal = Math.round(((colSz.h + (isTop ? curRow.stackGap(firstPick.c) : 0)) * (sl.y1 - sl.y0)) / 100 - (isTop ? curRow.stackGap(firstPick.c) : 0));
-                                const pxStr = pxVal ? ` · ${pxVal} px` : '';
                                 const isPickedChip = sl.members.some(m => pickedSubKeys.has(`${m.p}:${m.s}`));
-                                return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${rep.p}" data-cew-share-p="${rep.p}" data-cew-share-s="${rep.s}" data-cew-share-pct="${sidePcts[idx]}" data-cew-share-px="${pxVal}">${_esc(String(lbl).slice(0, 24))} ${_fmtPctNum(sidePcts[idx])}%${pxStr}</button>`;
+                                return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="line" data-cew-share-idx="${rep.p}" data-cew-share-p="${rep.p}" data-cew-share-s="${rep.s}" data-cew-share-pct="${sidePcts[idx]}" data-cew-share-px="${pxVal}" title="${pxVal} px">${_esc(String(lbl).slice(0, 24))} ${_fmtPctNum(sidePcts[idx])}%</button>`;
                             }).join('');
                             const linePctAmberText = isTop ? bText(topWas('line')) : (!uLinePct.mixed && bLinePct !== null) ? `${bWord} ${_fmtPctNum(bLinePct)}%` : 'changed';
                             const sideHeading = hInfo.heading || (hInfo.multiSide ? 'Stack height (% of this side)' : 'Stack height (% of row)');
 
-                            html += `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <span class="cew-sec-lbl" data-cew-height-sec-lbl="1">${sideHeading}</span>
-                                        <div class="flex items-center gap-1">
-                                            ${linePctChanged ? _amberBadge('linePct', linePctAmberText) : ''}
-                                            ${!canStepLinePct && linePctChanged ? _dotBtn('linePct', true, `Back to ${bWord}`) : ''}
-                                            ${hInfo.slices.length > 1 && canStepLinePct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="line">Even</button>` : ''}
-                                        </div>
-                                    </div>
-                                    <div class="cew-share-strip">${lineStripHtml}</div>
-                                    ${canStepLinePct ? `
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-5">-5%</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="-1">-1%</button>
-                                        ${_dotBtn('linePct', linePctChanged, isTop ? `Back to ${linePctAmberText}` : `Back to ${bWord} ${(!uLinePct.mixed && bLinePct !== null) ? _fmtPctNum(bLinePct) + '%' : ''}`)}
-                                        <input type="number" step="1" min="5" max="95" id="cew-inp-linePct" class="cew-num-input" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" placeholder="${uLinePct.mixed ? '—' : ''}" aria-label="Stack height percent">
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="1">+1%</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="linePct" data-cew-delta="5">+5%</button>
-                                    </div>` : `
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="-5" disabled title="${_esc(heightDisabledReason)}">-5%</button>
-                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="-1" disabled title="${_esc(heightDisabledReason)}">-1%</button>
-                                        <input type="number" step="1" min="5" max="100" id="cew-inp-linePct" class="cew-num-input opacity-50" value="${uLinePct.mixed ? '' : _fmtPctNum(uLinePct.value)}" disabled aria-label="Stack height percent">
-                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="1" disabled title="${_esc(heightDisabledReason)}">+1%</button>
-                                        <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="linePct" data-cew-delta="5" disabled title="${_esc(heightDisabledReason)}">+5%</button>
-                                    </div>
-                                    <div data-cew-height-reason="1" class="text-[10px] text-slate-400 text-center">${_esc(heightDisabledReason)}</div>`}
-                                </div>
-                            `;
+                            const stMany = hInfo.slices.length > 1;
+                            const stLine = { key: 'linePct', was: linePctChanged ? linePctAmberText : '', chips: stMany ? lineStripHtml : '', lblAttr: 'data-cew-height-sec-lbl="1"' };
+                            html += canStepLinePct
+                                ? _sizeLine(sideHeading, Object.assign(stLine, { act: 'linePct', steps: [1, 5], min: 5, max: 95, inp: 'cew-inp-linePct', aria: 'Stack height percent', even: 'line', u: uLinePct.mixed ? uLinePct : { value: _fmtPctNum(uLinePct.value) } }))
+                                : _quietLine(sideHeading, heightDisabledReason, Object.assign(stLine, { value: stMany ? '' : '100%', whyAttr: 'data-cew-height-reason="1"' }));
                         }
                     }
 
@@ -39074,101 +39133,36 @@
                             : 1;
                         const canStepBoxPct = !!(wInfo && wInfo.canStep && pickedSliceCount < wInfo.slices.length);
                         const widthDisabledReason = (!wInfo || !wInfo.canStep)
-                            ? 'This is the only box wide'
-                            : (pickedSliceCount >= wInfo.slices.length ? 'All boxes across are picked — unpick one to share width' : '');
+                            ? only('edit_only_box', 'the only box here')
+                            : (pickedSliceCount >= wInfo.slices.length ? only('edit_all_boxes_picked', 'All boxes across are picked, unpick one to share the width') : '');
                         const boxChips = wInfo ? wInfo.slices.map((sl, idx) => {
                             const pxSum = Math.round(((colSz.w + (isTop ? curRow.gapX : 0)) * (sl.x1 - sl.x0)) / 100 - (isTop ? curRow.gapX : 0));
-                            const pxStr = pxSum ? ` · ${pxSum} px` : '';
                             const rep = sl.rep || { p: firstPick.p, s: firstPick.s };
                             const isPickedChip = sl.members.some(m => pickedKeySet.has(`${m.p}:${m.s}`));
                             const lbl = sl.label || `Box ${idx + 1}`;
-                            return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${rep.s}" data-cew-share-p="${rep.p}" data-cew-share-pct="${slicePcts[idx]}" data-cew-share-px="${pxSum}">${_esc(String(lbl).slice(0, 18))} ${_fmtPctNum(slicePcts[idx])}%${pxStr}</button>`;
+                            return `<button type="button" class="cew-share-chip ${isPickedChip ? 'is-picked' : ''}" data-cew-share-item="box" data-cew-share-idx="${rep.s}" data-cew-share-p="${rep.p}" data-cew-share-pct="${slicePcts[idx]}" data-cew-share-px="${pxSum}" title="${pxSum} px">${_esc(String(lbl).slice(0, 18))} ${_fmtPctNum(slicePcts[idx])}%</button>`;
                         }) : [];
                         const boxStripHtml = boxChips.join('');
                         const boxPctAmberText = isTop ? (topWas('box') === 'changed' ? 'changed' : bText(topWas('box'))) : (!uBoxPct.mixed && bBoxPct !== null) ? `${bWord} ${_fmtPctNum(bBoxPct)}%` : 'changed';
                         const widthHeading = (wInfo && wInfo.heading) ? wInfo.heading : 'Box width (% of stack)';
 
-                        html += `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl" data-cew-width-sec-lbl="1">${_esc(widthHeading)}</span>
-                                    <div class="flex items-center gap-1">
-                                        ${boxPctChanged ? _amberBadge('boxPct', boxPctAmberText) : ''}
-                                        ${!canStepBoxPct && boxPctChanged ? _dotBtn('boxPct', true, `Back to ${bWord}`) : ''}
-                                        ${canStepBoxPct ? `<button type="button" class="cew-foot-btn" style="padding:1px 6px;font-size:10px;" data-cew-even="box">Even</button>` : ''}
-                                    </div>
-                                </div>
-                                <div class="cew-share-strip">${boxStripHtml}</div>
-                                ${canStepBoxPct ? `
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-5">-5%</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="-1">-1%</button>
-                                    ${_dotBtn('boxPct', boxPctChanged, isTop ? `Back to ${bWord}` : `Back to ${bWord} ${(!uBoxPct.mixed && bBoxPct !== null) ? _fmtPctNum(bBoxPct) + '%' : ''}`)}
-                                    <input type="number" step="1" min="5" max="95" id="cew-inp-boxPct" class="cew-num-input" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" placeholder="${uBoxPct.mixed ? '—' : ''}" aria-label="${_esc(widthHeading)}">
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="1">+1%</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="boxPct" data-cew-delta="5">+5%</button>
-                                </div>` : `
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="-5" disabled title="${_esc(widthDisabledReason)}">-5%</button>
-                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="-1" disabled title="${_esc(widthDisabledReason)}">-1%</button>
-                                    <input type="number" step="1" min="5" max="100" id="cew-inp-boxPct" class="cew-num-input opacity-50" value="${uBoxPct.mixed ? '' : _fmtPctNum(uBoxPct.value)}" disabled aria-label="${_esc(widthHeading)}">
-                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="1" disabled title="${_esc(widthDisabledReason)}">+1%</button>
-                                    <button type="button" class="cew-step-btn opacity-40 cursor-not-allowed" data-cew-act-disabled="boxPct" data-cew-delta="5" disabled title="${_esc(widthDisabledReason)}">+5%</button>
-                                </div>
-                                <div data-cew-width-reason="1" class="text-[10px] text-slate-400 text-center">${_esc(widthDisabledReason)}</div>`}
-                            </div>
-                        `;
+                        const bxMany = !!(wInfo && wInfo.slices.length > 1);
+                        const bxLine = { key: 'boxPct', was: boxPctChanged ? boxPctAmberText : '', chips: bxMany ? boxStripHtml : '', lblAttr: 'data-cew-width-sec-lbl="1"' };
+                        html += canStepBoxPct
+                            ? _sizeLine(widthHeading, Object.assign(bxLine, { act: 'boxPct', steps: [1, 5], min: 5, max: 95, inp: 'cew-inp-boxPct', even: 'box', u: uBoxPct.mixed ? uBoxPct : { value: _fmtPctNum(uBoxPct.value) } }))
+                            : _quietLine(widthHeading, widthDisabledReason, Object.assign(bxLine, { value: bxMany ? '' : '100%', whyAttr: 'data-cew-width-reason="1"' }));
                     }
 
-                    if (ctrls.showGaps !== false) html += `
-                        <div class="cew-card-sec">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="cew-sec-lbl">Gap between columns (px)</span>
-                                ${colGapChanged ? _amberBadge('colGap', `${bWord} ${bColGap}`) : `<span class="text-[10px] text-slate-400">${curColGap} px</span>`}
-                            </div>
-                            <div class="flex items-center justify-center gap-1">
-                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="-5">-5</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="-1">-1</button>
-                                ${_dotBtn('colGap', colGapChanged, `Back to ${bWord} ${bColGap}`)}
-                                <input type="number" step="1" id="cew-inp-colGap" class="cew-num-input" value="${curColGap}" aria-label="Gap between columns">
-                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="1">+1</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="colGap" data-cew-delta="5">+5</button>
-                            </div>
-                        </div>
-                        <div class="cew-card-sec">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="cew-sec-lbl">Gap between rows (px)</span>
-                                ${rowGapChanged ? _amberBadge('rowGap', `${bWord} ${bRowGap}`) : `<span class="text-[10px] text-slate-400">${curRowGap} px</span>`}
-                            </div>
-                            <div class="flex items-center justify-center gap-1">
-                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="-5">-5</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="-1">-1</button>
-                                ${_dotBtn('rowGap', rowGapChanged, `Back to ${bWord} ${bRowGap}`)}
-                                <input type="number" step="1" id="cew-inp-rowGap" class="cew-num-input" value="${curRowGap}" aria-label="Gap between rows">
-                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="1">+1</button>
-                                <button type="button" class="cew-step-btn" data-cew-act="rowGap" data-cew-delta="5">+5</button>
-                            </div>
-                        </div>
-                    `;
+                    if (ctrls.showGaps !== false) {
+                        html += _sizeLine('Gap between columns (px)', { key: 'colGap', act: 'colGap', steps: [1, 5], inp: 'cew-inp-colGap', u: { value: curColGap }, was: colGapChanged ? `${bWord} ${bColGap}` : '' });
+                        html += _sizeLine('Gap between rows (px)', { key: 'rowGap', act: 'rowGap', steps: [1, 5], inp: 'cew-inp-rowGap', u: { value: curRowGap }, was: rowGapChanged ? `${bWord} ${bRowGap}` : '' });
+                    }
 
                     // Migrated from old Dims & Inspect: Thin strip height, Column header color, Column label place
                     const curStripH = curRow ? curRow.stripH : 0;
                     const bStripH = baseRow ? Number(baseRow.rawStripH) : null;
                     const stripHChanged = bStripH !== null && Number.isFinite(bStripH) && curStripH !== bStripH;
-                    if (ctrls.showStripH !== false) html += `
-                        <div class="cew-card-sec">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="cew-sec-lbl">Thin strip height (px)</span>
-                                ${stripHChanged ? _amberBadge('stripH', `${bWord} ${bStripH}`) : `<span class="text-[10px] text-slate-400">${curStripH} px</span>`}
-                            </div>
-                            <div class="flex items-center justify-center gap-1">
-                                <button type="button" class="cew-step-btn" data-cew-act="stripH" data-cew-delta="-1">-1</button>
-                                ${_dotBtn('stripH', stripHChanged, `Back to ${bWord} ${bStripH}`)}
-                                <input type="number" step="1" min="${lim.stripHMin}" max="${lim.stripHMax}" id="cew-inp-stripH" class="cew-num-input" value="${curStripH}" aria-label="Thin strip height">
-                                <button type="button" class="cew-step-btn" data-cew-act="stripH" data-cew-delta="1">+1</button>
-                            </div>
-                        </div>
-                    `;
+                    if (ctrls.showStripH !== false) html += _sizeLine('Thin strip height (px)', { key: 'stripH', act: 'stripH', steps: [1], min: lim.stripHMin, max: lim.stripHMax, inp: 'cew-inp-stripH', u: { value: curStripH }, was: stripHChanged ? `${bWord} ${bStripH}` : '' });
 
                     if (cols.length && ctrls.showColTheme !== false) {
                         const uTheme = _uniformOrMixed(cols.map(({ col }) => col.theme || 'dark'));
@@ -39267,7 +39261,7 @@
                     const svgStack = `<svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="12" height="10" rx="1.5"/><line x1="1" y1="6" x2="13" y2="6"/></svg>`;
 
                     html += `
-                        <div class="flex flex-col gap-2" data-cew-panel="arrange">
+                        <div class="flex flex-col cew-lines" data-cew-panel="arrange">
                             ${isJustAdded ? `
                             <div class="cew-card-sec" style="border-color: rgba(34,211,238,0.65); background: rgba(8,145,178,0.14);">
                                 <span class="cew-sec-lbl" style="color: #67e8f9;">New box — what should it show?</span>
@@ -39278,37 +39272,16 @@
                             ${cewState.arrangeMsg ? `<div id="cew-arrange-msg" class="px-2.5 py-1.5 rounded-lg border border-amber-500/60 bg-amber-950/50 text-amber-200 text-[11px] font-bold">${_esc(cewState.arrangeMsg)}</div>` : ''}
 
                             ${sc ? `
-                            <div class="cew-card-sec" style="border-color: rgba(56,189,248,0.45); background: rgba(14,116,144,0.10);">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="cew-sec-lbl" data-cew-side-count-lbl="stack">${_esc(sc.stackLabel)}</span>
-                                    <div class="flex items-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-count-act="stack" data-cew-delta="-1" ${sc.canDecStack ? '' : 'disabled'} title="${_esc(sc.canDecStack ? 'One fewer stack' : 'Already 1 stack')}">&minus;</button>
-                                        <input type="number" step="1" min="1" id="cew-inp-side-stacks" class="cew-num-input" style="width:46px;" value="${sc.stackCount}" aria-label="${_esc(sc.stackLabel)}">
-                                        <button type="button" class="cew-step-btn" data-cew-count-act="stack" data-cew-delta="1" ${sc.canIncStack ? '' : 'disabled'} title="${_esc(sc.canIncStack ? 'Add a stack' : sc.incStackReason)}">+</button>
-                                    </div>
-                                </div>
+                            <div class="cew-card-sec cew-size-sec" style="border-color: rgba(56,189,248,0.45); background: rgba(14,116,144,0.10);">
+                                ${_countLine(sc.stackLabel, { lblAttr: 'data-cew-side-count-lbl="stack"', btn: 'data-cew-count-act="stack"', inp: 'cew-inp-side-stacks', value: sc.stackCount, canLess: sc.canDecStack, canMore: sc.canIncStack, lessTitle: sc.canDecStack ? 'One fewer stack' : 'Already 1 stack', moreTitle: sc.canIncStack ? 'Add a stack' : sc.incStackReason })}
                                 ${!sc.canIncStack && sc.incStackReason ? `<div class="text-[10px] text-slate-400 leading-snug">${_esc(sc.incStackReason)}</div>` : ''}
-                                <div class="flex items-center justify-between gap-2 pt-1">
-                                    <span class="cew-sec-lbl" data-cew-side-count-lbl="split">${_esc(sc.splitLabel)}</span>
-                                    <div class="flex items-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-count-act="split" data-cew-delta="-1" ${sc.canDecSplit ? '' : 'disabled'} title="${_esc(sc.canDecSplit ? 'One fewer box across' : 'Already 1 box across')}">&minus;</button>
-                                        <input type="number" step="1" min="1" id="cew-inp-side-splits" class="cew-num-input" style="width:46px;" value="${sc.splitCount}" aria-label="${_esc(sc.splitLabel)}">
-                                        <button type="button" class="cew-step-btn" data-cew-count-act="split" data-cew-delta="1" ${sc.canIncSplit ? '' : 'disabled'} title="${_esc(sc.canIncSplit ? 'Add a box across' : sc.incSplitReason)}">+</button>
-                                    </div>
-                                </div>
+                                ${_countLine(sc.splitLabel, { lblAttr: 'data-cew-side-count-lbl="split"', btn: 'data-cew-count-act="split"', inp: 'cew-inp-side-splits', value: sc.splitCount, canLess: sc.canDecSplit, canMore: sc.canIncSplit, lessTitle: sc.canDecSplit ? 'One fewer box across' : 'Already 1 box across', moreTitle: sc.canIncSplit ? 'Add a box across' : sc.incSplitReason })}
                                 ${!sc.canIncSplit && sc.incSplitReason ? `<div class="text-[10px] text-slate-400 leading-snug">${_esc(sc.incSplitReason)}</div>` : ''}
                                 ${pd && pd.kind === 'sideCount' ? renderDropChooser() : ''}
                             </div>` : ''}
 
-                            <div class="cew-card-sec" style="${sc ? 'opacity: 0.92; padding: 6px 8px;' : ''}">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="cew-sec-lbl" data-cew-divide-heading="1">${picks.length > 1 ? `Divide these ${picks.length} boxes` : 'Divide only this box'}</span>
-                                    <div class="flex items-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-div-delta="-1" ${divN <= minDivN ? 'disabled' : ''} title="${divN <= minDivN ? `Minimum ${minDivN}` : 'Fewer parts'}">&minus;</button>
-                                        <input type="number" step="1" min="${minDivN}" id="cew-inp-div-n" class="cew-num-input" style="width:46px;" value="${divN}" aria-label="Divide into parts">
-                                        <button type="button" class="cew-step-btn" data-cew-div-delta="1" ${divCanInc ? '' : 'disabled'} title="${_esc(divCanInc ? 'More parts' : `Too small on this screen (max ${divMax})`)}">+</button>
-                                    </div>
-                                </div>
+                            <div class="cew-card-sec cew-size-sec">
+                                ${_countLine(picks.length > 1 ? `Divide these ${picks.length} boxes` : 'Divide only this box', { lblAttr: 'data-cew-divide-heading="1"', btn: '', delta: 'data-cew-div-delta', inp: 'cew-inp-div-n', min: minDivN, value: divN, aria: 'Divide into parts', canLess: divN > minDivN, canMore: divCanInc, lessTitle: divN <= minDivN ? `Minimum ${minDivN}` : 'Fewer parts', moreTitle: divCanInc ? 'More parts' : `Too small on this screen (max ${divMax})` })}
                                 <div class="grid grid-cols-2 gap-1.5">
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-divide="split" ${splitEval.ok ? '' : 'disabled'} title="${_esc(splitEval.ok ? `Split width into ${divN} side by side` : splitEval.reason)}">${svgSplit}<span>Split</span></button>
                                     <button type="button" class="cew-arrange-btn is-add" data-cew-divide="stack" ${stackEval.ok ? '' : 'disabled'} title="${_esc(stackEval.ok ? `Stack height into ${divN} top to bottom` : stackEval.reason)}">${svgStack}<span>Stack</span></button>
@@ -39386,21 +39359,8 @@
                                 </div>
                             </div>
 
-                            <div class="cew-card-sec" data-cew-setting-id="colCount">
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="cew-sec-lbl">Columns on row (1–${lim.maxCols})</span>
-                                    <div class="flex items-center gap-1">
-                                        ${(baseRow && !isTop && cnt !== baseRow.colCount)
-                                            ? _amberBadge('colCount', `${bWord} ${baseRow.colCount}`)
-                                            : `<span class="text-[10px] text-slate-400 font-bold">${cnt} ${cnt === 1 ? 'column' : 'columns'}</span>`}
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center gap-2">
-                                    <button type="button" class="cew-step-btn" data-cew-act="colCount" data-cew-delta="-1" ${cnt <= lim.minCols ? 'disabled' : ''} title="${cnt <= lim.minCols ? 'Keep at least 1 column' : 'One fewer column'}">-1</button>
-                                    ${_dotBtn('colCount', !!(baseRow && !isTop && cnt !== baseRow.colCount), `Back to ${bWord} ${baseRow ? baseRow.colCount : cnt}`)}
-                                    <span class="text-xs font-extrabold px-2">${cnt}</span>
-                                    <button type="button" class="cew-step-btn" data-cew-act="colCount" data-cew-delta="1" ${cnt >= lim.maxCols ? 'disabled' : ''} title="${cnt >= lim.maxCols ? `Maximum of ${lim.maxCols} columns reached` : 'One more column'}">+1</button>
-                                </div>
+                            <div class="cew-card-sec cew-size-sec" data-cew-setting-id="colCount">
+                                ${_countLine(`Columns on row (1–${lim.maxCols})`, { key: 'colCount', was: (baseRow && !isTop && cnt !== baseRow.colCount) ? `${bWord} ${baseRow.colCount}` : '', btn: 'data-cew-act="colCount"', value: cnt, canLess: cnt > lim.minCols, canMore: cnt < lim.maxCols, lessTitle: cnt <= lim.minCols ? 'Keep at least 1 column' : 'One fewer column', moreTitle: cnt >= lim.maxCols ? `Maximum of ${lim.maxCols} columns reached` : 'One more column' })}
                             </div>
 
                             <div class="cew-card-sec mt-2" style="border-style: dashed;">
@@ -39529,46 +39489,10 @@
                             return Math.abs(cur - bas) >= 0.5;
                         });
                         const logoAmberText = (subs.length === 1 && !uLogoPct.mixed && !firstBaseHit.isNew) ? `${bWord} ${bLogoPct}%` : 'changed';
-                        sizeSectionHtml = `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="cew-sec-lbl" data-cew-logo-size-lbl="1">Logo size (%)</span>
-                                    <div class="flex items-center gap-1.5">
-                                        ${logoPctChanged ? _amberBadge('logoPct', logoAmberText) : ''}
-                                        <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="-5">-5</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="-1">-1</button>
-                                    ${_dotBtn('logoPct', logoPctChanged, `Back to ${bWord} ${(subs.length === 1 && !uLogoPct.mixed) ? bLogoPct + '%' : ''}`)}
-                                    <input type="number" step="1" min="10" max="100" id="cew-inp-logoPct" class="cew-num-input" value="${uLogoPct.mixed ? '' : uLogoPct.value}" placeholder="${uLogoPct.mixed ? '—' : ''}" aria-label="Logo size in percent">
-                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="1">+1</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="logoPct" data-cew-delta="5">+5</button>
-                                </div>
-                            </div>
-                        `;
+                        sizeSectionHtml = _sizeLine('Logo size (%)', { key: 'logoPct', act: 'logoPct', steps: [1, 5], min: 10, max: 100, inp: 'cew-inp-logoPct', aria: 'Logo size in percent', lblAttr: 'data-cew-logo-size-lbl="1"', u: uLogoPct, was: logoPctChanged ? logoAmberText : '' });
                     } else {
-                        sizeSectionHtml = `
-                            <div class="cew-card-sec">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="cew-sec-lbl">Text size (px)</span>
-                                    <div class="flex items-center gap-1.5">
-                                        ${fsChanged ? _amberBadge('font', fsAmberText) : ''}
-                                        <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center justify-center gap-1">
-                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="-5">-5</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="-1">-1</button>
-                                    ${_dotBtn('font', fsChanged, `Back to ${bWord} ${(subs.length === 1 && bFs !== null) ? _fmtHalf(bFs) : 'sizes'}`)}
-                                    <input type="number" step="0.5" min="4" max="72" id="cew-inp-font" class="cew-num-input" value="${uFs.mixed ? '' : _fmtHalf(uFs.value)}" placeholder="${uFs.mixed ? '—' : ''}" aria-label="Text size in px">
-                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="1">+1</button>
-                                    <button type="button" class="cew-step-btn" data-cew-act="font" data-cew-delta="5">+5</button>
-                                </div>
-                                ${shrinkNote ? `<div data-cew-phone-shrink="1" class="text-[11px] font-bold text-amber-400 text-center">${_esc(shrinkNote)}</div>` : ''}
-                            </div>
-                        `;
+                        sizeSectionHtml = _sizeLine('Text size (px)', { key: 'font', act: 'font', steps: [1, 5], step: 0.5, min: 4, max: 72, inp: 'cew-inp-font', aria: 'Text size in px', u: uFs.mixed ? uFs : { value: _fmtHalf(uFs.value) }, was: fsChanged ? fsAmberText : '',
+                            more: shrinkNote ? `<div data-cew-phone-shrink="1" class="text-[11px] font-bold text-amber-400 text-center">${_esc(shrinkNote)}</div>` : '' });
                     }
 
                     // Prompts no. 73 Stage 1 & Stage 2 (10b & 10e): Collapsible groups — Text, Place, Label, Badges, Color
@@ -39688,25 +39612,8 @@
                                     <div data-cew-badge-hide-note="1" class="text-[10px] text-slate-400 leading-snug">${_esc(hideNoteText)}</div>
                                 </div>
 
-                                ${bMeta.hasSize ? `
-                                <div class="cew-card-sec">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="cew-sec-lbl">Size (px)</span>
-                                        <div class="flex items-center gap-1.5">
-                                            ${bSizeChanged ? _amberBadge('badgeSize', `${bWord} ${basCfg.sizePx}`) : ''}
-                                            <span class="text-[10px] font-bold text-slate-400">${dev === 'phone' ? 'Phone' : 'Computer'}</span>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center justify-center gap-1">
-                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="-5">-5</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="-1">-1</button>
-                                        ${_dotBtn('badgeSize', bSizeChanged, `Back to ${bWord} ${basCfg ? basCfg.sizePx : bCfg.sizePx}`)}
-                                        <input type="number" step="1" min="6" max="36" id="cew-inp-badgeSize" class="cew-num-input" value="${bCfg.sizePx}" aria-label="Badge size in px">
-                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="1">+1</button>
-                                        <button type="button" class="cew-step-btn" data-cew-act="badgeSize" data-cew-delta="5">+5</button>
-                                    </div>
-                                    ${bNote ? `<div data-cew-badge-note="${bNote.kind}" class="text-[11px] font-bold text-amber-400 text-center">${_esc(bNote.text)}</div>` : ''}
-                                </div>` : (seriesSizeInBadges ? sizeSectionHtml : `<div class="text-[10px] text-slate-400 px-1">Text size follows this box's Value size (in Text).</div>`)}
+                                ${bMeta.hasSize ? _sizeLine('Size (px)', { key: 'badgeSize', act: 'badgeSize', steps: [1, 5], min: 6, max: 36, inp: 'cew-inp-badgeSize', aria: 'Badge size in px', u: { value: bCfg.sizePx }, was: bSizeChanged ? `${bWord} ${basCfg.sizePx}` : '',
+                                    more: bNote ? `<div data-cew-badge-note="${bNote.kind}" class="text-[11px] font-bold text-amber-400 text-center">${_esc(bNote.text)}</div>` : '' }) : (seriesSizeInBadges ? sizeSectionHtml : `<div class="text-[10px] text-slate-400 px-1">Text size follows this box's Value size (in Text).</div>`)}
 
                                 ${bMeta.hasPlace ? `
                                 <div class="cew-card-sec">
@@ -39974,17 +39881,7 @@
                     const mlToggle = footerEl.querySelector('#cew-mylayouts-toggle');
                     if (mlToggle) {
                         mlToggle.addEventListener('click', () => {
-                            cewState.myLayoutsOpen = !cewState.myLayoutsOpen;
-                            const dr = win.querySelector('#cew-mylayouts-drawer');
-                            if (dr) {
-                                dr.classList.toggle('hidden', !cewState.myLayoutsOpen);
-                                if (cewState.myLayoutsOpen) {
-                                    if (typeof refreshProfileDropdown === 'function') refreshProfileDropdown();
-                                    if (typeof window.updateMyLayoutsStatusUI === 'function') window.updateMyLayoutsStatusUI();
-                                    if (typeof refreshLayoutVaultStorageInfo === 'function') refreshLayoutVaultStorageInfo();
-                                }
-                            }
-                            window.refreshCardEditWindowUI({ preserveScrollTop: body.scrollTop });
+                            _setLayoutsOpen(!cewState.myLayoutsOpen);
                         });
                     }
                     const saveBtn = footerEl.querySelector('#cew-save-btn');
@@ -40423,25 +40320,11 @@
             };
 
             // What stands in the picked boxes of the header: its own width, height and icon / text size (the box has its sizes above)
-            function _topThingSizes(baseSt, bWord, amber, dot, only) {
+            function _topThingSizes(baseSt, bWord, only) {
                 const dev = _devKind();
                 const ids = _topTargetIds();
                 const isFilterRow = (_areaRow() || {}).kind === 'filters';
-                const row = (key, act, label, u, was, changed, steps, note) => `
-                    <div class="cew-card-sec">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="cew-sec-lbl">${_esc(label)}</span>
-                            ${changed ? amber(key, was === null ? 'changed' : `${bWord} ${was}`) : `<span class="text-[10px] text-slate-400">${_esc(note || (u.mixed ? 'Mixed' : u.value + ' px'))}</span>`}
-                        </div>
-                        <div class="flex items-center justify-center gap-1">
-                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="-${steps[1]}">-${steps[1]}</button>
-                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="-${steps[0]}">-${steps[0]}</button>
-                            ${dot(key, changed, `Back to ${bWord} ${was === null ? '' : was}`)}
-                            <input type="number" step="1" id="cew-top-inp-${act}" class="cew-num-input" value="${u.mixed ? '' : u.value}" placeholder="${u.mixed ? '\u2014' : ''}" aria-label="${_esc(label)}">
-                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="${steps[0]}">+${steps[0]}</button>
-                            <button type="button" class="cew-step-btn" data-cew-top-act="${act}" data-cew-delta="${steps[1]}">+${steps[1]}</button>
-                        </div>
-                    </div>`;
+                const row = (key, act, label, u, was, changed, steps, note) => _sizeLine(label, { key, attr: 'data-cew-top-act', act, steps, inp: 'cew-top-inp-' + act, u, was: changed ? (was === null ? 'changed' : `${bWord} ${was}`) : '', under: note });
                 let out = '';
                 if (ids.length) {
                     const cur = ids.map(id => _getTopItemMetrics(id, dev, appState));
@@ -40456,12 +40339,12 @@
                     const boxW = () => {
                         const fixed = cur.some(m => m.hasFixedW), wasFixed = old.some(m => m.hasFixedW), asN = window.getAppWording('edit_as_needed', 'as needed');
                         const chW = cur.some((m, i) => m.hasFixedW !== old[i].hasFixedW || (m.hasFixedW && m.w !== old[i].w));
-                        return row('top_w', 'w', 'Box width (px)', uW, wasFixed ? was('w') : (chW ? asN : null), chW, [1, 4], fixed ? '' : `${uW.mixed ? 'Mixed' : uW.value + ' px'} \u00b7 ${asN}`);
+                        return row('top_w', 'w', 'Box width (px)', uW, wasFixed ? was('w') : (chW ? asN : null), chW, [1, 4], fixed ? '' : asN);
                     };
                     if (only === 'box') return boxW();
                     out += `<div class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">What stands in it: ${_esc(who)}</div>`;
-                    if (!isFilterRow) out += row('top_size', 'size', 'Size (width & height, px)', square, ids.length === 1 ? `${old[0].w}\u00d7${old[0].h}` : null, ch('w') || ch('h'), [1, 4], dev === 'phone' ? 'Min 32 px on phone' : '');
-                    if (!isFilterRow) out += row('top_w', 'w', 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? `${uW.value} px \u00b7 ${window.getAppWording('edit_as_needed', 'as needed')}` : '');
+                    if (!isFilterRow) out += row('top_size', 'size', 'Size (width & height, px)', square, ids.length === 1 ? `${old[0].w}\u00d7${old[0].h}` : null, ch('w') || ch('h'), [1, 4]);
+                    if (!isFilterRow) out += row('top_w', 'w', 'Width (px)', uW, was('w'), ch('w'), [1, 4], ids.length === 1 && m0 && m0.isFilter && !cur[0].hasFixedW ? window.getAppWording('edit_as_needed', 'as needed') : '');
                     out += row('top_h', 'h', 'Height (px)', uH, was('h'), ch('h'), [1, 4]);
                     const txt = ids.map((id, i) => i).filter(i => ids[i] !== 'logo');
                     if (txt.length) out += row('top_iconPx', 'iconPx', 'Icon / text size (px)', _uniformOrMixed(txt.map(i => cur[i].iconPx)), txt.length === 1 ? old[txt[0]].iconPx : null, txt.some(i => cur[i].iconPx !== old[i].iconPx), [1, 2]);
@@ -40482,7 +40365,7 @@
                 const word = window.getAppWording;
                 const stay = word('edit_keep_locked', 'Pencil, Cart and Name always stay on the screen');
                 const cur = one && one.sub.item ? area.box.nameOf(one.sub, '') : '';
-                let out = `<div class="flex flex-col gap-2" data-cew-panel="contents" data-cew-top-panel="1">`;
+                let out = `<div class="flex flex-col cew-lines" data-cew-panel="contents" data-cew-top-panel="1">`;
                 if (cewState.arrangeMsg || cewState.sizeMsg) out += `<div id="cew-arrange-msg" class="px-2.5 py-1.5 rounded-lg border border-amber-500/60 bg-amber-950/50 text-amber-200 text-[11px] font-bold">${_esc(cewState.arrangeMsg || cewState.sizeMsg)}</div>`;
                 const hideCh = changed('top_hide');
                 out += `
@@ -40506,7 +40389,7 @@
                             ${list.length ? list.map(f => `<button type="button" class="cew-share-chip" data-cew-put="${_esc(f.key)}" title="${_esc(one && !one.sub.item ? 'Put it into this box' : 'Put it into the next empty box')}">+ ${_esc(f.label)}</button>`).join('') : '<span class="text-[10px] text-slate-400">Everything is on the screen.</span>'}
                         </div>
                     </div>`;
-                out += _topThingSizes(baseSt, bWord, amber, dot);
+                out += _topThingSizes(baseSt, bWord);
                 const noPlace = ((area.controls(cewState.scope, subs, {}).grey) || {}).place;
                 if (noPlace) return out + `
                     <div class="cew-card-sec" data-cew-grey="place">
@@ -42973,6 +42856,37 @@
 
             return { ask, fromCatalog, kept, mayRename, renamed, deleteQuestion, deleted, line, show, kind, forLogin, unsaved, isBuiltIn, _list: () => list };
         })();
+        // ===== Sizes on the screen that the sheet may set (tab Look of Changeout LIVE, job no. 129) =====
+        // The sheet first. No number, or one that is not allowed: the app's own. They belong to no layout.
+        // ---- the sizes the sheet may set: the same lines stand in the script, tests/gas/no129_look.test.js compares them ----
+        const LOOK_LIST = {      // each: computer, phone
+          pencil_button_height: { own: [28, 36], from: [24, 32], to: [44, 56] },
+          pencil_button_width: { own: [28, 36], from: [24, 32], to: [56, 56] },
+          pencil_number_width: { own: [46, 48], from: [40, 40], to: [80, 80] },
+          pencil_name_size: { own: [12, 12], from: [10, 10], to: [18, 18] },
+          pencil_number_size: { own: [12, 13], from: [10, 10], to: [18, 18] },
+          pencil_line_space: { own: [4, 4], from: [0, 0], to: [16, 16] }
+        };
+        // ---- end of the sizes the sheet may set ----
+        window.PageLook = (function () {
+            let said = {};
+            const spot = (dev) => dev === 'phone' ? 1 : 0;
+            function get(key, dev) {
+                const set = LOOK_LIST[key], i = spot(dev), row = said[key];
+                const n = row && typeof row === 'object' ? row[i ? 'phone' : 'computer'] : undefined;
+                return Number.isInteger(n) && n >= set.from[i] && n <= set.to[i] ? n : set.own[i];
+            }
+            // The pencil window reads them as --pencil_button_height and so on
+            function paint(win, dev) {
+                if (win) Object.keys(LOOK_LIST).forEach(k => win.style.setProperty('--' + k, get(k, dev) + 'px'));
+            }
+            function use(look) {
+                said = look && typeof look === 'object' ? look : {};
+                const win = document.getElementById('card-edit-window');
+                if (win && window.CARD_EDIT_MODE && typeof window.refreshCardEditWindowUI === 'function') window.refreshCardEditWindowUI();
+            }
+            return { get, paint, use };
+        })();
         // â”€â”€ TOAST NOTIFICATIONS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function showToast(message) {
             const container = document.getElementById('toast-container');
@@ -43523,7 +43437,7 @@
             const payload = Object.assign({
                 format: 'platts-layout-profile',
                 schemaVersion: 2,
-                appVersion: 'v10.72.00',
+                appVersion: 'v10.73.00',
                 profileName: name,
                 exportedAt: new Date().toISOString()
             }, _bundleForFile(bundle));
@@ -43531,7 +43445,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.72.00.json`);
+            dl.setAttribute("download", `${stamp}_layout_${safeName}_v10.73.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -43555,7 +43469,7 @@
             const payload = {
                 format: 'platts-layout-vault',
                 schemaVersion: 2,
-                appVersion: 'v10.72.00',
+                appVersion: 'v10.73.00',
                 exportedAt: new Date().toISOString(),
                 profileCount: pCount,
                 profiles: cleanProfiles
@@ -43564,7 +43478,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", `${stamp}_layouts_backup_v10.72.00.json`);
+            dl.setAttribute("download", `${stamp}_layouts_backup_v10.73.00.json`);
             document.body.appendChild(dl);
             dl.click();
             dl.remove();
@@ -55260,7 +55174,7 @@
             const DRAFT_KEY = 'platts_proposal_working_draft_v1';
             const TEST_KEY = 'platts_proposal_test_index_v1';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.72.00';
+            const APP_VERSION = 'v10.73.00';
             const MAX_BYTES = 768 * 1024;
             const DEBOUNCE_MS = 500, POLL_MS = 2500;
             const st = {
@@ -55686,7 +55600,7 @@
             const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
             const clone = v => JSON.parse(JSON.stringify(v));
             const SNAPSHOT_VERSION = 1;
-            const APP_VERSION = 'v10.72.00';
+            const APP_VERSION = 'v10.73.00';
             const WITHDRAW_DAYS = 20;
             const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(/[^0-9.-]+/g, '')); return isFinite(n) ? n : 0; };
             const norm = v => String(v === undefined || v === null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
@@ -58146,7 +58060,7 @@
                         if (el) el.textContent = st && st.origin ? st.origin.usedMb + ' MB / ' + st.origin.quotaMb + ' MB (' + st.origin.percent + '%)' : 'not reported by this browser';
                     }).catch(() => { /* leave the placeholder */ });
                     return '<div class="text-[10px] font-mono space-y-0.5" data-pb-diagnostics="1">' +
-                        row('Engine', 'v10.72.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
+                        row('Engine', 'v10.73.00 · schema ' + SCHEMA + ' rev ' + REVISION) + row('Editing profile', PROFILE_LABEL[state.editProfile] + ' (screen uses ' + PROFILE_LABEL[currentMode()] + ')') +
                         row('Components placed / total', placed.size + ' / ' + COMPONENT_IDS.length) + row('Not placed', unplaced.length ? unplaced.length + ': ' + unplaced.map(id => COMPONENTS[id].label).join(', ') : 'none') +
                         row('Bands', String(lay.bands.length)) + row('Components with an appearance override', styled.length + (styled.length ? ' (' + styled.map(id => COMPONENTS[id].label).join(', ') + ')' : '')) +
                         row('Saved layout, Desktop / Mobile', size(PATH('desktop')) + ' / ' + size(PATH('mobile')) + ' chars') + row('Saved editor appearance', size(EDITOR_PATH) + ' chars') +
@@ -58815,7 +58729,7 @@
             }
 
             window.proposalBar = {
-                version: 'v10.72.00',
+                version: 'v10.73.00',
                 revision: REVISION,
                 injectorComponents: INJECTOR_IDS.slice(),
                 schemaVersion: SCHEMA,
@@ -58892,7 +58806,7 @@
             const FORMAT = 'platts-design-profile';
             const VAULT_FORMAT = 'platts-design-profile-vault';
             const SCHEMA = 1;
-            const APP_VERSION = 'v10.72.00';
+            const APP_VERSION = 'v10.73.00';
             const TARGETS = ['desktop', 'mobile', 'mixed'];
             const TARGET_LABEL = { desktop: 'Desktop', mobile: 'Mobile', mixed: 'Mixed' };
             const LIM = { name: 60, notes: 500, file: 2 * 1024 * 1024, profileBytes: 600 * 1024, profiles: 100, customText: 200, ignoredShown: 12 };
